@@ -20,8 +20,12 @@ rules:
       include_granted_scopes widens a token to every scope the user granted this client before. Our tools ask only for
       what the page needs; leave it out unless the reason is written next to it.
     metadata: {category: least-privilege, basis: "base.mjs: no include_granted_scopes"}
+    # Tuned 11 Dec: the first version also fired on include_granted_scopes: false, the safe setting.
     pattern-either:
-      - pattern: "{..., include_granted_scopes: $V, ...}"
+      - patterns:
+          - pattern: "{..., include_granted_scopes: $V, ...}"
+          - pattern-not: "{..., include_granted_scopes: false, ...}"
+          - pattern-not: "{..., include_granted_scopes: 'false', ...}"
       - pattern-regex: include_granted_scopes=true
   - id: google-broad-scope
     languages: [javascript]
@@ -36,13 +40,14 @@ rules:
     languages: [javascript]
     severity: ERROR
     message: >-
-      A Google access token from the redirect reaches web storage, a log, the page or a URL. Keep it in the encrypted
+      A Google access token (from the redirect, or from a GIS token client's callback) reaches web storage, a log, the page or a URL. Keep it in the encrypted
       vault (IndexedDB, non-extractable key) and send it only in an Authorization header.
     metadata: {category: secrets, cwe: "CWE-922", basis: "base.mjs vault(): ciphertext only; call(): Authorization header"}
     mode: taint
     pattern-sources:
       - pattern: $H.get("access_token")
       - pattern: $H.get('access_token')
+      - pattern: $RESP.access_token
     pattern-sinks:
       - pattern: localStorage.setItem(...)
       - pattern: sessionStorage.setItem(...)
@@ -83,3 +88,13 @@ rules:
           - pattern: $EL.insertAdjacentHTML($P, $X)
       - pattern-not: $EL.innerHTML = "..."
       - pattern-not: $EL.innerHTML = ''
+  - id: google-gis-token-client-scopes-not-pinned
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A Google Identity Services token client without include_granted_scopes set explicitly to false. Set it, so a
+      token never carries scopes from earlier grants; do not rely on a default.
+    metadata: {category: least-privilege, basis: "cl-1.google.dev, 11 Dec: the Appdata library sets include_granted_scopes:false"}
+    patterns:
+      - pattern: $G.accounts.oauth2.initTokenClient({...})
+      - pattern-not: "$G.accounts.oauth2.initTokenClient({..., include_granted_scopes: false, ...})"

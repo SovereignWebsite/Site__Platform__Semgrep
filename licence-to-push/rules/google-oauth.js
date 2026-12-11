@@ -39,3 +39,10 @@ el.textContent = file.name;
 // ok: google-broad-scope
 const S3 = { full: 'https://www.googleapis.com/auth/drive' // RESTRICTED: read and change the whole Drive
 };
+// ruleid: google-gis-token-client-scopes-not-pinned
+const c1 = google.accounts.oauth2.initTokenClient({ client_id: id, scope, callback: (r) => use(r) });
+// ok: google-gis-token-client-scopes-not-pinned
+const c2 = google.accounts.oauth2.initTokenClient({ client_id: id, scope, include_granted_scopes: false, callback: (resp) => {
+  // ruleid: google-token-reaches-unsafe-sink
+  sessionStorage.setItem('t', resp.access_token);
+} });
