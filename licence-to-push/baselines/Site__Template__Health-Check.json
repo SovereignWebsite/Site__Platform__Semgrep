@@ -1,0 +1,25 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Template__Health-Check",
+  "about": "Triaged findings that do not block, for this repository; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "e725a5db227208d6",
+      "rule": "no-stringify-keys",
+      "where": "site/js/demo-page.mjs",
+      "verdict": "false positive in context",
+      "reason": "Demo page shows the wrapped key file (no clear key: crypto.mjs) with textContent; intended.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-11"
+    },
+    {
+      "fingerprint": "98c5c06067aa5b6c",
+      "rule": "missing-template-string-indicator",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "Already a template literal (a multipart body); false positive.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-11"
+    }
+  ]
+}

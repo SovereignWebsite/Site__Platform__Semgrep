@@ -1,0 +1,38 @@
+# WebCrypto in the browser: the choices the cell's encryption code makes, as rules. Written by
+# cl-1.security.semgrep@dinis, 11 Dec 2026, from Site__Template__Health-Check site/js/crypto.mjs (4b45fb3).
+rules:
+  - id: webcrypto-pbkdf2-low-iterations
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      PBKDF2 with fewer than 600000 iterations (the health check's own figure for PBKDF2-SHA256). A passphrase-derived
+      key is only as strong as the cost of guessing; keep the count at or above it.
+    metadata: {category: crypto, cwe: "CWE-916", basis: "crypto.mjs PBKDF2_ITERATIONS = 600000, checked by tests/crypto.test.mjs"}
+    pattern-either:
+      - patterns:
+          - pattern: "{..., name: 'PBKDF2', ..., iterations: $N, ...}"
+          - metavariable-comparison: {metavariable: $N, comparison: "$N < 600000"}
+      - patterns:
+          - pattern: const PBKDF2_ITERATIONS = $N
+          - metavariable-comparison: {metavariable: $N, comparison: "$N < 600000"}
+  - id: webcrypto-gcm-fixed-iv
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      AES-GCM with an IV that is not freshly random. Reusing an IV under one key breaks GCM's confidentiality and
+      integrity. Make each IV with crypto.getRandomValues(new Uint8Array(12)).
+    metadata: {category: crypto, cwe: "CWE-323", basis: "crypto.mjs: a fresh 12-byte IV per cell and per wrap"}
+    pattern-either:
+      - pattern: "{..., name: 'AES-GCM', ..., iv: new Uint8Array($N), ...}"
+      - pattern: "{..., name: 'AES-GCM', ..., iv: \"...\", ...}"
+      - pattern: "{..., name: 'AES-GCM', ..., iv: [...], ...}"
+  - id: webcrypto-weak-algorithm
+    languages: [javascript]
+    severity: ERROR
+    message: A weak or unauthenticated algorithm. Use AES-GCM for encryption and SHA-256 or better for hashing and KDFs.
+    metadata: {category: crypto, cwe: "CWE-327"}
+    pattern-either:
+      - pattern: "{..., name: 'AES-CBC', ...}"
+      - pattern: "{..., name: 'AES-CTR', ...}"
+      - pattern: "{..., hash: 'SHA-1', ...}"
+      - pattern: $S.digest('SHA-1', ...)

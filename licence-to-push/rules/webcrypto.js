@@ -1,0 +1,16 @@
+// ruleid: webcrypto-pbkdf2-low-iterations
+subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, base, alg, false, use);
+// ok: webcrypto-pbkdf2-low-iterations
+subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, base, alg, false, use);
+// ruleid: webcrypto-pbkdf2-low-iterations
+const PBKDF2_ITERATIONS = 10000;
+// ruleid: webcrypto-gcm-fixed-iv
+subtle.encrypt({ name: 'AES-GCM', iv: new Uint8Array(12) }, key, data);
+// ok: webcrypto-gcm-fixed-iv
+subtle.encrypt({ name: 'AES-GCM', iv: crypto.getRandomValues(new Uint8Array(12)) }, key, data);
+// ok: webcrypto-gcm-fixed-iv
+subtle.encrypt({ name: 'AES-GCM', iv, additionalData: ad }, key, data);
+// ruleid: webcrypto-weak-algorithm
+subtle.encrypt({ name: 'AES-CBC', iv }, key, data);
+// ruleid: webcrypto-weak-algorithm
+subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-1', salt, iterations: 600000 }, base, alg, false, use);

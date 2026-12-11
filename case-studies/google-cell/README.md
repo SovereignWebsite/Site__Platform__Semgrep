@@ -42,3 +42,19 @@ Rules: semgrep-rules at 8eb1ac1 (javascript, generic/secrets, bash, html, yaml/g
 - The cell's chronicle.md is the source of dates and decisions; the conductor links this case study from it.
 
 Correction, 14:41 UTC: an earlier message from this session called base.mjs cl-1.google.dev's; its keeper is cl-1.google.tools. Another gave ~14:45 UTC for a message sent at 14:40: times here are from date -u.
+
+## Second subject: Site__Template__Health-Check at 4b45fb3 (sent by the conductor, 11 Dec 22:23 UTC)
+
+A sovereign health check, v0.1, static, demo mode: the person's answers stay in their own Google Drive (a sheet and the app data folder), and confidential answers are encrypted in the browser.
+
+- **Public rules: nothing that matters.** 46 results; 10 dropped by tuning, 24 cleared by the shared seed baseline, 9 GitHub Actions by tag, and 3 false positives (a multipart body already in a template literal; the demo page printing the wrapped key file, which holds no clear key). Those 3 are now in `baselines/Site__Template__Health-Check.json`.
+- **The code that matters is `site/js/crypto.mjs` and `store.mjs`, and it is careful.**
+  - The user key is AES-GCM 256, wrapped at once with a key from the passphrase: PBKDF2-SHA256, 600000 iterations, random 16-byte salt. Only the wrapped form is stored, and the key on the page is non-extractable.
+  - Each confidential answer gets a fresh 12-byte IV, with the question id bound in as additional data, so a cell cannot be moved to another column unnoticed.
+  - Narrow scopes (`drive.appdata`, `drive.file`, `openid`, `email`, `profile`), no browser storage in demo mode, and a strict CSP on the new pages (`default-src 'none'`, `script-src 'self'`, `base-uri 'none'`, `form-action 'none'`).
+- **New rules** (`rules/webcrypto.yml`, with tests): PBKDF2 under 600000 iterations, AES-GCM with an IV that is not fresh, weak or unauthenticated algorithms (AES-CBC, AES-CTR, SHA-1). Regression test on a copy of crypto.mjs with the count lowered to 1000 and a zero IV: all three places caught. The count was caught both where it is set and where it is used, because Semgrep follows the constant.
+- **Findings, low and for information, from reading (not from a rule):**
+  1. **HC-1, low.** `unwrapUserKey` takes the iteration count from the stored key file without a floor or a ceiling. A damaged or substituted file with a very high count would hang the page; one written by a buggy later version with a low count would be accepted silently. Suggest: refuse a count outside 600000 to a stated maximum.
+  2. **HC-2, information, a design choice to confirm.** 4 of the 18 questions are marked confidential and encrypted (alcohol, smoking, stress, mood). The other 14, including sleep, exercise and diet, are stored in clear in the person's own Google Sheet. That may be intended; it is worth saying plainly on the privacy page, and it is a natural question for a threat model.
+  3. **HC-3, low.** The CSP allows `style-src 'unsafe-inline'`. It does not allow script, so the risk is small (CSS injection only), but it can be closed by moving inline styles into `assets/health.css`.
+- **Signed attestation:** `Site__Template__Health-Check-4b45fb397f94.json` (+ `.sig`): 12 open (9 Actions by tag, 3 since triaged), verdict pass.
