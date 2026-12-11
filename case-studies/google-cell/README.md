@@ -58,3 +58,11 @@ A sovereign health check, v0.1, static, demo mode: the person's answers stay in 
   2. **HC-2, information, a design choice to confirm.** 4 of the 18 questions are marked confidential and encrypted (alcohol, smoking, stress, mood). The other 14, including sleep, exercise and diet, are stored in clear in the person's own Google Sheet. That may be intended; it is worth saying plainly on the privacy page, and it is a natural question for a threat model.
   3. **HC-3, low.** The CSP allows `style-src 'unsafe-inline'`. It does not allow script, so the risk is small (CSS injection only), but it can be closed by moving inline styles into `assets/health.css`.
 - **Signed attestation:** `Site__Template__Health-Check-4b45fb397f94.json` (+ `.sig`): 12 open (9 Actions by tag, 3 since triaged), verdict pass.
+
+### Re-scan after the fixes: 746f565 (asked by the conductor, 11 Dec 23:18 UTC; done 23:19 UTC)
+
+- **HC-1 fixed:** `unwrapUserKey` now refuses a count that is not an integer between 600000 and 2000000 (crypto.mjs line 97).
+- **HC-3 fixed:** no inline styles and no `'unsafe-inline'` in any page's CSP.
+- **HC-2 addressed:** /privacy/ now lists the four encrypted answers and says the other fourteen are stored in clear.
+- **Beyond what was asked:** passphrases of at least 12 characters; the wrap binds the account as additional data, so a key file copied to another account fails to open; each cell binds sheet, response and question, so a cell moved to another row, column or sheet fails to decrypt. The cell format moved to `enc2:`.
+- **Licence to Push:** 46 results, 10 dropped by tuning, 27 triaged, 9 open (GitHub Actions by tag, HC-4, logged as H16 for cl-1.infra), verdict pass. The repository's own 39 tests pass (Node 22). Signed attestation: `Site__Template__Health-Check-746f565e4608.json` (+ `.sig`).
