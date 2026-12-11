@@ -57,7 +57,7 @@ att = {
   "schema": "semgrep.attestation/1", "repository": base.get("target") or (remote.split("/")[-2] + "/" + remote.split("/")[-1].removesuffix(".git") if remote else ""),
   "commit": sha, "tree": tree, "scanned_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
   "engine": f"semgrep {ver} (open source, metrics off, no login)",
-  "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": h(f"{here}/rules/agent-hygiene.yml"), "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
+  "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": {p: h(f"{here}/{p}") for p in json.load(open(f"{here}/ruleset.json"))["own_rules"]}, "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
   "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(res["errors"])},
   "open_findings": findings,
   "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not res["errors"] else "fail",

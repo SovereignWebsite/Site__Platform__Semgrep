@@ -1,0 +1,85 @@
+# Google API code in the browser: the security decisions the Google cell's code already makes, written as rules so that
+# no later change removes one silently. Written by cl-1.security.semgrep@dinis, 11 Dec 2026, from reading
+# Site__Tool__Google__Drive api-src/base.mjs (1ff5fbd), the shared sign-in base of the tool sites.
+rules:
+  - id: google-oauth-request-without-state
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      An OAuth request to Google without a state value. Without it a forged redirect can sign the user in to an
+      attacker's session (login CSRF). Send a random state, keep it in sessionStorage, and compare it on return.
+    metadata: {category: oauth, cwe: "CWE-352", basis: "base.mjs signIn() sends state; handleRedirect() compares it"}
+    patterns:
+      - pattern: "new URLSearchParams({..., client_id: $C, ...})"
+      - pattern-not: "new URLSearchParams({..., state: $S, ...})"
+      - pattern-not: "new URLSearchParams({..., state, ...})"
+  - id: google-oauth-include-granted-scopes
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      include_granted_scopes widens a token to every scope the user granted this client before. Our tools ask only for
+      what the page needs; leave it out unless the reason is written next to it.
+    metadata: {category: least-privilege, basis: "base.mjs: no include_granted_scopes"}
+    pattern-either:
+      - pattern: "{..., include_granted_scopes: $V, ...}"
+      - pattern-regex: include_granted_scopes=true
+  - id: google-broad-scope
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A Google scope that reaches all of a user's mail or files. Prefer a narrower one (drive.file, gmail.send,
+      readonly); keep a broad one only with its reason written beside it.
+    metadata: {category: least-privilege, tuning: "11 Dec: a scope with a comment on its line (its reason) passes; Drive's SCOPES table labels drive and drive.readonly RESTRICTED"}
+    pattern-regex: >-
+      ['"](https://mail\.google\.com/|https://www\.googleapis\.com/auth/(drive|gmail\.modify|calendar|contacts|chat\.messages))['"](?![^\n]*//)
+  - id: google-token-reaches-unsafe-sink
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      A Google access token from the redirect reaches web storage, a log, the page or a URL. Keep it in the encrypted
+      vault (IndexedDB, non-extractable key) and send it only in an Authorization header.
+    metadata: {category: secrets, cwe: "CWE-922", basis: "base.mjs vault(): ciphertext only; call(): Authorization header"}
+    mode: taint
+    pattern-sources:
+      - pattern: $H.get("access_token")
+      - pattern: $H.get('access_token')
+    pattern-sinks:
+      - pattern: localStorage.setItem(...)
+      - pattern: sessionStorage.setItem(...)
+      - pattern: $ENV.sessionStorage.setItem(...)
+      - pattern: console.$LOG(...)
+      - pattern: $EL.innerHTML = $X
+      - pattern: $EL.textContent = $X
+      - pattern: location.assign(...)
+      - pattern: fetch($URL, ...)
+  - id: google-redirect-token-left-in-url
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      The access token is read from the URL fragment, but the fragment is not cleared with history.replaceState in the
+      same function. Left there, the token stays in history and can leak through screenshots and shared links.
+    metadata: {category: secrets, basis: "base.mjs handleRedirect() calls replaceState before anything else"}
+    patterns:
+      - pattern: $H.get('access_token')
+      - pattern-not-inside: |
+          $F(...) { ... $HIST.replaceState(...); ... }
+      - pattern-not-inside: |
+          async $F(...) { ... $HIST.replaceState(...); ... }
+      - pattern-not-inside: |
+          function $F(...) { ... $HIST.replaceState(...); ... }
+      - pattern-not-inside: |
+          async function $F(...) { ... $HIST.replaceState(...); ... }
+  - id: dom-html-from-value
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      HTML written from a value. Data from Google (subjects, names, file titles) is attacker-controlled; write it with
+      textContent, as the tools say they do.
+    metadata: {category: xss, cwe: "CWE-79", basis: "Drive site/app/app.js: output with textContent only, never innerHTML"}
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: $EL.insertAdjacentHTML($P, $X)
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: $EL.innerHTML = ''
