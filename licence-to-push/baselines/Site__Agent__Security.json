@@ -1,0 +1,6 @@
+{
+  "schema": "semgrep.baseline/1",
+  "about": "Triaged findings that do not block, for this repository only; seeded files are in _iac-seed.json, rel=canonical is handled by tuning in ruleset.json.",
+  "suppressions": [],
+  "target": "SovereignWebsite/Site__Agent__Security"
+}

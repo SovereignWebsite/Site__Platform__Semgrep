@@ -1,0 +1,34 @@
+{
+  "schema": "semgrep.ruleset/1",
+  "name": "licence-to-push, client tier",
+  "note": "The fast set an agent runs before a push. The CI tier turns the volume up (more packs, audit rules). Public rules are fetched at a pinned commit, never copied here (Semgrep Rules License v1.0).",
+  "semgrep_rules": {
+    "repo": "https://github.com/semgrep/semgrep-rules",
+    "commit": "8eb1ac1",
+    "packs": [
+      "javascript",
+      "generic/secrets",
+      "bash",
+      "html",
+      "yaml/github-actions"
+    ]
+  },
+  "own_rules": [
+    "rules/agent-hygiene.yml"
+  ],
+  "exclude": [
+    "licence-to-push/rules",
+    "site/factory/dinis-cruz/cl-1/semgrep/poc/rules"
+  ],
+  "exclude_rules_note": "semgrep-rules yaml.github-actions.security.github-actions-mutable-action-tag overlaps our gha-action-not-pinned-to-sha; ours is kept (it also passes local ./ actions) and the duplicate is dropped with --exclude-rule",
+  "exclude_rules": [
+    "yaml.github-actions.security.github-actions-mutable-action-tag"
+  ],
+  "tuning": [
+    {
+      "rule": "missing-integrity",
+      "drop_when_line_matches": "rel=\"canonical\"",
+      "reason": "a canonical link loads nothing, so subresource integrity does not apply (triaged 10 Dec, Site__Agent__Security)"
+    }
+  ]
+}

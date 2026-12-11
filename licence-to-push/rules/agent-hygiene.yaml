@@ -1,0 +1,7 @@
+steps:
+  # ruleid: gha-action-not-pinned-to-sha
+  - uses: actions/checkout@v4
+  # ok: gha-action-not-pinned-to-sha
+  - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+  # ok: gha-action-not-pinned-to-sha
+  - uses: ./local-action

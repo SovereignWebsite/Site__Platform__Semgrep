@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Licence to Push, proof of concept: a Semgrep attestation for one commit, signed by the Semgrep agent's key.
+#   gate.sh scan   <repo-dir> [commit]        -> attestation JSON on stdout (scans a clean checkout of that commit)
+#     baseline: $BASELINE, else baselines/<repository name>.json, else none
+#   gate.sh sign   <attestation.json>         -> <attestation.json>.sig, signed with this clone's git signing key
+#   gate.sh verify <attestation.json> <repo-dir> <keys-dir>  -> exit 0 only if signature, commit tree and verdict hold
+# Open-source Semgrep only, metrics off, no login. Written by cl-1.security.semgrep@dinis, 10 Dec 2026; moved here 11 Dec 2026.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; NS="semgrep-attestation"
+CACHE="${SEMGREP_RULES_CACHE:-${TMPDIR:-/tmp}/semgrep-rules-cache}"
+rules_dir() {
+  local commit; commit=$(python3 -c "import json;print(json.load(open('$HERE/ruleset.json'))['semgrep_rules']['commit'])")
+  if [ ! -d "$CACHE/.git" ]; then git clone -q https://github.com/semgrep/semgrep-rules "$CACHE"; fi
+  git -C "$CACHE" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$CACHE" fetch -q origin
+  git -C "$CACHE" checkout -q "$commit"; echo "$CACHE"
+}
+cmd_scan() {
+  local repo="${1:?repo dir}" commit="${2:-HEAD}" sha tree wt rd out
+  sha=$(git -C "$repo" rev-parse "$commit^{commit}"); tree=$(git -C "$repo" rev-parse "$sha^{tree}")
+  rd=$(rules_dir); wt=$(mktemp -d); out=$(mktemp)
+  git -C "$repo" archive "$sha" | tar -x -C "$wt"
+  local args=(--metrics=off --disable-version-check --no-git-ignore --json -o "$out" --quiet)
+  for p in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['semgrep_rules']['packs']))"); do args+=(--config "$rd/$p"); done
+  for r in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['own_rules']))"); do args+=(--config "$HERE/$r"); done
+  for x in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['exclude']))"); do args+=(--exclude "$x"); done
+  (cd "$wt" && semgrep scan "${args[@]}" . >/dev/null 2>&1) || true
+  python3 - "$out" "$wt" "$HERE" "$repo" "$sha" "$tree" "$rd" <<'PY'
+import json, sys, hashlib, subprocess, datetime
+out, wt, here, repo, sha, tree, rd = sys.argv[1:8]
+res = json.load(open(out)); drop = json.load(open(f"{here}/ruleset.json")).get("exclude_rules", [])
+res["results"] = [r for r in res["results"] if not any(r["check_id"].endswith(x) for x in drop)]
+import os
+remote0 = subprocess.run(["git", "-C", repo, "config", "--get", "remote.origin.url"], capture_output=True, text=True).stdout.strip()
+rname = remote0.rstrip('/').split('/')[-1].removesuffix('.git').lower()
+bpath = os.environ.get("BASELINE") or next((f"{here}/baselines/{f}" for f in sorted(os.listdir(f"{here}/baselines")) if f.lower() == rname + ".json"), "")
+base = json.load(open(bpath)) if os.path.exists(bpath) else {"suppressions": []}
+shared = [f"{here}/baselines/{f}" for f in sorted(os.listdir(f"{here}/baselines")) if f.startswith("_") and f.endswith(".json")]
+for sp in shared: base["suppressions"] = base["suppressions"] + json.load(open(sp))["suppressions"]
+import re
+tuning = json.load(open(f"{here}/ruleset.json")).get("tuning", [])
+supp = {s["fingerprint"]: s for s in base["suppressions"]}
+def fpr(r):
+    line = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1].strip()
+    return hashlib.sha256(f"{r['check_id'].split('.')[-1]}|{r['path']}|{line}".encode()).hexdigest()[:16]
+findings, suppressed, tuned = [], [], 0
+for r in res["results"]:
+    text = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1]
+    if any(r["check_id"].endswith(t["rule"]) and re.search(t["drop_when_line_matches"], text) for t in tuning):
+        tuned += 1; continue
+    f = {"rule": r["check_id"].split(".")[-1], "path": r["path"], "line": r["start"]["line"], "severity": r["extra"]["severity"], "fingerprint": fpr(r)}
+    (suppressed if f["fingerprint"] in supp else findings).append(f)
+h = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+ver = subprocess.run(["semgrep", "--version"], capture_output=True, text=True).stdout.strip()
+rules_commit = subprocess.run(["git", "-C", rd, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+remote = subprocess.run(["git", "-C", repo, "config", "--get", "remote.origin.url"], capture_output=True, text=True).stdout.strip()
+att = {
+  "schema": "semgrep.attestation/1", "repository": base.get("target") or (remote.split("/")[-2] + "/" + remote.split("/")[-1].removesuffix(".git") if remote else ""),
+  "commit": sha, "tree": tree, "scanned_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+  "engine": f"semgrep {ver} (open source, metrics off, no login)",
+  "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": h(f"{here}/rules/agent-hygiene.yml"), "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
+  "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(res["errors"])},
+  "open_findings": findings,
+  "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not res["errors"] else "fail",
+  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer",
+  "signer": None,
+}
+print(json.dumps(att, indent=2))
+PY
+  rm -rf "$wt" "$out"
+}
+cmd_sign() {
+  local f="${1:?attestation}" key agent
+  key=$(git config user.signingkey); agent="${SIGNER:?set SIGNER to your agent name}"
+  python3 - "$f" "${SIGNER:-$agent}" <<'PY'
+import json, sys
+f, who = sys.argv[1:3]; a = json.load(open(f)); a["signer"] = who.strip(); open(f, "w").write(json.dumps(a, indent=2) + "\n")
+PY
+  ssh-keygen -Y sign -q -f "$key" -n "$NS" "$f" && echo "signed: $f.sig"
+}
+cmd_verify() {
+  local f="${1:?attestation}" repo="${2:?repo}" keys="${3:?keys dir}" signer name allowed
+  signer=$(python3 -c "import json;print(json.load(open('$f'))['signer'])"); name="${signer%@*}"
+  allowed=$(mktemp)
+  python3 -c "import json;k=json.load(open('$keys/$name.json'));assert k['agent']=='$signer' and k.get('status','active')=='active';print(k['agent'],'namespaces=\"$NS\"',k['ssh'])" > "$allowed"
+  ssh-keygen -Y verify -f "$allowed" -I "$signer" -n "$NS" -s "$f.sig" < "$f" >/dev/null || { echo "FAIL: signature"; exit 1; }
+  python3 - "$f" "$repo" <<'PY'
+import json, sys, subprocess
+a = json.load(open(sys.argv[1])); repo = sys.argv[2]
+tree = subprocess.run(["git", "-C", repo, "rev-parse", a["commit"] + "^{tree}"], capture_output=True, text=True).stdout.strip()
+if tree != a["tree"]: sys.exit("FAIL: tree does not match the commit")
+if a["verdict"] != "pass": sys.exit("FAIL: verdict " + a["verdict"])
+print(f"OK: {a['commit'][:7]} attested by {a['signer']}: {a['counts']['open']} open, {a['counts']['suppressed_by_baseline']} triaged")
+PY
+  rm -f "$allowed"
+}
+c="${1:-}"; shift || true
+case "$c" in scan) cmd_scan "$@";; sign) cmd_sign "$@";; verify) cmd_verify "$@";; *) sed -n 2,6p "$0"; exit 2;; esac

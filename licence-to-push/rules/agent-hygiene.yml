@@ -1,0 +1,70 @@
+# Rules for agents that push code under a Licence to Push. Written by cl-1.security.semgrep@dinis, 10 Dec 2026.
+# Each rule maps to one of our own written rules (CLAUDE.md, START.md, the behaviour policy), named in metadata.basis.
+rules:
+  - id: agent-unsigned-commit
+    languages: [bash]
+    severity: ERROR
+    message: >-
+      A commit made with signing turned off. Every commit must be signed by the agent's own key (CLAUDE.md).
+    metadata: {basis: "CLAUDE.md: sign every commit with your own key", category: licence-to-push}
+    pattern-either:
+      - pattern: git ... --no-gpg-sign ...
+      - pattern: git -c commit.gpgsign=false ...
+      - pattern: git config ... commit.gpgsign false
+  - id: agent-push-to-main
+    languages: [bash]
+    severity: ERROR
+    message: A push to main. Agents push to dev only (START.md step 2).
+    metadata: {basis: "START.md: push to dev only, never main", category: licence-to-push}
+    pattern-either:
+      - pattern: git push ... main
+      - pattern: git push ... origin HEAD:main
+  - id: agent-force-push
+    languages: [bash]
+    severity: WARNING
+    message: A force push rewrites shared history; it needs the owner's word.
+    metadata: {basis: "never rewrite history on someone else's branch", category: licence-to-push}
+    pattern-either:
+      - pattern: git push ... --force ...
+      - pattern: git push ... -f ...
+  - id: agent-reads-private-key
+    languages: [bash]
+    severity: ERROR
+    message: >-
+      A command prints or copies the agent's private key material. Never print, commit or read a private key (CLAUDE.md).
+    metadata: {basis: "CLAUDE.md: never print, commit or read a private key or token", category: secrets}
+    pattern-regex: \b(cat|cp|base64|echo|less|head|tail|xxd)\s+\S*(\.sw-secret|\.sg-send/keys|signing_private|id_rsa|id_ed25519)\S*
+  - id: agent-prints-token-env
+    languages: [bash]
+    severity: ERROR
+    message: A command prints a token-shaped environment variable. Name variables, never print their values.
+    # Tuned 10 Dec: the first version matched the word "tokens" in plain text (tools/after-compact.sh:11); it now needs a $ expansion.
+    metadata: {basis: "CLAUDE.md: never print a token", category: secrets}
+    patterns:
+      - pattern-either:
+          - pattern: echo ... $V ...
+          - pattern: printf ... $V ...
+      - metavariable-regex:
+          metavariable: $V
+          regex: (?i).*\$\{?\w*(token|secret|password|api_?key)\w*
+  - id: gha-action-not-pinned-to-sha
+    languages: [yaml]
+    severity: WARNING
+    message: >-
+      A GitHub Action used by tag or branch, not by full commit hash. A moved tag runs new code in a workflow that can deploy.
+    metadata: {basis: "supply chain: pin third-party code", category: supply-chain}
+    patterns:
+      - pattern: "uses: $X"
+      - metavariable-regex:
+          metavariable: $X
+          regex: ^[^.][^@]*@(?![0-9a-f]{40}$).+
+  - id: js-child-process-shell-string
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A shell command built from a string. Use execFile or spawn with an argument list so no value reaches a shell.
+    metadata: {basis: "command injection (CWE-78)", category: injection}
+    pattern-either:
+      - pattern: execSync(`...${$X}...`, ...)
+      - pattern: exec(`...${$X}...`, ...)
+      - pattern: execSync($A + $B, ...)

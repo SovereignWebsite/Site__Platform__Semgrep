@@ -3,5 +3,11 @@
  "repository": "https://github.com/SovereignWebsite/Site__Platform__Semgrep",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "cl-1.security.semgrep@dinis",
+   "role": "Keeper of this site; the Semgrep agent of a security cell",
+   "session": "https://claude.ai/code/session_018yvwtM77ch1gVzgod24u6X"
+  }
+ ]
 }
