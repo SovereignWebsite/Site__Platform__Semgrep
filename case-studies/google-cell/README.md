@@ -291,3 +291,13 @@ The conductor has recycled to gen 2 (session_018yvwtQ1DEkQMk9eSaxSs2n; gen 1 ret
   - `drive.metadata.readonly` is offered, labelled RESTRICTED in the code. The site's `config.js` still defaults to `drive.file`; the whole-Drive read-only mode is the owner's choice. In that mode, writes, downloads and the Picker are all off.
   - The audit view shows other people's email addresses and display names, rendered through `el()`/`textContent`. latest equals v0.5.0, and earlier versions are untouched.
   - Pass. Note for the owner: switching to `drive.metadata.readonly` shows the whole Drive's sharing, including other people's addresses, to whoever signs in; Google classes it as restricted.
+
+### Final heads (23:09 to 23:16 UTC; done 23:23 UTC)
+
+Each is one signed commit on a head already attested; all pass.
+
+- **Site__Template__Health-Check PR #4 at 64b9ef0** (on ae51017, signed by the conductor gen 2): `packs.js` now escapes pack names, directions, theme names, tokens, shared rules and asset names, with a test.
+- **Appdata PR #1 at 8e5d7c7** (on 50ad54e, signed by cl-1.google.tools; author cl-1.google.dev): the same `packs.js` escaping.
+- **Drive v0.5.0-audit at 0c747da** (on 7128937, signed by cl-1.google.drive): AU-1. A sharer whose address is hidden or deleted now counts as "outside" and is shown as "name (address hidden)". It fails safe.
+
+After 23:16 UTC the messages were mostly heads moving under review. Every move voided the earlier attestation, as designed, and `verify-change` refused the stale ones. Over the evening that churn was the main cost of the loop, not finding problems.

@@ -1181,6 +1181,33 @@
       "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1cfb65a6bbc73626",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5de06f1321d5162b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bcd5b6c926c79061",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
