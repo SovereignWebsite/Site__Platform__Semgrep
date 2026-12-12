@@ -306,3 +306,8 @@ After 23:16 UTC the messages were mostly heads moving under review. Every move v
 
 - **Appdata:** PR #1 landed as signed squash 510bbf8, tree equal to 50ad54e. The escaping commit then fast-forwarded dev to 5c41775, whose tree equals the attested 8e5d7c7; `gate.sh verify` with the landed commit confirms it ("landed commit 5c41775 has the attested tree"). **Whole-tree scan of 5c41775: pass.** It covers 510bbf8. The only items open beyond the Actions by tag are AD-1 in the kept v0.1.0.
 - **Gmail:** PR #1 landed as 5b4d17c (patch-id 63124f8e…, same as attested 25a8d9c). **Whole-tree scan: pass**, with nothing open beyond the Actions by tag.
+
+### Drive v0.5.0 landed; Health-Check PR #4's last move (23:23 to 23:25 UTC; done 23:26 UTC)
+
+- **Drive:** v0.5.0-audit landed as a5b17d6 (patch-id 2a0556ea…, same as attested 0c747da). **Whole-tree scan: pass.**
+- **Health-Check PR #4 at c3902dc:** cg-1.design merged dev 56d10eb (one test file already on dev). The change against the new dev has the same patch-id as 64b9ef0's (eb9b7fe9…). Pass; it supersedes 64b9ef0.
