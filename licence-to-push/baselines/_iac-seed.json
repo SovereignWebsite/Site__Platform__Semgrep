@@ -110,6 +110,33 @@
       "reason": "Same AGENT regex as the other line: the repeated group starts with a mandatory [.-]; input is the repository's own files.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-11"
+    },
+    {
+      "fingerprint": "a3d48812f08f75ae",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": ".github/ci/build.mjs",
+      "verdict": "accepted (trusted build-time input)",
+      "reason": "Seeded CI build script: the lazy pattern runs at build time over the site's own HTML, not outside input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5878900a446f7ba3",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": ".github/ci/build.mjs",
+      "verdict": "accepted (trusted build-time input)",
+      "reason": "Seeded CI build script: the lazy pattern runs at build time over the site's own HTML, not outside input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "456219db1a0df77e",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": ".github/ci/quality.mjs",
+      "verdict": "accepted (trusted build-time input)",
+      "reason": "Seeded CI build script: the lazy pattern runs at build time over the site's own HTML, not outside input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

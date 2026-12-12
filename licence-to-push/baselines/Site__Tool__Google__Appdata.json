@@ -281,6 +281,411 @@
       "reason": "HOST regex in token.mjs: measured 12 Dec, under 1 ms on 16000-20000 characters; developer configuration input.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "62e949ef222d1eb7",
+      "rule": "eval-detected",
+      "where": "tools/test-test-page.cjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test harness: evaluates the repository's own site/test/test.js in Node with stubbed Google calls.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "35ff91c5fbdadaaf",
+      "rule": "unsafe-dynamic-method",
+      "where": "design/lab/appdata-replay.mjs",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Test harness: runInNewContext over the lab's own script with codeGeneration strings and wasm off.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3830aaf11b1b2b8a",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c48f956042a3d6e8",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "adbd56e9906f6f26",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "6b1df2326bddaac2",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "82d6109d52c54402",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0b72cf46bf1e1761",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "da292dbc9dc8ae1f",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "8283b84558870d4b",
+      "rule": "missing-template-string-indicator",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ac42996e9d2fa436",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "649879ec4c1b5480",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ad3374bd6777a58b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5fdcf2131165c3f5",
+      "rule": "missing-template-string-indicator",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "027e1199de6b712b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "dc44227c60c374eb",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "65cd6d4db1fabb62",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ca9e5cf664688942",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b1c947c3afbb6c13",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5ed7623b08c81797",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f2f63a68ecd96e1b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "9f3fec6781b554db",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c66adf9e462165a7",
+      "rule": "detect-replaceall-sanitization",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ae4e1a8d09a0c132",
+      "rule": "no-replaceall",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "463d8739c71aa8ec",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5a7c201f2818af9d",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0a297335054398dc",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b6185a0f22b290d4",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f09e989f8b2abeba",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "75f8da4548b281bb",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b93b872e82a4852d",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a917b650cf31ea28",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c8eeeed55b2799cb",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c3d5651201625199",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "eef60d2a7ed7f355",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2982bb0628d83c9a",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b0b70e4e20645d21",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f991e65da5340aa0",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "48daaebd319adca1",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "726d1284507f80c0",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "34598c7cbdc5ccc9",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2bb41c9c4240de0b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "49e0896a544fb7bb",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0009f002e9558a0f",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2ba10736bf3159cf",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/map.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

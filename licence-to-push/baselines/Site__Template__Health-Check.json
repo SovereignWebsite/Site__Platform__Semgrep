@@ -344,6 +344,24 @@
       "reason": "A test asserting the page's only script tag.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "82d304dde6564686",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test reading the repository's own pages.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "86a20d0497af8a40",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/agents-status.mjs",
+      "verdict": "accepted (CI only, small input)",
+      "reason": "PEM-block redaction over other agents' public status text, run in CI only: quadratic only on many unclosed BEGIN lines, and the input is small public files. Information: cap each text before redacting if the sources grow.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
