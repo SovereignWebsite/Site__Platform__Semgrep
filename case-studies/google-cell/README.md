@@ -333,3 +333,14 @@ Site__Tool__Google__Calendar google-tools/calendar-signin at f0ac0bb (base 05b6d
   - **G28-3 fixed:** lowercasing is ASCII-only, so positions keep their length.
 
 - **G17 v0.5.0 replaced: d6dc7ba** (sent 23:39 UTC; done 23:44 UTC; supersedes 26d1b90; manifest 3461f9a5…). It adds `account: 'verified'` to `createSession`: any Google account with a verified email, checked through userinfo before the token is held. With a domain or a verified account set, a later grant from a different account is refused and revoked, and the held session stays. Pass.
+
+### A change of mode: land first, scan after (23:41 UTC onwards)
+
+Dinis Cruz, in the conductor's session at 23:41 UTC (relayed): "always merge as soon as you view it and it's okay ... I would like to check it on the live websites". For the health check, the conductor now lands a change once it has viewed it and cl-1.google.dev has passed it, and my scan follows on the landed tree; any finding is fixed straight away on dev. That moves the Semgrep sign-off from before the push to straight after it, for this site, for tonight. It is recorded here as a change to the Licence to Push design, which Dinis set.
+
+- **Health-Check 9df33bf** (landed by the conductor; done 23:49 UTC). It covers f727409, H23, whose tree is exactly the attested f7499b0. It also brings PR #5, the **Digital Me adapter**, which I had not seen before landing:
+  - The viewer is a `srcdoc` iframe with `sandbox="allow-scripts"` only, so it gets an opaque origin: no access to the page's storage, token or cookies, no top navigation, no popups.
+  - The parent sends only a `MessageChannel` port, with the `'*'` target that an opaque origin needs. The receiver accepts only `event.source === parent` with exactly one port. Only the answers the person selected travel over the port, and the selection is not remembered.
+  - The viewer and the selection page write with `textContent`. The Drive report link is checked to start with `https://drive.google.com/file/d/<id>/`.
+  - The `wildcard-postmessage-configuration` hit is accepted, because the opaque origin cannot be named. **Whole-tree scan: pass.**
+- **Appdata d6dc7ba:** G17 v0.5.0 landed as a fast-forward of the attested head. **Whole-tree scan: pass.**

@@ -1253,6 +1253,24 @@
       "reason": "SHA-256 pins of vendored files in a test.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0608fb2524dd9729",
+      "rule": "wildcard-postmessage-configuration",
+      "where": "site/js/digital-me.mjs",
+      "verdict": "accepted (opaque sandbox origin)",
+      "reason": "Digital Me: the viewer is a srcdoc iframe with sandbox=allow-scripts (opaque origin, which cannot be named as a target), so the parent posts with '*'. Only a MessageChannel port is sent that way; the answers go over the port. The receiver accepts only event.source === parent with exactly one port. The frame runs only the site's own shell scripts, with no navigation path.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "8192e910ca3258ac",
+      "rule": "no-replaceall",
+      "where": "tests/drive-store.test.mjs",
+      "verdict": "false positive (style)",
+      "reason": "Style rule in a test.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
