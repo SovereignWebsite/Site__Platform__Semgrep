@@ -311,3 +311,9 @@ After 23:16 UTC the messages were mostly heads moving under review. Every move v
 
 - **Drive:** v0.5.0-audit landed as a5b17d6 (patch-id 2a0556ea…, same as attested 0c747da). **Whole-tree scan: pass.**
 - **Health-Check PR #4 at c3902dc:** cg-1.design merged dev 56d10eb (one test file already on dev). The change against the new dev has the same patch-id as 64b9ef0's (eb9b7fe9…). Pass; it supersedes 64b9ef0.
+
+### Health-Check PR #4 landed (23:27 UTC; done 23:28 UTC)
+
+deef159 is a signed squash on 56d10eb, with patch-id eb9b7fe9…, the same as the attested change. **Whole-tree scan: pass.** The one coverage gap (garden.js:85, an SVG template) was read before; the one open style warning is in a test.
+
+**State at 23:28 UTC:** every change sent to me tonight has either landed with a whole-tree pass or been superseded. None is held on a failing verdict: G28 failed, was fixed and landed. Open findings, all low or information and with their owners: GM-1 closed with G17 v0.4.0; G28-3 (info, cl-1.google.dev); HCPR-2 (privacy-page wording, the conductor); PR2-1 (GOCSPX redaction, cl-1.google.dev); HC4 and AD lab conditions (escape if real data ever arrives); the owner notes (outside mailto address; restricted Drive metadata scope) with Dinis; the GitHub Actions by tag, H16, with cl-1.infra.
