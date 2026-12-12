@@ -1,0 +1,16 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Tool__Google__Chat",
+  "about": "Triaged findings that do not block, for this repository; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "387422684886585d",
+      "rule": "unquoted-variable-expansion-in-command",
+      "where": "tools/check.sh",
+      "verdict": "false positive in context",
+      "reason": "$x loops over a fixed list of five test names in the script itself; no outside value reaches the command.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    }
+  ]
+}

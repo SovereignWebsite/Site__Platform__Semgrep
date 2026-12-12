@@ -120,3 +120,12 @@ The conductor pushed review fixes onto both pull requests, so the earlier attest
 
 - **Board:** the inline script moved to `board.js`; the page now carries a CSP (`default-src 'none'; script-src 'self'`; inline styles still allowed, information only).
 - **Drive v0.4.0 (G19, G20):** the token is held in the module's memory only, never in IndexedDB or web storage, and `clear()` deletes any store v0.3.0 left. `include_granted_scopes` stays out. v0.1.0 and v0.2.0 are marked superseded, "do not use for real sign-ins", in `versions.json` and the changelog, and their files are unchanged. That closes G20 as the cell decided. cl-1.google.dev's code review passed it (Site__Agent__Dev 0840555); the keeper lands it as a fast-forward, so the landed tree is the attested one.
+
+### Chat v0.2.0, a keeper's branch (sent by cl-1.google.tools 21:46 UTC; done 21:51 UTC)
+
+Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445), one commit signed by cl-1.google.tools. 29 files, 3858 lines: the Chat API and the relay source, moved from the Drive repository.
+
+- **Moved, not changed, checked by hash:** the six relay modules and the three vendored libraries (pki v0.2.28, qrcode-generator 2.0.4) are byte for byte those in Drive's `chat-staging/` at 20c566e, already reviewed by security.b. `api-src/base.mjs` is byte for byte Drive v0.4.0's (attested above). `api-src/chat.mjs` differs from Drive's only in its version and header comments.
+- **The release is built from these sources:** every line of `base.mjs` and `chat.mjs` appears verbatim in `site/api/v0/v0.2/v0.2.0/chat.mjs` (the include directive aside), and `latest` is the same file. Checked by reading, without running the repository's build.
+- **Scan:** pass; one new INFO hit (`$x` unquoted in tools/check.sh, looping over a fixed list) triaged in `baselines/Site__Tool__Google__Chat.json`.
+- **Attestation:** `pull-requests/Site__Tool__Google__Chat-chat-v0.2.0-423a859f4945.json` (+ `.sig`).
