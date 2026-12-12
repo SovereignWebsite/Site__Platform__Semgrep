@@ -686,6 +686,42 @@
       "reason": "Design lab (site/designs/lab, ChatGPT cg-1.design): every value in the markup comes from the lab's own synthetic state or fixed constants; the only URL inputs are allow-listed (design matches ^[1-5]$, theme must be an own key of colours); esc() escapes & < > \" for double-quoted attributes; page CSP connect-src 'none'. If real data is ever fed in, switch to textContent or escape every value.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c6f2da7a0c4f0884",
+      "rule": "missing-template-string-indicator",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "56c47c51c83bb7d7",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2416b24081084c90",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "477144a7d0ea0c6b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/app.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

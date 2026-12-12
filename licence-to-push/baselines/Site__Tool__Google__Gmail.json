@@ -101,6 +101,78 @@
       "reason": "HOST regex in token.mjs: measured 12 Dec, under 1 ms on 16000-20000 characters; developer configuration input.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "55c5363507630299",
+      "rule": "detect-non-literal-regexp",
+      "where": "site/app/core/demo/mailbox.js",
+      "verdict": "false positive in context (demo)",
+      "reason": "Demo mailbox header parser over the demo's own fixed headers.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b5fe6adb954c3c60",
+      "rule": "detect-redos",
+      "where": "site/app/core/send.js",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern; same shape as patterns measured under 1 ms at 20000 characters (12 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "d89cad41ac3d29ea",
+      "rule": "detect-redos",
+      "where": "site/app/core/signoff.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern; same shape as patterns measured under 1 ms at 20000 characters (12 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "39ba604bef175ddb",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "verdict": "accepted (trusted input)",
+      "reason": "Vendored PKI keys.js: PEM parsing of the user's own key file, not outside input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "898685fe75c6ab48",
+      "rule": "javascript-confirm",
+      "where": "site/designs/batch/batch-page.js",
+      "verdict": "accepted (intended UX)",
+      "reason": "A deliberate confirmation before a simulated send in the design pages.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "759a86e1f7338b95",
+      "rule": "javascript-confirm",
+      "where": "site/designs/send/send-page.js",
+      "verdict": "accepted (intended UX)",
+      "reason": "A deliberate confirmation before a simulated send in the design pages.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b6f77609108aa16b",
+      "rule": "detect-redos",
+      "where": "site/app/mailbox/mail.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern; same shape as patterns measured under 1 ms at 20000 characters (12 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0a65d8f5df1f0478",
+      "rule": "no-replaceall",
+      "where": "site/app/mailbox/sample.mjs",
+      "verdict": "false positive (style)",
+      "reason": "Style rule in sample data.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
