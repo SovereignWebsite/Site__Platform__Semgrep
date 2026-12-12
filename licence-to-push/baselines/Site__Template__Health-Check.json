@@ -92,6 +92,114 @@
       "reason": "A test double logging the option the code under test passed.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c8cafeb55dc154fc",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/g17/v0.1.1/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "Vendored G17 v0.1.1 keystore.mjs line 41: bounded by its caller unwrapOne (see the Appdata baseline).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "9f13fe9872711969",
+      "rule": "google-oauth-include-granted-scopes",
+      "where": "tests/google-store.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test double recording the option passed by the code under test.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "18a0d0a94a9bb719",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bca3fc409e9527e6",
+      "rule": "missing-integrity",
+      "where": "site/google/index.html",
+      "verdict": "accepted (vendor does not support SRI)",
+      "reason": "Google Identity Services script: Google serves it without a fixed hash, so SRI cannot be pinned; the page's CSP limits script to that URL.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "fe7606f5018f5929",
+      "rule": "generic-api-key",
+      "where": "tests/g17-pin.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "SHA-256 pins of vendored files in a test, not keys.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3c8948304ccf703b",
+      "rule": "generic-api-key",
+      "where": "tests/g17-pin.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "SHA-256 pins of vendored files in a test, not keys.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a61b27b7d51ef29e",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed script tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "862acd921086444a",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f31703ee48a253f5",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "08608241560bbc47",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed script tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a45b6537ab9e6b24",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed script tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1617aa338f95a0e7",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

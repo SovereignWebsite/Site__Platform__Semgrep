@@ -1,0 +1,148 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Gmail",
+  "commit": "fddb8613d47b4067356f32edf3ef4a021d5ce0c2",
+  "tree": "1d4ef625a267c0c570750f458a2a33f83bb08889",
+  "scanned_at": "2026-12-12T22:15:24Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login)",
+  "ruleset": {
+    "file_sha256": "c6f0c107247be0e691b6b9232ded0511322d33476bc591e4f77b40cf14701569",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "fa3bae5379cfa83f0af36591ad6c0c70d52c6d90b44a72dfa69f36227dc7ee33"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Gmail.json",
+    "baseline_sha256": "436e69510bd4afbd239dd67ee051a4e51f96fd8e86f93f69dd540d4269b8831b",
+    "shared_baselines": {
+      "_iac-seed.json": "52925da8ce56d51fc70efc8e95ad873ef15e369abd407b4f9e9935b0835ee981"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 57,
+    "dropped_by_tuning": 17,
+    "suppressed_by_baseline": 27,
+    "open": 13,
+    "errors": 0
+  },
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 85,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "site/app/core/demo/mailbox.js",
+      "line": 173,
+      "severity": "WARNING",
+      "fingerprint": "55c5363507630299",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/send.js",
+      "line": 45,
+      "severity": "WARNING",
+      "fingerprint": "b5fe6adb954c3c60",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/signoff.mjs",
+      "line": 45,
+      "severity": "WARNING",
+      "fingerprint": "d89cad41ac3d29ea",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "javascript-confirm",
+      "path": "site/designs/batch/batch-page.js",
+      "line": 79,
+      "severity": "WARNING",
+      "fingerprint": "898685fe75c6ab48",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "javascript-confirm",
+      "path": "site/designs/send/send-page.js",
+      "line": 71,
+      "severity": "WARNING",
+      "fingerprint": "759a86e1f7338b95",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "e8fff9a39d126f6c086bcc34cbfe17376dbd387a",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 3,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

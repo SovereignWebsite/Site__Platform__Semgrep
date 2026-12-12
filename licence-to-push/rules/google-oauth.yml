@@ -103,3 +103,13 @@ rules:
     patterns:
       - pattern: $G.accounts.oauth2.initTokenClient({...})
       - pattern-not: "$G.accounts.oauth2.initTokenClient({..., include_granted_scopes: false, ...})"
+  - id: google-oauth-client-secret
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      A Google OAuth client secret. A browser-only site never needs one; it must not be in a repository. Rotate it in
+      the Google Cloud console and remove it from history.
+    metadata: {category: secrets, cwe: "CWE-798", basis: "12 Dec: client IDs are public and tuned out of detected-google-oauth-url; this rule keeps secrets caught"}
+    pattern-either:
+      - pattern-regex: GOCSPX-[A-Za-z0-9_-]{20,}
+      - pattern-regex: (?i)["']?client_secret["']?\s*[:=]\s*["'][A-Za-z0-9_-]{16,}["']

@@ -38,6 +38,24 @@
       "reason": "Vendored SG/Send PKI library (pki v0.2.28): AES-256-CBC inside PBES2 (PBKDF2-HMAC-SHA256), the standard PKCS#8 encrypted-key format, kept byte-compatible with the sgit CLI. A deliberate interop format, not a weak-cipher choice; accepted.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "7f2fb1f0c5f531b7",
+      "rule": "missing-integrity",
+      "where": "site/app/connect/index.html",
+      "verdict": "accepted (vendor does not support SRI)",
+      "reason": "Google Identity Services script: Google serves it without a fixed hash, so SRI cannot be pinned; the page's CSP limits script to that URL.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c52774bebd996ab5",
+      "rule": "google-broad-scope",
+      "where": "tests/gmail-session.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test asserting the full-mailbox scope is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

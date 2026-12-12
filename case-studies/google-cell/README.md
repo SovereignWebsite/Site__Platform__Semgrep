@@ -161,3 +161,20 @@ Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445
 - Still open and known: AD-1 in Appdata v0.1.0, and `include_granted_scopes` in Drive v0.1.0 and v0.2.0, all kept unchanged and marked superseded.
 
 **What this means for earlier attestations.** They remain true for what they scanned, but did not cover test or vendored directories. The rescan attestations supersede them for the commits listed. One unpushed attestation of Appdata 8bf1630, made before the fix, was discarded rather than published.
+
+### Gmail sign-in, Health-Check Google mode, and ChatGPT PR #1 on the template (22:06 to 22:11 UTC; done 22:16 UTC)
+
+| Change | Head | Base | Commits (unsigned) | Adds | Verdict |
+|---|---|---|---|---|---|
+| Site__Tool__Google__Gmail, google-tools/gmail-signin (G8) | fddb861 | e8fff9a | 3 (0) | nothing open after triage | pass |
+| Site__Template__Health-Check dev, post-landing whole scan | f59bd5b | (whole tree) | signed | nothing open after triage | pass |
+| Site__Template__Health-Check ChatGPT PR #1 | 1199eb5 | b759b1a | 1 (1, expected) | 17 WARNINGs, no ERROR | pass |
+
+- **Client IDs are not secrets:** the public `detected-google-oauth-url` rule failed the Health-Check scans on the site's OAuth web client ID, which is public by design. It is now tuned out for `*.apps.googleusercontent.com`, and a new ERROR rule of ours, `google-oauth-client-secret` (with a test), catches `GOCSPX-` secrets and `client_secret` values. Neither commit holds a secret.
+- **Gmail tool (G8):** one scope per feature, from `gmail.metadata` upward, asked incrementally; `include_granted_scopes: false`; a Workspace domain hint. The hits were a test asserting `mail.google.com` is refused, and the GSI script without SRI (Google serves it without a fixed hash).
+- **PR #1, read with care, as the conductor asked:**
+  - **Gmail:** its own client, never the Drive one. Exact scope match on every token. The account must have a verified email on the expected Workspace domain, and a changed account signs out. Each grant is tied to one action and expires. Sends happen only after review, and reads only touch messages tagged with the test subject.
+  - **HCPR-1, low (design):** `gmail.readonly` lets the token read the whole mailbox; the "test messages only" limit is a query the page chooses, not one Google enforces. Where only headers are needed, `gmail.metadata` is narrower; keep `readonly` only for opening the one message to reply to. Google also classes `gmail.readonly` as a restricted scope, so check Google's current rules before the app is offered outside the Workspace.
+  - **Drive:** `drive.file` only. A report snapshot is shared as `reader` with one validated email address, with no notification email, and can be revoked. **HCPR-2, information:** that share sends health answers to someone else's account; it is user-started, but say so on the privacy page.
+  - **Still open for the reviewer:** 12 `no-replaceall` (style), 4 `detect-redos` on anchored email patterns (no catastrophic backtracking), and 1 `no-stringify-keys`. Test-code hits are triaged in `baselines/Site__Template__Health-Check.json`.
+  - It conflicts with dev; the rebased head needs a new scan.
