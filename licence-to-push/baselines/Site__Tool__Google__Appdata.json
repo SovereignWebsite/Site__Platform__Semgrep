@@ -1,0 +1,34 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Tool__Google__Appdata",
+  "about": "Triaged findings that do not block, for this repository; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "c28eec7b7ad9274c",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "api-src/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "wrappingKey's params.iterations is bounded by its only stored-data caller, unwrapOne (0367c5c, line 60: integer, 600000 to 2000000); the other caller, wrapOne, passes the constant. The open-source engine does not follow this across functions.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ae2d9f1f94ce9ac9",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/latest/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "wrappingKey's params.iterations is bounded by its only stored-data caller, unwrapOne (0367c5c, line 60: integer, 600000 to 2000000); the other caller, wrapOne, passes the constant. The open-source engine does not follow this across functions.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "86ee4923c008f3db",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.1/v0.1.1/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "wrappingKey's params.iterations is bounded by its only stored-data caller, unwrapOne (0367c5c, line 60: integer, 600000 to 2000000); the other caller, wrapOne, passes the constant. The open-source engine does not follow this across functions.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    }
+  ]
+}
