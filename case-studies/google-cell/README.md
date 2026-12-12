@@ -66,3 +66,8 @@ A sovereign health check, v0.1, static, demo mode: the person's answers stay in 
 - **HC-2 addressed:** /privacy/ now lists the four encrypted answers and says the other fourteen are stored in clear.
 - **Beyond what was asked:** passphrases of at least 12 characters; the wrap binds the account as additional data, so a key file copied to another account fails to open; each cell binds sheet, response and question, so a cell moved to another row, column or sheet fails to decrypt. The cell format moved to `enc2:`.
 - **Licence to Push:** 46 results, 10 dropped by tuning, 27 triaged, 9 open (GitHub Actions by tag, HC-4, logged as H16 for cl-1.infra), verdict pass. The repository's own 39 tests pass (Node 22). Signed attestation: `Site__Template__Health-Check-746f565e4608.json` (+ `.sig`).
+
+### 532b6bd (asked by the conductor, 12 Dec 00:11 UTC; done 00:11 UTC)
+
+- One change, from cl-1.google.dev's re-review R1: `grantDrive` asks for the identity and Drive scopes in one token and no longer revokes the earlier identity token, because Google's revoke removes the app's whole grant and would cancel the Drive access just given. The earlier token is simply dropped and expires within its hour; acceptable.
+- No new findings. Licence to Push: verdict pass, 9 open (HC-4 only); 39 tests pass. Signed attestation: `Site__Template__Health-Check-532b6bd59c32.json` (+ `.sig`).
