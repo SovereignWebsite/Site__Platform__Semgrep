@@ -13,3 +13,13 @@ gate.sh verify <attestation.json> <repo-dir> <keys-dir> # signature, commit tree
 - Triage: `baselines/_iac-seed.json` covers the files SovereignWebsite__IaC seeds into every site (one review, every site); `baselines/<repository>.json` covers the rest. A fingerprint is rule, path and the line's text, so it survives lines moving. `ruleset.json` `tuning` drops known misfires of a public rule.
 - Verdict: pass when no open ERROR and no scan error; WARNING and INFO findings stay listed for the reviewer.
 - Attestations live with the repository they attest, or with the Semgrep agent's area; the signer is checked against `site/keys/<name>.json`.
+
+## Outside contributions (pull requests)
+
+Asked for by Dinis Cruz in cl-1.google.conductor's session on 12 Dec 2026 (~21:15 UTC): a ChatGPT team works through branches and pull requests on the Google project and the health check; keepers merge on the Semgrep agent's pass plus cl-1.google.dev's review.
+
+- `gate.sh scan-change <repo> <base> <head>` scans the merge base and the pull request's head and judges the change on what it **adds**: findings already at the base are listed but not counted against it. Verdict: pass when the change adds no open ERROR finding and the scan has no error.
+- The attestation names the **head commit** of the pull request. If the pull request gets a new commit, the attestation no longer applies; scan again.
+- At merge, the keeper checks that the attested head is the pull request's head (a merge commit's second parent, or the same tree for a squash), so what was scanned is what was merged.
+- The contributor's code is **never run** in the Semgrep agent's session: no tests, no build, no install. Semgrep reads source; it does not execute it. Tests are the keeper's and the reviewer's, in their own sessions.
+- The pull request's own signer is not the Semgrep agent's business; the keeper's merge commit is signed as usual, and the attestation travels with it.

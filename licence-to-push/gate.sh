@@ -2,6 +2,7 @@
 # Licence to Push, proof of concept: a Semgrep attestation for one commit, signed by the Semgrep agent's key.
 #   gate.sh scan   <repo-dir> [commit]        -> attestation JSON on stdout (scans a clean checkout of that commit)
 #     baseline: $BASELINE, else baselines/<repository name>.json, else none
+#   gate.sh scan-change <repo-dir> <base> <head>  -> as scan, but judged on what head adds over base (for pull requests)
 #   gate.sh sign   <attestation.json>         -> <attestation.json>.sig, signed with this clone's git signing key
 #   gate.sh verify <attestation.json> <repo-dir> <keys-dir>  -> exit 0 only if signature, commit tree and verdict hold
 # Open-source Semgrep only, metrics off, no login. Written by cl-1.security.semgrep@dinis, 10 Dec 2026; moved here 11 Dec 2026.
@@ -60,10 +61,18 @@ att = {
   "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": {p: h(f"{here}/{p}") for p in json.load(open(f"{here}/ruleset.json"))["own_rules"]}, "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
   "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(res["errors"])},
   "open_findings": findings,
+  "base": None,
   "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not res["errors"] else "fail",
   "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer",
   "signer": None,
 }
+base_fps = os.environ.get("BASE_FINGERPRINTS")
+if base_fps:
+    known = set(json.load(open(base_fps)))
+    for f in findings: f["new_in_this_change"] = f["fingerprint"] not in known
+    att["base"] = {"commit": os.environ.get("BASE_COMMIT"), "new_open": sum(1 for f in findings if f["new_in_this_change"])}
+    att["verdict"] = "pass" if not [f for f in findings if f["new_in_this_change"] and f["severity"] == "ERROR"] and not res["errors"] else "fail"
+    att["verdict_rule"] = "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it"
 print(json.dumps(att, indent=2))
 PY
   rm -rf "$wt" "$out"
@@ -93,5 +102,12 @@ print(f"OK: {a['commit'][:7]} attested by {a['signer']}: {a['counts']['open']} o
 PY
   rm -f "$allowed"
 }
+cmd_scan_change() {
+  local repo="${1:?repo dir}" base="${2:?base commit}" head="${3:?head commit}" fps
+  fps=$(mktemp)
+  cmd_scan "$repo" "$base" | python3 -c "import json,sys;print(json.dumps([f['fingerprint'] for f in json.load(sys.stdin)['open_findings']]))" > "$fps"
+  BASE_FINGERPRINTS="$fps" BASE_COMMIT="$(git -C "$repo" rev-parse "$base^{commit}")" cmd_scan "$repo" "$head"
+  rm -f "$fps"
+}
 c="${1:-}"; shift || true
-case "$c" in scan) cmd_scan "$@";; sign) cmd_sign "$@";; verify) cmd_verify "$@";; *) sed -n 2,6p "$0"; exit 2;; esac
+case "$c" in scan) cmd_scan "$@";; scan-change) cmd_scan_change "$@";; sign) cmd_sign "$@";; verify) cmd_verify "$@";; *) sed -n 2,6p "$0"; exit 2;; esac
