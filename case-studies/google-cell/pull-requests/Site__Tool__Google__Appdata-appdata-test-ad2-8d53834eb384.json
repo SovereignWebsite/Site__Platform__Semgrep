@@ -1,0 +1,132 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Appdata",
+  "commit": "8d53834eb3841993e60b237a955916daa5d1ec06",
+  "tree": "eab93ca72781bac634e83cd87005ee711963d5a9",
+  "scanned_at": "2026-12-12T22:20:39Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login)",
+  "ruleset": {
+    "file_sha256": "c6f0c107247be0e691b6b9232ded0511322d33476bc591e4f77b40cf14701569",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "fa3bae5379cfa83f0af36591ad6c0c70d52c6d90b44a72dfa69f36227dc7ee33"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Appdata.json",
+    "baseline_sha256": "997273dcd013892c2c033dc1457f3f03f0e9ccd7792a956b612f40c4c8b427b7",
+    "shared_baselines": {
+      "_iac-seed.json": "52925da8ce56d51fc70efc8e95ad873ef15e369abd407b4f9e9935b0835ee981"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 57,
+    "dropped_by_tuning": 6,
+    "suppressed_by_baseline": 40,
+    "open": 11,
+    "errors": 0
+  },
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 82,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 87,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 94,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 39,
+      "severity": "WARNING",
+      "fingerprint": "8a239e4e2a625a30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 56,
+      "severity": "WARNING",
+      "fingerprint": "55433b5b17ed2a2f",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "b75ea5005745bb2b794f1e75c6aa0cc2471ac4d2",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

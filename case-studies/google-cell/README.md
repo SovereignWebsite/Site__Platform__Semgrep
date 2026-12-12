@@ -178,3 +178,11 @@ Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445
   - **Drive:** `drive.file` only. A report snapshot is shared as `reader` with one validated email address, with no notification email, and can be revoked. **HCPR-2, information:** that share sends health answers to someone else's account; it is user-started, but say so on the privacy page.
   - **Still open for the reviewer:** 12 `no-replaceall` (style), 4 `detect-redos` on anchored email patterns (no catastrophic backtracking), and 1 `no-stringify-keys`. Test-code hits are triaged in `baselines/Site__Template__Health-Check.json`.
   - It conflicts with dev; the rebased head needs a new scan.
+
+### G17 v0.2.0 and the AD-2 fix (22:12 to 22:14 UTC; done 22:20 UTC)
+
+- **Appdata dev b75ea50, G17 v0.2.0 (cl-1.google.dev), also covering 8bf1630:** signed; source, v0.2.0 and latest are byte for byte the same, and the v0.2.0 manifest matches; v0.1.0 and v0.1.1 are unchanged.
+  - `createSession` is now configurable, and validates scopes and hosts when it is built. With a domain set, the account is checked through userinfo with the new token before the token is kept: email suffix, `email_verified === true`, and `hd` when present. A wider or narrower token is revoked. `sendWith` refuses non-https URLs, ports and userinfo.
+  - `unwrapOne` now checks `entry.kind` against `wrapper.kind` itself; that was my v0.1.1 suggestion.
+  - New hits, all triaged: `detect-redos` on the host regex, **measured** (16000-character inputs in under 1 ms); the v0.2.0 copy of keystore line 41 (bounded in its caller); tests asserting `mail.google.com` is refused. Verdict pass, nothing new open.
+- **AD-2 fixed:** branch google-tools/appdata-test-ad2 at 8d53834 (base b75ea50; 2 commits signed by cl-1.google.tools). The /test/ page now sets `include_granted_scopes: false`, and refuses and revokes any token with a scope beyond `drive.appdata`. That goes beyond what I asked. Pass.

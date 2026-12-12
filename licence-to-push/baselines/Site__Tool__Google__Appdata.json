@@ -56,6 +56,96 @@
       "reason": "Google Identity Services script: Google serves it without a fixed hash, so SRI cannot be pinned; the page's CSP allows only that URL for script.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2ed1e73610a9e065",
+      "rule": "detect-redos",
+      "where": "api-src/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c5cb33553e9cd096",
+      "rule": "detect-redos",
+      "where": "api-src/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "829b2900005d8cf2",
+      "rule": "detect-redos",
+      "where": "site/api/latest/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ba8b3391517c3bf9",
+      "rule": "detect-redos",
+      "where": "site/api/latest/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "60a55c9edd21bda2",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.2/v0.2.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41 in v0.2.0: bounded by its caller unwrapOne, which since v0.2.0 also checks entry.kind against wrapper.kind.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0d7fa46d9fb921c3",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/v0.2.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bc4b7a5c911495f0",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/v0.2.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: tested 12 Dec in Node 22 with 16000-character inputs (no dot, many dots, many hyphens), each under 1 ms; the input is the developer's own configuration.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "db9724128da5ae10",
+      "rule": "google-broad-scope",
+      "where": "tests/session.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting that mail.google.com is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5ccadb06d8b15be7",
+      "rule": "google-broad-scope",
+      "where": "tests/session.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting that mail.google.com is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "01b0378a2d3b144b",
+      "rule": "google-broad-scope",
+      "where": "tests/session.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting that mail.google.com is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
