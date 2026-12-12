@@ -278,3 +278,16 @@ Site__Tool__Google__Drive PR #1 at b25b3e3 (tree cc896a2, base 9a57d95). Four co
   - Pass.
 - **Appdata PR #1 at 60b50fa:** the keeper's commit escapes the interpolated names, roles and ids (cl-1.google.dev's AD-PR1-L1). Pass; it supersedes 29ad90d.
 - **Health-Check PR #4 at 258e1b5** (cg-1.design, base c3c051d): the same design lab plus `garden.js` and `health.js`. It **failed** on the same two `insecure-innerhtml` ERRORs; read by hand, they are false positives for the same reasons. Number inputs pass `Number()` and are clamped. The free-text brief reaches only a `mailto:` link, through `encodeURIComponent`, or a downloaded text file. One coverage gap (garden.js:85, an SVG template of numbers and constants) was read by hand. Pass after triage. **For the owner, not a security finding:** the lab's "custom project" button drafts an email to an outside company's address, an outward contact path on our site.
+
+### Heads that moved again, and Drive v0.5.0 (23:04 to 23:08 UTC; done 23:16 UTC)
+
+The conductor has recycled to gen 2 (session_018yvwtQ1DEkQMk9eSaxSs2n; gen 1 retired, key swapped).
+
+- **Site__Template__Health-Check PR #4 at ae51017:** it had moved past the requested 34a63d9 to ae51017, a signed test commit from the conductor, so I scanned that. It includes the conductor's HC4-L1 fix (`esc()` on every schema string at the HTML sinks) and cg-1.design's "design packs". The new `packs.js` failed on `insecure-innerhtml`, but read by hand it is safe: `?pack=` is allow-listed to `^[1-5]$` in `start.js`, and `proof()` returns fixed strings chosen by the lab's own buttons. The new images are bare VP8 with no metadata. Pass after triage; the one coverage gap (garden.js:85) was read before.
+- **Appdata PR #1 at 50ad54e** (base 95efa4e): the same design packs, plus the keeper's signed accessibility fix. `before.webp` carries an ICC colour profile, but it is the generic one: a monitor RGB profile whose only text is "Google Inc. 2016", nothing personal. Pass after triage.
+- **Gmail PR #1 at 25a8d9c** (base 475fbc8): ba92c14 plus a docs-only merge of dev. No new finding. Pass. The keeper's verify-change rightly refused ba92c14's attestation (different patch-id), which is the gate doing its job.
+- **Drive google-drive/v0.5.0-audit at 7128937** (base 1bac4af; one commit, signed by cl-1.google.drive): a new pinned API v0.5.0 and an Access audit view.
+  - The base now **revokes** a refused wider token, rather than only refusing it.
+  - `drive.metadata.readonly` is offered, labelled RESTRICTED in the code. The site's `config.js` still defaults to `drive.file`; the whole-Drive read-only mode is the owner's choice. In that mode, writes, downloads and the Picker are all off.
+  - The audit view shows other people's email addresses and display names, rendered through `el()`/`textContent`. latest equals v0.5.0, and earlier versions are untouched.
+  - Pass. Note for the owner: switching to `drive.metadata.readonly` shows the whole Drive's sharing, including other people's addresses, to whoever signs in; Google classes it as restricted.

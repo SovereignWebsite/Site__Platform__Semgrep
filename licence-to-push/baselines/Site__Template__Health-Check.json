@@ -875,6 +875,312 @@
       "reason": "Test code for the design lab or the static page list.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "6bd8cf4aa51f3a95",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "fde3d5a6342026d7",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2c8ac0afea23e679",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "28bbe945998cd946",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "cbfbf20b0a3eb05e",
+      "rule": "missing-template-string-indicator",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "e0d3a778e5043378",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1281ffb85a520e38",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c67dfebe55f7d6f8",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "6768e87c500aaae4",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "27e4a5daf2af536b",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0d703e98a1c276cb",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "33b6ea8fc6b3daa3",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1f90ffc342809383",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "078ce67f05c4ca94",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "97c8a9be16bac3f0",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3757536ee707d323",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "01c383dcbe23489d",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ff6f91d161348769",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2094edda1cb33598",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a9b6da389f459031",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "afb123bffd3838d9",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "fdee21489349c4dc",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f80876bf651df4b2",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "81bf4cbc49136251",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2575f0f241f92185",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0267fe88d4907a2a",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "eeda7f6d9f26c00c",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2455a459bfac5993",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2ad5b24d15e2cf80",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "25e901dfbc5bc05a",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "58f076312c299bee",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ced729de35bf4534",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1a8e7d312f57383b",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "82e7d7ecf846feaf",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
