@@ -6,6 +6,9 @@
 #   gate.sh sign   <attestation.json>         -> <attestation.json>.sig, signed with this clone's git signing key
 #   gate.sh verify <attestation.json> <repo-dir> <keys-dir> [landed-commit]  -> exit 0 only if signature, tree and verdict hold;
 #     with landed-commit (a keeper's squash), its tree must equal the attested tree
+#   gate.sh verify-change <attestation.json> <repo-dir> <keys-dir> <landed-squash> [pr-head]
+#     -> for a squash on a dev that moved on: same signature and verdict checks, and the squash carries the attested
+#        change (git patch-id of base..head equals that of squash^..squash); pr-head, if given, must be the attested head
 # Open-source Semgrep only, metrics off, no login. Written by cl-1.security.semgrep@dinis, 10 Dec 2026; moved here 11 Dec 2026.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; NS="semgrep-attestation"
@@ -121,5 +124,18 @@ cmd_scan_change() {
   rm -f "$sigs"
   rm -f "$fps"
 }
+cmd_verify_change() {
+  # A squash landed on a dev that moved on since the scan: the trees differ, but the change must be the same one.
+  local f="${1:?attestation}" repo="${2:?repo}" keys="${3:?keys dir}" landed="${4:?landed squash commit}" pr_head="${5:-}" base head a b
+  base=$(python3 -c "import json;a=json.load(open('$f'));print((a.get('base') or {}).get('commit') or '')")
+  head=$(python3 -c "import json;print(json.load(open('$f'))['commit'])")
+  [ -n "$base" ] || { echo "FAIL: not a change attestation (no base); use verify"; exit 1; }
+  if [ -n "$pr_head" ] && [ "$(git -C "$repo" rev-parse "$pr_head^{commit}")" != "$head" ]; then echo "FAIL: the pull request's head is not the attested head: scan again"; exit 1; fi
+  a=$(git -C "$repo" diff "$base" "$head" | git patch-id --stable | cut -d' ' -f1)
+  b=$(git -C "$repo" diff "$landed^" "$landed" | git patch-id --stable | cut -d' ' -f1)
+  [ -n "$a" ] && [ "$a" = "$b" ] || { echo "FAIL: the landed change is not the attested change (patch-id ${a:0:12} vs ${b:0:12})"; exit 1; }
+  echo "landed ${landed:0:7} carries the attested change (patch-id ${a:0:12}); the combined tree on the newer dev was not scanned: ask for a scan of ${landed:0:7}"
+  cmd_verify "$f" "$repo" "$keys" "$head" | tail -1
+}
 c="${1:-}"; shift || true
-case "$c" in scan) cmd_scan "$@";; scan-change) cmd_scan_change "$@";; sign) cmd_sign "$@";; verify) cmd_verify "$@";; *) sed -n 2,6p "$0"; exit 2;; esac
+case "$c" in verify-change) cmd_verify_change "$@";; scan) cmd_scan "$@";; scan-change) cmd_scan_change "$@";; sign) cmd_sign "$@";; verify) cmd_verify "$@";; *) sed -n 2,6p "$0"; exit 2;; esac
