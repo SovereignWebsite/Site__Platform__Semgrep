@@ -20,6 +20,7 @@ Asked for by Dinis Cruz in cl-1.google.conductor's session on 12 Dec 2026 (~21:1
 
 - `gate.sh scan-change <repo> <base> <head>` scans the merge base and the pull request's head and judges the change on what it **adds**: findings already at the base are listed but not counted against it. Verdict: pass when the change adds no open ERROR finding and the scan has no error.
 - The attestation names the **head commit** of the pull request. If the pull request gets a new commit, the attestation no longer applies; scan again.
-- At merge, the keeper checks that the attested head is the pull request's head (a merge commit's second parent, or the same tree for a squash), so what was scanned is what was merged.
+- **Landing by squash (Dinis Cruz, 12 Dec 2026 ~21:24 UTC, in cl-1.google.conductor's session):** contributors' commits may be unsigned on their branches and pull requests; the keeper lands an approved pull request on dev as one squash commit signed by the keeper. Before pushing it, the keeper runs `gate.sh verify <attestation> <repo> <keys> <squash-commit>`: the squash commit's tree must equal the attested head's tree, so what was scanned is exactly what lands. Tested 12 Dec: an honest squash passes; a squash with one extra change fails ("the tree ... is not the attested tree").
+- The attestation's `change_commits` records how many of the change's commits are unsigned. That is information, not a finding.
 - The contributor's code is **never run** in the Semgrep agent's session: no tests, no build, no install. Semgrep reads source; it does not execute it. Tests are the keeper's and the reviewer's, in their own sessions.
-- The pull request's own signer is not the Semgrep agent's business; the keeper's merge commit is signed as usual, and the attestation travels with it.
+- The keeper's squash commit is signed as usual, and the attestation travels with it.

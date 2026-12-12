@@ -4,7 +4,8 @@
 #     baseline: $BASELINE, else baselines/<repository name>.json, else none
 #   gate.sh scan-change <repo-dir> <base> <head>  -> as scan, but judged on what head adds over base (for pull requests)
 #   gate.sh sign   <attestation.json>         -> <attestation.json>.sig, signed with this clone's git signing key
-#   gate.sh verify <attestation.json> <repo-dir> <keys-dir>  -> exit 0 only if signature, commit tree and verdict hold
+#   gate.sh verify <attestation.json> <repo-dir> <keys-dir> [landed-commit]  -> exit 0 only if signature, tree and verdict hold;
+#     with landed-commit (a keeper's squash), its tree must equal the attested tree
 # Open-source Semgrep only, metrics off, no login. Written by cl-1.security.semgrep@dinis, 10 Dec 2026; moved here 11 Dec 2026.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; NS="semgrep-attestation"
@@ -71,6 +72,10 @@ if base_fps:
     known = set(json.load(open(base_fps)))
     for f in findings: f["new_in_this_change"] = f["fingerprint"] not in known
     att["base"] = {"commit": os.environ.get("BASE_COMMIT"), "new_open": sum(1 for f in findings if f["new_in_this_change"])}
+    if os.environ.get("CHANGE_SIGS"):
+        rows = [l.split() for l in open(os.environ["CHANGE_SIGS"]) if l.strip()]
+        att["change_commits"] = {"total": len(rows), "unsigned": sum(1 for r in rows if r[1] == "unsigned"),
+          "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"}
     att["verdict"] = "pass" if not [f for f in findings if f["new_in_this_change"] and f["severity"] == "ERROR"] and not res["errors"] else "fail"
     att["verdict_rule"] = "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it"
 print(json.dumps(att, indent=2))
@@ -87,16 +92,18 @@ PY
   ssh-keygen -Y sign -q -f "$key" -n "$NS" "$f" && echo "signed: $f.sig"
 }
 cmd_verify() {
-  local f="${1:?attestation}" repo="${2:?repo}" keys="${3:?keys dir}" signer name allowed
+  local f="${1:?attestation}" repo="${2:?repo}" keys="${3:?keys dir}" landed="${4:-}" signer name allowed
   signer=$(python3 -c "import json;print(json.load(open('$f'))['signer'])"); name="${signer%@*}"
   allowed=$(mktemp)
   python3 -c "import json;k=json.load(open('$keys/$name.json'));assert k['agent']=='$signer' and k.get('status','active')=='active';print(k['agent'],'namespaces=\"$NS\"',k['ssh'])" > "$allowed"
   ssh-keygen -Y verify -f "$allowed" -I "$signer" -n "$NS" -s "$f.sig" < "$f" >/dev/null || { echo "FAIL: signature"; exit 1; }
-  python3 - "$f" "$repo" <<'PY'
+  python3 - "$f" "$repo" "$landed" <<'PY'
 import json, sys, subprocess
-a = json.load(open(sys.argv[1])); repo = sys.argv[2]
-tree = subprocess.run(["git", "-C", repo, "rev-parse", a["commit"] + "^{tree}"], capture_output=True, text=True).stdout.strip()
-if tree != a["tree"]: sys.exit("FAIL: tree does not match the commit")
+a = json.load(open(sys.argv[1])); repo = sys.argv[2]; landed = sys.argv[3] if len(sys.argv) > 3 else ""
+target = landed or a["commit"]
+tree = subprocess.run(["git", "-C", repo, "rev-parse", target + "^{tree}"], capture_output=True, text=True).stdout.strip()
+if tree != a["tree"]: sys.exit(f"FAIL: the tree of {target[:7]} is not the attested tree")
+if landed: print(f"landed commit {landed[:7]} has the attested tree")
 if a["verdict"] != "pass": sys.exit("FAIL: verdict " + a["verdict"])
 print(f"OK: {a['commit'][:7]} attested by {a['signer']}: {a['counts']['open']} open, {a['counts']['suppressed_by_baseline']} triaged")
 PY
@@ -106,7 +113,12 @@ cmd_scan_change() {
   local repo="${1:?repo dir}" base="${2:?base commit}" head="${3:?head commit}" fps
   fps=$(mktemp)
   cmd_scan "$repo" "$base" | python3 -c "import json,sys;print(json.dumps([f['fingerprint'] for f in json.load(sys.stdin)['open_findings']]))" > "$fps"
-  BASE_FINGERPRINTS="$fps" BASE_COMMIT="$(git -C "$repo" rev-parse "$base^{commit}")" cmd_scan "$repo" "$head"
+  local sigs; sigs=$(mktemp)
+  for c in $(git -C "$repo" rev-list "$base..$head"); do
+    if git -C "$repo" cat-file -p "$c" | grep -q '^gpgsig'; then echo "$c signed"; else echo "$c unsigned"; fi
+  done > "$sigs"
+  CHANGE_SIGS="$sigs" BASE_FINGERPRINTS="$fps" BASE_COMMIT="$(git -C "$repo" rev-parse "$base^{commit}")" cmd_scan "$repo" "$head"
+  rm -f "$sigs"
   rm -f "$fps"
 }
 c="${1:-}"; shift || true
