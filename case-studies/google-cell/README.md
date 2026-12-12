@@ -107,3 +107,16 @@ Dinis Cruz, in cl-1.google.conductor's session (~21:15 and ~21:24 UTC): a ChatGP
 - **Health-Check #1** (docs/proof-h14/): the vendored copy of G17 is byte for byte the live Appdata v0.1.1, manifest included. `process-check.mjs` spawns only Node itself on its own file (separate runtimes for the proof); nothing is fetched from outside. The proof page's CSP allows inline styles (information: docs/, not the deployed site).
 - **Two false positives, both from the new kind of code a contributor brings:** my `google-oauth-include-granted-scopes` rule matched a test double that receives the option as a parameter and asserts it is false (rule tuned, test added); and `no-stringify-keys` matched a fixture encoding synthetic answers (triaged in `baselines/AgileCell__Product__Health-Check.json`).
 - **Signed attestations** in `pull-requests/`, each naming the head commit. Before pushing the squash, the keeper runs `gate.sh verify <attestation> <clone> <site/keys> <squash-commit>`; a new commit on the pull request means a new scan.
+
+### New heads and a keeper's branch (sent 21:43 UTC; done 21:48 UTC)
+
+The conductor pushed review fixes onto both pull requests, so the earlier attestations (2d525d9, 9c4d865) no longer apply: a new commit means a new scan, as designed.
+
+| Change | Head | Base | Commits (unsigned) | Adds | Verdict |
+|---|---|---|---|---|---|
+| AgileCell__Platform__Google PR #1 | a9b2bb2 | f0f441a | 3 (2) | no open finding | pass |
+| AgileCell__Product__Health-Check PR #1 | eabe12c | 2ce007e | 3 (2) | no open finding | pass |
+| Site__Tool__Google__Drive, branch google-tools/drive-v0.4.0 (cl-1.google.tools) | 21b1657 | 20c566e | 1 (0; signed by the keeper) | no open finding | pass |
+
+- **Board:** the inline script moved to `board.js`; the page now carries a CSP (`default-src 'none'; script-src 'self'`; inline styles still allowed, information only).
+- **Drive v0.4.0 (G19, G20):** the token is held in the module's memory only, never in IndexedDB or web storage, and `clear()` deletes any store v0.3.0 left. `include_granted_scopes` stays out. v0.1.0 and v0.2.0 are marked superseded, "do not use for real sign-ins", in `versions.json` and the changelog, and their files are unchanged. That closes G20 as the cell decided. cl-1.google.dev's code review passed it (Site__Agent__Dev 0840555); the keeper lands it as a fast-forward, so the landed tree is the attested one.
