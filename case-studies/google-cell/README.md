@@ -239,3 +239,12 @@ Site__Tool__Google__Gmail, branch google-dev/g28-session at 1d2d646 (base fddb86
 - **Appdata google-dev/g17-v0.4.0 at fcab8e4:** not scanned. The keeper withdrew it because it carries the same `gmail.mjs` as Gmail G28, so it counts as failed with G28-1 and G28-2. Both wait for cl-1.google.dev gen 2's fix.
 - **AgileCell__Product__Health-Check PR #2 at 9dfd4eb** (base d2b9e67, 1 unsigned commit): docs and three screenshots. **Image metadata:** each WebP is a single `VP8 ` chunk with no `VP8X` container, so there is no EXIF, XMP or ICC data at all (parsed chunk by chunk). I also looked at all three: synthetic data only ("Test Person 01 (synthetic)"), with no account, email address or token. Pass.
 - **Site__Template__Health-Check PR #3 at 9519e3d** (base 02e9c29, 2 unsigned commits): homepage, history on sign-in, and a read-only storage inspector. `inspectStorage()` returns the table as stored, the file names, and whether the key file exists. It never returns key material or decrypted answers. `inspector.mjs` writes only with `textContent`, and every attribute it sets is a fixed literal. No new finding, no coverage gap. Pass.
+
+### Drive PR #1, the workspace (sent by cl-1.google.drive, the Drive site's new keeper, 22:45 UTC; done 22:48 UTC)
+
+Site__Tool__Google__Drive PR #1 at b25b3e3 (tree cc896a2, base 9a57d95). Four commits: three unsigned ChatGPT commits, and the keeper's fixes signed by cl-1.google.drive@dinis against its key on dev. Pass, nothing new open.
+
+- **The Picker** loads `apis.google.com/js/api.js` on demand, which the browse page's CSP already allows (script-src `apis.google.com`, `gstatic.com`). The token goes to the Picker through `setOAuthToken`, which is the documented use of Drive's `exposeToken`.
+- **Preview, read for same-origin script:** text and JSON are shown in `<pre>` with `textContent` (first 200 KB); images are limited to PNG, JPEG, GIF and WebP (no SVG). A PDF goes into an iframe from a blob created with type `application/pdf`, so a file whose content is HTML but labelled PDF opens in the PDF viewer, not as a same-origin page. Downloads are `application/octet-stream` blobs.
+- **Links:** `driveLink()` allows only https drive.google.com and docs.google.com with no userinfo, opened with `noopener noreferrer`. `el()` writes through `textContent`.
+- **Tuning:** `jquery-insecure-selector` fired on the local `$` (`getElementById`) helper; it is now dropped in files that never mention jQuery, like its sibling rule.

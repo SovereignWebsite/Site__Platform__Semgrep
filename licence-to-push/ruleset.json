@@ -41,6 +41,11 @@
       "rule": "detected-google-oauth-url",
       "drop_when_line_matches": "\\.apps\\.googleusercontent\\.com",
       "reason": "an OAuth web client ID is public by design (it ships in every page that signs in); client secrets are caught by our own google-oauth-client-secret rule instead (12 Dec)"
+    },
+    {
+      "rule": "jquery-insecure-selector",
+      "drop_when_file_lacks": "(?i)jquery",
+      "reason": "fires on a local $ = getElementById helper in files that never load jQuery (Drive app.js, 12 Dec); same misfire family as jquery-insecure-method"
     }
   ]
 }
