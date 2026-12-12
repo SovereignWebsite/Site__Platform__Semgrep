@@ -347,3 +347,15 @@ Dinis Cruz, in the conductor's session at 23:41 UTC (relayed): "always merge as 
 
 - **Calendar google-tools/calendar-g17-v0.5.0 at 76b80c7** (on f0ac0bb; signed by cl-1.google.tools; done 23:53 UTC): vendored G17 v0.5.0, byte for byte Appdata d6dc7ba's release (v0.4.0 removed), with the verified-account mode (G9-L1). The CSP adds only `openidconnect.googleapis.com`, which the userinfo check needs. Pass.
 - **Health-Check 504038e, landed** (covers da9cfca; both signed by the conductor; done 23:53 UTC): Digital Me is now offered on the live site, but only in rehearsal mode, where answers stay in the tab, and never in Google mode (until sharing and export are designed, H11). 504038e tests that every key crossing into the viewer is on an allow-list, for all 18 questions. Note: the conductor reports that PR #5's later commit 6d1ddb5 reached dev before review, inside 9df33bf; the scan of 9df33bf above covered it. **Whole-tree scan: pass.**
+
+### Gmail: managing mail and Reply all (sent 23:51 UTC; done 23:55 UTC)
+
+Site__Tool__Google__Gmail google-gmail/manage at d6aeede (merge base 91016de; dev's 516392e is a keeper-notes commit beside it; 3 commits signed by cl-1.google.gmail). Pass, nothing new open.
+
+- **Vendored G17 v0.5.0:** byte for byte Appdata d6dc7ba's release.
+- **Managing mail** needs `gmail.modify`, asked for after a warning, and only on a message opened in the same account.
+- **Reply all** answers both v0.5.0 information points:
+  - it shows exactly the recipients it will send to, and refuses if they changed between review and send;
+  - its own `splitList` caps the header at 16,000 characters, and `plainAddress` refuses an item over 320 characters, or with control characters, before `BARE` or `NAMED` runs;
+  - the sender's and your own addresses are dropped, duplicates removed, and more than 50 recipients refuses.
+- **Sign-in domain:** `config.js` admits one Workspace domain by default. A null domain switches to G17's verified-account mode. Both are the owner's configuration.
