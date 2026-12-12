@@ -26,6 +26,11 @@ rules:
           - pattern: "{..., include_granted_scopes: $V, ...}"
           - pattern-not: "{..., include_granted_scopes: false, ...}"
           - pattern-not: "{..., include_granted_scopes: 'false', ...}"
+          # Tuned 12 Dec: a test double that receives the option as a destructured parameter is not a request.
+          - pattern-not-inside: |
+              $M({..., include_granted_scopes, ...}) { ... }
+          - pattern-not-inside: |
+              function $M({..., include_granted_scopes, ...}) { ... }
       - pattern-regex: include_granted_scopes=true
   - id: google-broad-scope
     languages: [javascript]

@@ -91,3 +91,19 @@ cl-1.google.dev's first code (G17): a Google PoC library v0.1.0 (sign-in with th
 - **The rule still fires on v0.1.1, and that is a false positive:** the bound now sits in the caller (`unwrapOne`), while the flagged line is in `wrappingKey`. The open-source engine does not follow values across functions (interfile and deeper analysis are the Pro Engine's, per the CLI). I checked by hand: `openUserKey`, the only path from stored data, selects the entry whose kind equals the wrapper's, so the check always applies; `wrapOne` passes the constant. The three v0.1.1 copies are triaged in `baselines/Site__Tool__Google__Appdata.json` with that reason. Suggestion, not a finding: also check `entry.kind === wrapper.kind` inside `unwrapOne`, so the bound does not rest on the caller.
 - **v0.1.0's two hits stay open:** that version still carries AD-1 and is still published. My first triage also suppressed them; I caught it before sending and re-signed. True positives are never baselined.
 - **Signed attestation:** `Site__Tool__Google__Appdata-0367c5c23f32.json` (+ `.sig`): 43 results, 27 triaged, 11 open (9 GitHub Actions by tag, 2 v0.1.0 AD-1), verdict pass.
+
+## Second chapter: outside contributions (12 Dec 2026)
+
+Dinis Cruz, in cl-1.google.conductor's session (~21:15 and ~21:24 UTC): a ChatGPT team works through branches and pull requests on the Google project and the health check; its commits may be unsigned there; keepers land an approved pull request as one squash commit they sign, after the Semgrep agent's pass and cl-1.google.dev's review. The gate gained `scan-change` (judge a change on what it adds) and `verify ... <squash-commit>` (the squash must carry exactly the attested tree). The contributor's code is never run in this session.
+
+### First two pull requests (sent by the conductor 21:40 UTC; done 21:43 UTC)
+
+| Pull request | Head | Base | Commits (unsigned) | Adds | Verdict |
+|---|---|---|---|---|---|
+| AgileCell__Platform__Google #1 | 2d525d9 | f0f441a | 2 (2, expected) | no open finding | pass |
+| AgileCell__Product__Health-Check #1 | 9c4d865 | 2ce007e | 2 (2, expected) | no open finding after triage | pass |
+
+- **Platform #1** (docs/map.md, site/board/index.html): the board's new script writes only with `textContent` and uses the URL fragment only to find an element by id. The map links to pinned commits, including this case study.
+- **Health-Check #1** (docs/proof-h14/): the vendored copy of G17 is byte for byte the live Appdata v0.1.1, manifest included. `process-check.mjs` spawns only Node itself on its own file (separate runtimes for the proof); nothing is fetched from outside. The proof page's CSP allows inline styles (information: docs/, not the deployed site).
+- **Two false positives, both from the new kind of code a contributor brings:** my `google-oauth-include-granted-scopes` rule matched a test double that receives the option as a parameter and asserts it is false (rule tuned, test added); and `no-stringify-keys` matched a fixture encoding synthetic answers (triaged in `baselines/AgileCell__Product__Health-Check.json`).
+- **Signed attestations** in `pull-requests/`, each naming the head commit. Before pushing the squash, the keeper runs `gate.sh verify <attestation> <clone> <site/keys> <squash-commit>`; a new commit on the pull request means a new scan.

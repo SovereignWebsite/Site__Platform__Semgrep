@@ -46,3 +46,7 @@ const c2 = google.accounts.oauth2.initTokenClient({ client_id: id, scope, includ
   // ruleid: google-token-reaches-unsafe-sink
   sessionStorage.setItem('t', resp.access_token);
 } });
+const fake = {
+  // ok: google-oauth-include-granted-scopes
+  initTokenClient({ scope, callback, include_granted_scopes }) { assert.equal(include_granted_scopes, false); },
+};

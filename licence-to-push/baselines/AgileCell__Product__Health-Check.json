@@ -1,0 +1,16 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/AgileCell__Product__Health-Check",
+  "about": "Triaged findings that do not block, for this repository; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "a860a6b961fc2e9c",
+      "rule": "no-stringify-keys",
+      "where": "docs/proof-h14/fixture.mjs",
+      "verdict": "false positive in context",
+      "reason": "A test fixture encoding synthetic answers for a sheet row; no secrets or keys involved.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    }
+  ]
+}
