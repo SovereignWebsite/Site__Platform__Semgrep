@@ -317,6 +317,33 @@
       "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "75eb43b23dfaab99",
+      "rule": "detect-redos",
+      "where": "site/js/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ad0507540cf092fa",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "418eba032edf7379",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test asserting the page's only script tag.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

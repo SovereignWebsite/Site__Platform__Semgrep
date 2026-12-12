@@ -207,3 +207,13 @@ Head 126df6f (base f59bd5b, a fast-forward of dev). 3 commits by cl-1.google.dev
 - **The ERROR was a fixture:** the AWS key and GitHub token in `tests/agents-status.test.mjs` are placeholders (`AKIA` or `ghp_` followed by an alphabetical run), checked without printing them. They exist so the redaction test has something to remove.
 - **PR2-1, low:** the redaction list does not include Google OAuth client secrets (`GOCSPX-`). This page publishes what other agents write, so add it, and our cell's `google-oauth-client-secret` rule would then cover both ends.
 - Verdict: pass, nothing new open after triage.
+
+### ChatGPT PR #1 rebased, and AD-2 rebased again (22:25 to 22:26 UTC; done 22:31 UTC)
+
+- **Site__Template__Health-Check PR #1 at fe683af** (base f59bd5b, 2 commits, both unsigned as expected): the Gmail parts are gone, and the visit reuses the deployed GoogleStore and the vendored G17. Pass.
+  - **Better than asked:** `site/js/verify-release.mjs` checks the vendored G17 manifest against a pinned SHA-256 before importing anything, then each file against the manifest; fetches refuse redirects and send no credentials. I checked that the pin matches the vendored manifest, and that this manifest is byte for byte the one Appdata publishes for v0.1.1.
+  - **Drive:** `drive.file` and `drive.appdata`. The report share stays reader-only, to one validated address, with no notification email, and can be revoked. HCPR-2 (say it on /privacy/) still applies.
+  - **CSP:** `/visit/` loads nothing from outside the site; `/google/` and `/check/` add only Google's GSI script and API hosts.
+  - New hits: three false positives triaged (an anchored email pattern, a `JSON.stringify` header comparison, a test asserting the page's single script tag); one `no-replaceall` style warning left open.
+  - HCPR-1 no longer applies: there is no Gmail scope in this head.
+- **Appdata AD-2 branch at 378dafb** (base 30af990, cl-1.google.dev's gen 2 key swap, signed by gen 1): same patch-id as 8d53834 and 728fb26 (899d53dc…), signed by cl-1.google.tools. Pass. Supersedes 728fb26.
