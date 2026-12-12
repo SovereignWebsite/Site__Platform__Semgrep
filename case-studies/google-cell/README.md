@@ -186,3 +186,14 @@ Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445
   - `unwrapOne` now checks `entry.kind` against `wrapper.kind` itself; that was my v0.1.1 suggestion.
   - New hits, all triaged: `detect-redos` on the host regex, **measured** (16000-character inputs in under 1 ms); the v0.2.0 copy of keystore line 41 (bounded in its caller); tests asserting `mail.google.com` is refused. Verdict pass, nothing new open.
 - **AD-2 fixed:** branch google-tools/appdata-test-ad2 at 8d53834 (base b75ea50; 2 commits signed by cl-1.google.tools). The /test/ page now sets `include_granted_scopes: false`, and refuses and revokes any token with a scope beyond `drive.appdata`. That goes beyond what I asked. Pass.
+
+### G17 v0.3.0 with Gmail, and the AD-2 branch rebased (22:18 to 22:21 UTC; done 22:24 UTC)
+
+- **Appdata dev 8f8de87, G17 v0.3.0 (G26), cl-1.google.dev:** signed; source, v0.3.0 and latest are byte for byte the same; the manifest matches; earlier releases are untouched. New `gmail.mjs`, read against the developer's own list of claims, and each claim holds:
+  - **Permissions:** checked before every request. Labels, lists and headers need `metadata` or `readonly`; search and whole messages need `readonly`; sending needs `send`.
+  - **No header injection:** CR and LF are refused in To, Cc, Subject, search, page token, In-Reply-To and References. The extra header names are fixed in code, and the body is base64 plain text, so no Bcc or header can be smuggled in.
+  - **Limits:** at most 50 addresses; message and thread ids checked against `^[A-Za-z0-9_-]{1,64}$`; no HTML anywhere.
+  - **GM-1, low:** the address pattern accepts unbalanced angle brackets (`Name <a@b`, `a@b>`) and an unquoted display name containing a comma (`a, b <bob@b.com>`). Tested in Node. It cannot add a second address, because `@` is excluded from the display name, but such headers parse ambiguously. Suggest requiring matched brackets, and quoting the display name or refusing commas in it.
+  - **Information:** `reply()` sends to the original's Reply-To, which the sender of that message controls. That is normal email behaviour; the page should show the recipient before sending, as the Health-Check pull request does.
+  - The `detect-redos` hits on HOST and ADDRESS were **measured**: under 1 ms on 20000-character inputs. Triaged.
+- **AD-2 branch rebased to 728fb26 (base 8f8de87):** same patch-id as 8d53834 (899d53dc…), both commits signed; pass. The keeper lands it as a fast-forward, so this attestation supersedes the 8d53834 one.

@@ -146,6 +146,60 @@
       "reason": "Tests asserting that mail.google.com is refused.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "95caecbe81fb3f8f",
+      "rule": "detect-redos",
+      "where": "api-src/gmail.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "d4df11d6218f80de",
+      "rule": "detect-redos",
+      "where": "site/api/latest/gmail.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "72840c397eb6a6db",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.3/v0.3.0/gmail.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "fc3c7a282ef68d68",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.3/v0.3.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41 in a released copy: bounded by its caller unwrapOne, which also checks entry.kind against wrapper.kind.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f20e3203a2736e5e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.3/v0.3.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "003430fae7909726",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.3/v0.3.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
