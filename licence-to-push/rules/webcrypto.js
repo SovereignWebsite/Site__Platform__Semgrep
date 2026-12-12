@@ -14,3 +14,12 @@ subtle.encrypt({ name: 'AES-GCM', iv, additionalData: ad }, key, data);
 subtle.encrypt({ name: 'AES-CBC', iv }, key, data);
 // ruleid: webcrypto-weak-algorithm
 subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-1', salt, iterations: 600000 }, base, alg, false, use);
+async function open1(entry) {
+  // ruleid: webcrypto-kdf-cost-from-data
+  return derive({ salt: entry.salt, iterations: entry.iterations });
+}
+async function open2(entry) {
+  if (!Number.isInteger(entry.iterations) || entry.iterations < MIN || entry.iterations > MAX) throw new Error('bad');
+  // ok: webcrypto-kdf-cost-from-data
+  return derive({ salt: entry.salt, iterations: entry.iterations });
+}

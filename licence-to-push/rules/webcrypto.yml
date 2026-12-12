@@ -36,3 +36,22 @@ rules:
       - pattern: "{..., name: 'AES-CTR', ...}"
       - pattern: "{..., hash: 'SHA-1', ...}"
       - pattern: $S.digest('SHA-1', ...)
+  - id: webcrypto-kdf-cost-from-data
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A key-derivation cost read from stored data and used without a bound. A doctored or damaged key file can make the
+      derivation trivially cheap or hang the page. Check it against a minimum and a maximum first.
+    metadata: {category: crypto, cwe: "CWE-1284", basis: "found twice on 11 and 12 Dec: Health-Check HC-1 (fixed in 746f565) and Appdata AD-1"}
+    patterns:
+      - pattern-either:
+          - pattern: "{..., iterations: $E.iterations, ...}"
+          - pattern: "{..., iterations: $E.kdf.iterations, ...}"
+          - pattern: $F(..., $E.kdf.iterations)
+          - pattern: $F(..., $E.iterations)
+      - pattern-not-inside: |
+          if (<... $E.iterations ...>) { ... }
+          ...
+      - pattern-not-inside: |
+          if (<... $E.kdf.iterations ...>) { ... }
+          ...

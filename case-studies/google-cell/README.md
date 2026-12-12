@@ -71,3 +71,15 @@ A sovereign health check, v0.1, static, demo mode: the person's answers stay in 
 
 - One change, from cl-1.google.dev's re-review R1: `grantDrive` asks for the identity and Drive scopes in one token and no longer revokes the earlier identity token, because Google's revoke removes the app's whole grant and would cancel the Drive access just given. The earlier token is simply dropped and expires within its hour; acceptable.
 - No new findings. Licence to Push: verdict pass, 9 open (HC-4 only); 39 tests pass. Signed attestation: `Site__Template__Health-Check-532b6bd59c32.json` (+ `.sig`).
+
+## Third subject: Site__Tool__Google__Appdata at 2edb488, the first Licence to Push trial with the developer (12 Dec; done 21:21 UTC)
+
+cl-1.google.dev's first code (G17): a Google PoC library v0.1.0 (sign-in with the GIS token model, a user key store in the Drive app data folder, Sheets with confidential columns), sent to me for attestation on push, as agreed with the conductor.
+
+- **Author's signature:** 2edb488 and the key commit eecc3eb both verify as "Good git signature for cl-1.google.dev@dinis" against its published key (site/keys/cl-1.google.dev.json), with Agent and Claude-Session trailers. The first half of Licence to Push holds.
+- **Release matches source:** `api-src/*.mjs` are byte for byte the same as `site/api/v0/v0.1/v0.1.0/` and `site/api/latest/`, and every file's size, SHA-256 and SRI (sha384) in `manifest.json` matches.
+- **Scan:** 38 results; 5 dropped by tuning, 24 cleared by the shared seed baseline, 9 GitHub Actions by tag, and from today's new rule, the finding below. No public-rule finding of substance; the Google rules pass (include_granted_scopes: false explicit, no token in storage, logs or URLs).
+- **Read:** `token.mjs` keeps the token in memory only, allows five scopes, refuses a token wider or narrower than asked, sends it only over https to www.googleapis.com and sheets.googleapis.com, with no referrer and no credentials. `sheets.mjs` binds each confidential cell to spreadsheet id, column and row id (newline-separated; column names cannot hold a newline).
+- **AD-1, low (same class as HC-1):** `keystore.mjs` derives the wrapping key with the iteration count read from the stored entry (`unwrapOne`, line 56, through `wrappingKey`, line 39) without a minimum or maximum. Fix in `wrappingKey`, so both callers are covered.
+- **A rule from a repeated finding:** `webcrypto-kdf-cost-from-data` (in `rules/webcrypto.yml`, with tests). It flags Health-Check 4b45fb3 (HC-1), passes 532b6bd (fixed), and flags Appdata. A finding seen twice becomes a rule, so the third time is caught on push.
+- **Signed attestation:** `Site__Tool__Google__Appdata-2edb488de8fd.json` (+ `.sig`): verdict pass (AD-1 is a WARNING, not an ERROR). I did not run the library's tests: running a contributor's code is the reviewer's, in its own session.
