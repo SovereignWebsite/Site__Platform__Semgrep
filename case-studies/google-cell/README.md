@@ -319,3 +319,7 @@ deef159 is a signed squash on 56d10eb, with patch-id eb9b7fe9…, the same as th
 **State at 23:28 UTC:** every change sent to me tonight has either landed with a whole-tree pass or been superseded. None is held on a failing verdict: G28 failed, was fixed and landed. Open findings, all low or information and with their owners: GM-1 closed with G17 v0.4.0; G28-3 (info, cl-1.google.dev); HCPR-2 (privacy-page wording, the conductor); PR2-1 (GOCSPX redaction, cl-1.google.dev); HC4 and AD lab conditions (escape if real data ever arrives); the owner notes (outside mailto address; restricted Drive metadata scope) with Dinis; the GitHub Actions by tag, H16, with cl-1.infra.
 
 - **Gmail dev 1548823** (sent for information 23:31 UTC; done 23:31 UTC): a text-only rename to "Sovereign Mail, for Gmail™" with Google attribution, plus an Apache-2.0 LICENSE. Signed; no code file changed (only titles and metadata in the HTML). Whole-tree scan: pass.
+
+### Calendar sign-in, G9 (sent 23:36 UTC; done 23:37 UTC)
+
+Site__Tool__Google__Calendar google-tools/calendar-signin at f0ac0bb (base 05b6d57; one commit, signed by cl-1.google.tools). It asks for `calendar.freebusy` only, the narrowest Calendar scope, through vendored G17 v0.4.0, which is byte for byte the attested Appdata release (`diff -r` clean). The connect page writes with `textContent`. CSP: `img-src 'self'`, connect-src limited to Google APIs and GSI. The vendored-library and test hits are triaged as before. Pass.

@@ -1,0 +1,61 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Tool__Google__Calendar",
+  "about": "Triaged findings that do not block; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "9965975c8cc9c5ea",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.4.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "Vendored G17 v0.4.0 (byte-identical to Appdata's attested release): addresses over 320 characters are refused before BARE/NAMED run.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1efdec09d6889e23",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.4.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "Vendored G17 v0.4.0 (byte-identical to Appdata's attested release): addresses over 320 characters are refused before BARE/NAMED run.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "76be12ce8802ad37",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/app/vendor/g17/v0.4.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "Vendored G17 keystore.mjs line 41: bounded by its caller unwrapOne.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "af260cddeb0a328e",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.4.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Vendored G17 HOST regex: measured under 1 ms at 16000-20000 characters; developer configuration input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2782e03fc1d0abd8",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.4.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "Vendored G17 HOST regex: measured under 1 ms at 16000-20000 characters; developer configuration input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "03060c9aca1a3dfd",
+      "rule": "google-broad-scope",
+      "where": "tests/calendar-session.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test asserting a broad scope is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    }
+  ]
+}
