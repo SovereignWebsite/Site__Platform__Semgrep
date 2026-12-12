@@ -50,7 +50,8 @@ def fpr(r):
 findings, suppressed, tuned = [], [], 0
 for r in res["results"]:
     text = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1]
-    if any(r["check_id"].endswith(t["rule"]) and re.search(t["drop_when_line_matches"], text) for t in tuning):
+    whole = open(f"{wt}/{r['path']}", errors="replace").read()
+    if any(r["check_id"].endswith(t["rule"]) and (("drop_when_line_matches" in t and re.search(t["drop_when_line_matches"], text)) or ("drop_when_file_lacks" in t and not re.search(t["drop_when_file_lacks"], whole))) for t in tuning):
         tuned += 1; continue
     f = {"rule": r["check_id"].split(".")[-1], "path": r["path"], "line": r["start"]["line"], "severity": r["extra"]["severity"], "fingerprint": fpr(r)}
     (suppressed if f["fingerprint"] in supp else findings).append(f)

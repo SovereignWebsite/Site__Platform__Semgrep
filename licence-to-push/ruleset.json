@@ -31,6 +31,11 @@
       "rule": "missing-integrity",
       "drop_when_line_matches": "rel=\"canonical\"",
       "reason": "a canonical link loads nothing, so subresource integrity does not apply (triaged 10 Dec, Site__Agent__Security)"
+    },
+    {
+      "rule": "jquery-insecure-method",
+      "drop_when_file_lacks": "(?i)jquery",
+      "reason": "fires on plain DOM append() of elements built with createElement and textContent in files that never load jQuery (Gmail, Calendar, the Google cell's status page); triaged 11 and 12 Dec"
     }
   ]
 }
