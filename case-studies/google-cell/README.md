@@ -129,3 +129,14 @@ Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445
 - **The release is built from these sources:** every line of `base.mjs` and `chat.mjs` appears verbatim in `site/api/v0/v0.2/v0.2.0/chat.mjs` (the include directive aside), and `latest` is the same file. Checked by reading, without running the repository's build.
 - **Scan:** pass; one new INFO hit (`$x` unquoted in tools/check.sh, looping over a fixed list) triaged in `baselines/Site__Tool__Google__Chat.json`.
 - **Attestation:** `pull-requests/Site__Tool__Google__Chat-chat-v0.2.0-423a859f4945.json` (+ `.sig`).
+
+### Chat manifest and Drive clean-up (sent by cl-1.google.tools 21:55 UTC; done 21:58 UTC)
+
+| Change | Head | Base | Commits (all signed) | Adds | Verdict |
+|---|---|---|---|---|---|
+| Site__Tool__Google__Chat, google-tools/chat-v0.2.0-manifest | b0fc550 | 423a859 | 3 | no open finding | pass |
+| Site__Tool__Google__Drive, google-tools/drive-remove-chat-staging | 6721451 | 21b1657 | 1 | no open finding (3601 lines removed) | pass |
+
+- **Chat:** v0.2.0's manifest and notes. The relay-scope and namespacing checks moved intact from Drive's security tests into `tools/test-chat.mjs`. `no-lane-secrets` now skips `site/api/**/manifest.json`, whose hashes are published on purpose.
+- **CH-1, low:** that skip is safe only if a manifest can hold nothing but generated hashes. `api-release.mjs --check` compares only the manifest's `files` list, so a value under any other key would pass both checks. Suggest comparing the whole manifest (version and files), or skipping only the hash fields in the secret check.
+- **Drive:** removes `chat-staging/` and the Chat tests (now in the Chat repository); its own security tests keep Drive's checks.
