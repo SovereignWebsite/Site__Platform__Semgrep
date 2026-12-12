@@ -200,6 +200,87 @@
       "reason": "Measured 12 Dec in Node 22: the HOST regex (token.mjs) and the ADDRESS regex (gmail.mjs) run in under 1 ms on 20000-character inputs.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3c0f28a06979a32d",
+      "rule": "detect-redos",
+      "where": "api-src/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "468bb3561ed57f21",
+      "rule": "detect-redos",
+      "where": "api-src/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "2a1c7de1c4e765b3",
+      "rule": "detect-redos",
+      "where": "site/api/latest/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "eaf78983cc03db27",
+      "rule": "detect-redos",
+      "where": "site/api/latest/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bdba4ab39692cac6",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/v0.4.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "dc5473c4a0076088",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/v0.4.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE and NAMED address patterns: since G17 v0.4.0 (G28-2 fix) any address over 320 characters is refused before matching, so NAMED's quadratic case is bounded (320 squared is negligible).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ec06f3904e96de4a",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.4/v0.4.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41 in a released or vendored copy: bounded by its caller unwrapOne, which also checks entry.kind against wrapper.kind.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1e61ff8820f5d688",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/v0.4.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured 12 Dec, under 1 ms on 16000-20000 characters; developer configuration input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ff2395bef71ef1ef",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/v0.4.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured 12 Dec, under 1 ms on 16000-20000 characters; developer configuration input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

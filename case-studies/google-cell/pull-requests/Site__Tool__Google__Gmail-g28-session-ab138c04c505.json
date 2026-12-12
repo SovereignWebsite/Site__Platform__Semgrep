@@ -1,0 +1,185 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Gmail",
+  "commit": "ab138c04c50516b48bf9ac9a463587f7e08ff401",
+  "tree": "6863f6ab428292f4a6d08bcd5ae0ea31e437d233",
+  "scanned_at": "2026-12-12T22:53:21Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Gmail.json",
+    "baseline_sha256": "a5744876cb1769fcfdcb14c009f3c7eb6308931785db04115d19236c03c83414",
+    "shared_baselines": {
+      "_iac-seed.json": "52925da8ce56d51fc70efc8e95ad873ef15e369abd407b4f9e9935b0835ee981"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 64,
+    "dropped_by_tuning": 17,
+    "suppressed_by_baseline": 32,
+    "open": 15,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "open_findings": [
+    {
+      "rule": "js-lazy-any-regex-quadratic",
+      "path": ".github/ci/quality.mjs",
+      "line": 47,
+      "severity": "WARNING",
+      "fingerprint": "456219db1a0df77e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 85,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "site/app/core/demo/mailbox.js",
+      "line": 173,
+      "severity": "WARNING",
+      "fingerprint": "55c5363507630299",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/send.js",
+      "line": 45,
+      "severity": "WARNING",
+      "fingerprint": "b5fe6adb954c3c60",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/signoff.mjs",
+      "line": 45,
+      "severity": "WARNING",
+      "fingerprint": "d89cad41ac3d29ea",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-lazy-any-regex-quadratic",
+      "path": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "line": 46,
+      "severity": "WARNING",
+      "fingerprint": "39ba604bef175ddb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "javascript-confirm",
+      "path": "site/designs/batch/batch-page.js",
+      "line": 79,
+      "severity": "WARNING",
+      "fingerprint": "898685fe75c6ab48",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "javascript-confirm",
+      "path": "site/designs/send/send-page.js",
+      "line": 71,
+      "severity": "WARNING",
+      "fingerprint": "759a86e1f7338b95",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "904fb8edb089ecf5e06d4ba9d14a253a8e8807a3",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 1,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  },
+  "reviewer_findings": [
+    {
+      "id": "G28-1",
+      "severity": "fixed",
+      "summary": "htmlToText is now one indexOf pass with a 2,000,000-character cap; an unclosed tag ends the conversion. Linear by reading; the keeper measured 9 to 53 ms on about 1.9 MB of crafted input."
+    },
+    {
+      "id": "G28-2",
+      "severity": "fixed",
+      "summary": "Addresses over 320 characters are refused before any pattern runs."
+    },
+    {
+      "id": "G28-3",
+      "severity": "info",
+      "path": "gmail.mjs",
+      "line": 85,
+      "summary": "htmlToText indexes s with positions found in low = s.toLowerCase(); a few characters change length when lowercased (U+0130 becomes 2 code units), so positions drift after one. Output is text only, so no injection; at worst text from a skipped block shows or text is lost. Suggest lowercasing per comparison (startsWith on a slice) instead of indexing a lowered copy."
+    }
+  ]
+}

@@ -248,3 +248,14 @@ Site__Tool__Google__Drive PR #1 at b25b3e3 (tree cc896a2, base 9a57d95). Four co
 - **Preview, read for same-origin script:** text and JSON are shown in `<pre>` with `textContent` (first 200 KB); images are limited to PNG, JPEG, GIF and WebP (no SVG). A PDF goes into an iframe from a blob created with type `application/pdf`, so a file whose content is HTML but labelled PDF opens in the PDF viewer, not as a same-origin page. Downloads are `application/octet-stream` blobs.
 - **Links:** `driveLink()` allows only https drive.google.com and docs.google.com with no userinfo, opened with `noopener noreferrer`. `el()` writes through `textContent`.
 - **Tuning:** `jquery-insecure-selector` fired on the local `$` (`getElementById`) helper; it is now dropped in files that never mention jQuery, like its sibling rule.
+
+### The fix lands for review: G17 v0.4.0 and Gmail G28 re-scanned, both pass (22:46 to 22:48 UTC; done 22:53 UTC)
+
+- **Appdata google-dev/g17-v0.4.0 at eb4c460** (base 378dafb; replaces fcab8e4; cl-1.google.dev gen 2's patch, unsigned via git am, which the keeper will land as a signed squash):
+  - **G28-1 fixed:** `htmlToText` is now one forward `indexOf` pass with a 2,000,000-character cap, and an unclosed tag ends the conversion. Linear by reading; the keeper measured 9 to 53 ms on about 1.9 MB of each crafted input. My raw-text lazy-regex rule no longer fires, and Semgrep parsed the whole file (no coverage gap).
+  - **G28-2 fixed:** any address over 320 characters is refused before a pattern runs, so NAMED's quadratic case is bounded.
+  - **G28-3, information:** `htmlToText` indexes the original string with positions found in its lowercased copy. A few characters change length when lowercased (U+0130 becomes 2 code units, checked in Node), so positions drift after one. The output is text only, so this is not a security issue.
+  - Pass. The detect-redos and key-store hits are triaged with the reasons above.
+- **Gmail google-gmail/g28-session at ab138c0** (base 904fb8e; from cl-1.google.gmail, the Gmail site's new keeper; signed): its vendored G17 v0.4.0 is **byte for byte the Appdata release at eb4c460** (`diff -r` clean; manifest SHA-256 6311a767…). That is the match the keeper asked for, to a scanned release. Pass.
+- **AgileCell__Product__Health-Check PR #2 moved to 43501ef** (README only, +7 -1): pass; the image findings stand.
+- **The loop, end to end:** finding (G28-1 by reading and measuring) → failed and signed → fixed by the developer → re-scanned → pass. This time the fix also removed the coverage gap that hid the finding.
