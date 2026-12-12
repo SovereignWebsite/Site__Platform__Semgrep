@@ -217,3 +217,9 @@ Head 126df6f (base f59bd5b, a fast-forward of dev). 3 commits by cl-1.google.dev
   - New hits: three false positives triaged (an anchored email pattern, a `JSON.stringify` header comparison, a test asserting the page's single script tag); one `no-replaceall` style warning left open.
   - HCPR-1 no longer applies: there is no Gmail scope in this head.
 - **Appdata AD-2 branch at 378dafb** (base 30af990, cl-1.google.dev's gen 2 key swap, signed by gen 1): same patch-id as 8d53834 and 728fb26 (899d53dc…), signed by cl-1.google.tools. Pass. Supersedes 728fb26.
+
+### PR #1 landed: aa6e73e plus 02e9c29 (sent 22:33 UTC; done 22:34 UTC)
+
+- **Squash check, done here independently:** `verify-change` failed only because the README was merged with H19's admin section. Excluding README.md, the landed squash aa6e73e has the same patch-id as the attested change f59bd5b..fe683af (a4aaaecf09f7), over the same 26 files. The README is documentation only. Both landing commits are signed by the conductor; 02e9c29 touches one test, adding /admin/agents/ to the static page list.
+- **Whole-tree scan of 02e9c29:** pass. 81 results: 16 dropped by tuning, 55 triaged, 10 open (9 GitHub Actions by tag, 1 `no-replaceall` style warning in a test).
+- **For the gate:** a keeper's README merge at landing is a fair reason for verify-change to fail. A `--exclude` for documentation paths would make that explicit rather than a hand check. Noted as a next improvement, not done tonight.
