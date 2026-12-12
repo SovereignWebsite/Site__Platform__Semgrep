@@ -359,3 +359,5 @@ Site__Tool__Google__Gmail google-gmail/manage at d6aeede (merge base 91016de; de
   - its own `splitList` caps the header at 16,000 characters, and `plainAddress` refuses an item over 320 characters, or with control characters, before `BARE` or `NAMED` runs;
   - the sender's and your own addresses are dropped, duplicates removed, and more than 50 recipients refuses.
 - **Sign-in domain:** `config.js` admits one Workspace domain by default. A null domain switches to G17's verified-account mode. Both are the owner's configuration.
+
+- **Gmail manage landed as 63a2c85** (signed squash on 516392e; patch-id 727c58d5…, same as attested d6aeede; done 23:57 UTC). **Whole-tree scan: pass.**
