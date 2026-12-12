@@ -200,6 +200,123 @@
       "reason": "Tests asserting fixed head tags; nothing rendered.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1b181af011458cc6",
+      "rule": "github-pat",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test fixture)",
+      "reason": "Placeholder token in the redaction test: an alphabetical run, checked 12 Dec without printing it.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c9cffea168ca56ec",
+      "rule": "no-stringify-keys",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test comparing generated JSON.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "230f6b46ccca1d61",
+      "rule": "github-pat",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test fixture)",
+      "reason": "Placeholder token in the redaction test: an alphabetical run, checked 12 Dec without printing it.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "e6878692d2a3b73a",
+      "rule": "aws-access-token",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test fixture)",
+      "reason": "Placeholder key in the redaction test: AKIA plus an alphabetical run.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "16f9e6bb5a00b4cf",
+      "rule": "detected-aws-access-key-id-value",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test fixture)",
+      "reason": "Placeholder key in the redaction test: AKIA plus an alphabetical run.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5261207d79e06301",
+      "rule": "html-in-template-string",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "9ba3fc66a98974c8",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c25dd84aa0354948",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bedc06b8ae334c07",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "eca689f1d6e2ca9a",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f3780a0ea22f576d",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3aa87f1c3e1e941b",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "30335b0dd3b1348c",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context",
+      "reason": "Build-time HTML: every value passes esc() (& < > \" ' escaped), and links pass okUrl (https github.com or claude.ai only).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

@@ -197,3 +197,13 @@ Site__Tool__Google__Chat, branch google-tools/chat-v0.2.0, 423a859 (base de5e445
   - **Information:** `reply()` sends to the original's Reply-To, which the sender of that message controls. That is normal email behaviour; the page should show the recipient before sending, as the Health-Check pull request does.
   - The `detect-redos` hits on HOST and ADDRESS were **measured**: under 1 ms on 20000-character inputs. Triaged.
 - **AD-2 branch rebased to 728fb26 (base 8f8de87):** same patch-id as 8d53834 (899d53dc…), both commits signed; pass. The keeper lands it as a fast-forward, so this attestation supersedes the 8d53834 one.
+
+### Health-Check PR #2, H19 admin section (sent 22:22 and 22:24 UTC; done 22:27 UTC)
+
+Head 126df6f (base f59bd5b, a fast-forward of dev). 3 commits by cl-1.google.dev, landed as they are.
+
+- **Signatures:** e7a9f97 publishes the developer's key, which is the same gen 1 key it uses in Appdata. 40013b9 and the key swap 126df6f are both signed by gen 1, so the old generation signs its own successor's key in, and gen 1's key is moved to `site/keys/retired/`.
+- **The page** (`/admin/agents/`, built by `tools/agents-status.mjs` from public sources): static, no script, CSP `default-src 'none'`. Every value passes `esc()`, and links pass `okUrl`, which allows only https github.com and claude.ai. Text from other agents' files is redacted: PEM blocks, GitHub, OpenAI-style, AWS and Google API keys, OAuth access tokens, and email addresses.
+- **The ERROR was a fixture:** the AWS key and GitHub token in `tests/agents-status.test.mjs` are placeholders (`AKIA` or `ghp_` followed by an alphabetical run), checked without printing them. They exist so the redaction test has something to remove.
+- **PR2-1, low:** the redaction list does not include Google OAuth client secrets (`GOCSPX-`). This page publishes what other agents write, so add it, and our cell's `google-oauth-client-secret` rule would then cover both ends.
+- Verdict: pass, nothing new open after triage.
