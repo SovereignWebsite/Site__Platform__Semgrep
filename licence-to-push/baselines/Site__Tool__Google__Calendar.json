@@ -56,6 +56,60 @@
       "reason": "A test asserting a broad scope is refused.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "13fddbe113e8d71b",
+      "rule": "google-broad-scope",
+      "where": "site/app/vendor/g17/v0.5.0/gmail.mjs",
+      "verdict": "accepted (vendored, documented, unused here)",
+      "reason": "Vendored G17 v0.5.0 gmail.mjs: gmail.modify offered as an option, documented at the top of the file; Calendar never asks for it.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5a4ae16a22597604",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.5.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "Vendored G17: addresses over 320 characters refused first (G28-2).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "ee3f80b084cc12f8",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.5.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "Vendored G17: addresses over 320 characters refused first (G28-2).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "634102be24b899a8",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/app/vendor/g17/v0.5.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "Vendored G17 keystore.mjs line 41: bounded by its caller unwrapOne.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "bc2240be4661959a",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.5.0/token.mjs",
+      "verdict": "false positive in context (trusted input)",
+      "reason": "Vendored G17 token.mjs: HOST measured under 1 ms; verified-account email pattern runs only on Google's userinfo address.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "e52d4aeef87bebb5",
+      "rule": "detect-redos",
+      "where": "site/app/vendor/g17/v0.5.0/token.mjs",
+      "verdict": "false positive in context (trusted input)",
+      "reason": "Vendored G17 token.mjs: HOST measured under 1 ms; verified-account email pattern runs only on Google's userinfo address.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

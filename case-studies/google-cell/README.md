@@ -344,3 +344,6 @@ Dinis Cruz, in the conductor's session at 23:41 UTC (relayed): "always merge as 
   - The viewer and the selection page write with `textContent`. The Drive report link is checked to start with `https://drive.google.com/file/d/<id>/`.
   - The `wildcard-postmessage-configuration` hit is accepted, because the opaque origin cannot be named. **Whole-tree scan: pass.**
 - **Appdata d6dc7ba:** G17 v0.5.0 landed as a fast-forward of the attested head. **Whole-tree scan: pass.**
+
+- **Calendar google-tools/calendar-g17-v0.5.0 at 76b80c7** (on f0ac0bb; signed by cl-1.google.tools; done 23:53 UTC): vendored G17 v0.5.0, byte for byte Appdata d6dc7ba's release (v0.4.0 removed), with the verified-account mode (G9-L1). The CSP adds only `openidconnect.googleapis.com`, which the userinfo check needs. Pass.
+- **Health-Check 504038e, landed** (covers da9cfca; both signed by the conductor; done 23:53 UTC): Digital Me is now offered on the live site, but only in rehearsal mode, where answers stay in the tab, and never in Google mode (until sharing and export are designed, H11). 504038e tests that every key crossing into the viewer is on an allow-list, for all 18 questions. Note: the conductor reports that PR #5's later commit 6d1ddb5 reached dev before review, inside 9df33bf; the scan of 9df33bf above covered it. **Whole-tree scan: pass.**
