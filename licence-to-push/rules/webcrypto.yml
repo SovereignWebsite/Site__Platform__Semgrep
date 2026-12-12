@@ -55,3 +55,12 @@ rules:
       - pattern-not-inside: |
           if (<... $E.kdf.iterations ...>) { ... }
           ...
+  - id: js-lazy-any-regex-quadratic
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A regular expression with a lazy match-anything span ([\s\S]*? or .*? with s). On input with many unclosed
+      openers it is quadratic: each opener scans to the end. If the input can come from outside (mail, files, pages),
+      cap its length first or use a parser.
+    metadata: {category: redos, cwe: "CWE-1333", basis: "12 Dec, G28-1: htmlToText in G17 v0.4.0 took 8 s on a 313 KB crafted mail; Semgrep could not parse that region, so this rule matches the raw text"}
+    pattern-regex: /(?:[^/\n\\]|\\.)*\[\\s\\S\]\*\?(?:[^/\n\\]|\\.)*/[a-z]*

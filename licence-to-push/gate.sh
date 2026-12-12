@@ -3,6 +3,7 @@
 #   gate.sh scan   <repo-dir> [commit]        -> attestation JSON on stdout (scans a clean checkout of that commit)
 #     baseline: $BASELINE, else baselines/<repository name>.json, else none
 #   gate.sh scan-change <repo-dir> <base> <head>  -> as scan, but judged on what head adds over base (for pull requests)
+#   REVIEW_FINDINGS=<file.json> with scan or scan-change: add what the reviewer found by hand (medium or worse fails)
 #   gate.sh sign   <attestation.json>         -> <attestation.json>.sig, signed with this clone's git signing key
 #   gate.sh verify <attestation.json> <repo-dir> <keys-dir> [landed-commit]  -> exit 0 only if signature, tree and verdict hold;
 #     with landed-commit (a keeper's squash), its tree must equal the attested tree
@@ -51,6 +52,10 @@ def fpr(r):
     line = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1].strip()
     return hashlib.sha256(f"{r['check_id'].split('.')[-1]}|{r['path']}|{line}".encode()).hexdigest()[:16]
 findings, suppressed, tuned = [], [], 0
+# A partial parse is a coverage gap, not a failed scan: it is listed, and the lines must be read by hand.
+partial = [e for e in res["errors"] if (isinstance(e.get("type"), list) and e["type"] and e["type"][0] == "PartialParsing") or e.get("type") == "PartialParsing"]
+fatal = [e for e in res["errors"] if e not in partial]
+gaps = [{"path": e.get("path"), "line": ((e.get("spans") or [{}])[0].get("start") or {}).get("line"), "message": (e.get("message") or "").split("\n")[0][:200]} for e in partial]
 for r in res["results"]:
     text = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1]
     whole = open(f"{wt}/{r['path']}", errors="replace").read()
@@ -67,11 +72,12 @@ att = {
   "commit": sha, "tree": tree, "scanned_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
   "engine": f"semgrep {ver} (open source, metrics off, no login)",
   "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": {p: h(f"{here}/{p}") for p in json.load(open(f"{here}/ruleset.json"))["own_rules"]}, "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
-  "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(res["errors"])},
+  "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(fatal), "partial_parsing": len(partial)},
+  "coverage_gaps": gaps,
   "open_findings": findings,
   "base": None,
-  "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not res["errors"] else "fail",
-  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer",
+  "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not fatal else "fail",
+  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer; coverage_gaps (partial parses) are listed and must be read by hand",
   "signer": None,
 }
 base_fps = os.environ.get("BASE_FINGERPRINTS")
@@ -83,8 +89,15 @@ if base_fps:
         rows = [l.split() for l in open(os.environ["CHANGE_SIGS"]) if l.strip()]
         att["change_commits"] = {"total": len(rows), "unsigned": sum(1 for r in rows if r[1] == "unsigned"),
           "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"}
-    att["verdict"] = "pass" if not [f for f in findings if f["new_in_this_change"] and f["severity"] == "ERROR"] and not res["errors"] else "fail"
+    att["verdict"] = "pass" if not [f for f in findings if f["new_in_this_change"] and f["severity"] == "ERROR"] and not fatal else "fail"
     att["verdict_rule"] = "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it"
+# Reviewer findings: what the reviewer found by reading or measuring, which no rule reported. Medium or worse fails.
+rv = os.environ.get("REVIEW_FINDINGS")
+if rv:
+    att["reviewer_findings"] = json.load(open(rv))
+    if any(f.get("severity") in ("medium", "high", "critical") for f in att["reviewer_findings"]):
+        att["verdict"] = "fail"
+        att["verdict_rule"] += "; a reviewer finding of medium or worse fails the change"
 print(json.dumps(att, indent=2))
 PY
   rm -rf "$wt" "$out"

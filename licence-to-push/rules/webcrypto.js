@@ -23,3 +23,8 @@ async function open2(entry) {
   // ok: webcrypto-kdf-cost-from-data
   return derive({ salt: entry.salt, iterations: entry.iterations });
 }
+const strip = (h) => h
+  // ruleid: js-lazy-any-regex-quadratic
+  .replace(/<!--[\s\S]*?-->/g, '')
+  // ok: js-lazy-any-regex-quadratic
+  .replace(/<[^>]*>/g, '');
