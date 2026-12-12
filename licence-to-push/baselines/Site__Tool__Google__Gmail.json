@@ -1,0 +1,43 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Tool__Google__Gmail",
+  "about": "Triaged findings that do not block, for this repository; seeded files are in _iac-seed.json.",
+  "suppressions": [
+    {
+      "fingerprint": "6b99fc128ce07cb3",
+      "rule": "webcrypto-weak-algorithm",
+      "where": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "verdict": "accepted (format compatibility)",
+      "reason": "Vendored SG/Send PKI library (pki v0.2.28): AES-256-CBC inside PBES2 (PBKDF2-HMAC-SHA256), the standard PKCS#8 encrypted-key format, kept byte-compatible with the sgit CLI. A deliberate interop format, not a weak-cipher choice; accepted.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "b9f9f6a14998113d",
+      "rule": "webcrypto-weak-algorithm",
+      "where": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "verdict": "accepted (format compatibility)",
+      "reason": "Vendored SG/Send PKI library (pki v0.2.28): AES-256-CBC inside PBES2 (PBKDF2-HMAC-SHA256), the standard PKCS#8 encrypted-key format, kept byte-compatible with the sgit CLI. A deliberate interop format, not a weak-cipher choice; accepted.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a0fef27818ae944c",
+      "rule": "webcrypto-weak-algorithm",
+      "where": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "verdict": "accepted (format compatibility)",
+      "reason": "Vendored SG/Send PKI library (pki v0.2.28): AES-256-CBC inside PBES2 (PBKDF2-HMAC-SHA256), the standard PKCS#8 encrypted-key format, kept byte-compatible with the sgit CLI. A deliberate interop format, not a weak-cipher choice; accepted.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "362addf51dc1931c",
+      "rule": "webcrypto-weak-algorithm",
+      "where": "site/app/core/vendor/pki/v0.2.28/keys.js",
+      "verdict": "accepted (format compatibility)",
+      "reason": "Vendored SG/Send PKI library (pki v0.2.28): AES-256-CBC inside PBES2 (PBKDF2-HMAC-SHA256), the standard PKCS#8 encrypted-key format, kept byte-compatible with the sgit CLI. A deliberate interop format, not a weak-cipher choice; accepted.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    }
+  ]
+}

@@ -11,6 +11,15 @@
       "reason": "A test fixture encoding synthetic answers for a sheet row; no secrets or keys involved.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "db75a5461dfbcfd3",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "docs/proof-h14/vendor/g17/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "Vendored G17 v0.1.1 keystore.mjs line 41: bounded by its caller unwrapOne (see Site__Tool__Google__Appdata baseline, same line).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

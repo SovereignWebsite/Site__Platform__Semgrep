@@ -1,0 +1,99 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Chat",
+  "commit": "79208c925d29e55c9b6f6b4102b6e51e601cf009",
+  "tree": "48a8cb998efad40b3ff0596a5e886b5a71e10cbd",
+  "scanned_at": "2026-12-12T22:09:23Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login)",
+  "ruleset": {
+    "file_sha256": "6b922bb56f6be67e5e694299c4de7ba19a77ca6c4e0907ebe8e5f1ddf27e9734",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "745f297e3a6161c7fff5088895b2c596e39ce4e6ce18f9a570b4fa1c2b2bbee2",
+      "rules/webcrypto.yml": "fa3bae5379cfa83f0af36591ad6c0c70d52c6d90b44a72dfa69f36227dc7ee33"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Chat.json",
+    "baseline_sha256": "7f3196cdf02f107c361b591dc80375e1065b1ac74ed4c0ff67238e0388099fce",
+    "shared_baselines": {
+      "_iac-seed.json": "52925da8ce56d51fc70efc8e95ad873ef15e369abd407b4f9e9935b0835ee981"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 40,
+    "dropped_by_tuning": 5,
+    "suppressed_by_baseline": 26,
+    "open": 9,
+    "errors": 0
+  },
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 82,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 87,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 94,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1"
+    }
+  ],
+  "base": null,
+  "verdict": "pass",
+  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer",
+  "signer": "cl-1.security.semgrep@dinis"
+}

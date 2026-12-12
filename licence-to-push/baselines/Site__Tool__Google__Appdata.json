@@ -29,6 +29,33 @@
       "reason": "wrappingKey's params.iterations is bounded by its only stored-data caller, unwrapOne (0367c5c, line 60: integer, 600000 to 2000000); the other caller, wrapOne, passes the constant. The open-source engine does not follow this across functions.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "d8e66a5d387684dc",
+      "rule": "google-broad-scope",
+      "where": "tests/api.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting that a broad Drive scope is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "12e0ebb176c3a83a",
+      "rule": "google-broad-scope",
+      "where": "tests/api.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting that a broad Drive scope is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "e04e0eb027e63419",
+      "rule": "missing-integrity",
+      "where": "site/test/index.html",
+      "verdict": "accepted (vendor does not support SRI)",
+      "reason": "Google Identity Services script: Google serves it without a fixed hash, so SRI cannot be pinned; the page's CSP allows only that URL for script.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

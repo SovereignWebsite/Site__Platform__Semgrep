@@ -24,6 +24,9 @@ cmd_scan() {
   sha=$(git -C "$repo" rev-parse "$commit^{commit}"); tree=$(git -C "$repo" rev-parse "$sha^{tree}")
   rd=$(rules_dir); wt=$(mktemp -d); out=$(mktemp)
   git -C "$repo" archive "$sha" | tar -x -C "$wt"
+  # Our own ignore file, always: without one Semgrep skips test/ and tests/ directories by default (found 12 Dec on a
+  # published /test/ page), and a repository's own .semgrepignore could hide a file from the scan.
+  printf '# Written by gate.sh: scan everything but git metadata.\n.git/\n' > "$wt/.semgrepignore"
   local args=(--metrics=off --disable-version-check --no-git-ignore --json -o "$out" --quiet)
   for p in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['semgrep_rules']['packs']))"); do args+=(--config "$rd/$p"); done
   for r in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['own_rules']))"); do args+=(--config "$HERE/$r"); done

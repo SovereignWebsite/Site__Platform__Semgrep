@@ -20,6 +20,78 @@
       "reason": "Already a template literal (a multipart body); false positive.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-11"
+    },
+    {
+      "fingerprint": "a61359d96fd315fe",
+      "rule": "webcrypto-weak-algorithm",
+      "where": "tests/crypto.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test that feeds SHA-1 in and asserts it is refused.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a17f24d9a3edf572",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/questions.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test validating data against the schema's own fixed patterns.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5a2a609c116efb3b",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting the pages' fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "d68f61564cc98edc",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting the pages' fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "1ba1cfdc5c9dd213",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting the pages' fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "e9a2fa92d1b04edc",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting the pages' fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "323a32226727c0aa",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests asserting the pages' fixed head tags; nothing rendered.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "11400786b6a29788",
+      "rule": "google-oauth-include-granted-scopes",
+      "where": "tests/store.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "A test double logging the option the code under test passed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
