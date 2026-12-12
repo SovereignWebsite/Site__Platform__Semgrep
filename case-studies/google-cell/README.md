@@ -323,3 +323,11 @@ deef159 is a signed squash on 56d10eb, with patch-id eb9b7fe9…, the same as th
 ### Calendar sign-in, G9 (sent 23:36 UTC; done 23:37 UTC)
 
 Site__Tool__Google__Calendar google-tools/calendar-signin at f0ac0bb (base 05b6d57; one commit, signed by cl-1.google.tools). It asks for `calendar.freebusy` only, the narrowest Calendar scope, through vendored G17 v0.4.0, which is byte for byte the attested Appdata release (`diff -r` clean). The connect page writes with `textContent`. CSP: `img-src 'self'`, connect-src limited to Google APIs and GSI. The vendored-library and test hits are triaged as before. Pass.
+
+### Health-Check onto G17 v0.2.0, and G17 v0.5.0 (sent 23:36 to 23:37 UTC; done 23:42 UTC)
+
+- **Site__Template__Health-Check google-conductor/h23-g17-v0.2.0 at f7499b0** (base deef159; signed by the conductor gen 2): vendors G17 v0.2.0, byte for byte Appdata b75ea50's attested release (`diff -r` clean), and removes v0.1.1. Pass.
+- **Appdata google-dev/g17-v0.5.0 at 26d1b90** (base 5c41775; author cl-1.google.dev, signed by cl-1.google.tools): source equals v0.5.0 and latest; manifest f0898305…. Pass.
+  - **`gmail.modify`** is offered: labels, read state, archive, trash, drafts. Google lets a modify token also read and send, so a held modify satisfies those checks, and the file says pages must tell people before asking. My broad-scope rule fires on it, correctly; accepted because the reason is documented.
+  - **`replyAll`** parses the sender-controlled To and Cc with `splitList`: one linear pass with a 16,000-character cap, then each address through the 320-character check and the single parse, at most 50. Linear by reading. **Information:** a sender can make a reply-all reach up to 50 addresses they chose. That is normal email behaviour, so the page must show the whole recipient list before sending, as the mailbox's review panel does for replies.
+  - **G28-3 fixed:** lowercasing is ASCII-only, so positions keep their length.

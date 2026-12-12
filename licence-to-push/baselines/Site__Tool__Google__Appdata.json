@@ -1064,6 +1064,105 @@
       "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5dc4fffb1c3bcff4",
+      "rule": "google-broad-scope",
+      "where": "api-src/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "dbcd3c3581f5320c",
+      "rule": "google-broad-scope",
+      "where": "site/api/latest/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "46ba0dc16532a785",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.5/v0.5.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "a148d2d819a54f5f",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.5/v0.5.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "5ed7ade17be89a6e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.5/v0.5.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "aa9833791ea19d9d",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.5/v0.5.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "c4519ca6c6df3048",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.5/v0.5.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "fc42b4815517b124",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.5/v0.5.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "3e1941c3b655c423",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/gmail-modify.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test code.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0eb86b0b02bb3731",
+      "rule": "google-broad-scope",
+      "where": "tests/gmail-modify.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Tests of scope handling.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "6c0e05a52fddf4a2",
+      "rule": "html-in-template-string",
+      "where": "tests/gmail-modify.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test code.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }

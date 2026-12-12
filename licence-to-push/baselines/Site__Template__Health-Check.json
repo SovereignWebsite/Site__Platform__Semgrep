@@ -1208,6 +1208,51 @@
       "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "f0d986d9e4219ae8",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/g17/v0.2.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "0ad869f2e43c20ed",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.2.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "52e2bcc76dc2f364",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.2.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "16e4c21922064d2c",
+      "rule": "generic-api-key",
+      "where": "tests/g17-pin.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "SHA-256 pins of vendored files in a test.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "d7c1a99e0fffdfc3",
+      "rule": "generic-api-key",
+      "where": "tests/g17-pin.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "SHA-256 pins of vendored files in a test.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-12"
     }
   ]
 }
