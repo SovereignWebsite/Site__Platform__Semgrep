@@ -1370,6 +1370,15 @@
       "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "bc92eda9158ae226",
+      "rule": "detect-non-literal-regexp",
+      "where": "tools/upgrade-test.mjs",
+      "verdict": "false positive in context (developer tool)",
+      "reason": "A local upgrade-test tool building a pattern from the site's own file names; not run on the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
