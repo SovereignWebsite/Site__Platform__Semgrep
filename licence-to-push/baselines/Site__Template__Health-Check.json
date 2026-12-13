@@ -2045,6 +2045,24 @@
       "reason": "Test builds a regex from its own constant list to check the page source; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4f497f052d368f07",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/dashboard.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the repository's own markup in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d3d24942c97c72fc",
+      "rule": "html-in-template-string",
+      "where": "tests/load-guard.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test fixture markup for a stand-in document; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

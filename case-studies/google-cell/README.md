@@ -480,3 +480,13 @@ Seven signed commits, all product or accessibility work. Pass.
 - **Triage:** two new test-only warnings, with reasons.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-680e47a-eef5948.json` and its `.sig`.
+
+### Health-Check eef5948..7a424f2, round 3 (sent 04:29 UTC; done 04:38 UTC)
+
+Four signed commits. Pass.
+
+- **The new `site/js/load-guard.js`** is a classic script from the site's own origin. It only writes one line with textContent, and uses no storage, no network and no other host.
+- **The rest** is masthead focus order, date formatting and forced-colours CSS.
+- **Two new test-only warnings** are listed in this attestation and triaged afterwards, with reasons, for later scans.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-eef5948-7a424f2.json` and its `.sig`.
