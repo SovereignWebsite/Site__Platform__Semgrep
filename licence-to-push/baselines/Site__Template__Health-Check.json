@@ -2180,6 +2180,33 @@
       "reason": "Admin mapping page asks the person to confirm a reset with the browser dialog; no security effect.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f47d1daa744cd627",
+      "rule": "no-stringify-keys",
+      "where": "tests/drive-store.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test compares fixed-order objects it builds itself; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "3ac65fc3e7c0cfb9",
+      "rule": "no-stringify-keys",
+      "where": "tests/drive-store.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test compares fixed-order objects it builds itself; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "63e626153dcf19c3",
+      "rule": "no-stringify-keys",
+      "where": "tests/drive-store.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test compares fixed-order objects it builds itself; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

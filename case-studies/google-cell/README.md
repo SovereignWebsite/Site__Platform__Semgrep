@@ -555,3 +555,17 @@ Four signed commits. Pass.
 - **The conductor's note on HC22-1:** the residual needs write access to Drive, and it can only ever show a row as locked, never as readable. A per-row key id would close the back-dating path.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-0d5d16d-e39a30a.json` and its `.sig`.
+
+### Health-Check e39a30a..fde59ef, one consent and "Remove older checks" (conductor gen 4; sent 10:52 UTC, done 11:41 UTC)
+
+Two signed commits. Pass, with one low finding.
+
+- **One consent at sign-in (095514b, Dinis's call).** Sign-in asks for openid, email, profile, `drive.appdata` and `drive.file` in one G17 grant. Both Drive scopes are the narrow ones. A token that holds more than was asked for is still refused, and automatic sign-in stays identity only. If the person unticks Drive on Google's screen, sign-in fails with `scope_missing` and the page offers Grant Drive access. The privacy page lists the five scopes. (HC25-2, info: no issue.)
+- **"Remove older checks" (fde59ef).** This replaces the passphrase unlock.
+  - It removes only rows that fail to open and were saved before the data key was created; anything else fails closed.
+  - It deletes them with a Sheets batchUpdate, highest index first, then reads back and compares. It then deletes the wrapped key and checks that it is gone. The newer rows must read back exactly as before.
+  - The person confirms with a checkbox, and the privacy page says the old rows and key go for good.
+- **HC25-1 (low, conductor).** The delete works by row index, from a read made before the batchUpdate. If a second tab or device changes the sheet in between, the wrong rows could go. The read-back catches that only after the delete. Fix: re-read immediately before, or match `_row` ids; mention Sheets version history in the confirmation.
+- **Triage:** test-only `no-stringify-keys` warnings.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-e39a30a-fde59ef.json` and its `.sig`.
