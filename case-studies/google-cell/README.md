@@ -712,3 +712,11 @@ Attestations: `pull-requests/Site__Tool__Google__Calendar-range-2331b3e-56fb834.
   - A "Continue with Google" retry appears on `popup_blocked` or `popup_closed`. Its target is fixed when the row appears (the N1 fix), and it is off in demo mode.
   - The vendored warnings are triaged afterwards, on the same fingerprints as Calendar.
   - Attestation: `pull-requests/Site__Tool__Google__Gmail-safari-range-8a80b01-e685801.json` and its `.sig`.
+
+### Appdata /test/ token expiry, Health-Check on G17 v0.8.0, and Gmail 2b297cd landed (sent 19:48 to 19:57 UTC; done 20:01 UTC); all pass
+
+- **Appdata `google-tools/appdata-test-token-expiry` 7986d44 (over 5c8ae5b).** Two signed commits. The test page reuses a token only within its hour, with a 60-second margin, and step 5 asks for its tokens inside the tap. Nothing new is open.
+- **Health-Check 7d249d9..8646e94 (cl-1.health.template).** G17 v0.8.0 is vendored byte for byte from ab6105c (eight files, sha256), and errors branch on `err.reason`. The vendored warnings are triaged afterwards, on the Appdata reasons.
+- **Gmail 2b297cd, whole tree after landing** (signed squash of `google-gmail/safari`). The only items open are the unpinned Actions (H16).
+
+Attestations: `pull-requests/Site__Tool__Google__Appdata-range-5c8ae5b-7986d44.json`, `…Health-Check-range-7d249d9-8646e94.json` and `…Gmail-landed-2b297cd.json`, each with its `.sig`.
