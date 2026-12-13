@@ -1748,6 +1748,285 @@
       "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a1ebba54822c3fc5",
+      "rule": "html-in-template-string",
+      "where": ".github/ci/build.mjs",
+      "verdict": "false positive in context (build tool)",
+      "reason": "CI build script writes the site's own static HTML from repository constants; runs at build, not in the browser.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8b086293566306a7",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "494e4c0b81cefcea",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2357a933c690e7bf",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "45c25cec321f7db4",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "df9f384a257d8f30",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "6dd64c4231aa6ab1",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "979107f2b3920298",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec after 6496de1: product goes through esc().",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "48c8e3b4938c98d2",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec after 6496de1: product goes through esc().",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9cf69fa49adaf621",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec after 6496de1: product goes through esc().",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "c8435699a29e8c93",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none'). Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec after 6496de1: product goes through esc().",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "bf53ba41a489885a",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "236660c8fef36bd2",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d4b398b9e06526f2",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0230fa54821836b2",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "22dd5bbb4c3ff6ea",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d0ab3bf46a2ba0eb",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "6ddace2297f18766",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4161f93a90c2dd31",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2142dc58cce41cbd",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f405c7079040dca3",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "06089ba06c7b08bc",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a. Re-checked 13 Dec after HC9-1: every value now passes esc() at the builder; bundle re-pinned 52f4a76a.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e8db78719a3faf3f",
+      "rule": "google-broad-scope",
+      "where": "site/vendor/g17/v0.7.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy of gmail.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d9d47f501eb728be",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.7.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy of gmail.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0e4b8c19df7a0db4",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.7.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy of gmail.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e41e801ba3941f8c",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.7.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "6a94426b5b470dfc",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/g17/v0.7.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy of keystore.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "96b7e75623c5333b",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.7.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy of token.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "861ed46e31ede7dd",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.7.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy of token.mjs) Vendored byte for byte from Appdata e85058e (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b56409dba595e7d3",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the page source; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "28a7c81772c6cca8",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the page source; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

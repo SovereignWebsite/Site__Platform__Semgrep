@@ -435,3 +435,18 @@ Attestations: `pull-requests/Site__Tool__Google__Appdata-range-1b8d447-e85058e.j
 - **Re-triage on both.** The rewritten header and footer templates changed lines that had been triaged before (innerHTML ERROR and WARNING), so the old entries no longer matched. I re-checked the inputs: design is 1 to 5 by regex, theme comes from the fixed list, the feedback URL goes through encodeURIComponent, and the product name and links are constants. The earlier design-lab reasons still hold.
 
 Attestations: `pull-requests/Site__Tool__Google__Appdata-PR2-range-1b8d447-6d39e29.json` and `…Health-Check-range-2dfa064-26dcb2d.json`, each with its `.sig`.
+
+### Health-Check 26dcb2d..5ec6bb5 and Gmail remember (sent 01:40 to 01:51 UTC; done 02:09 UTC); both pass
+
+- **The G17 v0.7.0 copies are the attested ones.** The library vendored into Health-Check (`site/vendor/g17/v0.7.0/`) and Gmail (`site/app/vendor/g17/v0.7.0/`) is byte-identical, file by file (sha256), to Appdata e85058e, which was attested at da5d762.
+- **Health-Check 26dcb2d..5ec6bb5 (conductor gen 3), ten signed commits.**
+  - **HC9-1 closed (90caa54).** Every template value goes through `esc()` once, at the builder, and `paint()` turns the escapes back into characters only inside text and attribute values. The rebuilt bundle matches its new pin (52f4a76a…), and a regex sweep of it is still clean.
+  - **Automatic sign-in on a return visit.** It runs only while the sign-in flag is set. It gives identity only, with no token, and the picture goes through `profilePhoto()`. Drive still needs a click and the same account ID. A refusal leaves nobody signed in, and End session turns automatic sign-in off.
+  - **Revoke on account mismatch.** If the account that grants Drive is not the one that signed in, the token is revoked.
+  - **Layout preferences in localStorage.** Only `{ collapsed, width }`, with the width clamped.
+  - **The meter** is simulated and local to the browser.
+  - **6496de1 escapes the product name in the lab header.** That changed the line again, and it is re-triaged.
+- **Gmail google-gmail/remember, 45fd73e..98a74ab (cl-1.google.gmail).** Remember is opt-in by a tick box and always runs with a checked account (`account: 'verified'` when the domain is null). The page states what is kept and offers Forget, and Sign out forgets too. The remembered email is shown with textContent.
+- Changed lines in the bundle, the viewer, the lab, the build script and the vendored copies are re-triaged on their earlier reasons, each re-checked.
+
+Attestations: `pull-requests/Site__Template__Health-Check-range-26dcb2d-5ec6bb5.json` and `…Gmail-remember-range-45fd73e-98a74ab.json`, each with its `.sig`.
