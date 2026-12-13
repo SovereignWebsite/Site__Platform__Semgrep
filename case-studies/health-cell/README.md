@@ -27,3 +27,12 @@ Every commit in all three ranges is signed.
   - **MET-2 (info):** fetch the sheet metadata before the read in `deleteRow`.
 
 Attestations: `Site__Health-range-71b7234-c43795c.json`, `Site__Health__MyKneeScore-range-7477071-15b4595.json` and `Site__Health__Metrics-range-b2546dd-eaf5575.json`, each with its `.sig`.
+
+## Metrics follow-up: 8e6f0ab closes MET-1 and MET-2 (done 22:37 UTC)
+
+One signed commit. Pass, nothing open.
+
+- **MET-1:** `safeOpenType()` keeps only image, video and audio types (not SVG), PDF and text/plain. Anything else, including HTML, SVG, XML and an empty type, opens as `application/octet-stream`.
+- **MET-2:** `deleteRow` reads the sheet metadata first, then column A immediately before the delete.
+
+Attestation: `Site__Health__Metrics-range-eaf5575-8e6f0ab.json` and its `.sig`.
