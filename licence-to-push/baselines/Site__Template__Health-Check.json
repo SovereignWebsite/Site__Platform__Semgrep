@@ -1271,6 +1271,42 @@
       "reason": "Style rule in a test.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-12"
+    },
+    {
+      "fingerprint": "7e72dd07460b9013",
+      "rule": "no-replaceall",
+      "where": "site/js/inspector.mjs",
+      "verdict": "false positive (style)",
+      "reason": "Style rule.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9772f87b5cedb673",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test asserting fixed script tags.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b01063247b7c84ad",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test asserting fixed script tags.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9595cbbadc6074f1",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test asserting fixed script tags.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

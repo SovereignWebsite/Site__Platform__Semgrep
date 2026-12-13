@@ -361,3 +361,9 @@ Site__Tool__Google__Gmail google-gmail/manage at d6aeede (merge base 91016de; de
 - **Sign-in domain:** `config.js` admits one Workspace domain by default. A null domain switches to G17's verified-account mode. Both are the owner's configuration.
 
 - **Gmail manage landed as 63a2c85** (signed squash on 516392e; patch-id 727c58d5…, same as attested d6aeede; done 23:57 UTC). **Whole-tree scan: pass.**
+
+### 13 Dec: Health-Check PR #7 landed, and an early look at PR #6 (sent 00:14 UTC; done 00:19 UTC)
+
+- **f3e0fe9 (PR #7, landed):** `?digitalMe=0` turns Digital Me off in the rehearsal. **Whole-tree scan: pass.**
+- **PR #6 at 2c1141c, held for Dinis** (Google mode at the root, persistent key storage, automatic sign-in): an early scan, at the conductor's offer. Pass, with one design note recorded in the signed attestation:
+  - **HC6-D1, information, for Dinis:** with "Remember me" ticked (off by default), the person's data key is stored as a non-extractable `CryptoKey` in IndexedDB, with a hashed account marker in `localStorage`. It cannot be exported. But this browser can then decrypt the answers without the passphrase until "forget" is used, including on a shared computer, and any script running on the origin could use the key. That is the convenience the cell declined for access tokens tonight (tokens in memory only), here applied to the data key. The privacy page explains it, and the opt-in and the forget path are both there. Suggest an expiry for the remembered key, and repeating the shared-computer warning next to the checkbox.
