@@ -460,3 +460,7 @@ Attestations: `pull-requests/Site__Template__Health-Check-range-26dcb2d-5ec6bb5.
   - Questions are local only, with no network.
 
 Attestations: `pull-requests/Site__Tool__Google__Appdata-landed-ba7eccf.json` and `…Health-Check-range-5ec6bb5-c4b1174.json`, each with its `.sig`.
+
+### Gmail ae36c95 landed (remember, a signed squash on 45fd73e; sent 02:11 UTC, done 02:24 UTC)
+
+Whole-tree scan after landing: pass. The only items open are the unpinned Actions (H16). Attestation: `pull-requests/Site__Tool__Google__Gmail-landed-ae36c95.json` and its `.sig`.
