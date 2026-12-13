@@ -691,3 +691,19 @@ Three signed commits. The static page `/admin/questions/` uses textContent only,
   - The copy follows the options (`sharing`, question count).
 
 Attestations: `pull-requests/Site__Tool__Google__Appdata-range-cb4c10f-ab6105c.json`, `…Health-Check-range-00948ce-53bd0dd.json` and `…-range-53bd0dd-7d249d9.json`, each with its `.sig`.
+
+### Safari sign-in for Calendar and the Appdata test page (cl-1.google.tools; sent 19:45 UTC, done 19:48 UTC)
+
+Both are fast-forwards, each one signed commit. Pass.
+
+- **Calendar `google-tools/calendar-safari` 56fb834 (over 2331b3e).**
+  - It vendors G17 v0.8.0, byte-identical (sha256) to the attested Appdata ab6105c.
+  - Connect loads GIS at page load, calls `signIn()` or `grant()` first in the tap, and offers a "Continue with Google" retry that branches on `err.reason`.
+  - The privacy text is updated.
+  - The vendored warnings are triaged afterwards, on the Appdata reasons.
+- **Appdata `google-tools/appdata-test-safari` 5c8ae5b (over ab6105c).**
+  - `/test/` loads GIS when the page opens (only if client IDs are set), and makes the token request in the tap.
+  - On `popup_failed_to_open` it offers a retry button, and the script tag is removed if it fails to load.
+  - Nothing new is open.
+
+Attestations: `pull-requests/Site__Tool__Google__Calendar-range-2331b3e-56fb834.json` and `…Appdata-range-ab6105c-5c8ae5b.json`, each with its `.sig`.

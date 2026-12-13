@@ -1,0 +1,183 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Calendar",
+  "commit": "56fb8346ddbd0a86300fb2432f8a3e79fae6b347",
+  "tree": "195387ee50d17a48141c39dcee2cad1100e081e7",
+  "scanned_at": "2026-12-13T19:47:08Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Calendar.json",
+    "baseline_sha256": "acbbc48ca4b607330c3d030a7fd21e4691839354ec6530a272d80849ac9e6b0d",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 54,
+    "dropped_by_tuning": 14,
+    "suppressed_by_baseline": 23,
+    "open": 17,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 85,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/invite.js",
+      "line": 48,
+      "severity": "WARNING",
+      "fingerprint": "9a4af4d6e262ee3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/core/invite.js",
+      "line": 52,
+      "severity": "WARNING",
+      "fingerprint": "19529917174da573",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "google-broad-scope",
+      "path": "site/app/vendor/g17/v0.8.0/gmail.mjs",
+      "line": 14,
+      "severity": "WARNING",
+      "fingerprint": "17e4fbd2e6826a32",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/vendor/g17/v0.8.0/gmail.mjs",
+      "line": 24,
+      "severity": "WARNING",
+      "fingerprint": "1f8412bd26aec9d7",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/vendor/g17/v0.8.0/gmail.mjs",
+      "line": 25,
+      "severity": "WARNING",
+      "fingerprint": "ae42b6b318768c7a",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/vendor/g17/v0.8.0/identity.mjs",
+      "line": 47,
+      "severity": "WARNING",
+      "fingerprint": "4316012fab02b1f9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/app/vendor/g17/v0.8.0/keystore.mjs",
+      "line": 41,
+      "severity": "WARNING",
+      "fingerprint": "4fef527ccd808f0d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/vendor/g17/v0.8.0/token.mjs",
+      "line": 77,
+      "severity": "WARNING",
+      "fingerprint": "04d1f2819f1e6a1f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/app/vendor/g17/v0.8.0/token.mjs",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "fe5eb2bcafaab668",
+      "new_in_this_change": true
+    }
+  ],
+  "base": {
+    "commit": "2331b3efb5173532301a22de96c19579be147807",
+    "new_open": 7
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 1,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}
