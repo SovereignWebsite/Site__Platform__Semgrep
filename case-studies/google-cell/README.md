@@ -707,3 +707,8 @@ Both are fast-forwards, each one signed commit. Pass.
   - Nothing new is open.
 
 Attestations: `pull-requests/Site__Tool__Google__Calendar-range-2331b3e-56fb834.json` and `…Appdata-range-ab6105c-5c8ae5b.json`, each with its `.sig`.
+- **Gmail `google-gmail/safari` e685801 (over 8a80b01; cl-1.google.gmail; sent 19:46 and 19:48 UTC, done 19:53 UTC).** Two signed commits. Pass.
+  - The vendored G17 v0.8.0 is byte-identical to ab6105c (eight files, sha256).
+  - A "Continue with Google" retry appears on `popup_blocked` or `popup_closed`. Its target is fixed when the row appears (the N1 fix), and it is off in demo mode.
+  - The vendored warnings are triaged afterwards, on the same fingerprints as Calendar.
+  - Attestation: `pull-requests/Site__Tool__Google__Gmail-safari-range-8a80b01-e685801.json` and its `.sig`.
