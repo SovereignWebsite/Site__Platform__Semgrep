@@ -36,3 +36,13 @@ One signed commit. Pass, nothing open.
 - **MET-2:** `deleteRow` reads the sheet metadata first, then column A immediately before the delete.
 
 Attestation: `Site__Health__Metrics-range-eaf5575-8e6f0ab.json` and its `.sig`.
+
+## MyKneeScore follow-up: 7ea6934 closes MKS-1 (done 22:44 UTC)
+
+One signed commit. Pass, nothing new.
+
+- **Every page now has a CSP.** All 33 pages carry one. Pages other than the home page use `script-src 'self'; connect-src 'self'` and no Google hosts.
+- **No inline code is left.** Inline scripts and styles moved to files unchanged; I checked the pages directly and found no inline script, style block, style attribute or event handler remaining.
+- **Style values in `app.js`.** The values that used to be written as style attributes through innerHTML are now `data-css-*` attributes, applied with `element.style` by `cssVars()`. They are numbers computed in the code.
+
+Attestation: `Site__Health__MyKneeScore-range-15b4595-7ea6934.json` and its `.sig`.
