@@ -2225,6 +2225,15 @@
       "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e0e6ff1c04f6d205",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/presentations.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test builds a regex from its own constants to check the deck pages; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

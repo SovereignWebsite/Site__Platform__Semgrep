@@ -598,3 +598,15 @@ One signed commit, which changes text only: rows restored from version history s
 ### Health-Check 7bcdf9d..40f60a0, round 9 (sent 12:24 UTC; done 12:33 UTC)
 
 Two signed commits: focus on the sharing ticks, the doctor view's labels and wording, the admin status line, and the meter on the doctor page. Drive writes and the doctor-link validation are unchanged, and there are no new sinks, storage or network. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-7bcdf9d-40f60a0.json` and its `.sig`.
+
+### Health-Check 40f60a0..b6f4670, presentations (sent 13:25 UTC; done 13:35 UTC)
+
+Two signed commits. Pass.
+
+- **Three static slide decks** under `/presentations/`, with 21 webp screenshots.
+- **`deck.js`** only reads a slide number from the hash with `parseInt` and uses `history.replaceState`. It has no HTML sinks, storage or network.
+- **Same CSP as the other pages:** `script-src 'self'` and `connect-src 'self'`.
+- **Every screenshot was looked at by hand:** only synthetic and rehearsal data (fictional answers, `doctor@example.org`, sample profiles), with no real account, name or address.
+- **One test-only warning** is triaged afterwards.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-40f60a0-b6f4670.json` and its `.sig`.
