@@ -1307,6 +1307,69 @@
       "reason": "Test asserting fixed script tags.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "433737f46800bd61",
+      "rule": "no-stringify-keys",
+      "where": "design/lab/delivery.mjs",
+      "verdict": "false positive in context (not deployed)",
+      "reason": "Unpublished integration candidate (outside site/): JSON.stringify of its own payload for a digest; no keys.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2174cf1f4ab64560",
+      "rule": "useless-assignment",
+      "where": "design/lab/feedback.test.cjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test code.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "3eb00e0759e1c7df",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4495a0dc23a06270",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "aa5a4c32b5beeaa7",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "42a2bfd49b7a3095",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f9b95fc83ba09846",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none').",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
