@@ -1,0 +1,107 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Template__Health-Check",
+  "commit": "248fa64c4ce71a69165a95b147288b5399556ec4",
+  "tree": "64e8d5c7d04eaca13ade153302f4fdde03c7b7a1",
+  "scanned_at": "2026-12-13T00:50:35Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Template__Health-Check.json",
+    "baseline_sha256": "692ee308e22c16fddc348a0ab60e0846e5f54628340cc58970dd4735f05e17d9",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 187,
+    "dropped_by_tuning": 19,
+    "suppressed_by_baseline": 159,
+    "open": 9,
+    "errors": 0,
+    "partial_parsing": 1
+  },
+  "coverage_gaps": [
+    {
+      "path": "site/designs/lab/garden.js",
+      "line": 85,
+      "message": "Syntax error at line site/designs/lab/garden.js:85:"
+    }
+  ],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 82,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 87,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 94,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1"
+    }
+  ],
+  "base": null,
+  "verdict": "pass",
+  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer; coverage_gaps (partial parses) are listed and must be read by hand",
+  "signer": "cl-1.security.semgrep@dinis"
+}

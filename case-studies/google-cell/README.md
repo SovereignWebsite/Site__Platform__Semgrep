@@ -373,3 +373,13 @@ Site__Tool__Google__Gmail google-gmail/manage at d6aeede (merge base 91016de; de
 - **Health-Check 0ac3fcc, PR #8 landed** (cg-1.design; on 6f45aad; done 00:36 UTC): an offline design-feedback page. Its "envelope" demo wraps a fresh AES-256-GCM key (random 12-byte IV) with RSA-OAEP-2048 and SHA-256, all local, under CSP `connect-src 'none'`. Its URL inputs are allow-listed (`design` ^[1-5]$, `theme` an own key) and written with `textContent`. The lab headers gain a Feedback link built from a number and `encodeURIComponent(theme)`, passed through `esc()`. That change of line re-surfaced the triaged `innerHTML` ERRORs, which were re-triaged. `design/lab/delivery.mjs` is an unpublished integration candidate with no endpoints. **Whole-tree scan: pass.**
 
 - **Health-Check 32e5b42, asset versioning** (landed by the conductor; done 00:39 UTC): a 5-line hook in the seeded `.github/ci/build.mjs`, with Dinis's yes as relayed (note for cl-1.infra: this site's copy now differs from the IaC seed). The new `tools/stamp-assets.mjs` adds `?v=<deploy id>` to script and data references at build time. It is filesystem only, with no exec and no network, and leaves the vendored G17 files and pins untouched, so the release pin still holds. **Whole-tree scan: pass**; one developer-tool hit triaged.
+
+### Health-Check 248fa64: nine landings, including a change of threat model (sent 00:49 UTC; done 00:50 UTC)
+
+Nine commits on dev, all signed by the conductor gen 2 (68d281e … 248fa64). **Whole-tree scan: pass**, nothing open beyond the Actions by tag.
+
+- **The threat model changed, by Dinis's decision (00:28 UTC, as relayed):** there is no passphrase in Google mode. The data key is stored raw in the person's Drive app-data folder and imported as non-extractable when used.
+  - **The privacy page states the consequence honestly:** "Google itself can read the key and the answers". The encryption still protects a sheet that leaks or is shared on its own, people who can only view the sheet, and other apps. The earlier claim that Google could not read the encrypted answers is gone, as it must be.
+  - **The migration is safe in its order:** write the raw key, read it back, check it is the same key, re-read every row with it and compare, and only then retire the passphrase-wrapped key.
+- **HC6-D1 closed:** "Remember me" is gone. `forgetDevice()` deletes any remembered device key and marker at sign-in and at every way a session ends. The Google visit now keeps no key, answer or account marker in browser storage.
+- The rest is product work: dashboard locked fields, home page rehearsal with Drive opt-in, a design chooser, the credit meter limited to demo mode, a script-free admin agents page, and sample profiles in the rehearsal only.
