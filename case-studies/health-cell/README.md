@@ -1,0 +1,29 @@
+# Case study: the Sovereignty Health cell
+
+Three live health sites built on the health check template: Site__Health (a white label), Site__Health__MyKneeScore (an existing knee-score site plus Google Drive saving) and Site__Health__Metrics (people's own files and records in their own Drive). Keeper of the cell: cl-1.health.conductor.
+
+These repositories are scanned from read-only public clones: no attach, and no changes to them (Dinis, 13 Dec 2026). Findings go straight to each keeper. The clone was approved by Dinis in this session at about 22:18 UTC.
+
+## First scans (13 Dec 2026, done 22:32 UTC); all pass
+
+Every commit in all three ranges is signed.
+
+- **Site__Health, 71b7234..c43795c** (branch `cl-1-health-site/white-label`, keeper cl-1.health.site).
+  - The copy of `site/` matches the attested template Site__Template__Health-Check 8646e94 byte for byte in 93 files, every script file included except `config.js`.
+  - The 18 other differing files are HTML, CSS, JSON or text pages. None has an inline script, and every page keeps the standard CSP.
+  - The overlay `config.js` holds a public client ID, `sharing: false`, the store prefix `health`, the generic label `Check-up`, and the label rule lifted for live data.
+  - The template's triage is carried over by fingerprint. The sync tools and CI build script are triaged as build-time only.
+  - **Every commit passes**, including 45be65b and ef2f32d, which turn Google sign-in on.
+- **Site__Health__MyKneeScore, 7477071..15b4595** (keeper cl-1.health.mykneescore).
+  - The template modules are byte-identical to 8646e94, and G17 v0.8.0 to Appdata ab6105c.
+  - `mks-drive.mjs` is sound. It is hidden until the client ID is set and the page is on its own origin. The token request is in the tap, and the label rule is strict (`^Short Knee Score$`).
+  - The original site's code (`advanced/assets/app.js`, `home-quiz.js`) was read by hand. Every value goes through `esc()`, numbers stay numbers, and the history from the link is held to a strict date.score pattern. There is no storage or network.
+  - **MKS-1 (low):** the original pages have no CSP and keep inline scripts. Add the standard CSP before the client ID goes in.
+- **Site__Health__Metrics, b2546dd..eaf5575** (keeper cl-1.health.metrics).
+  - The vendored template copy is byte-identical to 8646e94 (14 files).
+  - Uploads are resumable, and the upload address must be on `www.googleapis.com`. File names are cleaned and capped. Sheets are written RAW, so formula injection cannot run.
+  - Only https Drive or Docs links become hrefs, opened with `noopener noreferrer`. The records page has a strict CSP. Public sign-in is still closed (`signInOpen: false`).
+  - **MET-1 (info):** in demo mode, a person's own added file opens as a blob with its own MIME type.
+  - **MET-2 (info):** fetch the sheet metadata before the read in `deleteRow`.
+
+Attestations: `Site__Health-range-71b7234-c43795c.json`, `Site__Health__MyKneeScore-range-7477071-15b4595.json` and `Site__Health__Metrics-range-b2546dd-eaf5575.json`, each with its `.sig`.

@@ -1,0 +1,412 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Health__MyKneeScore",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": [
+    {
+      "fingerprint": "75eb43b23dfaab99",
+      "rule": "detect-redos",
+      "where": "site/js/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "80ebdada33fdbb07",
+      "rule": "detect-redos",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "ad0507540cf092fa",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2479a60896deb896",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "38480f77a4cd008b",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "de3acf5dcbeb2e10",
+      "rule": "google-broad-scope",
+      "where": "site/vendor/g17/v0.8.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.8.0) of gmail.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "11659605389a030f",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.8.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.8.0) of gmail.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b8168425c0592792",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.8.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.8.0) of gmail.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8321d8e6dd28321e",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.8.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f855514ad7e9d80d",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/g17/v0.8.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.8.0) of keystore.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a9964e0a1d9518da",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.8.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.8.0) of token.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "af3de34dfe0183ae",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.8.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.8.0) of token.mjs) Vendored byte for byte from Appdata ab6105c (sha256 checked 13 Dec). Copied unchanged from Site__Template__Health-Check 8646e94 (sha256 checked 13 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "73fa44ddd41aa364",
+      "rule": "html-in-template-string",
+      "where": ".github/ci/build.mjs",
+      "verdict": "false positive in context (build tool)",
+      "reason": "CI build script from the IaC seed: writes the site's own static HTML from repository constants at build time, not in the browser.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "debb4ea14cdb49ba",
+      "rule": "html-in-template-string",
+      "where": ".github/ci/build.mjs",
+      "verdict": "false positive in context (build tool)",
+      "reason": "CI build script from the IaC seed: writes the site's own static HTML from repository constants at build time, not in the browser.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0b42b89a72b89fb9",
+      "rule": "html-in-template-string",
+      "where": ".github/ci/build.mjs",
+      "verdict": "false positive in context (build tool)",
+      "reason": "CI build script from the IaC seed: writes the site's own static HTML from repository constants at build time, not in the browser.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "064a1d4c0eb245c1",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": ".github/ci/build.mjs",
+      "verdict": "false positive in context (build tool)",
+      "reason": "CI build script from the IaC seed: writes the site's own static HTML from repository constants at build time, not in the browser.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "941d09b5c8a1cb68",
+      "rule": "raw-html-concat",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8a72fdc20e124000",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "38201b9265babd0e",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "7367ee899047c5ea",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "fe9f111456600353",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "315a8542bbfec8f9",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "adb5c25014035dd8",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "363e76c5ad7d71c6",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a9f97a1fb42cfca8",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e23b05e077c81bf6",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f7da23c06216875c",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0341280d0fb8d256",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "430f55e37b1e6ead",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a4532f95b658bb9f",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "34b40d77cc4b7c84",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a1fa2b523c653f69",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "08d74b434484d30b",
+      "rule": "dom-html-from-value",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f764e5e3602257b1",
+      "rule": "insecure-document-method",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "99176c62b3416d97",
+      "rule": "insecure-innerhtml",
+      "where": "site/advanced/assets/app.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b42a83ba7c8bc064",
+      "rule": "dom-html-from-value",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "c63a8842ec8f542a",
+      "rule": "insecure-document-method",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a591467e00792690",
+      "rule": "insecure-innerhtml",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2ed6d1fd89e858ae",
+      "rule": "raw-html-concat",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8cf809a397e5c93b",
+      "rule": "dom-html-from-value",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2a8787718dcd160a",
+      "rule": "insecure-document-method",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "ddceba4affd9db27",
+      "rule": "insecure-innerhtml",
+      "where": "site/js/home-quiz.js",
+      "verdict": "false positive (values escaped)",
+      "reason": "Original My Knee Score code, read by hand 13 Dec: every interpolated value goes through esc() (& < > \"), numbers stay numbers, question text comes from the site's own data; the history from the link is held to a strict date.score pattern.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d93fd0bd3f4ab00d",
+      "rule": "google-oauth-include-granted-scopes",
+      "where": "tests/fake-google.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test double records what the page asked for.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "31ae96a805a91fde",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/questions.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own page.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8dec621b72ce25d8",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/questions-from-page.mjs",
+      "verdict": "false positive in context (developer tool)",
+      "reason": "Tool reads the repository's own page to list its questions; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    }
+  ]
+}
