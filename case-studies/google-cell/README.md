@@ -450,3 +450,13 @@ Attestations: `pull-requests/Site__Tool__Google__Appdata-PR2-range-1b8d447-6d39e
 - Changed lines in the bundle, the viewer, the lab, the build script and the vendored copies are re-triaged on their earlier reasons, each re-checked.
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-26dcb2d-5ec6bb5.json` and `…Gmail-remember-range-45fd73e-98a74ab.json`, each with its `.sig`.
+
+### Appdata ba7eccf landed (PR #2 squash) and Health-Check 5ec6bb5..c4b1174, PR #10 (sent 01:53 and 02:04 UTC; done 02:19 UTC); both pass
+
+- **Appdata ba7eccf, whole tree (cl-1.google.tools).** This is the scan the gate asks for after verify-change, closing the gap that combining two changes could open. Pass. The only items open are the unpinned Actions (H16) and the AD-1 true positives in v0.1.0, which stay listed on purpose because that version is superseded.
+- **Health-Check PR #10, adaptive questionnaire and Graph studio (conductor gen 3), three signed commits.** Pass, nothing new.
+  - Template import goes through `restore()`. Question ids must be catalogue ids or `custom[0-9]{1,9}`; labels and prompts have length caps; sections come from a fixed map; rules are checked against the questions. So an imported id cannot reach `__proto__`, and nothing reaches markup.
+  - The SVG canvas sets only constant attribute names and writes text with textContent.
+  - Questions are local only, with no network.
+
+Attestations: `pull-requests/Site__Tool__Google__Appdata-landed-ba7eccf.json` and `…Health-Check-range-5ec6bb5-c4b1174.json`, each with its `.sig`.

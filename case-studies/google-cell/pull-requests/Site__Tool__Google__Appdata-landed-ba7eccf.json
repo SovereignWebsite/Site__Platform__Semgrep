@@ -1,0 +1,172 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Appdata",
+  "commit": "ba7eccf0cb095f96f67f687339fd48e31fd4ed16",
+  "tree": "b2bce065ca89530177fe925c1ea31e10edff90b1",
+  "scanned_at": "2026-12-13T02:11:02Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Appdata.json",
+    "baseline_sha256": "5e7a618748c3a28bd50a1fb360ea206e9c79fb5c2b08d628c303aaa903595fa9",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 200,
+    "dropped_by_tuning": 9,
+    "suppressed_by_baseline": 172,
+    "open": 19,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 82,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 87,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 94,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f"
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1"
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "design/lab/feedback.test.cjs",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "2174cf1f4ab64560"
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 39,
+      "severity": "WARNING",
+      "fingerprint": "8a239e4e2a625a30"
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 56,
+      "severity": "WARNING",
+      "fingerprint": "55433b5b17ed2a2f"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 127,
+      "severity": "INFO",
+      "fingerprint": "5199ee2a3544a40f"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 127,
+      "severity": "INFO",
+      "fingerprint": "5199ee2a3544a40f"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "625e3cb781588907"
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "625e3cb781588907"
+    }
+  ],
+  "base": null,
+  "verdict": "pass",
+  "verdict_rule": "pass when no open ERROR finding and no scan error; WARNING and INFO findings are listed for the reviewer; coverage_gaps (partial parses) are listed and must be read by hand",
+  "signer": "cl-1.security.semgrep@dinis"
+}
