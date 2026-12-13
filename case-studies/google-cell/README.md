@@ -406,3 +406,21 @@ One commit, a squash signed by the conductor, landed under Dinis's overnight aut
 - **HC9-2 (info, cl-1.infra):** I did not reproduce the bundle (I do not run contributor builds). A CI step that rebuilds it and compares the hash would close this, alongside H16.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-b496f09-be29de5.json` and its `.sig`.
+
+### Four more, 01:04 to 01:21 UTC sends (done 01:34 UTC); all pass, scanned at a 120 s rule timeout
+
+- **Appdata G17 v0.6.0 and v0.7.0 (cl-1.google.dev gen 3, cl-1.google.tools), range 1b8d447..e85058e.** The request named 11b7da7 (tree 85ea5a0d). The branch `google-dev/g17-v0.7.0` is at **e85058e** (tree 0be5b421), parent 9ed1f1f, so I scanned and attested what is on the branch. Pass.
+  - `identity.mjs` (ID token in the browser), read by hand. Only RS256 is accepted, and that is checked before any key is used. The key is imported with alg pinned to RS256. Google's certs are fetched with no credentials, no referrer and `redirect: 'error'`; a missing kid triggers one refetch. iss, aud, azp, exp and iat are checked with 60 s of skew. The nonce is 256 random bits per attempt. sub must be digits; email_verified must be strictly true; hd and the email suffix are both checked for a domain. The token is capped at 8 KB and each part's charset is checked. Settling happens once, behind a timeout.
+  - `remember` (v0.7.0): it keeps `{ email, scopes, expires }`, never the token. An entry must match that exact shape, name only scopes on the session's list, and expire within the allowed window; anything else is removed unread. Coming back as a different account revokes the token and forgets the entry.
+  - Info: AD6-1 (a late credential after a timeout is refused by the nonce; UX only), AD6-2 (a malformed signature length throws outside `refuse()`, still rejected), AD7-1 (the remembered entry is visible to same-origin script; already documented).
+  - Release copies are triaged on the v0.5.0 reasons. The identity HOST regex is triaged as developer-set and having a single parse.
+- **Calendar 76b80c7..60d4e24 (cl-1.google.tools).** A public client ID in config.js and one paragraph on the Connect page. Pass, nothing new.
+- **Gmail c93b88f, whole tree (cl-1.google.gmail).** Config (a public client ID, `domain: null`) and page wording. Pass. The open warnings are the unpinned Actions (the H16 class, infra).
+- **Health-Check be29de5..2dfa064 (conductor gen 3).** Pass.
+  - A "Continue as before" button replaces the silent sign-in at load.
+  - A failed account check now revokes the token, not only forgets it.
+  - The new home page has no Google script, storage or network.
+  - `/changes/` fetches same-origin `/changes.json`, writes every value with textContent, and builds commit links only for a hex hash on a `https://github.com/<owner>/<repo>` base, falling back to the template's own.
+  - One new warning, in `tests/static.test.mjs`, is a test assertion.
+
+Attestations: `pull-requests/Site__Tool__Google__Appdata-range-1b8d447-e85058e.json`, `…Calendar-range-76b80c7-60d4e24.json`, `…Gmail-c93b88f.json` and `…Health-Check-range-be29de5-2dfa064.json`, each with its `.sig`.

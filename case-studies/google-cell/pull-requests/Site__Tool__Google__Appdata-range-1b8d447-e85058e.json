@@ -1,0 +1,211 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Tool__Google__Appdata",
+  "commit": "e85058e3b7981aa77f8ce8ed0273ad13956cc554",
+  "tree": "0be5b421de2054495469200bb57748c4af583f35",
+  "scanned_at": "2026-12-13T01:34:04Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Tool__Google__Appdata.json",
+    "baseline_sha256": "78abd387c615741bc02c8d429f29dbaa8429298b05da5455854ab8b263a917a9",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 196,
+    "dropped_by_tuning": 8,
+    "suppressed_by_baseline": 170,
+    "open": 18,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 82,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 87,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 94,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 39,
+      "severity": "WARNING",
+      "fingerprint": "8a239e4e2a625a30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.1/v0.1.0/keystore.mjs",
+      "line": 56,
+      "severity": "WARNING",
+      "fingerprint": "55433b5b17ed2a2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 115,
+      "severity": "INFO",
+      "fingerprint": "c936fb4bfff22823",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 127,
+      "severity": "INFO",
+      "fingerprint": "5199ee2a3544a40f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 127,
+      "severity": "INFO",
+      "fingerprint": "5199ee2a3544a40f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "625e3cb781588907",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/identity.test.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "625e3cb781588907",
+      "new_in_this_change": true
+    }
+  ],
+  "base": {
+    "commit": "1b8d4473df8154e2eaf359e299ce24272f5eb080",
+    "new_open": 7
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  },
+  "reviewer_findings": [
+    {
+      "id": "AD6-1",
+      "severity": "info",
+      "where": "api-src/identity.mjs autoSignIn",
+      "finding": "After a timeout, a late credential from that attempt is delivered to the next attempt's callback (initialize replaces it) and is refused by the nonce check. Safe; the next attempt then fails instead of waiting for its own credential. UX only."
+    },
+    {
+      "id": "AD6-2",
+      "severity": "info",
+      "where": "api-src/identity.mjs verify",
+      "finding": "fromB64u(parts[2]) runs outside the refuse() wrapper: a signature part whose length is 1 mod 4 makes atob throw a DOMException. The token is still rejected; only the error is less clear."
+    },
+    {
+      "id": "AD7-1",
+      "severity": "info",
+      "where": "api-src/token.mjs remember",
+      "finding": "Opt-in entry { email, scopes, expires } is readable and writable by any same-origin script; a forged entry can only name scopes on the session list and is shape- and expiry-checked. No token is stored. Documented in notes/security.md; pages must say so next to the option."
+    }
+  ]
+}
