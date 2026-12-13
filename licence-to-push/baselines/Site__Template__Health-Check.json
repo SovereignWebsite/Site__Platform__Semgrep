@@ -1676,6 +1676,78 @@
       "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "df3530736cf9e237",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e8b9a283d575100d",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "54428a38c71ec170",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design): markup built from the lab's own synthetic state and constants; URL inputs allow-listed (design ^[1-5]$, theme an own key of colours); form values reach only a mailto: link via encodeURIComponent or a downloaded text file; number inputs pass Number() and are clamped; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0efbd2466ce771e3",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab after PR #8: the header gains a Feedback link whose URL is built from a number and encodeURIComponent(theme) and passed through esc() into href; the rest of the markup is unchanged (synthetic state, esc() on names, allow-listed URL inputs, CSP connect-src 'none'). Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a9439a3a6dd6ee9d",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d0df55b4e0e67818",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9d0d836835e9ff20",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "3b2a3c9586f852a9",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/health.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

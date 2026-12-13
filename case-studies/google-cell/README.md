@@ -424,3 +424,14 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-b496f09-be29de5.j
   - One new warning, in `tests/static.test.mjs`, is a test assertion.
 
 Attestations: `pull-requests/Site__Tool__Google__Appdata-range-1b8d447-e85058e.json`, `…Calendar-range-76b80c7-60d4e24.json`, `…Gmail-c93b88f.json` and `…Health-Check-range-be29de5-2dfa064.json`, each with its `.sig`.
+
+### Appdata PR #2 (cg-1.design feedback page) and Health-Check 2dfa064..26dcb2d (sent 01:23 and 01:27 UTC; done 01:52 UTC)
+
+- **Appdata PR #2, range 1b8d447..6d39e29 (cl-1.google.tools).** Pass, attested for the later squash (verify-change). Two of the three commits are unsigned; that is information, and the keeper lands a signed squash.
+  - `/designs/feedback/` rehearses the SGit v2 envelope in memory only: a throwaway RSA key, under `connect-src 'none'`. Its query parameters are checked (design 1 to 5, theme from a fixed list), and every value is written with textContent.
+  - `design/lab/delivery.mjs` is a candidate outside site/ and is not served. Its envelope is sound: an RSA-OAEP recipient key of at least 3072 bits, pinned by SPKI fingerprint, with AES-GCM. So is its transport: credentials omit, redirect error, no referrer.
+  - ADPR2-1 (info): the `append_token` would be public in a static page. Before live delivery, rate-limit and cap each lane on the server.
+- **Health-Check 2dfa064..26dcb2d (conductor gen 3).** Design lab header and footer. Pass.
+- **Re-triage on both.** The rewritten header and footer templates changed lines that had been triaged before (innerHTML ERROR and WARNING), so the old entries no longer matched. I re-checked the inputs: design is 1 to 5 by regex, theme comes from the fixed list, the feedback URL goes through encodeURIComponent, and the product name and links are constants. The earlier design-lab reasons still hold.
+
+Attestations: `pull-requests/Site__Tool__Google__Appdata-PR2-range-1b8d447-6d39e29.json` and `…Health-Check-range-2dfa064-26dcb2d.json`, each with its `.sig`.

@@ -1316,6 +1316,60 @@
       "reason": "Test fixture names the Gmail scopes to check that remembered permissions stay on the session list.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "433737f46800bd61",
+      "rule": "no-stringify-keys",
+      "where": "design/lab/delivery.mjs",
+      "verdict": "accepted (design candidate, not served)",
+      "reason": "design/lab/delivery.mjs builds its own fixed-order object literal; key order is set by the source, not input. Outside site/.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "94e6bcd1dc8a6488",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/common.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4495a0dc23a06270",
+      "rule": "dom-html-from-value",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "aa5a4c32b5beeaa7",
+      "rule": "insecure-document-method",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "42a2bfd49b7a3095",
+      "rule": "insecure-innerhtml",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab (cg-1.design, with keeper escaping fixes): markup from the lab's own synthetic state and constants; names, roles, ids and schema strings pass esc(); URL inputs allow-listed (design and pack ^[1-5]$, theme an own key of colours); proof() returns fixed strings picked by the lab's own buttons; form text only to a mailto: link (encodeURIComponent) or a download; CSP connect-src 'none'. If real data ever reaches it, use textContent or escape every value. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f9b95fc83ba09846",
+      "rule": "html-in-template-string",
+      "where": "site/designs/lab/packs.js",
+      "verdict": "false positive in context (synthetic data only)",
+      "reason": "Design lab packs.js after the escaping fix: pack names, directions, theme names, tokens, shared rules and asset names pass esc(); the rest is fixed markup; ?pack= allow-listed ^[1-5]$; CSP connect-src 'none'. Re-checked 13 Dec on the new header and footer: design is 1 to 5 by regex, theme from the fixed list, the feedback URL is encodeURIComponent, product and links are constants.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
