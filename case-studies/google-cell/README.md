@@ -610,3 +610,13 @@ Two signed commits. Pass.
 - **One test-only warning** is triaged afterwards.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-40f60a0-b6f4670.json` and its `.sig`.
+
+### Health-Check b6f4670..6b9093a, articles (sent 13:35 UTC; done 13:44 UTC)
+
+One signed commit. Pass.
+
+- **Static article pages** under `/articles/`. They reuse the deck screenshots, already checked by hand at 6c787c5, and load only `toc.mjs` and the meter.
+- **Addresses in the pages:** only the site's existing contact address and `doctor@example.org`.
+- **Test-only warnings** are triaged afterwards.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-b6f4670-6b9093a.json` and its `.sig`.

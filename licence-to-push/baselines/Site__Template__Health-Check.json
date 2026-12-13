@@ -2234,6 +2234,87 @@
       "reason": "Test builds a regex from its own constants to check the deck pages; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "122783ff0700d9fa",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9927e3fc659be8f5",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f494bdc0daf7c94f",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "96df8739ee9373a7",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "91c324549816a946",
+      "rule": "html-in-template-string",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "745f8f7f2796f79a",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b6c04e1488cd8c93",
+      "rule": "html-in-template-string",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "55fb31cafe5d8815",
+      "rule": "html-in-template-string",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "01227ee0572300f0",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
