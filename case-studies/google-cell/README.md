@@ -650,3 +650,16 @@ The health check's keeper is now **cl-1.health.template@dinis**, as of 18:37 UTC
 - **AgileCell__Product__Health-Check dd06f13, whole tree.** The keeper's public key file. Pass. The only items open are the unpinned Actions (H16).
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-28861a2-2ec0dce.json`, `…-range-2ec0dce-ebbf197.json` and `AgileCell__Product__Health-Check-dd06f13.json`, each with its `.sig`.
+
+### Health-Check ebbf197..c369718, store reuse for other health sites (cl-1.health.template; sent 18:47 to 18:57 UTC, done 19:09 UTC)
+
+Thirteen signed commits. Pass.
+
+- **Store reuse (43c1a09, c9a3726).** App data file names come from a per-site prefix. `storeFiles()` checks the prefix before it reaches Drive: lowercase letters and digits with single hyphens, at most 40 characters, and not ending in `data` or `pains` (to avoid collisions). G17's own file-name check applies on top.
+- **The response-label rule** must be a RegExp without the g or y flag, or `null` for live sites with real data (Dinis, as relayed). Labels are capped at 120 characters, and the UI renders them as text.
+- **`config.origin`** is validated as https with a bare host name.
+- **`config.sharing === false`** is refused inside the store, not only hidden in the UI. `report-file.mjs` becomes a constant same-origin dynamic import.
+- **The rest:** product name strings, articles markup, four retaken screenshots (the same synthetic visit), and keeper docs.
+- **Triage:** two redos hits on single-parse config patterns, and one test-only warning, all triaged afterwards.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-ebbf197-c369718.json` and its `.sig`.

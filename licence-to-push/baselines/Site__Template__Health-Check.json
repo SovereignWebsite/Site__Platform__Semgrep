@@ -2333,6 +2333,33 @@
       "reason": "Test over the repository's own article pages in Node; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9a84eec7a5cd2efc",
+      "rule": "detect-redos",
+      "where": "site/js/site-origin.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Origin host pattern: anchored, labels split by a mandatory dot, so one parse per input; it checks only the site's own config.origin.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "80ebdada33fdbb07",
+      "rule": "detect-redos",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2974c73f8e6a4e50",
+      "rule": "html-in-template-string",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
