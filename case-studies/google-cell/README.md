@@ -383,3 +383,11 @@ Nine commits on dev, all signed by the conductor gen 2 (68d281e … 248fa64). **
   - **The migration is safe in its order:** write the raw key, read it back, check it is the same key, re-read every row with it and compare, and only then retire the passphrase-wrapped key.
 - **HC6-D1 closed:** "Remember me" is gone. `forgetDevice()` deletes any remembered device key and marker at sign-in and at every way a session ends. The Google visit now keeps no key, answer or account marker in browser storage.
 - The rest is product work: dashboard locked fields, home page rehearsal with Drive opt-in, a design chooser, the credit meter limited to demo mode, a script-free admin agents page, and sample profiles in the rehearsal only.
+
+### Health-Check 4738b6b..b496f09, under the conductor gen 3 (sent 00:57 UTC; done 00:59 UTC)
+
+Three commits, all signed by the conductor, landed under Dinis's overnight authority and scanned after landing. Pass, nothing new.
+
+- **Silent re-sign-in (af7090f):** a `localStorage` flag holding only a timestamp. It is cleared at End session, on an account change, or after seven idle days. At page load Google is asked with `prompt: 'none'` for identity only, with no Drive access. No token is stored.
+- **Profile photo, name and email (fb781ec):** `profilePhoto()` keeps a URL only if it is https on `lh3.googleusercontent.com`, at most 2,048 characters, with no port or userinfo. That matches the single host the new `img-src` allows, on /google/ only. Name and email are rendered through the page's text helper.
+- **Visit sort (b496f09):** product only.
