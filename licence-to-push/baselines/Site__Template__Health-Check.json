@@ -2126,6 +2126,42 @@
       "reason": "Test assertion over the repository's own page source in Node; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "320a350c80a625ff",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the repository's own page source in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b0cf5d70865bbe88",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the repository's own page source in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "cff41e2930637a46",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the repository's own page source in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "80d7a2d7b322a117",
+      "rule": "html-in-template-string",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion over the repository's own page source in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

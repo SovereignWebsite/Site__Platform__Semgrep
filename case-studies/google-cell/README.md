@@ -500,3 +500,14 @@ Three signed commits. Pass.
 - **New test-only warnings** in `tests/static.test.mjs` are listed in this attestation and triaged afterwards, with reasons.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-7a424f2-c66bcab.json` and its `.sig`.
+
+### Health-Check c66bcab..6789cd4, round 5 (sent 06:26 UTC; done 06:35 UTC)
+
+Four signed commits. Pass.
+
+- **The new `site/js/toc.mjs`** only opens or folds a `<details>` element by media query. It uses no storage or network.
+- **The rest** is print CSS and the Compare headings.
+- **The footer's Contact link** is a mailto to the same outside address that the privacy and terms pages give. It is an owner matter, already passed to Dinis earlier, not a security finding.
+- **New test-only warnings** are listed in this attestation and triaged afterwards.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-c66bcab-6789cd4.json` and its `.sig`.
