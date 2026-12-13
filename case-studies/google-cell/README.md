@@ -727,3 +727,13 @@ Attestations: `pull-requests/Site__Tool__Google__Appdata-range-5c8ae5b-7986d44.j
 - **Gmail `google-gmail/drafts` 3959cda (over 534b17c; done 20:20 UTC).** One signed commit: drafts for new messages and forwards. Every save or send goes through `validateDraft()`, the same check as send, and needs `modify`, which is granted only from a button after a warning. Sending first replaces the draft with exactly what was reviewed. A reply draft is refused, so it stays in its Gmail conversation. Opening a draft parses its To and Cc with the same one-pass splitter as reply-all (linear time, G28). Pass, nothing new. Attestation: `pull-requests/Site__Tool__Google__Gmail-drafts-range-534b17c-3959cda.json` and its `.sig`.
   - **Moved to 428e38e (two commits over 534b17c; done 20:24 UTC).** `draftFields()` refuses to edit a draft here when it is a reply, has an attachment, has non-plain-text parts, nests deeper than 30 levels, or has more than one To or an unreadable address. That prevents a rewrite from losing content. It adds a read only (`getDraft`), with no new write paths. Pass, nothing new. Attestation: `pull-requests/Site__Tool__Google__Gmail-drafts-range-534b17c-428e38e.json` and its `.sig`.
 - **Gmail 7613168, whole tree after landing** (the drafts squash fd39bb2 on 534b17c, then keeper notes). Pass. The only items open are the unpinned Actions (H16). Attestation: `pull-requests/Site__Tool__Google__Gmail-landed-7613168.json` and its `.sig`.
+
+### Health-Check 8646e94..c3c88d9, deleting chosen checks and the decisions page (cl-1.health.template; done 23:24 UTC)
+
+Seven signed commits. Pass, nothing new.
+
+- **`removeChecks` (c3c88d9) reuses the HC25-1 delete.** IDs are validated, each must match exactly one row, and each must open with the current key. Pain entries go first, then the check. Every delete re-reads the sheet, matches rows by id and content, refuses duplicate indexes, and reads back. The visit layer also checks that every kept check reads back unchanged.
+- **`/admin/decisions/`** is static, with the standard CSP and only the meter script. Its screenshot shows the empty Digital Me screen, with no personal data.
+- **cl-1.google.dev's gen 4 key** is public material only. The only "private key" matches in the diff are prose about a planned design.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-8646e94-c3c88d9.json` and its `.sig`.
