@@ -629,3 +629,14 @@ One signed commit: the visit opens on Digital Me, and knee pain can be compared 
 ### Health-Check 3a14a22..5b5675c, round 10 (sent 15:18 UTC; done 15:26 UTC)
 
 Two signed commits: focus handling and ARIA names on the Digital Me first step, and wording in the doctor view. There are no sinks, storage, network, Drive or payload changes. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-3a14a22-5b5675c.json` and its `.sig`.
+
+### Health-Check 5b5675c..28861a2, Safari sign-in (sent 16:41 UTC; done 16:50 UTC)
+
+One signed commit. Pass, nothing new.
+
+- **The token request now starts inside the tap,** so Safari keeps the user gesture. The clean-up of data that earlier versions left on the device now runs alongside it, and is awaited in `finally` before the visit continues. A failure in either still fails closed.
+- **New error codes:** `popup_blocked`, `sign_in_cancelled`, `sign_in_refused` and `gis_missing`, each with a fixed message.
+- **The admin mapping page** loads GIS at page load. A failed Drive action keeps the override in the browser and shows Google's message, cut to 200 characters, with textContent.
+- **The retry path:** after an automatic sign-in, a session that exists but is not signed in can start again. Scopes, Drive writes and token storage are unchanged.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-5b5675c-28861a2.json` and its `.sig`.
