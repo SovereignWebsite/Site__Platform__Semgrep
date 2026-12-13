@@ -529,3 +529,14 @@ Landed at once on Dinis's word for a demo. Two signed commits. Pass, with one lo
 - **HC22-1 (low, conductor).** In such an account, any row that fails to open is shown as "older, locked". Rows carry no key id, so a new-format row that has been altered in the sheet is not reported as an integrity failure. Fix: store a key id or a row format version in new rows, and treat a new-format row that fails to open as invalid.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-bb006a4-89e7c9c.json` and its `.sig`.
+
+### Health-Check 89e7c9c..0d5d16d, the demo landings (conductor gen 4; sent 10:24 UTC, done 10:58 UTC)
+
+Twelve signed commits, landed at once for Dinis's demo. Pass. HC22-1 is mitigated, with an info residual.
+
+- **Where it hurts (`pain-store.mjs`).** It writes a second spreadsheet. Area, level and kind are enc2 cells under the same data key, bound to the pains sheet id, `<check_id>/<entry>` and the column, so a cell moved elsewhere does not open. Entries are validated: a known area, a level that is a whole number from 0 to 10, a known kind. Writes are read back and compared, and a conflicting entry for the same check is refused. A clear or unopenable cell fails the read.
+- **`/admin/digital-me/`.** A separate sign-in with `drive.appdata` only, through G17 v0.7.0 with every API address checked. The override file is validated by `validateOverride()` whether it comes from the browser, a file or Drive. The DOM is built with createElement, textContent and setAttribute. The CSP adds only Google's GIS and API hosts.
+- **HC22-1 (388e773, L1).** A row that fails to open is now treated as older only if its `saved_at` is before the data key was created. Unlocking with the older key fails on any row neither key opens. Residual (info): `saved_at` is clear and not bound to the cell encryption, so it can be backdated by someone who can edit the sheet. The full fix is still a key id or format version bound into new rows.
+- **The rest:** the body map, the body score, designs in the masthead, the quick check, and the privacy page, which now names the pains spreadsheet and the mapping file. One `confirm()` warning is triaged.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-89e7c9c-0d5d16d.json` and its `.sig`.
