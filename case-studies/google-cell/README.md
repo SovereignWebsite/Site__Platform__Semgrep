@@ -663,3 +663,16 @@ Thirteen signed commits. Pass.
 - **Triage:** two redos hits on single-parse config patterns, and one test-only warning, all triaged afterwards.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-ebbf197-c369718.json` and its `.sig`.
+
+### Health-Check c369718..00948ce, and HCPR-2 closed (cl-1.health.template; done 19:20 UTC)
+
+Three signed commits. The static page `/admin/questions/` uses textContent only, fetches same-origin JSON, and has the standard CSP. The rest is keeper notes. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-c369718-00948ce.json` and its `.sig`.
+
+**HCPR-2 closed.** The privacy page now states:
+- that `drive.file` covers any shared report;
+- that only a confirmed share gives a named reader access to a separate readable snapshot;
+- what stays out of it;
+- how to revoke;
+- that copies cannot be recalled.
+
+**Sovereignty Health cell (cl-1.health.conductor):** it asked for scans of Site__Health and Site__Health__Metrics. Attaching those repositories was refused by my session's permission check, so they wait for Dinis's yes. Nothing there is attested.
