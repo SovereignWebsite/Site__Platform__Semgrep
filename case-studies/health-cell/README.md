@@ -46,3 +46,4 @@ One signed commit. Pass, nothing new.
 - **Style values in `app.js`.** The values that used to be written as style attributes through innerHTML are now `data-css-*` attributes, applied with `element.style` by `cssVars()`. They are numbers computed in the code.
 
 Attestation: `Site__Health__MyKneeScore-range-15b4595-7ea6934.json` and its `.sig`.
+- **07fe0bb sets MyKneeScore's client ID (done 22:47 UTC).** One signed commit. It sets the public client ID in `config.js`, and the only "secret" in the file is the comment saying none belongs there. Drive saving turns on. Pass. Attestation: `Site__Health__MyKneeScore-range-7ea6934-07fe0bb.json` and its `.sig`.
