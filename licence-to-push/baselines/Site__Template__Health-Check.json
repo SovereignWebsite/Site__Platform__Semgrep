@@ -2315,6 +2315,24 @@
       "reason": "Test over the repository's own article pages in Node; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "91f4309589aeeadf",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "fa49361834cecee0",
+      "rule": "html-in-template-string",
+      "where": "tests/articles.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test over the repository's own article pages in Node; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

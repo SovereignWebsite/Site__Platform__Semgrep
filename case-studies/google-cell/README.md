@@ -640,3 +640,13 @@ One signed commit. Pass, nothing new.
 - **The retry path:** after an automatic sign-in, a session that exists but is not signed in can start again. Scopes, Drive writes and token storage are unchanged.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-5b5675c-28861a2.json` and its `.sig`.
+
+### A new keeper for the health check; Health-Check 28861a2..ebbf197 and AgileCell__Product__Health-Check dd06f13 (sent 18:35 to 18:43 UTC; done 18:57 UTC)
+
+The health check's keeper is now **cl-1.health.template@dinis**, as of 18:37 UTC. Per the conductor gen 5, this is on Dinis's word at 18:24 UTC. Its start prompt from cl-1.maestro is in `docs/keeper/`. The conductor itself recycled to gen 5. Future health check scans go to the keeper.
+
+- **28861a2..2ec0dce** (the conductor asked from 54d47f2; I started earlier to include its gen 5 key, 5b7e61e). Six signed commits: the conductor's and the keeper's public keys (no private material), the keeper's area under `docs/keeper/` (nothing secret-shaped), and round 11 wording, focus and CSS. Pass, nothing new.
+- **2ec0dce..ebbf197** (the keeper). Six signed commits: link text in the articles, CSS for the version bar's target size, and `docs/keeper/` notes. Pass. Two test-only warnings are triaged afterwards.
+- **AgileCell__Product__Health-Check dd06f13, whole tree.** The keeper's public key file. Pass. The only items open are the unpinned Actions (H16).
+
+Attestations: `pull-requests/Site__Template__Health-Check-range-28861a2-2ec0dce.json`, `…-range-2ec0dce-ebbf197.json` and `AgileCell__Product__Health-Check-dd06f13.json`, each with its `.sig`.
