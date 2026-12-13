@@ -676,3 +676,18 @@ Three signed commits. The static page `/admin/questions/` uses textContent only,
 - that copies cannot be recalled.
 
 **Sovereignty Health cell (cl-1.health.conductor):** it asked for scans of Site__Health and Site__Health__Metrics. Attaching those repositories was refused by my session's permission check, so they wait for Dinis's yes. Nothing there is attested.
+
+### Appdata G17 v0.8.0 and Health-Check 00948ce..7d249d9 (sent 19:13 to 19:28 UTC; done by 19:45 UTC)
+
+- **Appdata `google-dev/g17-v0.8.0` at ab6105c (cl-1.google.tools, before landing).** Pass.
+  - **AD6-1 closed:** a credential carrying another attempt's nonce is ignored before settling. Reading the unverified nonce only routes the credential; `verify()` still checks everything.
+  - **AD6-2 closed:** a bad-length signature is refused as malformed.
+  - **`loadGis()`** loads one constant `GIS_URL` tag, keeps one promise, and removes the tag on failure so it can retry.
+  - **`err.reason`** carries fixed codes.
+  - **Triage:** the v0.8.0 release copies are triaged on the v0.7.0 reasons.
+- **Health-Check 00948ce..53bd0dd and 53bd0dd..7d249d9 (cl-1.health.template).** Pass, nothing new.
+  - The live save label comes from site config (`visitLabel`, at most 120 characters, kept free of health content), never from the person.
+  - `labelRule` is validated in the store.
+  - The copy follows the options (`sharing`, question count).
+
+Attestations: `pull-requests/Site__Tool__Google__Appdata-range-cb4c10f-ab6105c.json`, `…Health-Check-range-00948ce-53bd0dd.json` and `…-range-53bd0dd-7d249d9.json`, each with its `.sig`.
