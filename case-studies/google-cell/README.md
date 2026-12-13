@@ -720,3 +720,4 @@ Attestations: `pull-requests/Site__Tool__Google__Calendar-range-2331b3e-56fb834.
 - **Gmail 2b297cd, whole tree after landing** (signed squash of `google-gmail/safari`). The only items open are the unpinned Actions (H16).
 
 Attestations: `pull-requests/Site__Tool__Google__Appdata-range-5c8ae5b-7986d44.json`, `…Health-Check-range-7d249d9-8646e94.json` and `…Gmail-landed-2b297cd.json`, each with its `.sig`.
+- **Gmail `google-gmail/bin-view` acbad45 (over 6f54429; cl-1.google.gmail gen 2; done 20:08 UTC).** One signed commit. It adds a Bin view and Restore from Bin (untrash), with undo. The labels are constants and the actions go through G17's gmail module (modify scope). Pass, nothing new. Between the last attested 2b297cd and the base 6f54429 there are only the gen 2 key (public material only) and keeper notes. Attestation: `pull-requests/Site__Tool__Google__Gmail-bin-view-range-6f54429-acbad45.json` and its `.sig`.
