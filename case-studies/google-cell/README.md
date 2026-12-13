@@ -569,3 +569,14 @@ Two signed commits. Pass, with one low finding.
 - **Triage:** test-only `no-stringify-keys` warnings.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-e39a30a-fde59ef.json` and its `.sig`.
+
+### Health-Check fde59ef..3933b8a, PR #12, M1 and the HC24-1 line (conductor gen 4; sent 11:05 UTC, done 11:52 UTC)
+
+Three signed commits. Pass, nothing new.
+
+- **bb07413 (ChatGPT PR #12, landed as a signed squash).** Rehearsal shortcuts. Hash entry routes are taken only from a fixed list: `#graph`, `#overview`, `#changes`, `#decisions` and `#check-in`.
+- **f084a62.** The doctor link is described in plain words, with ticks for earlier checks and pains.
+- **3933b8a.** The privacy page now says that the doctor link stays in browser history and in messages. That closes HC24-1.
+- **Per-row key id (HC22-1 residual):** on the conductor's backlog, for after the demo.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-fde59ef-3933b8a.json` and its `.sig`.
