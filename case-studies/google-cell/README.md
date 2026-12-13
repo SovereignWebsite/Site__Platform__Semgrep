@@ -590,3 +590,7 @@ Three signed commits. Pass. HC25-1 is closed.
 - **Triage:** two `no-stringify-keys` hits in `store.mjs`, which compare arrays of cell strings, so there is no key order to vary.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-3933b8a-da85cdc.json` and its `.sig`.
+
+### Health-Check da85cdc..7bcdf9d, confirm text (sent 11:40 UTC; done 11:52 UTC)
+
+One signed commit, which changes text only: rows restored from version history stay locked, because the old key goes with them. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-da85cdc-7bcdf9d.json` and its `.sig`.
