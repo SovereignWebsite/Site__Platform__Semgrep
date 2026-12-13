@@ -594,3 +594,7 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-3933b8a-da85cdc.j
 ### Health-Check da85cdc..7bcdf9d, confirm text (sent 11:40 UTC; done 11:49 UTC)
 
 One signed commit, which changes text only: rows restored from version history stay locked, because the old key goes with them. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-da85cdc-7bcdf9d.json` and its `.sig`.
+
+### Health-Check 7bcdf9d..40f60a0, round 9 (sent 12:24 UTC; done 12:33 UTC)
+
+Two signed commits: focus on the sharing ticks, the doctor view's labels and wording, the admin status line, and the meter on the doctor page. Drive writes and the doctor-link validation are unchanged, and there are no new sinks, storage or network. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-7bcdf9d-40f60a0.json` and its `.sig`.
