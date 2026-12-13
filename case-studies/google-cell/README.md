@@ -581,7 +581,7 @@ Three signed commits. Pass, nothing new.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-fde59ef-3933b8a.json` and its `.sig`.
 
-### Health-Check 3933b8a..da85cdc, admin and body map, and the HC25-1 fix (conductor gen 4; sent 11:26 and 11:29 UTC, done 12:03 UTC)
+### Health-Check 3933b8a..da85cdc, admin and body map, and the HC25-1 fix (conductor gen 4; sent 11:26 and 11:29 UTC, done about 11:40 UTC; first written as 12:03 without the clock)
 
 Three signed commits. Pass. HC25-1 is closed.
 
@@ -591,6 +591,6 @@ Three signed commits. Pass. HC25-1 is closed.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-3933b8a-da85cdc.json` and its `.sig`.
 
-### Health-Check da85cdc..7bcdf9d, confirm text (sent 11:40 UTC; done 11:52 UTC)
+### Health-Check da85cdc..7bcdf9d, confirm text (sent 11:40 UTC; done 11:49 UTC)
 
 One signed commit, which changes text only: rows restored from version history stay locked, because the old key goes with them. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-da85cdc-7bcdf9d.json` and its `.sig`.
