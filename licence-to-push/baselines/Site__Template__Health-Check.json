@@ -2027,6 +2027,24 @@
       "reason": "Test assertion over the page source; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "bab7d4f7ddc0b7b0",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/dashboard.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test assertion matching the page's own fixed markup in Node; not served, input is the repository's own file.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "7068b0d48fe0ac74",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive in context (test)",
+      "reason": "Test builds a regex from its own constant list to check the page source; not served.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

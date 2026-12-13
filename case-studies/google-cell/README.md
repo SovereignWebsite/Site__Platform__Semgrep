@@ -469,3 +469,14 @@ Whole-tree scan after landing: pass. The only items open are the unpinned Action
 
 Two signed commits: the rehearsal series label (R1-01) and the example's sample count (R1-03). Product only. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-c4b1174-33e68fa.json` and its `.sig`.
 - **Extended to 680e47a (sent 02:24 UTC; done 02:41 UTC).** One signed commit (R1-02): ratings read "3 out of 5" on screen. Pass, nothing new. With e8217d4 this covers c4b1174..680e47a. Attestation: `pull-requests/Site__Template__Health-Check-range-33e68fa-680e47a.json` and its `.sig`.
+
+### Health-Check 680e47a..eef5948, round 2 (sent 03:23 UTC; done 03:40 UTC)
+
+Seven signed commits, all product or accessibility work. Pass.
+
+- **Digital Me:** a "Skip Digital Me" button, and the frame's shell no longer has a `<main>` of its own. The sandbox, the CSP and the message protocol are unchanged, and the bundle pin is still 52f4a76a.
+- **Lab footer:** the disclaimer now goes through `esc()` too.
+- **reportValue:** now guards an unanswered rating.
+- **Triage:** two new test-only warnings, with reasons.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-680e47a-eef5948.json` and its `.sig`.
