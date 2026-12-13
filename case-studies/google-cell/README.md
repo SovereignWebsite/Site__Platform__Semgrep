@@ -391,3 +391,18 @@ Three commits, all signed by the conductor, landed under Dinis's overnight autho
 - **Silent re-sign-in (af7090f):** a `localStorage` flag holding only a timestamp. It is cleared at End session, on an account change, or after seven idle days. At page load Google is asked with `prompt: 'none'` for identity only, with no Drive access. No token is stored.
 - **Profile photo, name and email (fb781ec):** `profilePhoto()` keeps a URL only if it is https on `lh3.googleusercontent.com`, at most 2,048 characters, with no port or userinfo. That matches the single host the new `img-src` allows, on /google/ only. Name and email are rendered through the page's text helper.
 - **Visit sort (b496f09):** product only.
+
+### Health-Check b496f09..be29de5, PR #9 Digital Me viewer, under the conductor gen 3 (sent 01:03 UTC; done 01:20 UTC)
+
+One commit, a squash signed by the conductor, landed under Dinis's overnight authority and scanned after landing. It adds 48 files, among them a 978 KB bundle with three.js 0.180.0 (MIT, licence notice shipped). **Pass**, with two info notes.
+
+- **A blind spot in my own gate, found and closed.** The first run failed with five scan errors that the attestation counted but did not name. They were rule timeouts (Semgrep's default of 5 seconds per rule per file) on the bundle and on the generated geometry data, so those files were not fully covered. The gate now names every fatal error (`scan_errors`), and the per-rule timeout is a recorded setting (`SEMGREP_TIMEOUT`, written into the engine line). At 120 seconds there are no errors.
+- **The boundary holds.** The viewer runs in an iframe sandboxed to `allow-scripts` only, built from `srcdoc`, under a CSP of `default-src 'none'; script-src 'self'; connect-src 'none'; worker-src 'none'`. The host talks to it over one MessageChannel port and accepts only `'ready'` or a height from 1 to 12,000.
+- **The bundle, checked independently.** A regex sweep finds no `eval`, `Function`, HTML sinks, `fetch`, XHR, WebSocket, beacons, storage, cookies, workers, `postMessage`, `srcdoc` or `window.open`. The only URLs are the SVG and XHTML namespace names. Its sha256 (f899ffdb…) matches the pin in `tests/digital-me-boundary.test.mjs`. That test enforces the same list.
+- **Templates are safe by construction.** `paint()` is the viewer's own whitelist builder: a fixed list of inert elements and attributes, built with createElement and setAttribute, with no HTML parser, no event, resource or style attributes, and it throws on anything else. 23 html-in-template-string hits are triaged on that ground.
+- **Other triage, with reasons:** three.js internals (prototype-pollution-assignment); the component's own Playwright and axe tests; and the build script. 239 INFO hits stay listed, not triaged.
+- **Coverage gaps read by hand:** five partial parses. Four are `?.24:.17` style ternaries, which the parser reads as optional chaining. The fifth is a GLSL template boundary inside three.js. All are benign as read.
+- **HC9-1 (info, conductor):** values reach `paint()` without escaping. The whitelist confines the effect to a thrown view or an added id, class, aria- or data- attribute. Escape `&`, `<` and `"` once real data reaches the viewer.
+- **HC9-2 (info, cl-1.infra):** I did not reproduce the bundle (I do not run contributor builds). A CI step that rebuilds it and compares the hash would close this, alongside H16.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-b496f09-be29de5.json` and its `.sig`.

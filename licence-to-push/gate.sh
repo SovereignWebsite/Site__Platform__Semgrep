@@ -28,7 +28,7 @@ cmd_scan() {
   # Our own ignore file, always: without one Semgrep skips test/ and tests/ directories by default (found 12 Dec on a
   # published /test/ page), and a repository's own .semgrepignore could hide a file from the scan.
   printf '# Written by gate.sh: scan everything but git metadata.\n.git/\n' > "$wt/.semgrepignore"
-  local args=(--metrics=off --disable-version-check --no-git-ignore --json -o "$out" --quiet)
+  local args=(--metrics=off --disable-version-check --no-git-ignore --json -o "$out" --quiet --timeout "${SEMGREP_TIMEOUT:-5}")
   for p in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['semgrep_rules']['packs']))"); do args+=(--config "$rd/$p"); done
   for r in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['own_rules']))"); do args+=(--config "$HERE/$r"); done
   for x in $(python3 -c "import json;print(' '.join(json.load(open('$HERE/ruleset.json'))['exclude']))"); do args+=(--exclude "$x"); done
@@ -70,10 +70,11 @@ remote = subprocess.run(["git", "-C", repo, "config", "--get", "remote.origin.ur
 att = {
   "schema": "semgrep.attestation/1", "repository": base.get("target") or (remote.split("/")[-2] + "/" + remote.split("/")[-1].removesuffix(".git") if remote else ""),
   "commit": sha, "tree": tree, "scanned_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-  "engine": f"semgrep {ver} (open source, metrics off, no login)",
+  "engine": f"semgrep {ver} (open source, metrics off, no login, rule timeout " + os.environ.get("SEMGREP_TIMEOUT", "5") + "s)",
   "ruleset": {"file_sha256": h(f"{here}/ruleset.json"), "own_rules_sha256": {p: h(f"{here}/{p}") for p in json.load(open(f"{here}/ruleset.json"))["own_rules"]}, "semgrep_rules_commit": rules_commit, "baseline": os.path.basename(bpath) if os.path.exists(bpath) else None, "baseline_sha256": h(bpath) if os.path.exists(bpath) else None, "shared_baselines": {os.path.basename(p): h(p) for p in shared}},
   "counts": {"rules_run": len(res.get("rules", [])) or None, "results": len(res["results"]), "dropped_by_tuning": tuned, "suppressed_by_baseline": len(suppressed), "open": len(findings), "errors": len(fatal), "partial_parsing": len(partial)},
   "coverage_gaps": gaps,
+  "scan_errors": [{"type": (e.get("type") if isinstance(e.get("type"), str) else (e.get("type") or ["?"])[0]), "path": e.get("path"), "rule": e.get("rule_id"), "message": (e.get("message") or "").split("\n")[0][:200]} for e in fatal],
   "open_findings": findings,
   "base": None,
   "verdict": "pass" if not [f for f in findings if f["severity"] == "ERROR"] and not fatal else "fail",

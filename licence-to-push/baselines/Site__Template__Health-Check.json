@@ -1379,6 +1379,303 @@
       "reason": "Local Playwright upgrade-test tool: rebuilds its own placeholder regex (placeholder.source) inside the browser page; not part of the site.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "89466e3c5dcbeb26",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "d329645666b71bb2",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "c182e0e98f987cd7",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b6ce19219352667f",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "de96e117093a5782",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "de19d226c23f6c6f",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "0363af30ba658ea2",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "cc760b4d3afe6a4a",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "331661b4a23e026b",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "84c1754b8d272d0a",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "1691d8bf8125d4eb",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f6a2385d04fcfd74",
+      "rule": "html-in-template-string",
+      "where": "components/digital-me/site/viewer/viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "bc9c972a9d9bd70c",
+      "rule": "playwright-evaluate-arg-injection",
+      "where": "components/digital-me/tests/accessibility.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component browser test passing its own fixtures; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e30536e9ef42b0e8",
+      "rule": "lazy-load-module",
+      "where": "components/digital-me/tests/accessibility.cjs",
+      "verdict": "accepted (local test harness)",
+      "reason": "Test loads Playwright and axe-core on demand; style only.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "51625d4e1545f6dc",
+      "rule": "playwright-addinitscript-code-injection",
+      "where": "components/digital-me/tests/accessibility.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component accessibility test injects the pinned axe-core script it reads from its own dev dependency; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f047de2ed32ee494",
+      "rule": "lazy-load-module",
+      "where": "components/digital-me/tests/accessibility.cjs",
+      "verdict": "accepted (local test harness)",
+      "reason": "Test loads Playwright and axe-core on demand; style only.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "03fc8af4de6f54aa",
+      "rule": "playwright-goto-injection",
+      "where": "components/digital-me/tests/accessibility.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component browser test: navigates to its own local file or server; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4d675686d8477c05",
+      "rule": "playwright-evaluate-code-injection",
+      "where": "components/digital-me/tests/integration.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component browser test evaluating its own fixed code; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "94e0da903f649b4a",
+      "rule": "playwright-evaluate-code-injection",
+      "where": "components/digital-me/tests/performance.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component browser test evaluating its own fixed code; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "ecce6d7d30a69b88",
+      "rule": "playwright-goto-injection",
+      "where": "components/digital-me/tests/viewer.cjs",
+      "verdict": "false positive in context (local test harness)",
+      "reason": "Component browser test: navigates to its own local file or server; not part of the site.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f9042134f9270aef",
+      "rule": "no-replaceall",
+      "where": "components/digital-me/tools/build.mjs",
+      "verdict": "accepted (build tool)",
+      "reason": "Node build script; replaceAll is supported by every Node release the tool targets.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a99457c230941e97",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e6662e5dd5507306",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "8e67a9748ba9e33c",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (vendored three.js 0.180.0)",
+      "reason": "Minified three.js internals (shader chunks, render state maps) inside the hash-pinned bundle; keys are three.js own identifiers, not input.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a1d0eec44dd8b9e7",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "206f87a64c37493f",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e048f35e68b6b1ef",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "60542d3875a82764",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "a52f574959bfc2a6",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "89682c5723a2871a",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "b2e529bdb6fec151",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "219b1c36f879d706",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "85aa5b8b7cdc5e85",
+      "rule": "html-in-template-string",
+      "where": "site/js/digital-me-viewer.js",
+      "verdict": "false positive in context (whitelisted template builder)",
+      "reason": "Templates go through paint() (components/digital-me/site/viewer/elements.js): its own tokenizer builds only a fixed list of inert elements and attributes with createElement and setAttribute; no HTML parser, no event, resource or style attributes, and it throws on anything else. The viewer runs in a sandboxed iframe (allow-scripts only) with connect-src none.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }
