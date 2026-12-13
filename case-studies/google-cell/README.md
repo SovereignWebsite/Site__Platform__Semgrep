@@ -540,3 +540,18 @@ Twelve signed commits, landed at once for Dinis's demo. Pass. HC22-1 is mitigate
 - **The rest:** the body map, the body score, designs in the masthead, the quick check, and the privacy page, which now names the pains spreadsheet and the mapping file. One `confirm()` warning is triaged.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-89e7c9c-0d5d16d.json` and its `.sig`.
+
+### Health-Check 0d5d16d..e39a30a, pain checks, quick check and the doctor view (conductor gen 4; sent 10:33 UTC, done 11:22 UTC)
+
+Four signed commits. Pass.
+
+- **4af2388.** Decrypted pain values are checked the same way as a new entry, and fail closed.
+- **The doctor view, `/doctor/` (e39a30a).**
+  - The answers ride in the link fragment, `#d=`, as chunked base64url JSON.
+  - `validatePayload()` is strict: plain objects only, version 1, 1 to 5 checks with real dates, known question ids with in-range values, known areas, levels from 0 to 10, known kinds, and a 6000-character cap.
+  - The page sets `no-referrer`, a CSP of `connect-src 'self'`, fetches only same-origin JSON, and writes with textContent.
+  - HC24-1 (info): the answers are in clear in the link, so they also live in the doctor's browser history and in any chat the link is pasted into. The privacy page already says that anyone with the link can read them.
+- **The rest:** the quick check adapts to the pains, and Admin appears in the navigation.
+- **The conductor's note on HC22-1:** the residual needs write access to Drive, and it can only ever show a row as locked, never as readable. A per-row key id would close the back-dating path.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-0d5d16d-e39a30a.json` and its `.sig`.
