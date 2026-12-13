@@ -2162,6 +2162,15 @@
       "reason": "Test assertion over the repository's own page source in Node; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f7a6fe9c52027527",
+      "rule": "no-replaceall",
+      "where": "tests/inspector.test.mjs",
+      "verdict": "accepted (test)",
+      "reason": "Node test; replaceAll is supported by every Node release in use.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

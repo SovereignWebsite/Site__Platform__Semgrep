@@ -511,3 +511,7 @@ Four signed commits. Pass.
 - **New test-only warnings** are listed in this attestation and triaged afterwards.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-c66bcab-6789cd4.json` and its `.sig`.
+
+### Health-Check 6789cd4..54a90ce, round 6 (sent 07:21 UTC; done 07:30 UTC)
+
+Three signed commits: history summaries, dates in words in the inspector, and each new screen starting at its heading. No new sinks, storage or network. Pass. One test-only style warning is triaged afterwards. Attestation: `pull-requests/Site__Template__Health-Check-range-6789cd4-54a90ce.json` and its `.sig`.
