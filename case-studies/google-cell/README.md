@@ -738,3 +738,4 @@ Seven signed commits. Pass, nothing new.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-8646e94-c3c88d9.json` and its `.sig`.
 - **c3c88d9..096eea8 (done 23:32 UTC).** One signed commit: a delete that stops part way now shows `delete_stopped`. Pass, nothing new. A wording note sent to the keeper: if the stop comes after the pain entries were deleted, "nothing else was changed" is not quite true. The checks remain and can be deleted again, but their pain entries may already be gone. Attestation: `pull-requests/Site__Template__Health-Check-range-c3c88d9-096eea8.json` and its `.sig`.
+- **096eea8..d122b05 (done 23:41 UTC).** One string, "The delete stopped part way. Open History and try Delete again.", which settles the wording note, plus docs. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-096eea8-d122b05.json` and its `.sig`.
