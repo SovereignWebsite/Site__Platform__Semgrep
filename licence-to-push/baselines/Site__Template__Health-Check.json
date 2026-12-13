@@ -2207,6 +2207,24 @@
       "reason": "Test compares fixed-order objects it builds itself; not served.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "2479a60896deb896",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "38480f77a4cd008b",
+      "rule": "no-stringify-keys",
+      "where": "site/js/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

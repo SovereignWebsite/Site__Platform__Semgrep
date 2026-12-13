@@ -580,3 +580,13 @@ Three signed commits. Pass, nothing new.
 - **Per-row key id (HC22-1 residual):** on the conductor's backlog, for after the demo.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-fde59ef-3933b8a.json` and its `.sig`.
+
+### Health-Check 3933b8a..da85cdc, admin and body map, and the HC25-1 fix (conductor gen 4; sent 11:26 and 11:29 UTC, done 12:03 UTC)
+
+Three signed commits. Pass. HC25-1 is closed.
+
+- **da85cdc closes HC25-1.** A fresh read is now the last call before the batchUpdate. Each target is matched by its `_row` id, must appear exactly once, and must be unchanged in every cell; otherwise it stops with nothing deleted. Indexes come from that fresh read. A residual window between that read and the batchUpdate remains, because Sheets has no conditional delete. The read-back catches it, and the key deletion then does not run. The confirmation text mentions Sheets version history.
+- **cc971a6 and 08d4edf:** the admin masthead and grid, and the body map as real controls. No new sinks, storage or network.
+- **Triage:** two `no-stringify-keys` hits in `store.mjs`, which compare arrays of cell strings, so there is no key order to vary.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-3933b8a-da85cdc.json` and its `.sig`.
