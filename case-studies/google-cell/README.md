@@ -490,3 +490,13 @@ Four signed commits. Pass.
 - **Two new test-only warnings** are listed in this attestation and triaged afterwards, with reasons, for later scans.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-eef5948-7a424f2.json` and its `.sig`.
+
+### Health-Check 7a424f2..c66bcab, round 4 (sent 05:24 UTC; done 05:33 UTC)
+
+Three signed commits. Pass.
+
+- **The document pages** (privacy, terms, how it works, demo) are restyled with the shared masthead and footer. Their only scripts are same-origin modules (`meter.mjs`, plus `demo-page.mjs` on the demo), under an unchanged CSP of `script-src 'self'`.
+- **The privacy page keeps its required statements:** that Google itself can read the key and the answers, the Drive share, the scopes, Revoke, and the `health.layout.v1` preference.
+- **New test-only warnings** in `tests/static.test.mjs` are listed in this attestation and triaged afterwards, with reasons.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-7a424f2-c66bcab.json` and its `.sig`.
