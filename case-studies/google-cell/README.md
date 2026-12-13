@@ -519,3 +519,13 @@ Three signed commits: history summaries, dates in words in the inspector, and ea
 ### Health-Check 54a90ce..bb006a4, round 7 (sent 08:22 UTC; done 08:31 UTC)
 
 Three signed commits: dates in words, tile units that wrap whole, and keyboard focus in Advanced. No new sinks, storage or network. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-54a90ce-bb006a4.json` and its `.sig`. The conductor recycled to gen 4 (session_018yvwtQGsLPzzFzLvMmsN8D).
+
+### Health-Check bb006a4..89e7c9c, Google-mode save without a passphrase (conductor gen 4; sent 10:16 UTC, done 10:33 UTC)
+
+Landed at once on Dinis's word for a demo. Two signed commits. Pass, with one low finding.
+
+- **fe44f98, the conductor's key swap.** The key file holds public material only, and the gen 3 key moves to `site/keys/retired/`.
+- **89e7c9c.** An account that still has a passphrase-wrapped key now saves straight away with a new data key, written beside the wrapped key in Drive app data. Nothing is deleted. Older rows show as locked unless the person unlocks them with the passphrase, which then applies for that session only and writes nothing. The full migration (unwrap, check every row, write, read back, then retire the wrapped key) still runs only when there is no data key. The privacy page says so.
+- **HC22-1 (low, conductor).** In such an account, any row that fails to open is shown as "older, locked". Rows carry no key id, so a new-format row that has been altered in the sheet is not reported as an integrity failure. Fix: store a key id or a row format version in new rows, and treat a new-format row that fails to open as invalid.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-bb006a4-89e7c9c.json` and its `.sig`.
