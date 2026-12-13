@@ -1376,7 +1376,7 @@
       "rule": "detect-non-literal-regexp",
       "where": "tools/upgrade-test.mjs",
       "verdict": "false positive in context (developer tool)",
-      "reason": "A local upgrade-test tool building a pattern from the site's own file names; not run on the site.",
+      "reason": "Local Playwright upgrade-test tool: rebuilds its own placeholder regex (placeholder.source) inside the browser page; not part of the site.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
     }
