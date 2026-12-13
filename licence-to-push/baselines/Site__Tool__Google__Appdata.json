@@ -1433,6 +1433,69 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.8.0) of token.mjs)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "4daf3af2c69f577f",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.9/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "aa71b63a5613a07d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.9/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "f915ff54818af10d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.9/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "631be5fc4f7d549a",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.9/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "9b7bd4ac1c245578",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.9/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "e37871c3a3c98f47",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.9/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "af83195cb91620dd",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.9/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-13"
     }
   ]
 }

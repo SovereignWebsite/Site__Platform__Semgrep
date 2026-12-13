@@ -739,3 +739,14 @@ Seven signed commits. Pass, nothing new.
 Attestation: `pull-requests/Site__Template__Health-Check-range-8646e94-c3c88d9.json` and its `.sig`.
 - **c3c88d9..096eea8 (done 23:32 UTC).** One signed commit: a delete that stops part way now shows `delete_stopped`. Pass, nothing new. A wording note sent to the keeper: if the stop comes after the pain entries were deleted, "nothing else was changed" is not quite true. The checks remain and can be deleted again, but their pain entries may already be gone. Attestation: `pull-requests/Site__Template__Health-Check-range-c3c88d9-096eea8.json` and its `.sig`.
 - **096eea8..d122b05 (done 23:41 UTC).** One string, "The delete stopped part way. Open History and try Delete again.", which settles the wording note, plus docs. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-096eea8-d122b05.json` and its `.sig`.
+
+### Appdata G17 v0.9.0, the opt-in token kept in the tab (cl-1.google.tools, before landing; done 23:53 UTC)
+
+`google-dev/g17-v0.9.0` 2113e24 over 7986d44. One signed commit. Pass, nothing new. This version relaxes the cell's "tokens memory only" rule, opt-in, on Dinis's 23:25 UTC decision as relayed.
+
+- **`tabseal.mjs`.** The key pair is ECDH P-256, and the private key is non-extractable and kept in IndexedDB. Each seal uses a fresh ephemeral ECDH key, then HKDF-SHA256 and AES-GCM-256, with the record name as associated data. On open, the format is checked strictly.
+- **`persist: 'tab'`** works only with a checked account. The sealed entry lives in sessionStorage only, never in localStorage. When it is read, the entry must have exactly the expected shape, scopes from the session's list, a token of the allowed characters, and an expiry between 1 and 60 minutes away. `resume()` checks the account again through userinfo, and a sign-in that finishes meanwhile wins. A 401, a sign-out or a refused grant clears the entry.
+- **The residual is documented honestly** in `notes/security.md`: a script running in the page can have the browser open the seal, because the non-extractable key is still usable by the page's origin. The CSP is the defence there. The seal protects a copy of sessionStorage taken elsewhere.
+- **Triage:** the v0.9.0 release copies are triaged afterwards, on the v0.8.0 reasons.
+
+Attestation: `pull-requests/Site__Tool__Google__Appdata-range-7986d44-2113e24.json` and its `.sig`.
