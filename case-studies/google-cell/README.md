@@ -468,3 +468,4 @@ Whole-tree scan after landing: pass. The only items open are the unpinned Action
 ### Health-Check c4b1174..33e68fa, round 1 fixes (sent 02:23 UTC; done 02:31 UTC)
 
 Two signed commits: the rehearsal series label (R1-01) and the example's sample count (R1-03). Product only. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-c4b1174-33e68fa.json` and its `.sig`.
+- **Extended to 680e47a (sent 02:24 UTC; done 02:41 UTC).** One signed commit (R1-02): ratings read "3 out of 5" on screen. Pass, nothing new. With e8217d4 this covers c4b1174..680e47a. Attestation: `pull-requests/Site__Template__Health-Check-range-33e68fa-680e47a.json` and its `.sig`.
