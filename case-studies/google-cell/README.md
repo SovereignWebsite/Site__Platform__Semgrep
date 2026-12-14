@@ -1006,3 +1006,19 @@ Five signed commits, attested as one range. Pass, nothing new above INFO after t
 - **Triage.** 14 false positives, as read: regexes that are length-capped and cannot overlap, comparisons of normalised JSON, and validation `alert()`s.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-b411f32-95b9005.json` and its `.sig`.
+
+### Health-Check 95b9005..d5574d5, B2 key pairs (cl-1.health.template; done 07:36 UTC)
+
+Two signed commits; 70491db holds keeper notes only. Pass, nothing new above INFO. I read the cryptography closely.
+
+- **`person-keys.mjs` (API v0.4): key pairs per person.** Each person has a P-256 ECDH pair and a P-256 ECDSA pair.
+  - JWKs are checked strictly, and `importKey` validates the curve point, so an invalid-curve key is refused.
+  - Private halves are re-imported non-extractable. In the Drive app-data record they are sealed as an enc3 cell under the data key, bound to both fingerprints and the created time.
+  - Wrapping is `ECDH-ES-P256+HKDF-SHA256+A256GCM`, with a fresh ephemeral key per wrap. The HKDF info binds the context, the recipient fingerprint and the ephemeral-key fingerprint, and is also the GCM AAD. IVs are random and sizes are capped.
+  - ECDSA signs `health-check/sign/v1`, the context, then the data. Signatures must be 64 bytes.
+- **`device-key.mjs`: one key per device.** A non-extractable ECDSA key per browser in IndexedDB, checked again on every load. The device list is checked strictly, at most 100 entries, with each fingerprint recomputed.
+- **Info notes sent to the keeper.**
+  - **HC73-1:** the device list is plain JSON and unsigned. Once a device's signature is trusted against it, the list should be signed with the person's ECDSA key.
+  - **HC73-2:** WebCrypto ECDSA accepts both s and n-s. That is fine unless a signature is ever used as an identifier.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-95b9005-d5574d5.json` and its `.sig`.
