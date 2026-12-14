@@ -759,3 +759,4 @@ Four signed commits. Both pass, nothing new.
 - **Body-map kinds per area:** the kinds now come from `body-map.json`, the forms follow them, and the decisions page is updated.
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-d122b05-334e01f.json` and `…-range-334e01f-3bb2bb7.json`, each with its `.sig`.
+- **3bb2bb7..39a11fe (done 00:11 UTC).** One signed commit: the kinds allowed for each area are now enforced on save in `cleanPains`, not only in the forms. Entries read back are not held to this, so older ones stay readable. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-3bb2bb7-39a11fe.json` and its `.sig`.
