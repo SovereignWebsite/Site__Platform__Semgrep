@@ -324,3 +324,9 @@ Attestation: `Site__Health-api-v0.5-range-f3be380-4112c4f.json` and its `.sig`.
 The v0.5 pin is merged and live at 1b2bff9. This last commit changes no shipped code. It names the sealing key's IndexedDB store (`g17-tabseal`) on the privacy page, and adds a test that checks every browser key against `storage.json` (cl-1.google.dev's PS1). Pass.
 
 Attestation: `Site__Health-range-4112c4f-1b2bff9.json` and its `.sig`.
+
+## MyKneeScore sign-in card waits for the kept sign-in, 2a76579..cf371c5 (done 12:23 UTC, 14 Dec)
+
+Already on dev, because it fixes a defect Dinis hit live: the sign-in card opened before the sign-in kept in the browser had been taken back. Pass, nothing new above INFO. The card's buttons stay disabled while that check runs. `resume()` returns null and never throws, so the card always becomes ready, and it closes by itself when the person is signed in. UI sequencing only.
+
+Attestation: `Site__Health__MyKneeScore-sign-in-wait-range-2a76579-cf371c5.json` and its `.sig`.
