@@ -224,3 +224,13 @@ Pass, nothing open.
 - **Sign-in.** The live session uses `persist: 'device'`, only when `staySignedIn` is on. The privacy text says that anyone using the same browser profile within the hour is signed in.
 
 Attestation: `Site__Health__Supplements-api-v0.3-range-9b0a439-a062389.json` and its `.sig`.
+
+## Metrics on API v0.3, 884d365..276a8e1 (keeper cl-1.health.metrics gen 2; done 04:02 UTC, 14 Dec)
+
+Pass, nothing open.
+
+- **API copy.** The template's frozen API v0.3 is copied whole into `site/api/v0/v0.3/`: 39 of 39 files are identical to 8fd6e02 (manifest `f7eeda17...0303`), they carry its triage, and v0.2 is removed.
+- **Page code** changes only the import paths, plus `persist: 'device'` in place of `'tab'`, still gated on `staySignedIn`.
+- **The privacy text** names the risk of a shared browser profile.
+
+Attestation: `Site__Health__Metrics-api-v0.3-range-884d365-276a8e1.json` and its `.sig`.
