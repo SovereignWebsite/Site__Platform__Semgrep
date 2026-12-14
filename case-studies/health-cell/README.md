@@ -75,3 +75,9 @@ Attestations: `Site__Health__Supplements-range-f26f1b4-bf3d82a.json` and `…-v1
 
 - **my-scores, b14aabc..85e3bed:** a My scores page that reads the person's own results back from Drive through the attested drive-store API. Text goes in through textContent, and styles are set through element.style only. The strict CSP is unchanged. Pass, nothing new above INFO. Attestation: `Site__Health__MyKneeScore-my-scores-range-b14aabc-85e3bed.json` and its `.sig`.
 - **seed-menu-phone, b14aabc..f335b1a:** one CSS value in `css/family.css`. Pass. Attestation: `Site__Health__MyKneeScore-seed-menu-phone-range-b14aabc-f335b1a.json` and its `.sig`.
+
+## Site__Health c43795c..322fe59 (done 01:14 UTC, 14 Dec)
+
+Pass, nothing new above INFO. 94 files are byte-identical to template 75fd07e, and `config.js` is unchanged. The G17 v0.9.0 copy carries the template's triage (7 entries). Two partial parses are in template-identical design-lab and viewer files, which were read by hand before.
+
+Attestation: `Site__Health-range-c43795c-322fe59.json` and its `.sig`.

@@ -2495,6 +2495,339 @@
       "reason": "Compares arrays of area ids whose order is meant to count; at worst a reordering is kept as a redundant override. Read 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e001c333f5c9b402",
+      "rule": "google-broad-scope",
+      "where": "site/api/latest/g17/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "bed71adfd4d84860",
+      "rule": "detect-redos",
+      "where": "site/api/latest/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "614a28bf4d76b192",
+      "rule": "detect-redos",
+      "where": "site/api/latest/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "be0e80c6655f6240",
+      "rule": "detect-redos",
+      "where": "site/api/latest/g17/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/identity.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b6c8754abfc798e6",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/latest/g17/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/keystore.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b7b623d2ae1c6ca7",
+      "rule": "detect-redos",
+      "where": "site/api/latest/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c0f2ee3b9512df94",
+      "rule": "detect-redos",
+      "where": "site/api/latest/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "d420022e90cc29d8",
+      "rule": "detect-redos",
+      "where": "site/api/latest/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). API release copy. (file byte-identical to site/js/report-file.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "87f4bc5f3188d453",
+      "rule": "detect-redos",
+      "where": "site/api/latest/site-origin.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Origin host pattern: anchored, labels split by a mandatory dot, so one parse per input; it checks only the site's own config.origin. API release copy. (file byte-identical to site/js/site-origin.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0c37500127a7336e",
+      "rule": "detect-redos",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "24ff323fef17a6e9",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e97a792714c19ffc",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6d13343f9d41f23b",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6987da520d3473e2",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b66a1db6bf3b1522",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1f80512f698ea1ba",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/identity.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3e980522c2b9abd0",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/keystore.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "96f99dfb445bdd1f",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ac5fe77cd544cc93",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "4a6b246287cad220",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). API release copy. (file byte-identical to site/js/report-file.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1a24428bb2d42b53",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/site-origin.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Origin host pattern: anchored, labels split by a mandatory dot, so one parse per input; it checks only the site's own config.origin. API release copy. (file byte-identical to site/js/site-origin.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1388616b4969bac7",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.1/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8f91e53b60686f7b",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.1/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "09b666198032a066",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.1/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0da2f243882ec888",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "aa2f0ce79b88d499",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8a976135b6ec1a08",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "48c0e556bc2ab67d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/identity.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6de62377b1cd6c51",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/keystore.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a925bfda71e66522",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1570eb2a4436b90e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "2789a5343451404d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). API release copy. (file byte-identical to site/js/report-file.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "05620ffba5f90ef2",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-origin.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Origin host pattern: anchored, labels split by a mandatory dot, so one parse per input; it checks only the site's own config.origin. API release copy. (file byte-identical to site/js/site-origin.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "87ad3d9081ae510b",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "13d55951da60d2d1",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "396e0d7032a04343",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8940b8aa853649ad",
+      "rule": "html-in-template-string",
+      "where": "tools/stamp-assets.mjs",
+      "verdict": "false positive in context (build time, own files)",
+      "reason": "Build-time step (48b87d3) that writes <link rel=\"modulepreload\"> tags into the built site: href is a relative path between the site's own files plus the query string of an import in the site's own source, integrity comes from a pinned manifest. No user or network input reaches it. Read 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

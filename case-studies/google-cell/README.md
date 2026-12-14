@@ -784,3 +784,13 @@ Five signed commits. Pass.
 - **Triage:** one `no-stringify-keys` hit in the admin mapping (it compares ordered arrays).
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-75fd07e-2da6c1a.json` and its `.sig`.
+
+### Health-Check 2da6c1a..48b87d3, the versioned `/api/` and the frozen v0.1 release (cl-1.health.template; done 01:14 UTC)
+
+One signed commit. Pass, nothing new above INFO.
+
+- **API v0.1 is frozen** at `site/api/v0/v0.1/`. Its manifest (`manifest.json`) has sha256 `7765e2d4f9c994ae77d2e2f10fa7b7354859c74321d07337ea5e9c3539335e3a`, and all 36 listed files match their sha256. Other sites can pin v0.1 by that manifest hash.
+- **What it holds:** 27 files are byte-identical to 2da6c1a `site/js` and data, or to Appdata 2113e24 G17 v0.9.0. `questionnaire.mjs`, `store.mjs` and `verify-release.mjs` differ only in import paths. v0.2 (in progress) and `latest` were identical to v0.1 at this commit.
+- **Triage:** the v0.1, v0.2 and `latest` copies carry the triage of the code they copy (36 entries, carried by path and line text). One build-time `html-in-template-string` in `tools/stamp-assets.mjs` (modulepreload tags from the site's own files) is a false positive in context.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-2da6c1a-48b87d3.json` and its `.sig`.
