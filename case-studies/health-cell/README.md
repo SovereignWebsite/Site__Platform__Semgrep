@@ -416,3 +416,24 @@ Attestation: `Site__Health__MyKneeScore-smooth-ux-range-0a0d582-5b560cd.json` an
 Pass, nothing new above INFO. One file, `site/keys/retired/cl-1.health.metrics-gen1.json`: `status` goes from active to retired, and a `retired` line names the hand-over to gen 2. Public key material only, no code.
 
 Attestation: `Site__Health__Metrics-retired-key-range-d321c6a-7a5e0fb.json` and its `.sig`.
+
+## Site__Health: moves to template API v0.7, 934ae52..5d6e575 in two ranges (done 15:33 UTC, 14 Dec)
+
+Pass, nothing new above INFO after triage. Attested as 934ae52..a9a5f82 and a9a5f82..5d6e575.
+- **API pin:** `site/api/v0/v0.7/` holds 49 files, byte-identical to the template's frozen v0.7 at 9c3faa4 (manifest `a28d26df...1dcc`, 68f4a48). `site/vendor/g17/v0.11.0/` is identical to the template's.
+- **Pages:** synced at 9c3faa4. They are identical to the template's except the timeline page (site branding and navigation) and `js/api.mjs` (the pinned path, and the site's settings set and locked first). `site-settings.mjs` is `{}`. `/agent-access/` and `/activity/` are left out, and the v0.5.1 override is gone with the move.
+- **Sync tool:** `tools/sync-template.mjs` now also writes the template's `family-profile.test.mjs`, with fixed string replacements that must each apply exactly once, and no shell.
+- **Privacy:** the privacy page names `health.timeline.v1` and `health.timeline.off`. 5d6e575 adds tests that the timeline never leaves the browser.
+- **Triage:** 38 new WARNING hits in the pinned v0.7 and G17 copies, plus one synced page, are lines unchanged from those triaged in this site's v0.5 pin, the template's v0.6 and the template's own copies. They were carried by line text, then rescanned.
+
+Attestations: `Site__Health-api-v0.7-range-934ae52-a9a5f82.json` and `-a9a5f82-5d6e575.json`, each with its `.sig`.
+
+## MyKneeScore: My area to cl-1.design's proposal, 5b560cd..49f0ef8 in two ranges (done 15:33 UTC, 14 Dec)
+
+Pass, nothing new above INFO. Attested as 5b560cd..deea224 and deea224..49f0ef8.
+- **My area:** rebuilt as a latest-score card, an SVG trend made with `createElementNS` (every attribute a computed number, date or class) and a list with folded details, all text through `textContent` and text nodes. The account line puts the person's name and email in as text only.
+- **Trend:** redrawn on resize.
+- **MKS-5:** a past test date is saved at local noon, so it reads back as that day anywhere. MKS-6 updates the tests to match.
+- **Privacy:** the page names the hosting.
+
+Attestations: `Site__Health__MyKneeScore-my-area-range-5b560cd-deea224.json` and `-deea224-49f0ef8.json`, each with its `.sig`.
