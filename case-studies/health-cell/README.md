@@ -330,3 +330,14 @@ Attestation: `Site__Health-range-4112c4f-1b2bff9.json` and its `.sig`.
 Already on dev, because it fixes a defect Dinis hit live: the sign-in card opened before the sign-in kept in the browser had been taken back. Pass, nothing new above INFO. The card's buttons stay disabled while that check runs. `resume()` returns null and never throws, so the card always becomes ready, and it closes by itself when the person is signed in. UI sequencing only.
 
 Attestation: `Site__Health__MyKneeScore-sign-in-wait-range-2a76579-cf371c5.json` and its `.sig`.
+
+## MyKneeScore profile, cf371c5..4dea413 (done 12:23 UTC, 14 Dec)
+
+Approved by Dinis, as the keeper reports. Pass, nothing new above INFO.
+
+- **What it holds.** Which knee, year of birth and sex, kept in a second encrypted spreadsheet through the frozen v0.3 `sheet('profile')`. Every cell is enc3, and a row with a cell that is not enc3 is skipped.
+- **Saving.** `writeProfile` saves the new row before it removes the old ones.
+- **Input.** The answers are fixed choices or a bounded year.
+- **MKS-3 (info).** The widened `responseLabel` applies site-wide, so the main scores sheet would also accept a row with the profile label. Its answers must still pass the score questions. A label rule for each sheet would be tighter.
+
+Attestation: `Site__Health__MyKneeScore-profile-range-cf371c5-4dea413.json` and its `.sig`.
