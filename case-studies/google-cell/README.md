@@ -992,3 +992,17 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-bafd3ea-6992e93.j
 One signed commit. Pass, nothing new. The rating form's summary has its text from the start, as a literal label (axe summary-name), and a test covers it. Site__Health takes this file by override.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-6992e93-b411f32.json` and its `.sig`.
+
+### Health-Check b411f32..95b9005, B10 "Your questions" with reviews HC62 and HC63 (cl-1.health.template; done 07:22 UTC)
+
+Five signed commits, attested as one range. Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- **`question-overrides.mjs` (API v0.4).** A person can hide, change or add questions, kept in one plain-JSON app-data file, `<prefix>.questions.json`.
+  - Validation is strict: fields are allow-listed, and there are caps on counts, text length, ranges and steps. The file is capped at 64 KB.
+  - Control characters and all Unicode format characters (`\p{Cf}`, including bidi and zero-width ones) are refused.
+  - PATCH is allowed only for that file, through the guarded app data.
+  - Each save merges first, checks `modifiedTime`, then reads back and writes again if needed, at most three times.
+- **Privacy text (f0fc28a, on my note).** The file is kept unencrypted, and a question's wording can itself be health information.
+- **Triage.** 14 false positives, as read: regexes that are length-capped and cannot overlap, comparisons of normalised JSON, and validation `alert()`s.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-b411f32-95b9005.json` and its `.sig`.

@@ -3908,6 +3908,132 @@
       "reason": "Compares the sheet's header row with the expected header, both arrays of column names whose order is meant to count (9faf0c7, API v0.3; latest is the same file). (read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "29939b425425ab39",
+      "rule": "detect-redos",
+      "where": "site/api/latest/entry-log.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ce47e17dd5396373",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Compares area links built with a fixed key order against the map entry; a different key order could at worst record an unchanged list as changed, never accept a bad one. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0d9d227939b14cfe",
+      "rule": "detect-redos",
+      "where": "site/api/latest/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e25348db683338eb",
+      "rule": "detect-redos",
+      "where": "site/api/latest/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "50cb2231be9c2a2e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/entry-log.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a5af1b6a56b825a8",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Compares area links built with a fixed key order against the map entry; a different key order could at worst record an unchanged list as changed, never accept a bad one. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a0cd1cafa1a726c8",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3df613b9090bda9b",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Length-capped first (at most 40 or 48 characters), and the pattern is x+(?:_x+)* or x+(?:-x+)* whose separator cannot be matched by the repeated class, so no overlap; measured style patterns elsewhere run under 1 ms. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "60897dfbda4dc7ab",
+      "rule": "javascript-alert",
+      "where": "site/js/question-editor.mjs",
+      "verdict": "false positive",
+      "reason": "A validation message shown to the person editing their own questions; UX only. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e5538d86f909085d",
+      "rule": "javascript-alert",
+      "where": "site/js/question-editor.mjs",
+      "verdict": "false positive",
+      "reason": "A validation message shown to the person editing their own questions; UX only. (fc80ebf, B10; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6f697ff10677a019",
+      "rule": "detect-redos",
+      "where": "site/api/latest/entry-log.mjs",
+      "verdict": "false positive",
+      "reason": "OWN_ID is tested only after length <= 48, and its - separator cannot be matched by the repeated class: no overlap. (95b9005, HC62 and HC63; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "660ec3c26fc1bcc0",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Compares two views of one question built the same way from documents normalised by the same code (read-back check); a key-order difference could only cause one more write, which is bounded. (95b9005, HC62 and HC63; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3a9937eda391c0bd",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/entry-log.mjs",
+      "verdict": "false positive",
+      "reason": "OWN_ID is tested only after length <= 48, and its - separator cannot be matched by the repeated class: no overlap. (95b9005, HC62 and HC63; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3255d9e6a667dea6",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/question-overrides.mjs",
+      "verdict": "false positive",
+      "reason": "Compares two views of one question built the same way from documents normalised by the same code (read-back check); a key-order difference could only cause one more write, which is bounded. (95b9005, HC62 and HC63; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
