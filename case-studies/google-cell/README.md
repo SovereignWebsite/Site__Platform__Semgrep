@@ -938,3 +938,13 @@ Pass, nothing new above INFO after triage. The scan was rerun against the triage
 - **Triage:** one `replaceAll` over a question id, a false positive.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-272de13-297da03.json` and its `.sig`.
+
+### Health-Check 0090c76..1582d45, API v0.4 timeline() (cl-1.health.template; done 04:37 UTC)
+
+Two signed commits; f96152e holds keeper notes only. Pass, nothing new above INFO.
+
+- **API v0.4 (in progress) `timeline()`** folds checks and entries into one series per question and area, for the charts.
+- **Dashboard, visit trends and Over time** draw from that series.
+- **No change** to storage, scopes or hosts. The new code has no HTML injection points, network fetches or eval.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-0090c76-1582d45.json` and its `.sig`.

@@ -3728,6 +3728,186 @@
       "reason": "String.replaceAll is supported by every browser the site targets (it needs ES modules and WebCrypto); a title from a question id (297da03, read 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e214398f75176b23",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/drive-store.mjs",
+      "verdict": "false positive",
+      "reason": "sameRow compares one answer value per question (a scalar or an array from the same writer), not objects whose key order could differ. (5241cf0, API v0.3; latest is the same file; read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/drive-store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "5c0f8ce04f2f7ecd",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/gmail.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "fb8476be51327822",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/gmail.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "df9d776fb1fbda6e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/gmail.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "d7570af609bb80cd",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/identity.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/identity.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/identity.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "bfd6c8e7a8703619",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/keystore.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/keystore.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/keystore.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3d0a2103b7087283",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/token.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "41a6b21e603a9361",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/g17/v0.10.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/g17/v0.10.0/token.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e53d33dffb42d85c",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). API release copy. (file byte-identical to site/js/report-file.mjs at 2da6c1a, sha256 checked 14 Dec). API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/report-file.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/report-file.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b73ad44439286b68",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/site-config.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/site-config.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7bfd628bbc776be8",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/site-config.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/site-config.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0cb48278c9636f9c",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/site-config.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/site-config.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "833c853c4f447a81",
+      "rule": "detect-non-literal-regexp",
+      "where": "site/api/v0/v0.4/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "copy() re-creates a RegExp that is already a RegExp (its own source and flags), so no new pattern is compiled from a string; it hands out copies so a caller cannot change the stored rule. (550a1a7, API v0.2 site-config.mjs; latest is the same file) API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/site-config.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/site-config.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "f2da8b4ee9a636da",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/store.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "28145b63d0c5640b",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive",
+      "reason": "SHEET_NAME is tested only after name.length <= 32; also measured 0 ms at 20000 characters (14 Dec). (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3e671efdfc281b43",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the header row with the expected header, both arrays of column names whose order is meant to count. (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ca9d4f0c898aaefe",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive",
+      "reason": "Serialises a response body for the guarded fetch wrapper; nothing is compared. (5241cf0, API v0.3; latest is the same file; read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "12a8855fcaa9fee1",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/store.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3a1649c6be8c0ca5",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). API v0.3 started as a copy of v0.2. (file byte-identical to site/api/v0/v0.2/store.mjs at 09b07ad, sha256 checked 14 Dec). API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "41de7a3d365a6a96",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the sheet's header row with the expected header, both arrays of column names whose order is meant to count (9faf0c7, API v0.3; latest is the same file). (read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

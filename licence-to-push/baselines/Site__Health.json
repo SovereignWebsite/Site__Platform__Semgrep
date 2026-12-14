@@ -1433,6 +1433,168 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.3 (8fd6e02, manifest f7eeda17...0303), sha256 checked 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8e480c7fbbd61a38",
+      "rule": "detect-redos",
+      "where": "site/js/family-bar.mjs",
+      "verdict": "false positive",
+      "reason": "versionOf: an anchored pattern over the page's own version text; measured under 1 ms at 20000 characters (14 Dec). (d6da433, read 14 Dec) Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ff604adad80ce03f",
+      "rule": "no-replaceall",
+      "where": "site/js/twin-graph.mjs",
+      "verdict": "false positive",
+      "reason": "String.replaceAll is supported by every browser the site targets (it needs ES modules and WebCrypto); a title from a question id (297da03, read 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1c9ea306a93d5407",
+      "rule": "no-replaceall",
+      "where": "site/js/visit-trends.mjs",
+      "verdict": "false positive",
+      "reason": "String.replaceAll is supported by every browser the site targets (it already needs ES modules and WebCrypto); a title from a question id. (09b07ad, read 14 Dec) Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6bd65e60ba624709",
+      "rule": "assigned-undefined",
+      "where": "site/js/visit.mjs",
+      "verdict": "false positive",
+      "reason": "Deliberate reset: the initial area and kind are used once for the first desk render, then cleared. (09b07ad, read 14 Dec) Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ffe7293ae04f3b0d",
+      "rule": "google-broad-scope",
+      "where": "site/vendor/g17/v0.10.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "721af6dfd6f03b5f",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.10.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8a65da9c16ee1927",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.10.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/gmail.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "25c975f735c0f284",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.10.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/identity.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/identity.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6c644675b5a10c97",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/g17/v0.10.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (file byte-identical to site/api/v0/v0.9/v0.9.0/keystore.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/keystore.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9b5e14af0b8108f2",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.10.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3b8cefaa87a78a77",
+      "rule": "detect-redos",
+      "where": "site/vendor/g17/v0.10.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). Same file and line as Site__Template__Health-Check (synced at 0090c76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "f126cb5c4accaec9",
+      "rule": "dom-html-from-value",
+      "where": "overlay/files/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9e9dacb65a040865",
+      "rule": "insecure-document-method",
+      "where": "overlay/files/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6d22352d0ee999ae",
+      "rule": "insecure-innerhtml",
+      "where": "overlay/files/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "34b5edebdb8124bf",
+      "rule": "dom-html-from-value",
+      "where": "site/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7e8285bc31808227",
+      "rule": "insecure-document-method",
+      "where": "site/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "02b971f03b12d783",
+      "rule": "insecure-innerhtml",
+      "where": "site/js/health-nav.mjs",
+      "verdict": "false positive in context (own markup restored)",
+      "reason": "nav.innerHTML is set back to the value read from the same element at load (the page's own static nav markup); no other value ever reaches it; signed-in links are built with createElement and textContent (bfe843c). Info SH5-1 sent: keep cloned nodes instead to remove the sink. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7c5b5569783fed80",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/sync-template.mjs",
+      "verdict": "false positive (build time, own files)",
+      "reason": "The sync removes the template's family bar from the site's own copied HTML at build time. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
