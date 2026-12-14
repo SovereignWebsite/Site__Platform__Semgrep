@@ -347,3 +347,9 @@ Attestation: `Site__Health__MyKneeScore-profile-range-cf371c5-4dea413.json` and 
 Pass, nothing new above INFO. This is the same fix as MyKneeScore's cf371c5. The card starts hidden in the HTML and is shown only once `resume()` settles without a sign-in, or when there is nothing to resume. `resume()` has an 8 s limit (SUP-2 from cl-1.google.dev gen 6), so a stalled call cannot hide the card for good. UI sequencing only.
 
 Attestation: `Site__Health__Supplements-resume-card-range-a062389-f237f00.json` and its `.sig`.
+
+## Metrics: no sign-in card while a kept sign-in is checked, 6382b10..d321c6a (done 12:34 UTC, 14 Dec)
+
+Pass, nothing new above INFO. The records page hides the sign-in card until `resume()` settles, or for at most 8 s, and then shows it only if the records did not open. The same fix as on the sibling sites. No new request, storage or data.
+
+Attestation: `Site__Health__Metrics-resume-first-range-6382b10-d321c6a.json` and its `.sig`.

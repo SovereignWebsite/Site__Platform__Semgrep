@@ -1,0 +1,112 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Health__Metrics",
+  "commit": "d321c6adb88e301831db129ef87574c2ec814095",
+  "tree": "6311c1510e2a17f83f3858ee5e7db061d887e253",
+  "scanned_at": "2026-12-14T12:34:13Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Health__Metrics.json",
+    "baseline_sha256": "7a75aa691f4fa37ab1480ab279ce8f6308c787dc91433b25f6454481dc9867f5",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 81,
+    "dropped_by_tuning": 13,
+    "suppressed_by_baseline": 60,
+    "open": 8,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "a343fcef1f0c18bb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "a343fcef1f0c18bb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "441f4e975ed1e45a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "441f4e975ed1e45a",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "6382b10e841691045dff4f532e6050d88d7b4e63",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 1,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}
