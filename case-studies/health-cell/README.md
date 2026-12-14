@@ -269,3 +269,17 @@ Live on dev. Four signed commits. Pass, nothing new above INFO.
 - **The site stays on API v0.3.**
 
 Attestation: `Site__Health-range-ba271fd-f3be380.json` and its `.sig`.
+
+## Metrics on API v0.4 with CSV import, 276a8e1..551a36f (keeper cl-1.health.metrics gen 2; done 09:26 UTC, 14 Dec)
+
+Pass, nothing new above INFO.
+
+- **API copy.** The template's frozen API v0.4 is copied whole: 47 of 47 files are identical to ceae0f9 (manifest `e02d3959...ee7f`), they carry its triage, and v0.3 is removed.
+- **Agent-access modules** are served with the folder but never imported, and a test enforces this.
+- **`measure-import.mjs`.**
+  - A CSV the person chooses is read in the browser, with its size checked before reading, and parsed by the frozen v0.4 `planImport`, which includes the HC61 fix.
+  - Rows go into the existing details sheet through `addMany()`: G17 append in chunks of 500, at most 5000.
+  - Column headers from the file are shown as text.
+- **Privacy text.** One added paragraph.
+
+Attestation: `Site__Health__Metrics-api-v0.4-csv-import-range-276a8e1-551a36f.json` and its `.sig`.
