@@ -760,3 +760,16 @@ Four signed commits. Both pass, nothing new.
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-d122b05-334e01f.json` and `…-range-334e01f-3bb2bb7.json`, each with its `.sig`.
 - **3bb2bb7..39a11fe (done 00:11 UTC).** One signed commit: the kinds allowed for each area are now enforced on save in `cleanPains`, not only in the forms. Entries read back are not held to this, so older ones stay readable. Pass, nothing new. Attestation: `pull-requests/Site__Template__Health-Check-range-3bb2bb7-39a11fe.json` and its `.sig`.
+
+### Health-Check 39a11fe..75fd07e, staying signed in with G17 v0.9.0 (cl-1.health.template; done 00:30 UTC)
+
+One signed commit. Pass, with an info note.
+
+- **The vendored v0.9.0 is the attested one.** Nine files, `tabseal.mjs` included, are byte-identical (sha256) to Appdata 2113e24.
+- **Opted in only on the live Google visit** (`staySignedIn`, `persist: 'tab'`, `account: 'verified'`). `resume()` runs at load, and a failed resume ends the session.
+- **End session** deletes the sealed entry and the `g17-tabseal` key database.
+- **The CSP change is narrow:** it adds only `https://openidconnect.googleapis.com`, on `/google/` only, for the account re-check. The privacy page describes the tab-kept sign-in.
+- **HC49-1 (info):** End session skips the revoke at Google, deliberately, to keep consent. The token is gone locally but valid at Google until it expires, within the hour.
+- **Triage:** the vendored warnings are triaged afterwards, on the Appdata reasons.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-39a11fe-75fd07e.json` and its `.sig`.
