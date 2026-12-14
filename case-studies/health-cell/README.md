@@ -99,3 +99,9 @@ Both sites now load the template's frozen API v0.1 from a same-origin copy at `s
   - It adds the post-deploy check, `verify-live.mjs` and two `pages.yml` blocks. They are byte-identical to the Metrics copy: actions pinned by SHA, `persist-credentials: false`, and values passed through env. `tools/verify-live.sh` differs from Site__Health 5f94382 only in its comment line.
   - Privacy and terms pages, HTML only, under the strict CSP.
   - Attestation: `Site__Health__Supplements-api-v0.1-range-ccb0c0e-25adfcf.json` and its `.sig`.
+
+## Metrics `Contact us`, 17d29fd..9837018 (done 01:19 UTC, 14 Dec)
+
+HTML only: a mailto link in the footers and on `/terms/`, under the strict CSP. Pass, nothing open. The full chain 8e6f0ab..17d29fd (stay signed in, privacy and terms, the post-deploy check, open sign-in) passed by hand and by scan at 01:18 UTC. Its signed attestation follows a rescan against the baseline that now covers `vendor/health-check/75fd07e`.
+
+Attestation: `Site__Health__Metrics-contact-range-17d29fd-9837018.json` and its `.sig`.

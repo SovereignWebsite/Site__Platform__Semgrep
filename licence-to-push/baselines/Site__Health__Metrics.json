@@ -119,6 +119,69 @@
       "reason": "Google Identity Services script: Google does not version it, so it cannot carry SRI; the CSP limits scripts to self and that one URL.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "5683ac4a6fa10bfe",
+      "rule": "google-broad-scope",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "36f124aaceff2d7e",
+      "rule": "detect-redos",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "cb8f2865f7c8d573",
+      "rule": "detect-redos",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8579d23cfd42b730",
+      "rule": "detect-redos",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/identity.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b6504e8f237f871b",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/keystore.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "128731580a5e5a6d",
+      "rule": "detect-redos",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b94b942fbafffff6",
+      "rule": "detect-redos",
+      "where": "site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 75fd07e, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
