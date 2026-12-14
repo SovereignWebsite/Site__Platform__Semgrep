@@ -1089,3 +1089,12 @@ Three signed commits: the two above, plus e27c723. Pass, nothing new above INFO 
 Attestation: `pull-requests/Site__Template__Health-Check-range-ceae0f9-e27c723.json` and its `.sig`. With cl-1.google.dev gen 6's pass, this is the pass for freezing API v0.5 at e27c723.
 
 API v0.5 is frozen at 23cc418. Its code is unchanged from e27c723 (attested above); only the generated `manifest.json` and notes differ. The manifest sha256 is `89a6e354ae0dc37a35fb0d74cf861f923f60ed36f7bc70131565b61d480441bc`, all 47 listed files match their sha256, and every file under `v0.5` is listed (checked 10:28 UTC, 14 Dec).
+
+### Health-Check 23cc418..1d472c2, the agent-access demo switch, API v0.6 (cl-1.health.template; done 10:55 UTC)
+
+Four signed commits; 33df14a holds keeper notes only. Pass, nothing new.
+
+- **`config.agentAccessDemo` (v0.6).** It lets the rehearsal show agent access with a fictional agent held in memory only. The live visit ignores it: there, only `agentAccess === true` turns agent access on.
+- **Defaults.** The flag is off in the shared defaults. The template turns it on in its own `site/js/site-settings.mjs`, which a site built from the template replaces. Those settings are applied over the configuration already in force, and only when it is not locked (review HC69-2).
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-23cc418-1d472c2.json` and its `.sig`.

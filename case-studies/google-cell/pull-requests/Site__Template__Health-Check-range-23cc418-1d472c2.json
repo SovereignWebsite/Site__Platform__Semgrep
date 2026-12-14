@@ -1,0 +1,2980 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Template__Health-Check",
+  "commit": "1d472c2bc9a7aa48112d565d0bb4ccd24dd894cf",
+  "tree": "3b5996708cb209871892fd908a596866c5ee2b5e",
+  "scanned_at": "2026-12-14T10:55:39Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Template__Health-Check.json",
+    "baseline_sha256": "fe6e320a05ed26d207cf2505222911e60ab938de49394f9a3d93972136edc998",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 820,
+    "dropped_by_tuning": 65,
+    "suppressed_by_baseline": 393,
+    "open": 362,
+    "errors": 0,
+    "partial_parsing": 7
+  },
+  "coverage_gaps": [
+    {
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 325,
+      "message": "Syntax error at line components/digital-me/site/viewer/portrait.js:325:"
+    },
+    {
+      "path": "components/digital-me/site/viewer/stage.js",
+      "line": 166,
+      "message": "Syntax error at line components/digital-me/site/viewer/stage.js:166:"
+    },
+    {
+      "path": "components/digital-me/tests/performance.cjs",
+      "line": 83,
+      "message": "Syntax error at line components/digital-me/tests/performance.cjs:83:"
+    },
+    {
+      "path": "site/designs/lab/garden.js",
+      "line": 85,
+      "message": "Syntax error at line site/designs/lab/garden.js:85:"
+    },
+    {
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3816,
+      "message": "Syntax error at line site/js/digital-me-viewer.js:3816:"
+    },
+    {
+      "path": "site/js/observatory.mjs",
+      "line": 46,
+      "message": "Syntax error at line site/js/observatory.mjs:46:"
+    },
+    {
+      "path": "site/js/twin-view.mjs",
+      "line": 29,
+      "message": "Syntax error at line site/js/twin-view.mjs:29:"
+    }
+  ],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "903db10027b07b00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 65,
+      "severity": "WARNING",
+      "fingerprint": "5117907dc7a75346",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 66,
+      "severity": "WARNING",
+      "fingerprint": "5610333969b94c00",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 84,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 89,
+      "severity": "WARNING",
+      "fingerprint": "b628e792f89f2f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/pages.yml",
+      "line": 96,
+      "severity": "WARNING",
+      "fingerprint": "efb8968e8400f2c4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "07907dd3a3725c2f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/signers.yml",
+      "line": 20,
+      "severity": "WARNING",
+      "fingerprint": "346cc0710caf79d1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/history.js",
+      "line": 74,
+      "severity": "INFO",
+      "fingerprint": "60188406eb40f0de",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/history.js",
+      "line": 74,
+      "severity": "INFO",
+      "fingerprint": "60188406eb40f0de",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 25,
+      "severity": "INFO",
+      "fingerprint": "1822433f312195e5",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 25,
+      "severity": "INFO",
+      "fingerprint": "1822433f312195e5",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 125,
+      "severity": "INFO",
+      "fingerprint": "26990fedf6a0faed",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 125,
+      "severity": "INFO",
+      "fingerprint": "26990fedf6a0faed",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "4ac44c10e7d9d801",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "4ac44c10e7d9d801",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 198,
+      "severity": "INFO",
+      "fingerprint": "7c6cfbe16760af3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 198,
+      "severity": "INFO",
+      "fingerprint": "7c6cfbe16760af3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 243,
+      "severity": "INFO",
+      "fingerprint": "2c37e5b7e6e9f53d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 243,
+      "severity": "INFO",
+      "fingerprint": "2c37e5b7e6e9f53d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 264,
+      "severity": "INFO",
+      "fingerprint": "a4601fd7bdf5f82e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/portrait.js",
+      "line": 264,
+      "severity": "INFO",
+      "fingerprint": "a4601fd7bdf5f82e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 10,
+      "severity": "INFO",
+      "fingerprint": "612863b81d3366d3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 10,
+      "severity": "INFO",
+      "fingerprint": "612863b81d3366d3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 30,
+      "severity": "INFO",
+      "fingerprint": "0885a662fe0c75bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 30,
+      "severity": "INFO",
+      "fingerprint": "0885a662fe0c75bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "74c5980ed774e4f5",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "74c5980ed774e4f5",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 147,
+      "severity": "INFO",
+      "fingerprint": "0885a662fe0c75bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/site/viewer/spatial.js",
+      "line": 147,
+      "severity": "INFO",
+      "fingerprint": "0885a662fe0c75bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/accessibility.cjs",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "52e314bfe00576a3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/integration.cjs",
+      "line": 2,
+      "severity": "INFO",
+      "fingerprint": "1907787de920d1c2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/integration.cjs",
+      "line": 3,
+      "severity": "INFO",
+      "fingerprint": "3d69c83a793d0d1c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/integration.cjs",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "200d5f9779aa2219",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/performance.cjs",
+      "line": 3,
+      "severity": "INFO",
+      "fingerprint": "c798ff92ab69f60e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/tests/performance.cjs",
+      "line": 163,
+      "severity": "INFO",
+      "fingerprint": "24e40b929ee8146b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/tests/performance.cjs",
+      "line": 163,
+      "severity": "INFO",
+      "fingerprint": "24e40b929ee8146b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/viewer.cjs",
+      "line": 2,
+      "severity": "INFO",
+      "fingerprint": "7f64ae876c5871cd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "components/digital-me/tests/viewer.cjs",
+      "line": 3,
+      "severity": "INFO",
+      "fingerprint": "97898302d2c44936",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "components/digital-me/tools/build.mjs",
+      "line": 43,
+      "severity": "INFO",
+      "fingerprint": "f8f35b69ab07f149",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "9e2d03be7c88da99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "9e2d03be7c88da99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "9e2d03be7c88da99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "9e2d03be7c88da99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "04f739959717eaed",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "04f739959717eaed",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "45afe572913133b2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/latest/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "45afe572913133b2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "site/api/v0/v0.1/manifest.json",
+      "line": 247,
+      "severity": "INFO",
+      "fingerprint": "67294e4ecd897257",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "site/api/v0/v0.2/manifest.json",
+      "line": 253,
+      "severity": "INFO",
+      "fingerprint": "8cf72bc96405df57",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "c20eb53aa9b4984a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "a343fcef1f0c18bb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "a343fcef1f0c18bb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "441f4e975ed1e45a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.4/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "441f4e975ed1e45a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/drive-store.mjs",
+      "line": 240,
+      "severity": "WARNING",
+      "fingerprint": "6e8d164e1162c77f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/drive-store.mjs",
+      "line": 240,
+      "severity": "WARNING",
+      "fingerprint": "6e8d164e1162c77f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/drive-store.mjs",
+      "line": 765,
+      "severity": "WARNING",
+      "fingerprint": "fba417ce00044056",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/drive-store.mjs",
+      "line": 765,
+      "severity": "WARNING",
+      "fingerprint": "fba417ce00044056",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/entry-log.mjs",
+      "line": 123,
+      "severity": "WARNING",
+      "fingerprint": "e9aeee9eb54b1b35",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/entry-log.mjs",
+      "line": 275,
+      "severity": "WARNING",
+      "fingerprint": "757725e253198bea",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "google-broad-scope",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/gmail.mjs",
+      "line": 14,
+      "severity": "WARNING",
+      "fingerprint": "9fbba16812af1015",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/gmail.mjs",
+      "line": 24,
+      "severity": "WARNING",
+      "fingerprint": "99c8abc4ac11226e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/gmail.mjs",
+      "line": 25,
+      "severity": "WARNING",
+      "fingerprint": "b49abc060c904bbe",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/identity.mjs",
+      "line": 47,
+      "severity": "WARNING",
+      "fingerprint": "f0af5645f884ef9b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/keystore.mjs",
+      "line": 41,
+      "severity": "WARNING",
+      "fingerprint": "94dc1c6d3885b9f1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/token.mjs",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "f509258504a82645",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/g17/v0.10.0/token.mjs",
+      "line": 79,
+      "severity": "WARNING",
+      "fingerprint": "4fbf025cfbb6fa33",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "0500f2d1615d4d41",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "0500f2d1615d4d41",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "0500f2d1615d4d41",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "0500f2d1615d4d41",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "site/api/v0/v0.5/qr.mjs",
+      "line": 280,
+      "severity": "WARNING",
+      "fingerprint": "7d8ef0c66e582564",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 151,
+      "severity": "WARNING",
+      "fingerprint": "f06e2e01bc915857",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 160,
+      "severity": "WARNING",
+      "fingerprint": "b60c30eec691794f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "1ccd370ad90fd939",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "1ccd370ad90fd939",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "74efcb18a9f1986d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "74efcb18a9f1986d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 194,
+      "severity": "WARNING",
+      "fingerprint": "733fd9bd77f861cc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/question-overrides.mjs",
+      "line": 363,
+      "severity": "WARNING",
+      "fingerprint": "ffbffacc92cde3cb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/report-file.mjs",
+      "line": 18,
+      "severity": "WARNING",
+      "fingerprint": "1c7dd997f97eea40",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/site-config.mjs",
+      "line": 17,
+      "severity": "WARNING",
+      "fingerprint": "08f9a2b09b13cbe6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/site-config.mjs",
+      "line": 25,
+      "severity": "WARNING",
+      "fingerprint": "e074dfde9e954b5e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/site-config.mjs",
+      "line": 32,
+      "severity": "WARNING",
+      "fingerprint": "04ed865744348781",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "site/api/v0/v0.5/site-config.mjs",
+      "line": 48,
+      "severity": "WARNING",
+      "fingerprint": "fe6a457d95a3de8f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 124,
+      "severity": "WARNING",
+      "fingerprint": "ad181c2d62642d32",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 169,
+      "severity": "WARNING",
+      "fingerprint": "532766a9fbaa7640",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 401,
+      "severity": "WARNING",
+      "fingerprint": "5a64a4a16c6ac34c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 695,
+      "severity": "WARNING",
+      "fingerprint": "74f6fa1eaa0df06e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 736,
+      "severity": "WARNING",
+      "fingerprint": "caf90068518f99a7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 1329,
+      "severity": "WARNING",
+      "fingerprint": "387d65a86367a38e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.5/store.mjs",
+      "line": 1426,
+      "severity": "WARNING",
+      "fingerprint": "a40ca0e5d1e7bc6c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/drive-store.mjs",
+      "line": 240,
+      "severity": "WARNING",
+      "fingerprint": "95316b7f3b46fd3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/drive-store.mjs",
+      "line": 240,
+      "severity": "WARNING",
+      "fingerprint": "95316b7f3b46fd3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/drive-store.mjs",
+      "line": 765,
+      "severity": "WARNING",
+      "fingerprint": "6d807bc8e54c3851",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/drive-store.mjs",
+      "line": 765,
+      "severity": "WARNING",
+      "fingerprint": "6d807bc8e54c3851",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/entry-log.mjs",
+      "line": 123,
+      "severity": "WARNING",
+      "fingerprint": "4d3b206e8e22ddf6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/entry-log.mjs",
+      "line": 275,
+      "severity": "WARNING",
+      "fingerprint": "342cff84de37b760",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "google-broad-scope",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/gmail.mjs",
+      "line": 14,
+      "severity": "WARNING",
+      "fingerprint": "2b95134a97524714",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/gmail.mjs",
+      "line": 24,
+      "severity": "WARNING",
+      "fingerprint": "0b564c228d286d77",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/gmail.mjs",
+      "line": 25,
+      "severity": "WARNING",
+      "fingerprint": "466e6aa7fa0aaa48",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/identity.mjs",
+      "line": 47,
+      "severity": "WARNING",
+      "fingerprint": "3f21b7c5093e9e99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "webcrypto-kdf-cost-from-data",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/keystore.mjs",
+      "line": 41,
+      "severity": "WARNING",
+      "fingerprint": "05b9a4e9b5e15c43",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/token.mjs",
+      "line": 78,
+      "severity": "WARNING",
+      "fingerprint": "8eebc9a5796df5b8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/g17/v0.10.0/token.mjs",
+      "line": 79,
+      "severity": "WARNING",
+      "fingerprint": "11d65403dbfbbc8f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "2b09942b04371ddc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "2b09942b04371ddc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "2b09942b04371ddc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "2b09942b04371ddc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "site/api/v0/v0.6/qr.mjs",
+      "line": 280,
+      "severity": "WARNING",
+      "fingerprint": "3e6e3d256af03098",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 151,
+      "severity": "WARNING",
+      "fingerprint": "a1a18fb66caae5ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 160,
+      "severity": "WARNING",
+      "fingerprint": "244ef124701b3a47",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "0587c70432537651",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 185,
+      "severity": "INFO",
+      "fingerprint": "0587c70432537651",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "8d2ca9353e718e20",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "8d2ca9353e718e20",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 194,
+      "severity": "WARNING",
+      "fingerprint": "2fa0e5a974e46637",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/question-overrides.mjs",
+      "line": 363,
+      "severity": "WARNING",
+      "fingerprint": "a5c332309faf5b11",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/report-file.mjs",
+      "line": 18,
+      "severity": "WARNING",
+      "fingerprint": "1c89d97d6d65e9b7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/site-config.mjs",
+      "line": 17,
+      "severity": "WARNING",
+      "fingerprint": "568fd109a1b2801d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/site-config.mjs",
+      "line": 25,
+      "severity": "WARNING",
+      "fingerprint": "f8313f2331e7a337",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/site-config.mjs",
+      "line": 32,
+      "severity": "WARNING",
+      "fingerprint": "19745812f4aae7df",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "site/api/v0/v0.6/site-config.mjs",
+      "line": 52,
+      "severity": "WARNING",
+      "fingerprint": "2b4153b7e4fe9107",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 124,
+      "severity": "WARNING",
+      "fingerprint": "508d52ea6d466504",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-redos",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 169,
+      "severity": "WARNING",
+      "fingerprint": "8d04ce53d924eb5a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 401,
+      "severity": "WARNING",
+      "fingerprint": "20b92e139967a8dd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 695,
+      "severity": "WARNING",
+      "fingerprint": "9c960c141e4c2e46",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 736,
+      "severity": "WARNING",
+      "fingerprint": "5812984a7cb990bf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 1329,
+      "severity": "WARNING",
+      "fingerprint": "ad838ca1d69f77ac",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "site/api/v0/v0.6/store.mjs",
+      "line": 1426,
+      "severity": "WARNING",
+      "fingerprint": "f0912f8bf5cf6871",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/digital-me/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "aece03ab32bd8d3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/example-digital-me/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "a643eb889955c3bb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/example-history/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "30451eafcac43cc4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/example-my-data/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "aa870df14fb5a157",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/example-review/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "036e3af9c80cd3b3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/example-sharing/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "7d4768beca0eeb3e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/history/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "f8e7482f020f1870",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "4f38c73ac940eb31",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "4f38c73ac940eb31",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "4f38c73ac940eb31",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "4f38c73ac940eb31",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "b94afbb89d521887",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "b94afbb89d521887",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "a45fbecc434860b4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "a45fbecc434860b4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "7e312e25bc4951b1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "7e312e25bc4951b1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "0ea531c87ac2ae07",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "0ea531c87ac2ae07",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 44,
+      "severity": "INFO",
+      "fingerprint": "b97375fcc2a7a638",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "6687a9bb4ed0b3da",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "6687a9bb4ed0b3da",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 114,
+      "severity": "INFO",
+      "fingerprint": "a308392b5a62e536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 114,
+      "severity": "INFO",
+      "fingerprint": "a308392b5a62e536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 156,
+      "severity": "INFO",
+      "fingerprint": "8d1ffdb5ad59ffbb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 156,
+      "severity": "INFO",
+      "fingerprint": "8d1ffdb5ad59ffbb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 170,
+      "severity": "INFO",
+      "fingerprint": "cafce53354a93e03",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 170,
+      "severity": "INFO",
+      "fingerprint": "cafce53354a93e03",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "98739ecf85f00497",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "98739ecf85f00497",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 254,
+      "severity": "INFO",
+      "fingerprint": "13fb602ed4c4238d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 254,
+      "severity": "INFO",
+      "fingerprint": "13fb602ed4c4238d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 333,
+      "severity": "INFO",
+      "fingerprint": "3580fd0f9d21f57c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 333,
+      "severity": "INFO",
+      "fingerprint": "3580fd0f9d21f57c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 407,
+      "severity": "INFO",
+      "fingerprint": "80ffa85fbd2a9326",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 407,
+      "severity": "INFO",
+      "fingerprint": "80ffa85fbd2a9326",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 543,
+      "severity": "INFO",
+      "fingerprint": "b491ce160e9e07fd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 543,
+      "severity": "INFO",
+      "fingerprint": "b491ce160e9e07fd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 551,
+      "severity": "INFO",
+      "fingerprint": "2ee9970a2de27783",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 551,
+      "severity": "INFO",
+      "fingerprint": "2ee9970a2de27783",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 612,
+      "severity": "INFO",
+      "fingerprint": "e130e876d06c33a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 612,
+      "severity": "INFO",
+      "fingerprint": "e130e876d06c33a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 649,
+      "severity": "INFO",
+      "fingerprint": "87f0a79e13e96d30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 649,
+      "severity": "INFO",
+      "fingerprint": "87f0a79e13e96d30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 666,
+      "severity": "INFO",
+      "fingerprint": "f4903cbed9a9d640",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 666,
+      "severity": "INFO",
+      "fingerprint": "f4903cbed9a9d640",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 680,
+      "severity": "INFO",
+      "fingerprint": "fe12092d701c539e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 680,
+      "severity": "INFO",
+      "fingerprint": "fe12092d701c539e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 796,
+      "severity": "INFO",
+      "fingerprint": "53275172623f1162",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 796,
+      "severity": "INFO",
+      "fingerprint": "53275172623f1162",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 830,
+      "severity": "INFO",
+      "fingerprint": "a36449ec0d0d0130",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 830,
+      "severity": "INFO",
+      "fingerprint": "a36449ec0d0d0130",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 846,
+      "severity": "INFO",
+      "fingerprint": "5274c51a94a1dcaa",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 846,
+      "severity": "INFO",
+      "fingerprint": "5274c51a94a1dcaa",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 863,
+      "severity": "INFO",
+      "fingerprint": "cc993c94374ca725",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 863,
+      "severity": "INFO",
+      "fingerprint": "cc993c94374ca725",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 949,
+      "severity": "INFO",
+      "fingerprint": "b538d4ce7ceba163",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 949,
+      "severity": "INFO",
+      "fingerprint": "b538d4ce7ceba163",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1250,
+      "severity": "INFO",
+      "fingerprint": "ac30299dfa058e9f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1250,
+      "severity": "INFO",
+      "fingerprint": "ac30299dfa058e9f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1439,
+      "severity": "INFO",
+      "fingerprint": "dec2b501b0974895",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1439,
+      "severity": "INFO",
+      "fingerprint": "dec2b501b0974895",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1445,
+      "severity": "INFO",
+      "fingerprint": "94669a901614ffc3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1445,
+      "severity": "INFO",
+      "fingerprint": "94669a901614ffc3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1454,
+      "severity": "INFO",
+      "fingerprint": "2fdd9cc033c79078",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1454,
+      "severity": "INFO",
+      "fingerprint": "2fdd9cc033c79078",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1459,
+      "severity": "INFO",
+      "fingerprint": "ec805896bd3a7976",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1459,
+      "severity": "INFO",
+      "fingerprint": "ec805896bd3a7976",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1473,
+      "severity": "INFO",
+      "fingerprint": "86d0f79b087afa3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1473,
+      "severity": "INFO",
+      "fingerprint": "86d0f79b087afa3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1552,
+      "severity": "INFO",
+      "fingerprint": "6357031eb535526a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1552,
+      "severity": "INFO",
+      "fingerprint": "6357031eb535526a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1600,
+      "severity": "INFO",
+      "fingerprint": "cce9d5c20795cd40",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1600,
+      "severity": "INFO",
+      "fingerprint": "cce9d5c20795cd40",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1681,
+      "severity": "INFO",
+      "fingerprint": "16ee0c347d959bf7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1681,
+      "severity": "INFO",
+      "fingerprint": "16ee0c347d959bf7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1694,
+      "severity": "INFO",
+      "fingerprint": "a0499a55368f3e4c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1694,
+      "severity": "INFO",
+      "fingerprint": "a0499a55368f3e4c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1889,
+      "severity": "INFO",
+      "fingerprint": "6bb5f44e2774eedb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1889,
+      "severity": "INFO",
+      "fingerprint": "6bb5f44e2774eedb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1930,
+      "severity": "INFO",
+      "fingerprint": "c22a0a42e5620062",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1930,
+      "severity": "INFO",
+      "fingerprint": "c22a0a42e5620062",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1962,
+      "severity": "INFO",
+      "fingerprint": "553dcd9b99aa29e1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1962,
+      "severity": "INFO",
+      "fingerprint": "553dcd9b99aa29e1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1999,
+      "severity": "INFO",
+      "fingerprint": "3995d10a37520355",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 1999,
+      "severity": "INFO",
+      "fingerprint": "3995d10a37520355",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2043,
+      "severity": "INFO",
+      "fingerprint": "3ee2de9c22c95c77",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2043,
+      "severity": "INFO",
+      "fingerprint": "3ee2de9c22c95c77",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2161,
+      "severity": "INFO",
+      "fingerprint": "7d7a2b0c56d41ede",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2161,
+      "severity": "INFO",
+      "fingerprint": "7d7a2b0c56d41ede",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2531,
+      "severity": "INFO",
+      "fingerprint": "45aca0e5bdc6cc98",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2531,
+      "severity": "INFO",
+      "fingerprint": "45aca0e5bdc6cc98",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2536,
+      "severity": "INFO",
+      "fingerprint": "474645aeef711281",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2536,
+      "severity": "INFO",
+      "fingerprint": "474645aeef711281",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2548,
+      "severity": "INFO",
+      "fingerprint": "d87ff270a38c3b10",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2548,
+      "severity": "INFO",
+      "fingerprint": "d87ff270a38c3b10",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2555,
+      "severity": "INFO",
+      "fingerprint": "f4ec7fa3de051110",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2555,
+      "severity": "INFO",
+      "fingerprint": "f4ec7fa3de051110",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2578,
+      "severity": "INFO",
+      "fingerprint": "78532597f491043d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2578,
+      "severity": "INFO",
+      "fingerprint": "78532597f491043d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2585,
+      "severity": "INFO",
+      "fingerprint": "1d4ecd6f4ce0436d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2585,
+      "severity": "INFO",
+      "fingerprint": "1d4ecd6f4ce0436d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2595,
+      "severity": "INFO",
+      "fingerprint": "3d9aa1375591c247",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2595,
+      "severity": "INFO",
+      "fingerprint": "3d9aa1375591c247",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2622,
+      "severity": "INFO",
+      "fingerprint": "13d069c06b2d81b6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2622,
+      "severity": "INFO",
+      "fingerprint": "13d069c06b2d81b6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2660,
+      "severity": "INFO",
+      "fingerprint": "50f7cce97bdc0bf9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2660,
+      "severity": "INFO",
+      "fingerprint": "50f7cce97bdc0bf9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2687,
+      "severity": "INFO",
+      "fingerprint": "89581d99cf2aa1a0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2687,
+      "severity": "INFO",
+      "fingerprint": "89581d99cf2aa1a0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2711,
+      "severity": "INFO",
+      "fingerprint": "47ab47146a5dcc3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2711,
+      "severity": "INFO",
+      "fingerprint": "47ab47146a5dcc3d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2717,
+      "severity": "INFO",
+      "fingerprint": "edd2cdbf78fd64e2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2717,
+      "severity": "INFO",
+      "fingerprint": "edd2cdbf78fd64e2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2726,
+      "severity": "INFO",
+      "fingerprint": "99f1a6833f7286d9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2726,
+      "severity": "INFO",
+      "fingerprint": "99f1a6833f7286d9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2748,
+      "severity": "INFO",
+      "fingerprint": "8e00b5b87ad7a0ba",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2748,
+      "severity": "INFO",
+      "fingerprint": "8e00b5b87ad7a0ba",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2776,
+      "severity": "INFO",
+      "fingerprint": "0edf507c283d2a08",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2776,
+      "severity": "INFO",
+      "fingerprint": "0edf507c283d2a08",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2808,
+      "severity": "INFO",
+      "fingerprint": "f21a0055ad13b2af",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2808,
+      "severity": "INFO",
+      "fingerprint": "f21a0055ad13b2af",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2856,
+      "severity": "INFO",
+      "fingerprint": "0e882578fa51233f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2856,
+      "severity": "INFO",
+      "fingerprint": "0e882578fa51233f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2895,
+      "severity": "INFO",
+      "fingerprint": "7253b7d9364f1ef0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2895,
+      "severity": "INFO",
+      "fingerprint": "7253b7d9364f1ef0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2952,
+      "severity": "INFO",
+      "fingerprint": "9a577345643af264",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2952,
+      "severity": "INFO",
+      "fingerprint": "9a577345643af264",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2986,
+      "severity": "INFO",
+      "fingerprint": "4a1800125359e6bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 2986,
+      "severity": "INFO",
+      "fingerprint": "4a1800125359e6bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3032,
+      "severity": "INFO",
+      "fingerprint": "7d88d51105e3e79d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3032,
+      "severity": "INFO",
+      "fingerprint": "7d88d51105e3e79d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3065,
+      "severity": "INFO",
+      "fingerprint": "c266b9bfb7c364ca",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3065,
+      "severity": "INFO",
+      "fingerprint": "c266b9bfb7c364ca",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3087,
+      "severity": "INFO",
+      "fingerprint": "cf6d3d2788145049",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3087,
+      "severity": "INFO",
+      "fingerprint": "cf6d3d2788145049",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3126,
+      "severity": "INFO",
+      "fingerprint": "ed0d6d9a6512e569",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3126,
+      "severity": "INFO",
+      "fingerprint": "ed0d6d9a6512e569",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3185,
+      "severity": "INFO",
+      "fingerprint": "a976684492dfa1bc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3185,
+      "severity": "INFO",
+      "fingerprint": "a976684492dfa1bc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3228,
+      "severity": "INFO",
+      "fingerprint": "4283d235878d835c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3228,
+      "severity": "INFO",
+      "fingerprint": "4283d235878d835c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3353,
+      "severity": "INFO",
+      "fingerprint": "eeb558223db459c3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3353,
+      "severity": "INFO",
+      "fingerprint": "eeb558223db459c3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3390,
+      "severity": "INFO",
+      "fingerprint": "c74fd186594ec96a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3390,
+      "severity": "INFO",
+      "fingerprint": "c74fd186594ec96a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3443,
+      "severity": "INFO",
+      "fingerprint": "c4d58d74d8203509",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3443,
+      "severity": "INFO",
+      "fingerprint": "c4d58d74d8203509",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3474,
+      "severity": "INFO",
+      "fingerprint": "37013cef0daf12a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3474,
+      "severity": "INFO",
+      "fingerprint": "37013cef0daf12a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3499,
+      "severity": "INFO",
+      "fingerprint": "1592333e6f995be7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3499,
+      "severity": "INFO",
+      "fingerprint": "1592333e6f995be7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3522,
+      "severity": "INFO",
+      "fingerprint": "a63d23ec9bff1f6d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3522,
+      "severity": "INFO",
+      "fingerprint": "a63d23ec9bff1f6d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3538,
+      "severity": "INFO",
+      "fingerprint": "4750714560b696b4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3538,
+      "severity": "INFO",
+      "fingerprint": "4750714560b696b4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3562,
+      "severity": "INFO",
+      "fingerprint": "566175c050e0c8a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3562,
+      "severity": "INFO",
+      "fingerprint": "566175c050e0c8a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3587,
+      "severity": "INFO",
+      "fingerprint": "47373c11e86ce37f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3587,
+      "severity": "INFO",
+      "fingerprint": "cefa9e2e57740250",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3587,
+      "severity": "INFO",
+      "fingerprint": "cefa9e2e57740250",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3647,
+      "severity": "INFO",
+      "fingerprint": "95a64e7db2da7329",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3647,
+      "severity": "INFO",
+      "fingerprint": "95a64e7db2da7329",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3666,
+      "severity": "INFO",
+      "fingerprint": "7bb6a5d3c1384262",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3666,
+      "severity": "INFO",
+      "fingerprint": "7bb6a5d3c1384262",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3682,
+      "severity": "INFO",
+      "fingerprint": "a19b498feceacb55",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3682,
+      "severity": "INFO",
+      "fingerprint": "a19b498feceacb55",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3767,
+      "severity": "INFO",
+      "fingerprint": "f96ac53bc6555fd1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3767,
+      "severity": "INFO",
+      "fingerprint": "f96ac53bc6555fd1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "56d8a6418233d7a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "56d8a6418233d7a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "56d8a6418233d7a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "56d8a6418233d7a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "56d8a6418233d7a9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "d7c5c0201d4fdf64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3788,
+      "severity": "INFO",
+      "fingerprint": "d7c5c0201d4fdf64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3790,
+      "severity": "INFO",
+      "fingerprint": "36c8dbbbed814df8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3790,
+      "severity": "INFO",
+      "fingerprint": "36c8dbbbed814df8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3816,
+      "severity": "INFO",
+      "fingerprint": "8b760bb476546a55",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3816,
+      "severity": "INFO",
+      "fingerprint": "8b760bb476546a55",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3821,
+      "severity": "INFO",
+      "fingerprint": "f121930e25db5680",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3821,
+      "severity": "INFO",
+      "fingerprint": "f121930e25db5680",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3840,
+      "severity": "INFO",
+      "fingerprint": "d2fe5e69b0284eb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3840,
+      "severity": "INFO",
+      "fingerprint": "d2fe5e69b0284eb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3840,
+      "severity": "INFO",
+      "fingerprint": "d2fe5e69b0284eb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3840,
+      "severity": "INFO",
+      "fingerprint": "d2fe5e69b0284eb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3840,
+      "severity": "INFO",
+      "fingerprint": "d2fe5e69b0284eb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3843,
+      "severity": "INFO",
+      "fingerprint": "1c86333b08309584",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3843,
+      "severity": "INFO",
+      "fingerprint": "1c86333b08309584",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3897,
+      "severity": "INFO",
+      "fingerprint": "278bf5d64e886b62",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3897,
+      "severity": "INFO",
+      "fingerprint": "278bf5d64e886b62",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3933,
+      "severity": "INFO",
+      "fingerprint": "c66749ecf10f6d56",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3933,
+      "severity": "INFO",
+      "fingerprint": "c66749ecf10f6d56",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3949,
+      "severity": "INFO",
+      "fingerprint": "95981946b7896c5d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3949,
+      "severity": "INFO",
+      "fingerprint": "95981946b7896c5d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3971,
+      "severity": "INFO",
+      "fingerprint": "07003ed63e2f879c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3971,
+      "severity": "INFO",
+      "fingerprint": "07003ed63e2f879c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3990,
+      "severity": "INFO",
+      "fingerprint": "b6d70e534ef14bdc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 3990,
+      "severity": "INFO",
+      "fingerprint": "b6d70e534ef14bdc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4016,
+      "severity": "INFO",
+      "fingerprint": "6d111ad2b65cf098",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4016,
+      "severity": "INFO",
+      "fingerprint": "6d111ad2b65cf098",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4028,
+      "severity": "INFO",
+      "fingerprint": "245895a16d9e8f60",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4028,
+      "severity": "INFO",
+      "fingerprint": "245895a16d9e8f60",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4054,
+      "severity": "INFO",
+      "fingerprint": "886e4d691f92a267",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4054,
+      "severity": "INFO",
+      "fingerprint": "886e4d691f92a267",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4077,
+      "severity": "INFO",
+      "fingerprint": "369221c7ceefc902",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4077,
+      "severity": "INFO",
+      "fingerprint": "369221c7ceefc902",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4124,
+      "severity": "INFO",
+      "fingerprint": "d20ac65bfdb5a30a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4124,
+      "severity": "INFO",
+      "fingerprint": "d20ac65bfdb5a30a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4126,
+      "severity": "INFO",
+      "fingerprint": "7dad3881d9197536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4126,
+      "severity": "INFO",
+      "fingerprint": "7dad3881d9197536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4188,
+      "severity": "INFO",
+      "fingerprint": "f2e1daca85e088da",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4196,
+      "severity": "INFO",
+      "fingerprint": "cadd84423eda1176",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/digital-me-viewer.js",
+      "line": 4196,
+      "severity": "INFO",
+      "fingerprint": "cadd84423eda1176",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/js/twin-view.mjs",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "a01d45bd03718563",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/my-data/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "af3949126b776301",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/review/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "236809d38e4ec363",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "site/sharing/index.html",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "264656606a00c69b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "github-pat",
+      "path": "tests/agents-status.test.mjs",
+      "line": 28,
+      "severity": "INFO",
+      "fingerprint": "b2e9374e0a657cd1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "tests/g17-pin.test.mjs",
+      "line": 30,
+      "severity": "INFO",
+      "fingerprint": "15027d9a1f9fc5ba",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/import-csv.test.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "2b03de9f27bc7a2a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/import-csv.test.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "2b03de9f27bc7a2a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/import-csv.test.mjs",
+      "line": 193,
+      "severity": "INFO",
+      "fingerprint": "2b03de9f27bc7a2a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/import-csv.test.mjs",
+      "line": 194,
+      "severity": "INFO",
+      "fingerprint": "6940eb501cf7fc6a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/import-csv.test.mjs",
+      "line": 194,
+      "severity": "INFO",
+      "fingerprint": "6940eb501cf7fc6a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "tests/visit-pages.test.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "0a4a0d8e7cc10d0a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "tools/visit-pages.mjs",
+      "line": 26,
+      "severity": "INFO",
+      "fingerprint": "19286634d196cfa9",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "23cc41806d3ef921d8466c9d8a3bfaf155e9967a",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 4,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}
