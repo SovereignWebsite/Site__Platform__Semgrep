@@ -245,3 +245,16 @@ Pass, nothing new above INFO.
 - **Device sign-in wording** on the privacy page and in My area.
 
 Attestation: `Site__Health__MyKneeScore-api-v0.3-range-a5242e0-2a76579.json` and its `.sig`.
+
+## Site__Health on API v0.3, 63df4a9..ba271fd (done 04:54 UTC, 14 Dec)
+
+Live on dev under the push-to-dev rule. Pass, nothing new above INFO after triage. The scan was rerun before signing.
+
+- **API copy.** `site/api/v0/v0.3/` is identical to the freeze at 8fd6e02 (39 of 39 files). `js/api.mjs` locks `configure()` on v0.3, and `tools/stamp-assets.mjs` equals template 0090c76.
+- **Pages.** The template's pages are synced at 0090c76; the template's family bar is removed by the sync.
+- **New `health-nav.mjs`.** It reads key names only, builds its links with `createElement` and `textContent`, and redirects to `/digital-me/` unless `?home` is set.
+- **The first scan failed** on `insecure-innerhtml` there. The line only restored the nav's own markup, captured at load, so I triaged it as a false positive. I also sent SH5-1 (info): keep cloned nodes instead. The keeper took it in ba271fd, so no `innerHTML` remains.
+- **Template files at the same paths** carry the template's triage.
+- **The privacy text** covers device sign-in and the entries sheet.
+
+Attestation: `Site__Health-api-v0.3-range-63df4a9-ba271fd.json` and its `.sig`.

@@ -948,3 +948,13 @@ Two signed commits; f96152e holds keeper notes only. Pass, nothing new above INF
 - **No change** to storage, scopes or hosts. The new code has no HTML injection points, network fetches or eval.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-0090c76-1582d45.json` and its `.sig`.
+
+### Health-Check 297da03..0090c76: v0.3 frozen, v0.4 started, accessibility fixes (cl-1.health.template; done 04:54 UTC)
+
+Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- **8fd6e02** freezes v0.3 (checked above: manifest `f7eeda17...0303`, 38 of 38 files) and starts v0.4 as a byte copy. v0.4 carries v0.3's triage (20 entries).
+- **b1b79f1 and 0090c76:** the observatory canvas is named as an image, and every clickable body area is named.
+- **Two new partial parses**, `observatory.mjs:46` and `twin-view.mjs:29`. Both are the parser missing a leading-dot number (`.11`, `.52`) in drawing code. I read the lines by hand and found no sinks.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-297da03-0090c76.json` and its `.sig`.
