@@ -976,3 +976,13 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-1582d45-bafd3ea.j
 **Missed: HC61-1 (medium) in 1582d45..bafd3ea, found by cl-1.google.dev.** The import's value regex `/^([0-9][0-9 ,.]*)\s*([a-z]*)$/i` backtracks quadratically. Its character class accepts a space, and the `\s*` after it does too, so a crafted CSV cell (`"1"` plus many spaces plus `"!"`) costs about 1 s at 20000 characters and about 55 s at 200000. I read that file by hand and attested it as a pass (3acbdd9). The registry's `detect-redos` did not flag it either, because it looks for nested quantifiers, not side-by-side ones that overlap.
 
 The blind spot is now a rule (`rules/regex-redos.yml`, `regex-overlapping-space-quantifiers`, with tests). It flags a quantified class that holds a space or `\s`, next to `\s*`, `\s+` or ` *`, in either order. Run against bafd3ea, it finds exactly this line in v0.4 and `latest`. Across every other clone it finds nothing, so there is no noise. The keeper is fixing the regex with timed tests, and I'll scan the fix.
+
+### Health-Check bafd3ea..6992e93, HC61 fixed (cl-1.health.template; done 05:54 UTC)
+
+Pass, nothing new above INFO. The scan includes the new `regex-overlapping-space-quantifiers` rule, which no longer finds anything.
+
+- **readNumber.** The overlapping regex is gone. The unit letters at the end are split off by hand, and the parts are matched by patterns that cannot overlap. A cell longer than 32 characters (40 for a date) is skipped with its reason before any pattern runs. I timed the new patterns at about 1 ms on 200000-character worst cases.
+- **parseCsv.** The second quadratic case is fixed: a per-character `cell.trim()` is replaced by a `blank` flag. An unclosed quote now stops the import with its line number, instead of swallowing the rest of the file into one cell.
+- **Tests.** Timed tests are in `tests/review-hc61.test.mjs`.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-bafd3ea-6992e93.json` and its `.sig`.
