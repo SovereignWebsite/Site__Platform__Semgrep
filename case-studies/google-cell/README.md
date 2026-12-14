@@ -1184,3 +1184,15 @@ Pass. `site/api/v0/v0.7/manifest.json` has sha256 `a28d26df506dff2c1fae684a2820e
 | Version | Frozen at | Manifest sha256 | Files |
 |---|---|---|---|
 | v0.7 | 9c3faa4 | a28d26df...1dcc | 48 |
+
+## Health-Check template: API v0.8 notes and typed scores, 1e5a136..6446179 in five ranges (done 16:40 UTC, 14 Dec)
+
+Pass, nothing new above INFO after triage. Two findings found by hand, both fixed before the freeze. Attested as 1e5a136..c31ff99, c31ff99..27a4e3b, 27a4e3b..1b7f151, 1b7f151..e3bd6d6 and e3bd6d6..6446179.
+- **Free-text answers** (c31ff99): a note of up to 500 code points with no control characters. It is always encrypted, an empty one too, and a clear text cell is refused on read. It is shown with `textContent` and left out of Select all.
+- **HC93-1 (low), fixed in 1b7f151:** `padJson` padded to 32, 64 or 2048 bytes, so a note cell showed three length classes. Now every text value, null included, is padded to `LONG_CELL` on the main sheet, further sheets and the entry log; a note's longest JSON is about 2002 bytes. INFO left: in the entry log, a long cell shows that an entry is a note, but not its length.
+- **Typed results** (27a4e3b): a score typed in from paper is sealed in the first question's cell, padded to 2560 bytes in every row of such a sheet, typed or answered. HC94-1 (info): a typed row's clear `saved_at` is exactly local noon, so a reader of the sheet can tell typed or backdated rows from ones answered at the time, but not the score.
+- **HC96-1 (low, would have defeated HC75's aim), fixed in 6446179:** after e3bd6d6 refused every `\p{Cf}` character in notes, so a note could not hide instructions from an AI reading it under a grant, `TAG_FLAG` still let a black flag carry any run of tag characters (U+E0020 to U+E007E, invisible ASCII: the "ASCII smuggling" trick). It now allows only the three RGI subdivision flags (gbeng, gbsct, gbwls), with a test that refuses a smuggled run. Found by reading the code; I did not run it.
+- 134706e (ChatGPT PR #26) is canvas design code only.
+- **Triage:** 30 WARNING hits in the new `v0.8/` copy were carried from the triaged v0.7 and v0.6 lines. The `OWN_ID` regex is a false positive (each repeat starts with a literal hyphen). One test hit is a false positive. Each range was rescanned before signing.
+
+Attestations: `pull-requests/Site__Template__Health-Check-range-1e5a136-c31ff99.json`, `-c31ff99-27a4e3b`, `-27a4e3b-1b7f151`, `-1b7f151-e3bd6d6` and `-e3bd6d6-6446179`, each with its `.sig`.
