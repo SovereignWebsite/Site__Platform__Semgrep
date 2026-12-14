@@ -383,3 +383,9 @@ Attestation: `Site__Health__MyKneeScore-profile-review-range-9aa92f8-502262d.jso
 Pass, nothing new above INFO. Supersedes 8a5fec0..8d5a2f6. If `grantDrive()` fails after a kept sign-in, `resume()` now signs out locally, keeps the error in `resumeError` and returns null, so nothing is left half signed in. The home page and My scores say the failure through `textContent` and text nodes; the home page link is a fixed `my-scores.html`. No new request, storage or sink.
 
 Attestation: `Site__Health__MyKneeScore-resume-read-range-8a5fec0-0519be6.json` and its `.sig`.
+
+## MyKneeScore: resume-read rebased onto the profile, 502262d..0a0d582 (done 12:49 UTC, 14 Dec)
+
+Pass, nothing new above INFO. The rebase of 8a5fec0..0519be6 onto dev 502262d. The added and removed lines under `site/` are byte-identical to that passed range (the merged import line included), and the scan agrees. Confirmed to the keeper before the scan finished, so Dinis's fix was not held up.
+
+Attestation: `Site__Health__MyKneeScore-resume-read-range-502262d-0a0d582.json` and its `.sig`.
