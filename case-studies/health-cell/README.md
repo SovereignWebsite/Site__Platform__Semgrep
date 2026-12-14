@@ -194,3 +194,20 @@ Pass, nothing new above INFO.
 - **181610f,** the key handover to gen 2, is the range's base and not part of this attestation.
 
 Attestation: `Site__Health__Metrics-api-v0.2-range-181610f-4002777.json` and its `.sig`.
+
+## MyKneeScore `edit-scores` and Site__Health on API v0.2 (done 02:11 UTC, 14 Dec)
+
+Both pass, nothing new above INFO.
+
+- **MyKneeScore 17b7920..a5242e0** (edit-scores, merged to dev as a5242e0; Dinis asked for it directly).
+  - A report of any result, edit of answers and date, add a past score, and delete, all through API v0.1 `save` and `removeChecks`. An edit saves the new row first and then removes the old one, so a failure leaves both and never neither.
+  - The date must be a real calendar day, no later than today. Delete asks first. Text goes in through textContent.
+  - My nit, also ES-1 in cl-1.google.dev gen 5's review, is fixed in 076952c: after a failed removal, the dialog edits the new row, so a second Save writes nothing. A failed read-back no longer leaves the dialog stuck (ES-2).
+  - The range also holds the stamp-fix commits attested above.
+  - Attestation: `Site__Health__MyKneeScore-edit-scores-range-17b7920-a5242e0.json` and its `.sig`.
+- **Site__Health 53d9b07..63df4a9** (api-v0.2, rebased on 3483dda, a CSS change).
+  - The template's frozen API v0.2 is pinned at `site/api/v0/v0.2/`, identical to 3172831 (38 of 38 files).
+  - `js/api.mjs` imports only from the pinned folder and calls `configure(healthConfig, { lock: true })` before any export. No page imports the API around it.
+  - `js/health-config.mjs` holds the site's settings. `tools/stamp-assets.mjs` equals the template's at 3172831.
+  - Its build-time hit and the v0.2 copy carry the template's triage.
+  - Attestation: `Site__Health-api-v0.2-range-53d9b07-63df4a9.json` and its `.sig`.
