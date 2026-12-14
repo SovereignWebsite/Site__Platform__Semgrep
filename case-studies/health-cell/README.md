@@ -147,3 +147,16 @@ Attestations: `Site__Health__MyKneeScore-account-terms-range-506d7a6-2334403.jso
 One file. `tools/stamp-assets.mjs` is byte-identical to Site__Template__Health-Check 3172831, which I read as part of API v0.2. It never stamps a released API folder or G17, so the live `api/v0/v0.1/` files are served byte for byte again and match the v0.1 attestation. Before this fix, live dev served 15 of those files with `?v=` stamps. The build-time `html-in-template-string` hit carries the template's triage. Pass.
 
 Attestation: `Site__Health__MyKneeScore-stamp-fix-range-49b5f39-fd10002.json` and its `.sig`.
+
+## Site__Health 322fe59..53d9b07 (done 01:31 UTC, 14 Dec)
+
+Already live on dev under the push-to-dev rule. Pass, nothing new above INFO.
+
+- `config.staySignedIn` is true, with privacy wording.
+- `designs/` is left out of the sync, and privacy and terms are rebuilt from the family text.
+- `tools/verify-live.sh` (not deployed): its later fix counts bytes, not characters.
+- The seed's post-deploy check is byte-identical to the copies reviewed in Metrics and Supplements.
+- Family CSS, plus contact lines.
+- The remaining partial parse is in the template-identical viewer, read by hand before.
+
+Attestation: `Site__Health-range-322fe59-53d9b07.json` and its `.sig`.
