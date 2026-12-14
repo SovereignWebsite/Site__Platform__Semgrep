@@ -1162,3 +1162,17 @@ Pass. `site/api/v0/v0.6/manifest.json` has sha256 `17d14ca82e32ae16f3e871aaccbd5
 | Version | Frozen at | Manifest sha256 | Files |
 |---|---|---|---|
 | v0.6 | 902f427 | 17d14ca8...dadf2 | 48 |
+
+## Health-Check template: API v0.7 start, 902f427..1e5a136 in three ranges (done 14:57 UTC, 14 Dec)
+
+Pass, nothing new above INFO after triage. Attested as 902f427..45ff4c0, 45ff4c0..28d1cb7 and 28d1cb7..1e5a136.
+- **G17 v0.11.0 vendored** in `api/v0/v0.7/g17/`, `api/latest/g17/` and `vendor/g17/`: every file is byte-identical to Appdata 9a022cd (aa75809). `verify-release.mjs` pins manifest `c029d0f1...d777`. v0.1 to v0.6 are untouched, and `latest/` equals `v0.7/` file for file.
+- **Abortable resume:** `resumeWithin()` aborts its own `AbortController` once the time runs out. G17 checks `stale()` after every await, so an aborted resume never takes a token back. The store lets go of its session, and the page reuses the store only once the aborted `resume()` has settled (within 1 s); otherwise it makes a new one, as in v0.6.
+- **HC88-1 closed:** End session calls `clearTimeline()`, which also forgets what the page recorded in memory. The off switch stays, as a preference.
+- **Rehearsal:** agent access follows the site's own setting, so a site without it never loads `agent-grants.mjs`.
+- 28d1cb7 (ChatGPT PR #25) is canvas rendering only. 1e5a136 (T-18) is wording, labels and counts, put in through text nodes.
+- **Triage:** the 21 new WARNING hits in the three G17 v0.11.0 copies are lines unchanged from the triaged v0.10.0 copies, carried by line text. One test regex is accepted.
+- **Gap found:** the G17 v0.10.0 copies frozen in `v0.5/` and `v0.6/` were never given triage entries in this baseline. They are open, old and not new in any range, so they did not affect a verdict; I will carry them over when next in that baseline.
+- **My slip:** I signed 28d1cb7..1e5a136 once before triaging its new test hit, then removed that file, triaged the hit and rescanned before signing again.
+
+Attestations: `pull-requests/Site__Template__Health-Check-range-902f427-45ff4c0.json`, `-45ff4c0-28d1cb7.json` and `-28d1cb7-1e5a136.json`, each with its `.sig`.
