@@ -2828,6 +2828,78 @@
       "reason": "Build-time step (48b87d3) that writes <link rel=\"modulepreload\"> tags into the built site: href is a relative path between the site's own files plus the query string of an import in the site's own source, integrity comes from a pinned manifest. No user or network input reaches it. Read 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b7973d3b12fae5de",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e295fcf3764759e9",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0c65d09f6beb9c18",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "bc72fa07e2dbafe7",
+      "rule": "detect-non-literal-regexp",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "copy() re-creates a RegExp that is already a RegExp (its own source and flags), so no new pattern is compiled from a string; it hands out copies so a caller cannot change the stored rule. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "d61dd760a7d1d789",
+      "rule": "detect-redos",
+      "where": "site/api/latest/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "dc0b442f4806003c",
+      "rule": "detect-redos",
+      "where": "site/api/latest/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ef781b5b42ddff4b",
+      "rule": "detect-redos",
+      "where": "site/api/latest/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "f027cf2db2eb3c06",
+      "rule": "detect-non-literal-regexp",
+      "where": "site/api/latest/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "copy() re-creates a RegExp that is already a RegExp (its own source and flags), so no new pattern is compiled from a string; it hands out copies so a caller cannot change the stored rule. (550a1a7, API v0.2 site-config.mjs; latest is the same file)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

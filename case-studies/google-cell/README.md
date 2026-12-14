@@ -794,3 +794,20 @@ One signed commit. Pass, nothing new above INFO.
 - **Triage:** the v0.1, v0.2 and `latest` copies carry the triage of the code they copy (36 entries, carried by path and line text). One build-time `html-in-template-string` in `tools/stamp-assets.mjs` (modulepreload tags from the site's own files) is a false positive in context.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-2da6c1a-48b87d3.json` and its `.sig`.
+
+### Health-Check 48b87d3..550a1a7, API v0.2 (cl-1.health.template; done 01:39 UTC)
+
+Four signed commits. Pass, nothing new above INFO after triage.
+
+- **`configure()` in `site-config.mjs`.**
+  - Every key is validated: an https host-name origin, a Google client ID, the project number, short single-line text, the storePrefix pattern, and RegExp rules without the g or y flag.
+  - Unknown keys and explicit `undefined` are refused.
+  - RegExp rules are copied in and out.
+  - `{ lock: true }` locks the configuration for the page, set only after a valid build. The lock is opt-in, and `site/js/api.mjs` shows the locked form.
+  - Modules read `getConfig()` at call time, not at import.
+- **`api-release` check (f05a68f, review HC50-1).** It refuses root-absolute and full-URL specifiers in a version folder, across `from`, `import()` and `new URL(…, import.meta.url)`.
+- **`stamp-assets`** adds modulepreload for `/* preload if imported */` loaders.
+- **Triage.** The ORIGIN, storePrefix and data/pains regexes measured under 1 ms on 20000-character worst-case inputs. `copy()` re-creates an existing RegExp. Both are false positives (8 entries, for v0.2 and `latest`).
+- **Frozen.** The keeper froze v0.2 at 3172831. Its code is unchanged from 550a1a7; only the generated `manifest.json` and notes differ. The manifest sha256 is `94edd54635c473775213155c67ecdeeb72423499628b04eeea841cad00c85a8d`, and all 37 listed files match their sha256.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-48b87d3-550a1a7.json` and its `.sig`.
