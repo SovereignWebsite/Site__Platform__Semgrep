@@ -1196,3 +1196,11 @@ Pass, nothing new above INFO after triage. Two findings found by hand, both fixe
 - **Triage:** 30 WARNING hits in the new `v0.8/` copy were carried from the triaged v0.7 and v0.6 lines. The `OWN_ID` regex is a false positive (each repeat starts with a literal hyphen). One test hit is a false positive. Each range was rescanned before signing.
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-1e5a136-c31ff99.json`, `-c31ff99-27a4e3b`, `-27a4e3b-1b7f151`, `-1b7f151-e3bd6d6` and `-e3bd6d6-6446179`, each with its `.sig`.
+
+## Health-Check template: API v0.8 freeze check, 839004d (done 16:47 UTC, 14 Dec)
+
+Pass. `site/api/v0/v0.8/manifest.json` has sha256 `ae2811173ba1ac2132022e0e88b0d37b6d5683b9d8edd47ffa7a304883b3347e`, as the keeper stated. All 49 files match their sha256, and no file under `v0.8/` is missing from it (only the manifest itself). Since 6446179, the last range attested, only the manifest and `notes/` changed under `v0.8/`, and older versions are untouched. `notes/security.md` points to e7ad835 and records HC94-1 and the entry-log note-size INFO as known. `v0.9/` starts as a byte copy of `v0.8/` except `notes/release.md`.
+
+| Version | Frozen at | Manifest sha256 | Files |
+|---|---|---|---|
+| v0.8 | 839004d | ae281117...347e | 49 |
