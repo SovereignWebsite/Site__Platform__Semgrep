@@ -886,3 +886,17 @@ Pass, nothing new above INFO after triage. The scan was rerun against the triage
 - **Triage:** 11 false positives. The anchored `versionOf` regex runs over the page's own text and measured under 1 ms at 20000 characters; the rest are test assertions over the site's own HTML.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-7e4354a-d6da433.json` and its `.sig`.
+
+### Health-Check d6da433..cea8870, agent observatory at /admin/agents/ (cl-1.health.template; done 03:44 UTC)
+
+Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- **`tools/agents-status.mjs`** runs at build time and turns public git data (commit messages, other agents' notes, attestations) into a page. I treated that data as untrusted:
+  - every value goes through `esc()`;
+  - `clean()` scrubs PEM blocks, token shapes, emails, and scheduled-task and environment ids;
+  - every link is `https://github.com/` plus path pieces, escaped, so no `javascript:` scheme can appear;
+  - ids pass through `slug()` (`[a-z0-9-]` only), and types and labels are constants.
+- **The page** adds `script-src 'self'`, and `admin-agents.mjs` only filters.
+- **Triage:** 26 false positives. They are the escaped build-time HTML, lazy regexes over the site's own HTML, and a test assertion.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-d6da433-cea8870.json` and its `.sig`.
