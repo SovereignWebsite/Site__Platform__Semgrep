@@ -1117,7 +1117,7 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-1d472c2-f4a5aa0.j
 
 ## Health-Check template: HC70 and HC71 fixes, f4a5aa0..8350938 (done 12:47 UTC, 14 Dec)
 
-Pass, nothing new above INFO (362 open, all triaged before). v0.6 in progress, `latest` mirrors it.
+Pass, nothing new above INFO (362 open from before, 395 triaged). v0.6 in progress, `latest` mirrors it.
 - HC70-1: `site-config.mjs` gains `configuredKeys()`, and the template's own settings (agent access) now fill only keys no earlier `configure()` set, so a site that switched agent access off first keeps it off, locked or not.
 - HC70-3: the client-hints timer in `detectDeviceLabel()` is cleared on every path.
 - HC71-1: the review screen lists each earlier check the doctor link carries, with its date, answers and ratings, built through `h()` text nodes; the sharing sentence names each one.
