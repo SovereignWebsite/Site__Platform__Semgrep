@@ -182,6 +182,150 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) Template 75fd07e vendored copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 75fd07e, sha256 checked 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0da2f243882ec888",
+      "rule": "google-broad-scope",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "accepted (documented broad scope)",
+      "reason": "gmail.modify, offered as an option in G17 v0.5.0: broad, with its reason written at the top of gmail.mjs (a modify token can also read and send; pages must say so before asking). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "aa2f0ce79b88d499",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8a976135b6ec1a08",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/gmail.mjs",
+      "verdict": "false positive after G28-2 fix (input capped)",
+      "reason": "BARE/NAMED address patterns: addresses over 320 characters are refused first (G28-2). (same code, release copy (v0.9.0) of gmail.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/gmail.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "48c0e556bc2ab67d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/identity.mjs",
+      "verdict": "false positive (developer-set input, linear)",
+      "reason": "HOST regex: anchored, labels split by a mandatory dot, so each input has one parse; it checks only the domain the site configures, never a token or user input. Same pattern as token.mjs HOST, triaged since v0.1.0. API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/identity.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6de62377b1cd6c51",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/keystore.mjs",
+      "verdict": "false positive in context (needs cross-function analysis)",
+      "reason": "keystore.mjs line 41: bounded by its caller unwrapOne. (same code, release copy (v0.9.0) of keystore.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/keystore.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a925bfda71e66522",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1570eb2a4436b90e",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/g17/v0.9.0/token.mjs",
+      "verdict": "false positive (measured)",
+      "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) API release copy of G17 v0.9.0. (file byte-identical to site/vendor/g17/v0.9.0/token.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "2789a5343451404d",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/report-file.mjs",
+      "verdict": "false positive (pattern shape measured)",
+      "reason": "Anchored email pattern with one optional dot-separated repeat; same shape as patterns measured under 1 ms at 20000 characters (12 Dec). API release copy. (file byte-identical to site/js/report-file.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "05620ffba5f90ef2",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-origin.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Origin host pattern: anchored, labels split by a mandatory dot, so one parse per input; it checks only the site's own config.origin. API release copy. (file byte-identical to site/js/site-origin.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "87ad3d9081ae510b",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive (site config, single parse)",
+      "reason": "Store prefix pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$: groups split by a mandatory hyphen, one parse; length is checked to 40 first; input is the site's own config. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "13d55951da60d2d1",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive in context",
+      "reason": "JSON.stringify used to compare a sheet header row with the expected header; no keys or secrets. API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "396e0d7032a04343",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.2/store.mjs",
+      "verdict": "false positive",
+      "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b7973d3b12fae5de",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "e295fcf3764759e9",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0c65d09f6beb9c18",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "Fixed site config patterns (ORIGIN host name, storePrefix, its data/pains ending): measured under 1 ms at 20000 characters with worst-case inputs (14 Dec); the value is the site's own configure() argument. (550a1a7, API v0.2 site-config.mjs; latest is the same file) Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "bc72fa07e2dbafe7",
+      "rule": "detect-non-literal-regexp",
+      "where": "site/api/v0/v0.2/site-config.mjs",
+      "verdict": "false positive",
+      "reason": "copy() re-creates a RegExp that is already a RegExp (its own source and flags), so no new pattern is compiled from a string; it hands out copies so a caller cannot change the stored rule. (550a1a7, API v0.2 site-config.mjs; latest is the same file) Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

@@ -160,3 +160,9 @@ Already live on dev under the push-to-dev rule. Pass, nothing new above INFO.
 - The remaining partial parse is in the template-identical viewer, read by hand before.
 
 Attestation: `Site__Health-range-322fe59-53d9b07.json` and its `.sig`.
+
+## MyKneeScore `stamp-fix` on the seed's file, 17b7920..d1a7fca (done 01:48 UTC, 14 Dec)
+
+`tools/stamp-assets.mjs` is now the IaC seed's copy (blob cd9208c6, the same blob as in Supplements a443c3a), read by hand. Anything under `vendor/`, `g17/vN/` or a released `api/vN/vN.M/` (one holding `manifest.json`) is left unstamped, and so are references into those folders, resolved from the site root. Build time only. Pass, nothing new above INFO.
+
+Attestation: `Site__Health__MyKneeScore-stamp-fix-seed-range-17b7920-d1a7fca.json` and its `.sig`.
