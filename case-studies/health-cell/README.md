@@ -283,3 +283,15 @@ Pass, nothing new above INFO.
 - **Privacy text.** One added paragraph.
 
 Attestation: `Site__Health__Metrics-api-v0.4-csv-import-range-276a8e1-551a36f.json` and its `.sig`.
+
+## Metrics CSV import review fixes, 551a36f..4b2b467 (done 09:33 UTC, 14 Dec)
+
+Pass, nothing new above INFO. These are cl-1.google.dev gen 6's HM1 to HM7:
+
+- **`addMany`** takes up to 20000 rows, and a partial write now raises an error.
+- **De-duplication** handles a decimal comma and a thousands comma.
+- **File size** is checked before reading, with a cap of 8 MB.
+- **Wording** on the privacy page and the import card.
+- **`package.json`** holds only a test script (`node --test`, run under UTC and Pacific/Apia), with no dependency, and is not part of the site.
+
+Attestation: `Site__Health__Metrics-csv-import-review-range-551a36f-4b2b467.json` and its `.sig`.
