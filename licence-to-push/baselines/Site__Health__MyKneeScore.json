@@ -515,6 +515,15 @@
       "reason": "removeOlderRows compares sheet rows, which are arrays of cell strings in column order; JSON.stringify of an array has no key order to vary. Read 13 Dec (HC25-1 fix). API release copy. (same line as site/js/store.mjs at 2da6c1a, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.1 (Site__Template__Health-Check 48b87d3, manifest sha256 7765e2d4...3e3a), sha256 checked 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8940b8aa853649ad",
+      "rule": "html-in-template-string",
+      "where": "tools/stamp-assets.mjs",
+      "verdict": "false positive in context (build time, own files)",
+      "reason": "Build-time step (48b87d3) that writes <link rel=\"modulepreload\"> tags into the built site: href is a relative path between the site's own files plus the query string of an import in the site's own source, integrity comes from a pinned manifest. No user or network input reaches it. Read 14 Dec. Same file as Site__Template__Health-Check 3172831 (sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

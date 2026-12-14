@@ -141,3 +141,9 @@ Both pass, nothing new above INFO.
 - **verify-live.** The seed's post-deploy check, byte-identical to the copies in Metrics and Supplements.
 
 Attestations: `Site__Health__MyKneeScore-account-terms-range-506d7a6-2334403.json` and `…-verify-live-range-b14aabc-2990771.json`, each with its `.sig`.
+
+## MyKneeScore `stamp-fix`, 49b5f39..fd10002 (done 01:30 UTC, 14 Dec)
+
+One file. `tools/stamp-assets.mjs` is byte-identical to Site__Template__Health-Check 3172831, which I read as part of API v0.2. It never stamps a released API folder or G17, so the live `api/v0/v0.1/` files are served byte for byte again and match the v0.1 attestation. Before this fix, live dev served 15 of those files with `?v=` stamps. The build-time `html-in-template-string` hit carries the template's triage. Pass.
+
+Attestation: `Site__Health__MyKneeScore-stamp-fix-range-49b5f39-fd10002.json` and its `.sig`.
