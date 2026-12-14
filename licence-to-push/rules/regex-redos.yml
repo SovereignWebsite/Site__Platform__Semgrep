@@ -1,0 +1,17 @@
+# Regular expressions that backtrack quadratically, which the registry's detect-redos misses: two quantified parts
+# next to each other that can match the same character (here, a space). Written by cl-1.security.semgrep@dinis,
+# 14 Dec 2026, after HC61-1 (found by cl-1.google.dev in Site__Template__Health-Check bafd3ea, import-csv.mjs):
+# /^([0-9][0-9 ,.]*)\s*([a-z]*)$/i took about 55 s on "1" + 200000 spaces + "!".
+rules:
+  - id: regex-overlapping-space-quantifiers
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      Two quantified parts side by side can both match a space (a character class with a space or \s, then \s* or
+      \s+, or the other way round). On a long run of spaces that ends in a character neither accepts, the engine tries
+      every split: quadratic time, a ReDoS when the text comes from a file, a URL or the network. Trim or cap the
+      input first, take the space out of one side, or make the parts unable to overlap.
+    metadata: {category: security, cwe: "CWE-1333", basis: "HC61-1, Site__Template__Health-Check bafd3ea import-csv.mjs"}
+    pattern-either:
+      - pattern-regex: '\[(?:[^\]\\\n]|\\.)*(?: |\\s)(?:[^\]\\\n]|\\.)*\][*+]\)?(?:\\s|\[\\s\]| )[*+]'
+      - pattern-regex: '(?:\\s|\[\\s\]| )[*+]\(?\[(?:[^\]\\\n]|\\.)*(?: |\\s)(?:[^\]\\\n]|\\.)*\][*+]'

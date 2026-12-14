@@ -16,7 +16,8 @@
   "own_rules": [
     "rules/agent-hygiene.yml",
     "rules/google-oauth.yml",
-    "rules/webcrypto.yml"
+    "rules/webcrypto.yml",
+    "rules/regex-redos.yml"
   ],
   "exclude": [
     "licence-to-push/rules",
