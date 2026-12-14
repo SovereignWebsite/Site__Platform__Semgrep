@@ -1181,6 +1181,15 @@
       "reason": "copy() re-creates a RegExp that is already a RegExp (its own source and flags), so no new pattern is compiled from a string; it hands out copies so a caller cannot change the stored rule. (550a1a7, API v0.2 site-config.mjs; latest is the same file) Same file at the same path as the template's frozen API v0.2 (Site__Template__Health-Check 3172831, manifest sha256 94edd546...5a8d), sha256 checked 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8940b8aa853649ad",
+      "rule": "html-in-template-string",
+      "where": "tools/stamp-assets.mjs",
+      "verdict": "false positive in context (build time, own files)",
+      "reason": "Build-time step (48b87d3) that writes <link rel=\"modulepreload\"> tags into the built site: href is a relative path between the site's own files plus the query string of an import in the site's own source, integrity comes from a pinned manifest. No user or network input reaches it. Read 14 Dec. Same file as Site__Template__Health-Check 3172831 (sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

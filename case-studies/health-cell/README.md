@@ -166,3 +166,17 @@ Attestation: `Site__Health-range-322fe59-53d9b07.json` and its `.sig`.
 `tools/stamp-assets.mjs` is now the IaC seed's copy (blob cd9208c6, the same blob as in Supplements a443c3a), read by hand. Anything under `vendor/`, `g17/vN/` or a released `api/vN/vN.M/` (one holding `manifest.json`) is left unstamped, and so are references into those folders, resolved from the site root. Build time only. Pass, nothing new above INFO.
 
 Attestation: `Site__Health__MyKneeScore-stamp-fix-seed-range-17b7920-d1a7fca.json` and its `.sig`.
+
+## Supplements: the seed's `stamp-assets` and `vault-demo-2` (done 01:56 UTC, 14 Dec)
+
+Both pass, nothing new above INFO.
+
+- **api-v0.1, 25adfcf..a443c3a.** `tools/stamp-assets.mjs` is the IaC seed's copy (blob cd9208c6), read by hand. It leaves anything under `vendor/`, `g17/vN/` or a released `api/vN/vN.M/` unstamped, along with references into them. Build time only. Attestation: `Site__Health__Supplements-stamp-range-25adfcf-a443c3a.json` and its `.sig`.
+- **vault-demo-2, a443c3a..9b0a439.** This is vault-demo rebased: its site and test files equal the 88cb8c9 that passed, plus two commits.
+  - The fixes from cl-1.google.dev gen 5's review:
+    - SV-1: new ingredient rows are appended before the old ones (by ids read earlier) are removed, so a failure leaves both, never none.
+    - The fake honours ranges and refuses any other range.
+    - A reference in another unit says so.
+    - `plain()` rewrites dashes in copied text.
+  - The product notes are removed from the published demo file.
+  - Attestation: `Site__Health__Supplements-vault-demo-2-range-a443c3a-9b0a439.json` and its `.sig`.
