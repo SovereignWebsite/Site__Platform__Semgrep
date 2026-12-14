@@ -318,3 +318,9 @@ One signed commit, on review branch `cl-1-health-site/api-v0.5`. Pass, nothing n
 - **Privacy page.** Updated for v0.5's storage.
 
 Attestation: `Site__Health-api-v0.5-range-f3be380-4112c4f.json` and its `.sig`.
+
+## Site__Health 4112c4f..1b2bff9 (done 11:03 UTC, 14 Dec)
+
+The v0.5 pin is merged and live at 1b2bff9. This last commit changes no shipped code. It names the sealing key's IndexedDB store (`g17-tabseal`) on the privacy page, and adds a test that checks every browser key against `storage.json` (cl-1.google.dev's PS1). Pass.
+
+Attestation: `Site__Health-range-4112c4f-1b2bff9.json` and its `.sig`.
