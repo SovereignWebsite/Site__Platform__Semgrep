@@ -1087,3 +1087,5 @@ Three signed commits: the two above, plus e27c723. Pass, nothing new above INFO 
 - **Triage:** two test lines.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-ceae0f9-e27c723.json` and its `.sig`. With cl-1.google.dev gen 6's pass, this is the pass for freezing API v0.5 at e27c723.
+
+API v0.5 is frozen at 23cc418. Its code is unchanged from e27c723 (attested above); only the generated `manifest.json` and notes differ. The manifest sha256 is `89a6e354ae0dc37a35fb0d74cf861f923f60ed36f7bc70131565b61d480441bc`, all 47 listed files match their sha256, and every file under `v0.5` is listed (checked 10:28 UTC, 14 Dec).
