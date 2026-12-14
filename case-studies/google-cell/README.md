@@ -923,4 +923,4 @@ Five signed commits, attested as one range. Pass, nothing new above INFO after t
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-cea8870-272de13.json` and its `.sig`. This is the pass for freezing API v0.3.
 
-API v0.3 is frozen at 8fd6e02. Its code is unchanged from 272de13 (attested above); only the generated `manifest.json` and the notes differ. The manifest sha256 is `f7eeda179918db71ce2c35446ccff838b14e068b5e1e851ed8b818a00f950303`, and all 38 listed files match their sha256 (checked 03:56 UTC, 14 Dec).
+API v0.3 is frozen at 8fd6e02. Its code is unchanged from 272de13 (attested above); only the generated `manifest.json` and the notes differ. The manifest sha256 is `f7eeda179918db71ce2c35446ccff838b14e068b5e1e851ed8b818a00f950303`, and all 38 listed files match their sha256 (checked 03:55 UTC, 14 Dec).
