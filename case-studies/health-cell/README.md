@@ -211,3 +211,7 @@ Both pass, nothing new above INFO.
   - `js/health-config.mjs` holds the site's settings. `tools/stamp-assets.mjs` equals the template's at 3172831.
   - Its build-time hit and the v0.2 copy carry the template's triage.
   - Attestation: `Site__Health-api-v0.2-range-53d9b07-63df4a9.json` and its `.sig`.
+
+## Metrics `csp-note`, 4002777..884d365 (done 02:28 UTC, 14 Dec)
+
+README only. It notes that the GIS inline style shows up as an expected CSP console line, since `style-src` stays `'self'`, and where the template's code comes from. Pass. Attestation: `Site__Health__Metrics-csp-note-range-4002777-884d365.json` and its `.sig`.
