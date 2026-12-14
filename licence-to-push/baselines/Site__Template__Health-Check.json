@@ -4088,6 +4088,15 @@
       "reason": "A test building expected strings. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "5d8218b98cbbf905",
+      "rule": "no-replaceall",
+      "where": "tests/storage-list.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test; replaceAll is supported (e29bf4f, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

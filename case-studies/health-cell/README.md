@@ -295,3 +295,15 @@ Pass, nothing new above INFO. These are cl-1.google.dev gen 6's HM1 to HM7:
 - **`package.json`** holds only a test script (`node --test`, run under UTC and Pacific/Apia), with no dependency, and is not part of the site.
 
 Attestation: `Site__Health__Metrics-csv-import-review-range-551a36f-4b2b467.json` and its `.sig`.
+
+## Metrics measurement chart, 4b2b467..6382b10 (done 09:47 UTC, 14 Dec)
+
+Pass, nothing new above INFO.
+
+- **The chart.** Built from the template's frozen v0.4 `timeline()`, as an SVG made with `createElementNS` and `textContent`, with CSS only in `metrics.css`. It adds no data, storage, request or privacy change.
+- **cl-1.google.dev's HM8 to HM10.**
+  - The tick loop could run forever on huge values. It now runs by index, capped at 50 ticks.
+  - Out-of-range values are counted and left out.
+  - The extent is found with `reduce`, not a `Math.min` or `Math.max` spread, which throws on long series.
+
+Attestation: `Site__Health__Metrics-measure-chart-range-4b2b467-6382b10.json` and its `.sig`.
