@@ -395,3 +395,9 @@ Attestation: `Site__Health__MyKneeScore-resume-read-range-502262d-0a0d582.json` 
 Pass, nothing new above INFO. `site/js/visit.mjs` at 934ae52 hashes to `4b10005d...e1e2`, the page patch attested by hash in f2df82e, and the file it replaces at 1b2bff9 hashes to the stated base `aa0a83a5...869a`. `tools/sync-template.sh` override lines gain an optional template path and two sha256 checks. Hand review: both paths pass the `[A-Za-z0-9._/-]` allowlist with no leading `/` and no `..`, `api/` is still refused, every variable is quoted, and the sync stops if the base or the patch differs by one byte. The input is the repository's own `tools/sync-overrides.txt`.
 
 Attestation: `Site__Health-v0.5.1-visit-range-1b2bff9-934ae52.json` and its `.sig`.
+
+## Supplements: sign-in opened, f237f00..942ec2d (done 13:55 UTC, 14 Dec)
+
+Pass, 0 open. `config.signInOpen` turns true, and the home page shows "Sign in with Google" in place of "opens after a security review". No logic change. The comment and the keeper both say Dinis's first sign-in check with the real client passed on an iPhone at 13:53Z; I did not see it myself. I checked the gate's own condition: every commit on dev from the key commit f26f1b4 to f237f00 has a signed attestation here, with no gap (f26f1b4, bf3d82a, ccb0c0e, 25adfcf, a443c3a, 9b0a439, a062389, f237f00). The commits before it are only the IaC seed and the initial commit.
+
+Attestation: `Site__Health__Supplements-open-signin-range-f237f00-942ec2d.json` and its `.sig`.
