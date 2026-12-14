@@ -1,0 +1,111 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Health__MyKneeScore",
+  "commit": "2a7657926b5f2ec357656c0b20ce306e2ba8480c",
+  "tree": "9538ec57d07b35228ea95414e567f006451dab83",
+  "scanned_at": "2026-12-14T04:11:49Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "fd267bf6aaea2ee5c489ed533a48bea8b9cbb50f2d87aa85a37fda374ff0a32e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Health__MyKneeScore.json",
+    "baseline_sha256": "dc5becc97df9e53781cdf2e60978c0af30613dcec3774fc85c78ebe70ba0102d",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 126,
+    "dropped_by_tuning": 37,
+    "suppressed_by_baseline": 81,
+    "open": 8,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "site/advanced/assets/app.js",
+      "line": 172,
+      "severity": "INFO",
+      "fingerprint": "1b126ad32c494c5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "site/advanced/assets/app.js",
+      "line": 172,
+      "severity": "INFO",
+      "fingerprint": "1b126ad32c494c5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/mks-drive.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "fe110ba6ed52a3eb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/mks-drive.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "fe110ba6ed52a3eb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "5cc84b46068ce09b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "5cc84b46068ce09b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/ui-drive.test.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "60131509144d2886",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/ui-drive.test.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "60131509144d2886",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "a5242e0848c207fa8bf9b527c61b737aacd64d84",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

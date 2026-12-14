@@ -234,3 +234,14 @@ Pass, nothing open.
 - **The privacy text** names the risk of a shared browser profile.
 
 Attestation: `Site__Health__Metrics-api-v0.3-range-884d365-276a8e1.json` and its `.sig`.
+
+## MyKneeScore on API v0.3, a5242e0..2a76579 (done 04:11 UTC, 14 Dec)
+
+Pass, nothing new above INFO.
+
+- **API copy.** The template's frozen API v0.3 is copied whole: 39 of 39 files are identical to 8fd6e02 (manifest `f7eeda17...0303`), they carry its triage, and v0.1 is removed.
+- **Configuration.** `configure({ ...config }, { lock: true })` runs from the same prefix before drive-store loads, once per page.
+- **A new test (2a76579)**, added on my note, checks that every `config.js` key is known to `configure()`. Before it, an unknown key would have turned Google mode off silently.
+- **Device sign-in wording** on the privacy page and in My area.
+
+Attestation: `Site__Health__MyKneeScore-api-v0.3-range-a5242e0-2a76579.json` and its `.sig`.
