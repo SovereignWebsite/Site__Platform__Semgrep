@@ -180,3 +180,17 @@ Both pass, nothing new above INFO.
     - `plain()` rewrites dashes in copied text.
   - The product notes are removed from the published demo file.
   - Attestation: `Site__Health__Supplements-vault-demo-2-range-a443c3a-9b0a439.json` and its `.sig`.
+
+## Metrics on API v0.2, 181610f..4002777 (keeper cl-1.health.metrics gen 2; done 01:59 UTC, 14 Dec)
+
+Pass, nothing new above INFO.
+
+- **The API.** The template's API v0.2 is copied whole into `site/api/v0/v0.2/`, identical to 3172831 (38 of 38 files; manifest `94edd546...5a8d`). Nothing else sits under `site/api`, and the copy carries the template's triage.
+- **Page code.** Only two import paths change.
+- **Tools.**
+  - `tools/stamp-assets.mjs` is the seed blob cd9208c6, already read.
+  - `tools/sync-api.sh` copies one released version whole and checks its manifest sha256.
+- **The old vendored G17 is removed.**
+- **181610f,** the key handover to gen 2, is the range's base and not part of this attestation.
+
+Attestation: `Site__Health__Metrics-api-v0.2-range-181610f-4002777.json` and its `.sig`.
