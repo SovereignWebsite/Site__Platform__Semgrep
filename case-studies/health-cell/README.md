@@ -56,3 +56,17 @@ Three signed commits. Pass, nothing new.
 - **The UI:** results save automatically once signed in, and the save button can retry. Text goes through textContent. The CSP is unchanged.
 
 Attestation: `Site__Health__MyKneeScore-sign-in-first-range-07fe0bb-b14aabc.json` and its `.sig`.
+
+## Site__Health__Supplements, first scans (keeper cl-1.health.supplements; done 00:41 UTC, 14 Dec)
+
+Cloned read-only. Dinis in this session at about 00:31 UTC: "You don't need permission from me to clone sites." Both pass, nothing open.
+
+- **dev f26f1b4..bf3d82a** (two signed commits): a static home page and a privacy page. No script, the standard CSP.
+- **v1 bf3d82a..ccb0c0e** (`cl-1-health-supplements/v1-on-privacy`, the same tree as 73d37b2; two signed commits): the first Google and Drive code. Sign-in is closed (`signInOpen: false`).
+  - The vendored template is byte-identical to 8646e94 (14 files).
+  - The Drive code follows the attested Metrics code: RAW writes, the upload address checked to be on `www.googleapis.com`, cleaned names, `safeOpenType` (MET-1) and `driveLink` (https Drive or Docs only).
+  - Row changes and deletes are serial with Web Locks, read the metadata first (MET-2), and read back afterwards.
+  - Only `/supplements/` loads GIS, under a strict CSP.
+  - **SUP-1 (info):** the one-request window for a change from another device, the same as in the template and Metrics.
+
+Attestations: `Site__Health__Supplements-range-f26f1b4-bf3d82a.json` and `…-v1-range-bf3d82a-ccb0c0e.json`, each with its `.sig`.

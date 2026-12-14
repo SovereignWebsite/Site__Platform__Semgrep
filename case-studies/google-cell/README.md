@@ -773,3 +773,14 @@ One signed commit. Pass, with an info note.
 - **Triage:** the vendored warnings are triaged afterwards, on the Appdata reasons.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-39a11fe-75fd07e.json` and its `.sig`.
+
+### Health-Check 75fd07e..2da6c1a, left and right body areas, and PRs #14 and #15 (cl-1.health.template; done 00:41 UTC)
+
+Five signed commits. Pass.
+
+- **Left and right body areas.** Paired areas become left and right. The doctor-link validation still uses an allowlist (known areas plus the old pair names as aliases), and the pain store reads old pair ids.
+- **ChatGPT PR #14:** narration markdown for the decks.
+- **ChatGPT PR #15:** the UI keeps the reported rating and the last saved reading visible.
+- **Triage:** one `no-stringify-keys` hit in the admin mapping (it compares ordered arrays).
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-75fd07e-2da6c1a.json` and its `.sig`.

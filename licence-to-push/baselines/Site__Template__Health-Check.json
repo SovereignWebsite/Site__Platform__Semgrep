@@ -2486,6 +2486,15 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) Vendored byte for byte from Appdata 2113e24 (sha256 checked 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-13"
+    },
+    {
+      "fingerprint": "313ded025d254c34",
+      "rule": "no-stringify-keys",
+      "where": "site/js/admin-mapping.mjs",
+      "verdict": "false positive",
+      "reason": "Compares arrays of area ids whose order is meant to count; at worst a reordering is kept as a redundant override. Read 14 Dec.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
