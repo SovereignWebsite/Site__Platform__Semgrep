@@ -1154,3 +1154,11 @@ Pass after triage (367 open from before). The last check before API v0.6 is froz
 - Triage: 3 ERROR `detected-google-oauth-access-token` hits are synthetic `ya29.` strings of 4 to 12 characters in `tests/visit-timeline.test.mjs`, not credentials. `detect-redos` on `/^v\d+(\.\d+)*$/` is a false positive (each repeat starts with a literal dot, and input is at most 40 characters). The other two are test-only.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-8160fa8-0711699.json` and its `.sig`.
+
+## Health-Check template: API v0.6 freeze check, 902f427 (done 13:42 UTC, 14 Dec)
+
+Pass. `site/api/v0/v0.6/manifest.json` has sha256 `17d14ca82e32ae16f3e871aaccbd5c60e76b2898f582bfdad6366826191dadf2`, as the keeper stated. All 48 files match their sha256, and no file under `v0.6/` is missing from it (only the manifest itself). Since 0711699, the last range attested, only the manifest and `notes/` changed under `v0.6/`. `v0.7/` starts as a byte copy of `v0.6/` except `notes/release.md`. Nit: `notes/security.md` (as in v0.5) says "No security review is recorded for this version", while every range of v0.6 has a signed attestation here; a line pointing to them would be accurate.
+
+| Version | Frozen at | Manifest sha256 | Files |
+|---|---|---|---|
+| v0.6 | 902f427 | 17d14ca8...dadf2 | 48 |
