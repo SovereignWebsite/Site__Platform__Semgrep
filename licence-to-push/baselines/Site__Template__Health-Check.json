@@ -4151,6 +4151,60 @@
       "reason": "A Node test that rewrites import paths in a temporary copy; replaceAll is supported by every Node release in use (d0753a8, read 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "274e4ba0c01e2189",
+      "rule": "detect-redos",
+      "where": "site/js/timeline-recorder.mjs",
+      "verdict": "false positive",
+      "reason": "/^v\\d+(\\.\\d+)*$/: each repeat starts with a literal dot, so the digit runs cannot overlap; and parts over 40 characters are already returned as ids before this test (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c1db8e95558cf2e3",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "accepted (test)",
+      "reason": "A Node test reading the template's own page HTML; fixed input (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "f028ff6f50dbd6a7",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/visit-timeline.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 4 to 12 characters (a real access token is far longer) used to prove that cleanUrl() strips a token-like path part and that no header reaches the timeline. Not a credential (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7e095a7ddbe83973",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/visit-timeline.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 4 to 12 characters (a real access token is far longer) used to prove that cleanUrl() strips a token-like path part and that no header reaches the timeline. Not a credential (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a327a233ff8f8af1",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/visit-timeline.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 4 to 12 characters (a real access token is far longer) used to prove that cleanUrl() strips a token-like path part and that no header reaches the timeline. Not a credential (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c6f574fa2ba29abd",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/visit-timeline.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A test asserting the admin page includes its module script tag; a literal string (39fad75, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

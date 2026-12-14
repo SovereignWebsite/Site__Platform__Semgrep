@@ -1144,3 +1144,13 @@ Pass, nothing new above INFO after triage. From cl-1.google.dev gen 6, sent by c
 - Triage: the 7 new WARNING hits in `v0.11.0/` are lines unchanged from `v0.10.0/`, carried by line text.
 
 Attestation: `pull-requests/Site__Tool__Google__Appdata-g17-v0.11.0-range-2f432f7-9a022cd.json` and its `.sig`.
+
+## Health-Check template: visit timeline (B20) and home changes, 8160fa8..0711699 (done 13:39 UTC, 14 Dec)
+
+Pass after triage (367 open from before). The last check before API v0.6 is frozen. The two commits before this range (d0753a8..8160fa8) are notes plus the SovereignWeb logo link (45 identical `href` lines), read by hand.
+- 922fea5: home page, visit navigation and portrait. Built with `h()` and text nodes as before.
+- 92fd50e, 39fad75, 0711699: `timeline-recorder.mjs` wraps `fetch` and XHR and keeps timings in `localStorage` `health.timeline.v1` (5 visits), never sends them, and has an off switch (`health.timeline.off`). After 39fad75, `cleanPath()` replaces the part after files, spreadsheets, users, values (a Sheets range, so a tab title), messages and similar with `{id}`, plus any part with @ or ~, a `ya29` token, anything over 40 characters, and digit or long runs. Query strings and fragments are dropped, and only the scheme is kept for data: and blob:. No body is read or copied any more. Marks have fixed names; their details are counts or a fixed page name. `/admin/timeline/` renders with `textContent` under a `connect-src 'self'` CSP. On the privacy question asked: for the requests this site makes (Drive, Sheets, userinfo, its own files), nothing identifying survives `cleanUrl()`. What stays are lower-case words and hyphenated slugs, which this site's own paths use.
+- HC88-1 (info): End session does not clear `health.timeline.v1`. On a shared computer the next person can see when the last 5 visits happened, which Google APIs they called and the counts in the marks (how many checks were read). There are no health values or identifiers. Suggest clearing it at End session, or saying so on the privacy page.
+- Triage: 3 ERROR `detected-google-oauth-access-token` hits are synthetic `ya29.` strings of 4 to 12 characters in `tests/visit-timeline.test.mjs`, not credentials. `detect-redos` on `/^v\d+(\.\d+)*$/` is a false positive (each repeat starts with a literal dot, and input is at most 40 characters). The other two are test-only.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-8160fa8-0711699.json` and its `.sig`.
