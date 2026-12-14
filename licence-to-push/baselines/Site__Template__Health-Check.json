@@ -4034,6 +4034,60 @@
       "reason": "Compares two views of one question built the same way from documents normalised by the same code (read-back check); a key-order difference could only cause one more write, which is bounded. (95b9005, HC62 and HC63; latest is the same file; read 14 Dec)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c8c8bc9baeef0514",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/drive-store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares two lists produced by the same check/normaliser (checkDevices or checkGrants output order); a difference can only cause one more signed write. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "fddd68700107be43",
+      "rule": "unsafe-dynamic-method",
+      "where": "site/api/latest/qr.mjs",
+      "verdict": "false positive",
+      "reason": "MASKS is the encoder's own frozen table of the eight QR masks; mask is an integer 0..7 from its own loop or self-check. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0e17b178e2726ab9",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.4/drive-store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares two lists produced by the same check/normaliser (checkDevices or checkGrants output order); a difference can only cause one more signed write. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7a9db3a6a0679e12",
+      "rule": "unsafe-dynamic-method",
+      "where": "site/api/v0/v0.4/qr.mjs",
+      "verdict": "false positive",
+      "reason": "MASKS is the encoder's own frozen table of the eight QR masks; mask is an integer 0..7 from its own loop or self-check. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c54b9e36e02034ab",
+      "rule": "incomplete-sanitization",
+      "where": "tests/review-hc67.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A test building expected strings. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6ca054f5379bf325",
+      "rule": "incomplete-sanitization",
+      "where": "tests/review-hc67.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A test building expected strings. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

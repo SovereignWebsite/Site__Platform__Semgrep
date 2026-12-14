@@ -1043,3 +1043,20 @@ One signed commit. Pass, nothing new above INFO.
 - **Round trip.** Private keys are checked by a round trip on import.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-3d2bfc8-e54ea18.json` and its `.sig`.
+
+### Health-Check e54ea18..231bc9e: B6 agent access, reviews HC66 and HC67; API v0.4 ready to freeze (cl-1.health.template; done 09:16 UTC)
+
+Four signed commits; 8881dc8 holds keeper notes only. Pass, nothing new above INFO after triage. I read the code closely, and the scan was rerun against the triage before signing.
+
+- **B6, giving an agent access.** This hands the person's full data key to an agent they choose, by design (Dinis's decision, as the keeper reports).
+  - The data key is read in the browser and wrapped to the agent's P-256 key: ECDH-ES with HKDF-SHA256 and AES-GCM, context `data-key`.
+  - The grant is signed with the person's ECDSA key, and the grants list is signed with a revision against replay.
+- **Parsing a pasted agent key.**
+  - The text is capped (1024) before any trim, and duplicate JSON keys are refused (`parseJsonOnce`, linear, run only after `JSON.parse`).
+  - The fields must be exact, the name's canonical form must round-trip, and `importKey` checks the point is on the curve.
+- **The page** shows the full fingerprint and needs a tick to confirm. The warning is honest: the agent gets all your health data, anything it decrypts goes to its provider, and revoking a grant does not take the key back (only rotating the data key would, which comes later).
+- **`qr.mjs`, the page's own QR encoder.** Input is capped at 2331 bytes and every loop is bounded. The SVG is built with `createElementNS` and `setAttribute`. The camera scan stops its tracks, and scanned text goes through the same strict parser.
+- **HC66 and HC67.** The device and grants lists keep the last trusted copy, a revoke that races a grant is handled, and a stale list with no kept copy refuses writes.
+- **Triage:** 8 false positives. They are compares between normalised lists, the QR encoder's own mask table, and tests.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-e54ea18-231bc9e.json` and its `.sig`. Every v0.4 change since 8fd6e02 is now attested, in a chain with no gaps, so this is the pass for freezing API v0.4 at 231bc9e.
