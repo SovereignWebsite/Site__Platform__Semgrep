@@ -70,3 +70,8 @@ Cloned read-only. Dinis in this session at about 00:31 UTC: "You don't need perm
   - **SUP-1 (info):** the one-request window for a change from another device, the same as in the template and Metrics.
 
 Attestations: `Site__Health__Supplements-range-f26f1b4-bf3d82a.json` and `…-v1-range-bf3d82a-ccb0c0e.json`, each with its `.sig`.
+
+## MyKneeScore review branches `my-scores` and `seed-menu-phone` (done 01:06 UTC, 14 Dec)
+
+- **my-scores, b14aabc..85e3bed:** a My scores page that reads the person's own results back from Drive through the attested drive-store API. Text goes in through textContent, and styles are set through element.style only. The strict CSP is unchanged. Pass, nothing new above INFO. Attestation: `Site__Health__MyKneeScore-my-scores-range-b14aabc-85e3bed.json` and its `.sig`.
+- **seed-menu-phone, b14aabc..f335b1a:** one CSS value in `css/family.css`. Pass. Attestation: `Site__Health__MyKneeScore-seed-menu-phone-range-b14aabc-f335b1a.json` and its `.sig`.
