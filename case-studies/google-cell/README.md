@@ -1022,3 +1022,15 @@ Two signed commits; 70491db holds keeper notes only. Pass, nothing new above INF
   - **HC73-2:** WebCrypto ECDSA accepts both s and n-s. That is fine unless a signature is ever used as an identifier.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-95b9005-d5574d5.json` and its `.sig`.
+
+### Health-Check d5574d5..3d2bfc8, reviews HC64 and HC73 on B2 (cl-1.health.template; done 07:51 UTC)
+
+One signed commit. Pass, nothing new above INFO.
+
+- **HC73-1 (info), closed.** The device list is signed with the person's ECDSA key over its canonical JSON, with context `devices`.
+  - Only a list that passes `trustedDevices()` is merged or used for a decision. An unsigned or badly signed list is shown with a warning, and its devices add themselves again at their next connection.
+  - Each write is signed, written with `expect`, read back and checked, at most three tries.
+- **HC73-2 (info), documented.** ECDSA signatures can take two valid forms, so none is used as an identifier.
+- **HC64 (cl-1.google.dev).** The JWK `x`, `y` and `d` must be canonical base64url, and a pending device removal is kept in IndexedDB.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-d5574d5-3d2bfc8.json` and its `.sig`.
