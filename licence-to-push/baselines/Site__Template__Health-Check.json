@@ -3080,6 +3080,51 @@
       "reason": "Node build tool; replaceAll is supported. (09b07ad, read 14 Dec)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "632e9c7d7ac2ea3a",
+      "rule": "detect-redos",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive",
+      "reason": "SHEET_NAME is tested only after name.length <= 32; also measured 0 ms at 20000 characters (14 Dec). (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6b883ddfb3deb68e",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the header row with the expected header, both arrays of column names whose order is meant to count. (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "30c8ddf456165dd7",
+      "rule": "detect-redos",
+      "where": "site/api/v0/v0.3/store.mjs",
+      "verdict": "false positive",
+      "reason": "SHEET_NAME is tested only after name.length <= 32; also measured 0 ms at 20000 characters (14 Dec). (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c62a3bf058e84d4b",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.3/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the header row with the expected header, both arrays of column names whose order is meant to count. (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "451729e41a8e8ee7",
+      "rule": "google-oauth-include-granted-scopes",
+      "where": "tests/helpers.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A test helper logging what the fake token client was asked for. (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
