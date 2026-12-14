@@ -258,3 +258,14 @@ Live on dev under the push-to-dev rule. Pass, nothing new above INFO after triag
 - **The privacy text** covers device sign-in and the entries sheet.
 
 Attestation: `Site__Health-api-v0.3-range-63df4a9-ba271fd.json` and its `.sig`.
+
+## Site__Health ba271fd..f3be380 (done 06:03 UTC, 14 Dec)
+
+Live on dev. Four signed commits. Pass, nothing new above INFO.
+
+- **b64c8e3** brings back the visit's example pages, through sync config only.
+- **2e143f2** adds single-file overrides from a later template commit: a full 40-character commit that must come after the synced one. The one override, `site/js/body-figure.mjs`, is identical to template b411f32: one literal label.
+- **SH6-1 (info), found by hand and fixed.** The override path was not checked, so a `../` entry could have written outside the copy. a0c39f8 now refuses `/`, `..` and `api/*`, and f3be380 adds a character allowlist (`^[A-Za-z0-9._/-]+$`).
+- **The site stays on API v0.3.**
+
+Attestation: `Site__Health-range-ba271fd-f3be380.json` and its `.sig`.
