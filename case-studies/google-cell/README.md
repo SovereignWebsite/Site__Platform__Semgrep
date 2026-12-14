@@ -924,3 +924,17 @@ Five signed commits, attested as one range. Pass, nothing new above INFO after t
 Attestation: `pull-requests/Site__Template__Health-Check-range-cea8870-272de13.json` and its `.sig`. This is the pass for freezing API v0.3.
 
 API v0.3 is frozen at 8fd6e02. Its code is unchanged from 272de13 (attested above); only the generated `manifest.json` and the notes differ. The manifest sha256 is `f7eeda179918db71ce2c35446ccff838b14e068b5e1e851ed8b818a00f950303`, and all 38 listed files match their sha256 (checked 03:55 UTC, 14 Dec).
+
+### Health-Check 272de13..297da03, ChatGPT PRs #21 to #23 (cl-1.health.template; done 04:11 UTC)
+
+Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- **Digital Me Observatory.**
+  - Canvas rendering. Its `h()` builds the DOM with `setAttribute` and text nodes only.
+  - The repo URL is a constant, and agent names in links are encoded.
+  - A local JSON download through a Blob URL, revoked after use.
+- **The home hero** shows the sign-in state from storage key names only.
+- **Portrait symptom marks**, and a rebuild of the agents data.
+- **Triage:** one `replaceAll` over a question id, a false positive.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-272de13-297da03.json` and its `.sig`.
