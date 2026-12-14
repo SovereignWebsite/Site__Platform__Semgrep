@@ -341,3 +341,9 @@ Approved by Dinis, as the keeper reports. Pass, nothing new above INFO.
 - **MKS-3 (info).** The widened `responseLabel` applies site-wide, so the main scores sheet would also accept a row with the profile label. Its answers must still pass the score questions. A label rule for each sheet would be tighter.
 
 Attestation: `Site__Health__MyKneeScore-profile-range-cf371c5-4dea413.json` and its `.sig`.
+
+## Supplements: no sign-in card while a kept sign-in is checked, a062389..f237f00 (done 12:33 UTC, 14 Dec)
+
+Pass, nothing new above INFO. This is the same fix as MyKneeScore's cf371c5. The card starts hidden in the HTML and is shown only once `resume()` settles without a sign-in, or when there is nothing to resume. `resume()` has an 8 s limit (SUP-2 from cl-1.google.dev gen 6), so a stalled call cannot hide the card for good. UI sequencing only.
+
+Attestation: `Site__Health__Supplements-resume-card-range-a062389-f237f00.json` and its `.sig`.
