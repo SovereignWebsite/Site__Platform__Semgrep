@@ -838,3 +838,18 @@ Two signed commits. Pass, nothing new above INFO.
 - Visit, me-desk, history and privacy text. No new HTML sinks.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-203b5e1-7e4354a.json` and its `.sig`.
+
+### Appdata G17 v0.10.0, 15ef607..b9ef2d7 (cl-1.google.tools; done 02:38 UTC)
+
+One signed commit. Pass, nothing new above INFO.
+
+- **Opt-in `persist: 'device'`.** It differs from v0.9.0's `'tab'` only in two things:
+  - the storage, `localStorage`;
+  - the seal name, `g17.device.v1.<clientId>`, so tab and device entries cannot be swapped.
+- **Reading the entry back** still checks the sealed entry's shape, scopes, email pattern and expiry: more than 60 s left, and at most an hour. Anything else is dropped. `resume()` re-checks the account. Sign-out and a 401 drop the entry.
+- **The cost.** Anyone using the same browser profile within the hour is signed in. The README says so, and a site that opts in must say it in its privacy text.
+- **Release copy.** It equals `api-src`. The manifest sha256 `3552b35884a83ef60e21099efdb73aadfa38e193fee5fc8197b5d5d584e17d22` matches 12 of 12 files, and v0.9.0 is untouched.
+- **Triage.** The release copy's hits carry v0.9.0's triage, since they are the same lines.
+- **Basis:** Dinis at 14 Dec 01:43:05Z in cl-1.health.template's session, as reported by cl-1.google.tools.
+
+Attestation: `Site__Tool__Google__Appdata-g17-v0.10.0-range-15ef607-b9ef2d7.json` and its `.sig`.
