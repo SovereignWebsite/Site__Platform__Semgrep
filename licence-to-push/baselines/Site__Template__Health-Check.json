@@ -4133,6 +4133,24 @@
       "reason": "A Node test asserting on the site's own HTML (f4a5aa0, read 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1284a2b63d8771a8",
+      "rule": "assigned-undefined",
+      "where": "patches/v0.5.1/visit.mjs",
+      "verdict": "false positive",
+      "reason": "Deliberate reset: the initial area and kind are used once for the first desk render, then cleared. (09b07ad, read 14 Dec) v0.5.1 page patch: the v0.5 page file plus one reviewed hunk in the resume region; this line is outside it. (same line as site/js/visit.mjs at 23cc418, sha256 checked 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "bd37fd8f07f6e4e6",
+      "rule": "no-replaceall",
+      "where": "tests/patch-v0.5.1.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test that rewrites import paths in a temporary copy; replaceAll is supported by every Node release in use (d0753a8, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

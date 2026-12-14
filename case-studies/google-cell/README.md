@@ -1124,3 +1124,13 @@ Pass, nothing new above INFO (362 open from before, 395 triaged). v0.6 in progre
 - HC71-2: the history is no longer ticked by default; it goes with Select all or its own tick, and the labels count the checks that fit. A privacy gain.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-f4a5aa0-8350938.json` and its `.sig`.
+
+## Health-Check template: Checking your sign-in, and the v0.5.1 page patch, 8350938..d0753a8 (done 13:07 UTC, 14 Dec)
+
+Pass, nothing new above INFO after triage (362 open from before, 397 triaged).
+- New v0.6 module `resume-within.mjs`: `resumeWithin()` bounds `drive.resume()` at 8 s (60 s at most, bad values refused at once), clears its timer on every path, and never lets a late success sign anyone in. A late answer leaves a token in memory in a dropped store only, which goes with the page; the module says so, and says why the old store is not signed out.
+- `visit.mjs`: with the sign-in flag set, the page shows "Checking your sign-in" instead of the sign-in card, and draws the card only once nothing was found. All built through `h()`; the one link is fixed.
+- **`patches/v0.5.1/visit.mjs`, attested by hash** for family sites on API v0.5, which take it byte for byte: sha256 `4b10005d20ef789a3356162218275fbcffc0a9b06290176a0e4106802e38c1e2`. I checked that its base, `site/js/visit.mjs` at 23cc418 (the v0.5 release), hashes to `aa0a83a5...869a` as its README says, and that the diff from that base is only the one hunk in the resume region, with a page-local `resumeWithin()` that behaves as the module does. The hash is inside the signed attestation (`files_attested`); a changed hash fails verify (tested).
+- **Triage:** two new WARNING hits. `assigned-undefined` in the patch file is the same line as the triaged one in `site/js/visit.mjs`, carried by line text; `no-replaceall` is in a Node test. Rescanned before signing.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-8350938-d0753a8.json` and its `.sig`.
