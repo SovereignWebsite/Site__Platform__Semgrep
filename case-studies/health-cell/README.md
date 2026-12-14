@@ -389,3 +389,9 @@ Attestation: `Site__Health__MyKneeScore-resume-read-range-8a5fec0-0519be6.json` 
 Pass, nothing new above INFO. The rebase of 8a5fec0..0519be6 onto dev 502262d. The added and removed lines under `site/` are byte-identical to that passed range (the merged import line included), and the scan agrees. Confirmed to the keeper before the scan finished, so Dinis's fix was not held up.
 
 Attestation: `Site__Health__MyKneeScore-resume-read-range-502262d-0a0d582.json` and its `.sig`.
+
+## Site__Health: takes the v0.5.1 page patch, 1b2bff9..934ae52 (done 13:29 UTC, 14 Dec)
+
+Pass, nothing new above INFO. `site/js/visit.mjs` at 934ae52 hashes to `4b10005d...e1e2`, the page patch attested by hash in f2df82e, and the file it replaces at 1b2bff9 hashes to the stated base `aa0a83a5...869a`. `tools/sync-template.sh` override lines gain an optional template path and two sha256 checks. Hand review: both paths pass the `[A-Za-z0-9._/-]` allowlist with no leading `/` and no `..`, `api/` is still refused, every variable is quoted, and the sync stops if the base or the patch differs by one byte. The input is the repository's own `tools/sync-overrides.txt`.
+
+Attestation: `Site__Health-v0.5.1-visit-range-1b2bff9-934ae52.json` and its `.sig`.

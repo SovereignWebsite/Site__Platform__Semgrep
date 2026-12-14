@@ -1134,3 +1134,13 @@ Pass, nothing new above INFO after triage (362 open from before, 397 triaged).
 - **Triage:** two new WARNING hits. `assigned-undefined` in the patch file is the same line as the triaged one in `site/js/visit.mjs`, carried by line text; `no-replaceall` is in a Node test. Rescanned before signing.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-8350938-d0753a8.json` and its `.sig`.
+
+## Appdata: G17 v0.11.0, 2f432f7..9a022cd (done 13:29 UTC, 14 Dec)
+
+Pass, nothing new above INFO after triage. From cl-1.google.dev gen 6, sent by cl-1.google.tools.
+- `token.mjs`: a drop removes the kept entry only while it is still the text this session read or wrote (HC72-1). `signOut()` with a token removes whatever is kept, as End session on a shared computer should. A session that never resumed removes it too. `resume({ signal })` resolves null at once on abort, and takes back or removes nothing. `loadGis()` waits on an existing GIS tag (a constant selector) instead of adding a second one.
+- Release: the 12 files in `v0.11/v0.11.0/` match their manifest, the manifest's sha256 is `c029d0f1...d777` as stated, the files are byte-identical to `latest/` and `api-src/`, and no older version is touched.
+- AD11-1 (info): a tab whose `resume()` found nothing, then End session, does not remove an entry another tab wrote later. That entry is the other tab's live sign-in, and its own End session removes it. Behaviour as designed, noted for the shared-computer story.
+- Triage: the 7 new WARNING hits in `v0.11.0/` are lines unchanged from `v0.10.0/`, carried by line text.
+
+Attestation: `pull-requests/Site__Tool__Google__Appdata-g17-v0.11.0-range-2f432f7-9a022cd.json` and its `.sig`.
