@@ -116,3 +116,28 @@ Three signed commits. Pass, nothing new.
 - Contact links, HTML only.
 
 Attestation: `Site__Health__Supplements-vault-demo-range-25adfcf-88cb8c9.json` and its `.sig`.
+
+## Metrics stay signed in, through to opening public sign-in, 8e6f0ab..17d29fd (done 01:27 UTC, 14 Dec)
+
+Pass, nothing open. This is the attestation promised above.
+
+- **Template pin 75fd07e.** All 15 vendored files are byte-identical, and the G17 v0.9.0 copy carries the template's triage.
+- **Sign-in.** `persist: 'tab'` applies only when `config.staySignedIn` is set. `resume()` runs at load. `enter()` keeps a single in-flight entry (SSI-1). The Q1 upload check uses its own session, which is not kept and is signed out afterwards (SSI-2).
+- **Post-deploy check.** Same as the seed copy reviewed for Supplements.
+- **17d29fd opens public sign-in** after the Q1 real-client check. Cancelling an upload no longer sends a DELETE, which the browser refused (CORS); an unfinished resumable upload never becomes a file.
+
+Attestation: `Site__Health__Metrics-stay-signed-in-to-open-sign-in-range-8e6f0ab-17d29fd.json` and its `.sig`.
+
+## MyKneeScore `account` and `terms`, 506d7a6..2334403, and `verify-live`, b14aabc..2990771 (done 01:27 UTC, 14 Dec)
+
+Both pass, nothing new above INFO.
+
+- **account and terms.**
+  - A header account control and My area with tabs.
+  - A raw-data view of the person's own decrypted answers, built with textContent.
+  - A CSV made in the browser through a Blob URL, with no network request. Print CSS.
+  - Terms and privacy pages, HTML only.
+  - **MKS-2 (low), found by hand and fixed in 2334403.** The CSV quoted each value, but a cell starting with `=`, `+`, `-`, `@`, a tab or CR would still be read as a formula. `label` and `id` come from the person's spreadsheet, which anyone it is shared with could edit. Such a value now gets a leading `'` (OWASP CSV injection advice), and a UI test covers it.
+- **verify-live.** The seed's post-deploy check, byte-identical to the copies in Metrics and Supplements.
+
+Attestations: `Site__Health__MyKneeScore-account-terms-range-506d7a6-2334403.json` and `…-verify-live-range-b14aabc-2990771.json`, each with its `.sig`.
