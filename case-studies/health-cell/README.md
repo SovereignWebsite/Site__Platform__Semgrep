@@ -401,3 +401,12 @@ Attestation: `Site__Health-v0.5.1-visit-range-1b2bff9-934ae52.json` and its `.si
 Pass, 0 open. `config.signInOpen` turns true, and the home page shows "Sign in with Google" in place of "opens after a security review". No logic change. The comment and the keeper both say Dinis's first sign-in check with the real client passed on an iPhone at 13:53Z; I did not see it myself. I checked the gate's own condition: every commit on dev from the key commit f26f1b4 to f237f00 has a signed attestation here, with no gap (f26f1b4, bf3d82a, ccb0c0e, 25adfcf, a443c3a, 9b0a439, a062389, f237f00). The commits before it are only the IaC seed and the initial commit.
 
 Attestation: `Site__Health__Supplements-open-signin-range-f237f00-942ec2d.json` and its `.sig`.
+
+## MyKneeScore: smoother sign-in and Test Options, 0a0d582..5b560cd (done 14:58 UTC, 14 Dec)
+
+Pass, nothing new above INFO. Asked for by Dinis, as the keeper reports.
+- **Sign-in note:** `localStorage` `mykneescore.signed-in-until` holds only an expiry time in milliseconds. It is set after a sign-in or take-back, and cleared on every failure path and on sign-out. It decides what the page shows first, never what it can read.
+- **Loading steps:** My area shows them through a `<progress>` element and text.
+- **Test Options** (`js/test-options.mjs`): the date must be a real day from 1990-01-01 to today, or nothing is saved with it. Earlier answers are shown with `textContent`. The radio for each answer is found by a selector built from `Number()` and the fixed question ids, so a stored value cannot shape the selector. A backdated result is the person's own data in their own Drive.
+
+Attestation: `Site__Health__MyKneeScore-smooth-ux-range-0a0d582-5b560cd.json` and its `.sig`.
