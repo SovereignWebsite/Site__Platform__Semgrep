@@ -215,3 +215,12 @@ Both pass, nothing new above INFO.
 ## Metrics `csp-note`, 4002777..884d365 (done 02:27 UTC, 14 Dec)
 
 README only. It notes that the GIS inline style shows up as an expected CSP console line, since `style-src` stays `'self'`, and where the template's code comes from. Pass. Attestation: `Site__Health__Metrics-csp-note-range-4002777-884d365.json` and its `.sig`.
+
+## Supplements on API v0.3, 9b0a439..a062389 (done 04:01 UTC, 14 Dec)
+
+Pass, nothing open.
+
+- **API copy.** The site now loads G17 v0.10.0 from the template's frozen API v0.3. Its 12 files under `site/api` are byte-identical to 8fd6e02 (manifest `f7eeda17...0303`), and they carry the template's triage.
+- **Sign-in.** The live session uses `persist: 'device'`, only when `staySignedIn` is on. The privacy text says that anyone using the same browser profile within the hour is signed in.
+
+Attestation: `Site__Health__Supplements-api-v0.3-range-9b0a439-a062389.json` and its `.sig`.

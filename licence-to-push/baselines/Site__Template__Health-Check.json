@@ -3719,6 +3719,15 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ff604adad80ce03f",
+      "rule": "no-replaceall",
+      "where": "site/js/twin-graph.mjs",
+      "verdict": "false positive",
+      "reason": "String.replaceAll is supported by every browser the site targets (it needs ES modules and WebCrypto); a title from a question id (297da03, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
