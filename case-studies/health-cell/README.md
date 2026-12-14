@@ -307,3 +307,14 @@ Pass, nothing new above INFO.
   - The extent is found with `reduce`, not a `Math.min` or `Math.max` spread, which throws on long series.
 
 Attestation: `Site__Health__Metrics-measure-chart-range-4b2b467-6382b10.json` and its `.sig`.
+
+## Site__Health on API v0.5, f3be380..4112c4f (done 10:46 UTC, 14 Dec)
+
+One signed commit, on review branch `cl-1-health-site/api-v0.5`. Pass, nothing new above INFO after triage. The scan was rerun before signing.
+
+- **API copy.** `site/api/v0/v0.5/` is identical to the freeze at 23cc418 (manifest `89a6e354...41bc`), and nothing else sits under `site/api`. The copy carries the template's v0.4 and `latest` triage by line (30 entries).
+- **Pages.** They are synced at 23cc418, the override list is empty, and `tools/stamp-assets.mjs` equals the template's file.
+- **Agent access.** `health-config.mjs` does not set `agentAccess`, so agent access is off, and a test enforces it.
+- **Privacy page.** Updated for v0.5's storage.
+
+Attestation: `Site__Health-api-v0.5-range-f3be380-4112c4f.json` and its `.sig`.
