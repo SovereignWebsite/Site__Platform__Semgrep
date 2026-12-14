@@ -81,3 +81,21 @@ Attestations: `Site__Health__Supplements-range-f26f1b4-bf3d82a.json` and `…-v1
 Pass, nothing new above INFO. 94 files are byte-identical to template 75fd07e, and `config.js` is unchanged. The G17 v0.9.0 copy carries the template's triage (7 entries). Two partial parses are in template-identical design-lab and viewer files, which were read by hand before.
 
 Attestation: `Site__Health-range-c43795c-322fe59.json` and its `.sig`.
+
+## API v0.1 adopted by MyKneeScore and Supplements (done 01:18 UTC, 14 Dec)
+
+Both sites now load the template's frozen API v0.1 from a same-origin copy at `site/api/v0/v0.1/`. I checked each copy byte for byte against the template's v0.1 at 48b87d3 (manifest sha256 `7765e2d4...3e3a`). The copies carry the template's triage for those files (same path, same line text).
+
+- **MyKneeScore `api-v0.1`, 85e3bed..506d7a6.** Pass, nothing new above INFO.
+  - All 37 files of v0.1 are identical.
+  - The site's own copies of the template code (`site/js` crypto, store and drive-store, and `vendor/g17/v0.8.0`) are removed.
+  - `staySignedIn: true`. `resume()` at load and the sign-out buttons go through the attested drive-store.
+  - The privacy text says that Google is also contacted when a sign-in kept in the tab is taken back.
+  - Attestation: `Site__Health__MyKneeScore-api-v0.1-range-85e3bed-506d7a6.json` and its `.sig`.
+- **Supplements `api-v0.1`, ccb0c0e..25adfcf.** Pass, nothing new above INFO.
+  - The site ships only the G17 v0.9.0 subset (12 files) with the full v0.1 manifest, and its test checks only the files it copies.
+  - The template CSS under `vendor/health-check/75fd07e` is identical.
+  - `persist: 'tab'` is used on the live session only. `resumeAtLoad()` runs after the sign-in gate and disables Sign in while it runs (SUP-1, from cl-1.google.dev gen 5).
+  - It adds the post-deploy check, `verify-live.mjs` and two `pages.yml` blocks. They are byte-identical to the Metrics copy: actions pinned by SHA, `persist-credentials: false`, and values passed through env. `tools/verify-live.sh` differs from Site__Health 5f94382 only in its comment line.
+  - Privacy and terms pages, HTML only, under the strict CSP.
+  - Attestation: `Site__Health__Supplements-api-v0.1-range-ccb0c0e-25adfcf.json` and its `.sig`.
