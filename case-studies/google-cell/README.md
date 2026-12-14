@@ -1062,3 +1062,15 @@ Four signed commits; 8881dc8 holds keeper notes only. Pass, nothing new above IN
 Attestation: `pull-requests/Site__Template__Health-Check-range-e54ea18-231bc9e.json` and its `.sig`. Every v0.4 change since 8fd6e02 is now attested, in a chain with no gaps, so this is the pass for freezing API v0.4 at 231bc9e.
 
 API v0.4 is frozen at ceae0f9. Its code is unchanged from 231bc9e (attested above); only the generated `manifest.json` and notes differ. The manifest sha256 is `e02d3959ae219b4c676e4fecd829507feb9b2172ecb0ee06d205b164af40ee7f`, all 46 listed files match their sha256, and every file under `v0.4` is listed (checked 09:19 UTC, 14 Dec).
+
+### Health-Check ceae0f9..e29bf4f, API v0.5 ready to freeze: agent access off by default (cl-1.health.template; done 09:57 UTC)
+
+Two signed commits. Pass, nothing new above INFO after triage. The scan was rerun before signing.
+
+- **Agent access is off unless `config.agentAccess` is exactly `true`.** It is enforced in two places: the drive store, where `grantAgent` and `revokeGrant` refuse, and the store, where `readGrants` and `writeGrants` refuse. So it stays off even if a page calls the store directly.
+- **Loading on use.** `agent-grants.mjs` and `qr.mjs` are imported only when first used, never at page load.
+- **`data/storage.json`** lists every app-data file, spreadsheet, Drive file and browser entry the API writes, with whether each is clear or sealed.
+- **The import-csv day key** is fixed.
+- **Triage:** one test.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-ceae0f9-e29bf4f.json` and its `.sig`. With cl-1.google.dev gen 6's pass, this is the pass for freezing API v0.5 at e29bf4f.
