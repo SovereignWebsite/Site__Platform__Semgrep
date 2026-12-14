@@ -105,3 +105,14 @@ Both sites now load the template's frozen API v0.1 from a same-origin copy at `s
 HTML only: a mailto link in the footers and on `/terms/`, under the strict CSP. Pass, nothing open. The full chain 8e6f0ab..17d29fd (stay signed in, privacy and terms, the post-deploy check, open sign-in) passed by hand and by scan at 01:18 UTC. Its signed attestation follows a rescan against the baseline that now covers `vendor/health-check/75fd07e`.
 
 Attestation: `Site__Health__Metrics-contact-range-17d29fd-9837018.json` and its `.sig`.
+
+## Supplements `vault-demo`, 25adfcf..88cb8c9 (done 01:20 UTC, 14 Dec)
+
+Three signed commits. Pass, nothing new.
+
+- **Ingredients and totals.** An ingredients tab, at most 60 per supplement. Daily totals are compared with UK RNI and EFSA upper limits from a same-origin data file. Every Sheets write is RAW. `ensureTabs` adds missing tabs and columns, and refuses a tab without `_row`. All rendering goes through `el()` and textContent.
+- **The demo** loads a real regimen and 12 label photos that the owner published on purpose (on Dinis's word, in the keeper's `decisions.md`), from same-origin `site/demo/`, into page memory only. The JPEGs carry no GPS or device EXIF, only capture times. The regimen's personal context is an owner matter, not a finding.
+- **SUP-2 (info), closed in 88cb8c9.** It was found by hand: an edit rewrote cells in columns a person had added, which turned their formulas into values. My suggestion (read as FORMULA) would not have fixed it. The keeper's fix does: an edit now writes only the site's own columns, as RAW runs in one `values:batchUpdate`, and the column-A check after the write (M1) stays. A test covers it.
+- Contact links, HTML only.
+
+Attestation: `Site__Health__Supplements-vault-demo-range-25adfcf-88cb8c9.json` and its `.sig`.
