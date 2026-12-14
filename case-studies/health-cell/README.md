@@ -359,3 +359,21 @@ Attestation: `Site__Health__Metrics-resume-first-range-6382b10-d321c6a.json` and
 Pass, nothing new above INFO. Branch `cl-1-health-mykneescore/resume-read`, for a live defect Dinis hit: signed in on the home page, My area still offered Continue with Google. `resume()` in `mks-store.mjs` now calls `grantDrive()` after the kept sign-in (the attested API; with access already held it asks Google nothing), and the wrapper's `try { } catch { return null; }` still covers a `grantDrive()` throw, so the page falls back to its sign-in button. My scores no longer swallows a failed read: it says so through `textContent`, with `errorText()` now adding the error code capped at 40 characters. No new request, storage or sink. Clear for dev.
 
 Attestation: `Site__Health__MyKneeScore-resume-read-range-8a5fec0-8d5a2f6.json` and its `.sig`.
+
+## MyKneeScore: sign-in card unlocks after 8 s, cf371c5..8a5fec0 (done 12:38 UTC, 14 Dec)
+
+Pass, nothing new above INFO. Review MKS-1 from cl-1.google.dev gen 6: a kept sign-in check that never ends no longer locks the card; after 8 s it offers sign-in and skip. One timer, UI sequencing only.
+
+Attestation: `Site__Health__MyKneeScore-resume-unlock-range-cf371c5-8a5fec0.json` and its `.sig`.
+
+## MyKneeScore: profile in My area, 8a5fec0..9aa92f8 (done 12:38 UTC, 14 Dec)
+
+Pass, nothing new above INFO. A second API v0.3 `sheet('profile')` (which knee, year of birth, sex; every cell encrypted, same data key), approved by Dinis in the site keeper's session. Hand review: every value reaches the page through `textContent`, radio `checked` or `input.value`; `profileText()` maps stored choices to fixed labels, so an unknown value shows nothing; the year is checked as an integer from 1900 to this year. `responseLabel` gains an anchored alternative, no ReDoS. The privacy page names the new data.
+
+Attestation: `Site__Health__MyKneeScore-profile-range-8a5fec0-9aa92f8.json` and its `.sig`.
+
+## MyKneeScore: profile review fixes, 9aa92f8..502262d (done 12:38 UTC, 14 Dec)
+
+Pass, nothing new above INFO. MKS-2: the profile loads once per person. MKS-3: a read that ends after sign-out or an account change is dropped, and only a row with the profile's own label counts, which mitigates the shared `responseLabel` (v0.3 `sheet()` has no per-sheet label rule; noted as INFO). MKS-4: the remove prompt says the empty spreadsheet stays in Drive.
+
+Attestation: `Site__Health__MyKneeScore-profile-review-range-9aa92f8-502262d.json` and its `.sig`.
