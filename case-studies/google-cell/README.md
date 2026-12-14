@@ -826,3 +826,15 @@ Pass, nothing new above INFO after triage.
 - **Triage (false positives, 5):** `replaceAll` in visit-trends and in the build-time `tools/visit-pages.mjs`, a deliberate `undefined` reset in `visit.mjs`, a test fake, and the visit-pages generator. That generator writes pages from the committed shell, and CI checks them (aec8caa).
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-550a1a7-09b07ad.json` and its `.sig`.
+
+### Health-Check 203b5e1..7e4354a, B14 entry log (cl-1.health.template; done 02:35 UTC)
+
+Two signed commits. Pass, nothing new above INFO.
+
+- **API v0.3 `entry-log.mjs`:** every change to an answer or a rating is saved as an encrypted entry, with debounced autosave and a status display.
+  - Entries are validated: kind, source, target question or body area, symptom, and value from 0 to 10.
+  - Writes go through the v0.3 `sheet()` with every cell encrypted.
+  - A new `append()` takes 1 to 500 distinct, checked rows in one request.
+- Visit, me-desk, history and privacy text. No new HTML sinks.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-203b5e1-7e4354a.json` and its `.sig`.
