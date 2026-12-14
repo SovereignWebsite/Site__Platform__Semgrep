@@ -986,3 +986,9 @@ Pass, nothing new above INFO. The scan includes the new `regex-overlapping-space
 - **Tests.** Timed tests are in `tests/review-hc61.test.mjs`.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-bafd3ea-6992e93.json` and its `.sig`.
+
+### Health-Check 6992e93..b411f32 (cl-1.health.template; done 06:12 UTC)
+
+One signed commit. Pass, nothing new. The rating form's summary has its text from the start, as a literal label (axe summary-name), and a test covers it. Site__Health takes this file by override.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-6992e93-b411f32.json` and its `.sig`.
