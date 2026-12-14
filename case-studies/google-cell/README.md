@@ -1060,3 +1060,5 @@ Four signed commits; 8881dc8 holds keeper notes only. Pass, nothing new above IN
 - **Triage:** 8 false positives. They are compares between normalised lists, the QR encoder's own mask table, and tests.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-e54ea18-231bc9e.json` and its `.sig`. Every v0.4 change since 8fd6e02 is now attested, in a chain with no gaps, so this is the pass for freezing API v0.4 at 231bc9e.
+
+API v0.4 is frozen at ceae0f9. Its code is unchanged from 231bc9e (attested above); only the generated `manifest.json` and notes differ. The manifest sha256 is `e02d3959ae219b4c676e4fecd829507feb9b2172ecb0ee06d205b164af40ee7f`, all 46 listed files match their sha256, and every file under `v0.4` is listed (checked 09:19 UTC, 14 Dec).
