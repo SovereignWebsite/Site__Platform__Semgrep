@@ -3224,6 +3224,312 @@
       "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "4ce4ee5d884ee130",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/agents-status.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A test assertion over the generated page. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "5237c65aa4a67ef0",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "abb0ea829e8380c3",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "fe35e062c550ecc0",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9bba8060d96a3a2b",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "f581ddf703a1cfe1",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "94557d9c970b24eb",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3bf1e69ba645d898",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7306b11dbaf91a65",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "2142b65f52ce2fa2",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "571c7c83aca313a2",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "454de34588eb086f",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "67a6e359f6a90cf2",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "4551bc7cbe001b86",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "db0844895954cdd9",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8db0c5d4bafaaa35",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ed1e70a372d2345c",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c19569ba17192c3d",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "c4e6e6da3bb3c565",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "642f86a964f30345",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3ff4ffa4e112e667",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "15c008047313445d",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "cba7264ec0495962",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive in context (build time, escaped)",
+      "reason": "Build-time observatory generator (cea8870): every value from public git data goes through esc(); hrefs are https://github.com/ plus path pieces via link(); ids through slug() ([a-z0-9-] only); types and labels are constants; counts are numbers. The page also has script-src self. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "4e79312866e22de3",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive (build time, own files)",
+      "reason": "Extracts the family bar, masthead and footer from the site's own committed HTML at build time. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "42a234e8d94c1c01",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive (build time, own files)",
+      "reason": "Extracts the family bar, masthead and footer from the site's own committed HTML at build time. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1f0c93ae8f8464c2",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive (build time, own files)",
+      "reason": "Extracts the family bar, masthead and footer from the site's own committed HTML at build time. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "abfe8d185eaef28e",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/drive-store.mjs",
+      "verdict": "false positive",
+      "reason": "sameRow compares one answer value per question (a scalar or an array from the same writer), not objects whose key order could differ. (5241cf0, API v0.3; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "d3c5f2c2536118a0",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive",
+      "reason": "Serialises a response body for the guarded fetch wrapper; nothing is compared. (5241cf0, API v0.3; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9e3205fe96857259",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.3/drive-store.mjs",
+      "verdict": "false positive",
+      "reason": "sameRow compares one answer value per question (a scalar or an array from the same writer), not objects whose key order could differ. (5241cf0, API v0.3; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "4348ac757b9e583d",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.3/store.mjs",
+      "verdict": "false positive",
+      "reason": "Serialises a response body for the guarded fetch wrapper; nothing is compared. (5241cf0, API v0.3; latest is the same file; read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "b38fecdc239504f2",
+      "rule": "no-stringify-keys",
+      "where": "site/api/latest/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the sheet's header row with the expected header, both arrays of column names whose order is meant to count (9faf0c7, API v0.3; latest is the same file). (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "1dd9f1bd6f2d037b",
+      "rule": "no-stringify-keys",
+      "where": "site/api/v0/v0.3/store.mjs",
+      "verdict": "false positive",
+      "reason": "Compares the sheet's header row with the expected header, both arrays of column names whose order is meant to count (9faf0c7, API v0.3; latest is the same file). (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "65c1babbcd3ab4f1",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/visit.test.mjs",
+      "verdict": "false positive",
+      "reason": "A test building a pattern from its own constants. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "57fb8e1fc0fb3cba",
+      "rule": "html-in-template-string",
+      "where": "tools/agents-status.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time observatory generator: every value escaped (esc), hrefs via link() from https://github.com/ plus path pieces, numbers otherwise. (read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

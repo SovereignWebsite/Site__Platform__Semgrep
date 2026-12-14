@@ -874,3 +874,15 @@ Five signed commits. Pass, nothing new above INFO after triage. The scan was rer
   - a test helper's log.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-09b07ad-203b5e1.json` and its `.sig`.
+
+### Health-Check 7e4354a..d6da433, one SovereignWeb bar on every page (cl-1.health.template; done 03:28 UTC)
+
+Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- `site/js/family-bar.mjs` reads storage key names only, never their values.
+- On the home page, a signed-in person is redirected to a same-site URL built from the page's own template link; `?home` skips the redirect.
+- The source link is taken only from a github.com link already in the page.
+- Later, at 272de13, the bar also looks for the `g17.device.v1.` key, as I suggested.
+- **Triage:** 11 false positives. The anchored `versionOf` regex runs over the page's own text and measured under 1 ms at 20000 characters; the rest are test assertions over the site's own HTML.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-7e4354a-d6da433.json` and its `.sig`.
