@@ -1098,3 +1098,19 @@ Four signed commits; 33df14a holds keeper notes only. Pass, nothing new.
 - **Defaults.** The flag is off in the shared defaults. The template turns it on in its own `site/js/site-settings.mjs`, which a site built from the template replaces. Those settings are applied over the configuration already in force, and only when it is not locked (review HC69-2).
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-23cc418-1d472c2.json` and its `.sig`.
+
+### Health-Check 1d472c2..f4a5aa0: agent access on for the template's site, doctor link, activity log (cl-1.health.template; done 12:32 UTC)
+
+Five signed commits. Pass, nothing new above INFO after triage. The scan was rerun before signing.
+
+- **2a27c08** swaps in cl-1.google.dev's gen 6 key, on Dinis's yes. That is a licence-to-operate matter.
+- **7706b2b turns agent access on for the template's own site** (`site-settings.mjs`), by Dinis's decision as the keeper reports.
+  - On that site a real visitor can now hand their data key to an agent of their choice, with the warnings attested in f0efe6a.
+  - There is a new `/agent-access/` page with a CSP.
+  - Device labels are cleaned to `[A-Za-z0-9 ]`, at most 40 characters, and a rename writes only this browser's own entry through the signed list.
+- **71e6635: the doctor link carries the full history by default.** It holds at most 60 checks and 32000 characters. The payload is after `#`, so a browser never sends it to a server, and the decoder is strict.
+- **New `/activity/` page.** It is backed by `localStorage` key `health.activity.v1`, which holds only an event id from a fixed allow-list, a time and a cost: never a health value. At most 500 entries are kept, and entries are filtered on read.
+- **HC83-1 (info), found by hand.** The doctor link is base64, not encrypted, and now carries the whole history. f4a5aa0 says so plainly when you share it. An optional passphrase, or a key held by the doctor, went to Dinis as a product question.
+- **Triage:** two test lines.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-1d472c2-f4a5aa0.json` and its `.sig`.

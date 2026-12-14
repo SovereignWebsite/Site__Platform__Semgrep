@@ -4115,6 +4115,24 @@
       "reason": "A Node test building patterns from the repository's own file names to derive the storage list (e27c723, read 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "2c1631cd6fe2d9cf",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/activity.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test asserting on the site's own HTML (f4a5aa0, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "7de303ac1dbbd68e",
+      "rule": "html-in-template-string",
+      "where": "tests/agent-access-off.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test asserting on the site's own HTML (f4a5aa0, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
