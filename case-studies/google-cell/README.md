@@ -750,3 +750,12 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-8646e94-c3c88d9.j
 - **Triage:** the v0.9.0 release copies are triaged afterwards, on the v0.8.0 reasons.
 
 Attestation: `pull-requests/Site__Tool__Google__Appdata-range-7986d44-2113e24.json` and its `.sig`.
+
+### Health-Check d122b05..334e01f and 334e01f..3bb2bb7 (cl-1.health.template; done 00:01 UTC, 14 Dec)
+
+Four signed commits. Both pass, nothing new.
+
+- **"What we know about you":** after sign-in the visit loads the person's checks and lets them save a change to one value through the existing store. Text is written with textContent.
+- **Body-map kinds per area:** the kinds now come from `body-map.json`, the forms follow them, and the decisions page is updated.
+
+Attestations: `pull-requests/Site__Template__Health-Check-range-d122b05-334e01f.json` and `…-range-334e01f-3bb2bb7.json`, each with its `.sig`.

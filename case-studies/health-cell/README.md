@@ -47,3 +47,12 @@ One signed commit. Pass, nothing new.
 
 Attestation: `Site__Health__MyKneeScore-range-15b4595-7ea6934.json` and its `.sig`.
 - **07fe0bb sets MyKneeScore's client ID (done 22:47 UTC).** One signed commit. It sets the public client ID in `config.js`, and the only "secret" in the file is the comment saying none belongs there. Drive saving turns on. Pass. Attestation: `Site__Health__MyKneeScore-range-7ea6934-07fe0bb.json` and its `.sig`.
+
+## MyKneeScore review branch `sign-in-first`, 07fe0bb..b14aabc (done 00:01 UTC, 14 Dec)
+
+Three signed commits. Pass, nothing new.
+
+- **Sign-in at the start of the test,** with the same drive-store API and scopes. The token request is the first thing in the tap, and the signed-in state is set only after the Drive grant (the M1 fix).
+- **The UI:** results save automatically once signed in, and the save button can retry. Text goes through textContent. The CSP is unchanged.
+
+Attestation: `Site__Health__MyKneeScore-sign-in-first-range-07fe0bb-b14aabc.json` and its `.sig`.
