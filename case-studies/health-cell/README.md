@@ -353,3 +353,9 @@ Attestation: `Site__Health__Supplements-resume-card-range-a062389-f237f00.json` 
 Pass, nothing new above INFO. The records page hides the sign-in card until `resume()` settles, or for at most 8 s, and then shows it only if the records did not open. The same fix as on the sibling sites. No new request, storage or data.
 
 Attestation: `Site__Health__Metrics-resume-first-range-6382b10-d321c6a.json` and its `.sig`.
+
+## MyKneeScore: a kept sign-in now sets up Drive, URGENT, 8a5fec0..8d5a2f6 (done 12:37 UTC, 14 Dec)
+
+Pass, nothing new above INFO. Branch `cl-1-health-mykneescore/resume-read`, for a live defect Dinis hit: signed in on the home page, My area still offered Continue with Google. `resume()` in `mks-store.mjs` now calls `grantDrive()` after the kept sign-in (the attested API; with access already held it asks Google nothing), and the wrapper's `try { } catch { return null; }` still covers a `grantDrive()` throw, so the page falls back to its sign-in button. My scores no longer swallows a failed read: it says so through `textContent`, with `errorText()` now adding the error code capped at 40 characters. No new request, storage or sink. Clear for dev.
+
+Attestation: `Site__Health__MyKneeScore-resume-read-range-8a5fec0-8d5a2f6.json` and its `.sig`.
