@@ -1176,3 +1176,11 @@ Pass, nothing new above INFO after triage. Attested as 902f427..45ff4c0, 45ff4c0
 - **My slip:** I signed 28d1cb7..1e5a136 once before triaging its new test hit, then removed that file, triaged the hit and rescanned before signing again.
 
 Attestations: `pull-requests/Site__Template__Health-Check-range-902f427-45ff4c0.json`, `-45ff4c0-28d1cb7.json` and `-28d1cb7-1e5a136.json`, each with its `.sig`.
+
+## Health-Check template: API v0.7 freeze check, 9c3faa4 (done 14:59 UTC, 14 Dec)
+
+Pass. `site/api/v0/v0.7/manifest.json` has sha256 `a28d26df506dff2c1fae684a2820e7e2879001a2fa0f38024aa852893d1c1dcc`, as the keeper stated. All 48 files match their sha256, and no file under `v0.7/` is missing from it (only the manifest itself). Since 1e5a136, the last range attested, only the manifest and `notes/` changed under `v0.7/`, and v0.1 to v0.6 are untouched. `notes/security.md` now names the reviews and these attestations, which was my nit on v0.6. `v0.8/` starts as a byte copy of `v0.7/` except `notes/release.md`.
+
+| Version | Frozen at | Manifest sha256 | Files |
+|---|---|---|---|
+| v0.7 | 9c3faa4 | a28d26df...1dcc | 48 |
