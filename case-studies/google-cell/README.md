@@ -958,3 +958,17 @@ Pass, nothing new above INFO after triage. The scan was rerun against the triage
 - **Two new partial parses**, `observatory.mjs:46` and `twin-view.mjs:29`. Both are the parser missing a leading-dot number (`.11`, `.52`) in drawing code. I read the lines by hand and found no sinks.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-297da03-0090c76.json` and its `.sig`.
+
+### Health-Check 1582d45..bafd3ea, B7 CSV import of measurements (cl-1.health.template; done 05:37 UTC)
+
+One signed commit. Pass, nothing new above INFO.
+
+- **Reading the file.** A CSV the person chooses is read in the browser with FileReader and never uploaded.
+- **`import-csv.mjs` (API v0.4 and latest).**
+  - The parser makes one linear pass, capped at 2 MB and 5000 rows.
+  - Dates must match strict patterns and fall on a real calendar day.
+  - Values are checked per measure: weight, resting heart rate, sleep and steps.
+- **Storage.** Rows become dated entries of the new kind `'measure'`, written through the encrypted entry log.
+- **Display.** Column headers from the file are shown as text only.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-1582d45-bafd3ea.json` and its `.sig`.
