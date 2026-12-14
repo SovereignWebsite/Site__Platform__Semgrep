@@ -900,3 +900,25 @@ Pass, nothing new above INFO after triage. The scan was rerun against the triage
 - **Triage:** 26 false positives. They are the escaped build-time HTML, lazy regexes over the site's own HTML, and a test assertion.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-d6da433-cea8870.json` and its `.sig`.
+
+### Health-Check cea8870..272de13, API v0.3 ready to freeze (cl-1.health.template; done 03:49 UTC)
+
+Five signed commits, attested as one range. Pass, nothing new above INFO after triage.
+
+- **5241cf0, enc3 cells for further sheets (reviews HC53 and HC54).**
+  - `sealField` uses AES-GCM with a fresh IV.
+  - The JSON is padded to 32-byte buckets, so a cell's length no longer shows the value's.
+  - Every value is encrypted, empty ones included.
+  - The additional data binds the context, sheet, row, column and the row's clear `saved_at`.
+  - Also: the sheet pointer races and the title check.
+- **88ec889, HC58-1 (low), found by hand and fixed.** Further sheets used to accept an empty cell or an enc2 cell, which isn't bound to `saved_at`. So anyone able to edit the sheet could blank an answer, or swap in such a cell, and the change would go unnoticed. Further sheets now need enc3 in every question cell. A row that isn't enc3 is left out and named in `skipped`, which History shows. A sealed row that fails to open still fails, and the main sheet keeps enc2.
+- **9faf0c7, HC56:** following a sheet that was set up again, the pains title by header, and no stale check save. Requests go through G17's guarded fetch, with the ID encoded.
+- **5d7f074, G17 v0.10.0 `persist: 'device'` vendored into v0.3.**
+  - The copy is identical to Appdata b9ef2d7 (13 of 13 files).
+  - End session removes every `g17.device.v1.*` entry.
+  - The family bar also checks the device key.
+  - The privacy text names the risk of a shared browser profile.
+- **272de13:** tests for HC57.
+- **Triage:** about 30 false positives, besides the carried G17 triage. They are ordered compares of header arrays, a response body, an escaped build-time generator, and tests.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-cea8870-272de13.json` and its `.sig`. This is the pass for freezing API v0.3.
