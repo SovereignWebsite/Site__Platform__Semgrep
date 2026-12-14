@@ -1034,3 +1034,12 @@ One signed commit. Pass, nothing new above INFO.
 - **HC64 (cl-1.google.dev).** The JWK `x`, `y` and `d` must be canonical base64url, and a pending device removal is kept in IndexedDB.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-d5574d5-3d2bfc8.json` and its `.sig`.
+
+### Health-Check 3d2bfc8..e54ea18, review HC65 on B2 (cl-1.health.template; done 08:09 UTC)
+
+One signed commit. Pass, nothing new above INFO.
+
+- **Revision counter.** The device list carries a signed revision. Each browser remembers the highest revision it has seen and its permanent removals in IndexedDB, so an older, validly signed list cannot be replayed to bring a removed device back.
+- **Round trip.** Private keys are checked by a round trip on import.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-3d2bfc8-e54ea18.json` and its `.sig`.
