@@ -410,3 +410,9 @@ Pass, nothing new above INFO. Asked for by Dinis, as the keeper reports.
 - **Test Options** (`js/test-options.mjs`): the date must be a real day from 1990-01-01 to today, or nothing is saved with it. Earlier answers are shown with `textContent`. The radio for each answer is found by a selector built from `Number()` and the fixed question ids, so a stored value cannot shape the selector. A backdated result is the person's own data in their own Drive.
 
 Attestation: `Site__Health__MyKneeScore-smooth-ux-range-0a0d582-5b560cd.json` and its `.sig`.
+
+## Metrics: gen 1's key file marked retired, d321c6a..7a5e0fb (done 15:24 UTC, 14 Dec)
+
+Pass, nothing new above INFO. One file, `site/keys/retired/cl-1.health.metrics-gen1.json`: `status` goes from active to retired, and a `retired` line names the hand-over to gen 2. Public key material only, no code.
+
+Attestation: `Site__Health__Metrics-retired-key-range-d321c6a-7a5e0fb.json` and its `.sig`.
