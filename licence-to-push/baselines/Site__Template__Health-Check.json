@@ -4097,6 +4097,24 @@
       "reason": "A Node test; replaceAll is supported (e29bf4f, read 14 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "3ac2bee533130d2b",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/storage-list.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building patterns from the repository's own file names to derive the storage list (e27c723, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9257a1789fea7dfb",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/storage-list.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building patterns from the repository's own file names to derive the storage list (e27c723, read 14 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }

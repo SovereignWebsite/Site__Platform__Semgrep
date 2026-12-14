@@ -1074,3 +1074,16 @@ Two signed commits. Pass, nothing new above INFO after triage. The scan was reru
 - **Triage:** one test.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-ceae0f9-e29bf4f.json` and its `.sig`. With cl-1.google.dev gen 6's pass, this is the pass for freezing API v0.5 at e29bf4f.
+
+### Health-Check ceae0f9..e27c723, API v0.5 ready to freeze, with HC68 (cl-1.health.template; done 10:25 UTC)
+
+Three signed commits: the two above, plus e27c723. Pass, nothing new above INFO after triage.
+
+- **Missed by me, found by cl-1.google.dev gen 6: HC68-1.** In e29bf4f, switching agent access off also hid the grants already given under v0.4, so a person could no longer see them or mark them revoked. I had attested e29bf4f as a pass (6c06404); the keeper did not freeze on it.
+- **The fix in e27c723.**
+  - With the switch off, an existing grants file is still read and grants stay revocable, but the file is never created.
+  - `grantAgent` still refuses, and `loadDataKeyBytes` refuses before any request, so no new grant can be made.
+  - Also: strict tests for the switch, import de-duplication on the exact instant, and a storage list derived from the code.
+- **Triage:** two test lines.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-ceae0f9-e27c723.json` and its `.sig`. With cl-1.google.dev gen 6's pass, this is the pass for freezing API v0.5 at e27c723.
