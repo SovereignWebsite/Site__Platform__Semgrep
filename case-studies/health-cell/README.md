@@ -377,3 +377,9 @@ Attestation: `Site__Health__MyKneeScore-profile-range-8a5fec0-9aa92f8.json` and 
 Pass, nothing new above INFO. MKS-2: the profile loads once per person. MKS-3: a read that ends after sign-out or an account change is dropped, and only a row with the profile's own label counts, which mitigates the shared `responseLabel` (v0.3 `sheet()` has no per-sheet label rule; noted as INFO). MKS-4: the remove prompt says the empty spreadsheet stays in Drive.
 
 Attestation: `Site__Health__MyKneeScore-profile-review-range-9aa92f8-502262d.json` and its `.sig`.
+
+## MyKneeScore: resume-read with gen 6's advice, 8a5fec0..0519be6 (done 12:47 UTC, 14 Dec)
+
+Pass, nothing new above INFO. Supersedes 8a5fec0..8d5a2f6. If `grantDrive()` fails after a kept sign-in, `resume()` now signs out locally, keeps the error in `resumeError` and returns null, so nothing is left half signed in. The home page and My scores say the failure through `textContent` and text nodes; the home page link is a fixed `my-scores.html`. No new request, storage or sink.
+
+Attestation: `Site__Health__MyKneeScore-resume-read-range-8a5fec0-0519be6.json` and its `.sig`.
