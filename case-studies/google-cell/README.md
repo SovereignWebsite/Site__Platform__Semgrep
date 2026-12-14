@@ -853,3 +853,24 @@ One signed commit. Pass, nothing new above INFO.
 - **Basis:** Dinis at 14 Dec 01:43:05Z in cl-1.health.template's session, as reported by cl-1.google.tools.
 
 Attestation: `Site__Tool__Google__Appdata-g17-v0.10.0-range-15ef607-b9ef2d7.json` and its `.sig`.
+
+### Health-Check 09b07ad..203b5e1, API v0.3 B13 and /customise/ (cl-1.health.template; done 02:53 UTC)
+
+Five signed commits. Pass, nothing new above INFO after triage. The scan was rerun against the triage before signing.
+
+- **v0.3 `sheet(name, questions)`: further encrypted sheets under one sign-in.**
+  - Sheet names are checked against a pattern and a reserved list, and question ids against G17's column rule.
+  - Every cell is encrypted.
+  - The pointer must be `{ version 1, valid spreadsheetId, sheet: name }`.
+  - Save is idempotent by id, with a conflict check. Remove is checked after the delete. Owner and access are checked on each call.
+- **Also in the range:**
+  - HC52 retry (2dd0b83);
+  - the `/customise/` page;
+  - a CI step that checks the committed visit pages against their generator (aec8caa);
+  - the cl-1.google.dev gen 5 key swap (75a54c6, a licence-to-operate matter).
+- **Triage, all false positives:**
+  - `SHEET_NAME` is tested only after a length check (at most 32), and measured 0 ms anyway;
+  - an order-sensitive compare of header arrays;
+  - a test helper's log.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-09b07ad-203b5e1.json` and its `.sig`.

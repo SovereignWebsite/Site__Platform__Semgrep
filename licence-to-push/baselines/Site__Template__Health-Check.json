@@ -3125,6 +3125,105 @@
       "reason": "A test helper logging what the fake token client was asked for. (203b5e1, API v0.3 B13; latest is the same file; read 14 Dec)",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "8e480c7fbbd61a38",
+      "rule": "detect-redos",
+      "where": "site/js/family-bar.mjs",
+      "verdict": "false positive",
+      "reason": "versionOf: an anchored pattern over the page's own version text; measured under 1 ms at 20000 characters (14 Dec). (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "24e1892cc978a2c3",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "132dd66889d3be3d",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "13b74739248fcdaf",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "456037eb6c472d3a",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "edf9333f83c76ef2",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "9804c2868ddd13aa",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "249f2602cd0fc593",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "0162a4fa2f88c093",
+      "rule": "html-in-template-string",
+      "where": "tests/family-bar.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "45c1c4a5a1f6e05c",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "a9b9679c66690957",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/static.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "Test assertions over the site's own committed HTML. (d6da433, read 14 Dec)",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-14"
     }
   ]
 }
