@@ -510,3 +510,9 @@ Attestation: `Site__Health__MyKneeScore-timings-hardening-range-03f6d41-d227e5a.
 Pass. `cleanPath` now decodes each segment, falling back to the raw text if it does not decode, before the checks, so `%40` counts as `@`. This closes the nit, and a test is added.
 
 Attestation: `Site__Health__MyKneeScore-timings-hardening-range-d227e5a-374fad5.json` and its `.sig`.
+
+## MyKneeScore: timings only on My area, stopped after Sign out (MKS-15), 374fad5..99cb092 (done 15:27 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The resource observer starts only from My area (`startTimings()`). Sign out clears the timings and stops this page from keeping anything more, the revoke request included. With the two ranges before it, d227e5a..99cb092 is covered.
+
+Attestation: `Site__Health__MyKneeScore-timings-hardening-range-374fad5-99cb092.json` and its `.sig`.
