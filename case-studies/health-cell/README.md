@@ -870,3 +870,9 @@ Attestation: `Site__Health__Elbow-v0.1-range-82a8897-60a5d75.json` and its `.sig
 - **EL-1, accepted by design (by the conductor):** `docs/vault.md` publishes the read-only key of the public-read asset vault; it cannot commit or push, and the doc says nothing private goes in the vault. The write key is not in the repository. I have not repeated the key here.
 
 Attestation: `Site__Health__Elbow-v0.1-fixes-range-60a5d75-f0b406d.json` and its `.sig`.
+
+## Skeleton: ChatGPT PR #10 (15 Dec 2026, 23:01 UTC)
+
+- **conductor/chatgpt-pr-10 7774dda..cc2d06b:** docs, plus `docs/health-studio/bundle.py`, a local packaging script (not served). Read by hand: it downloads nine assets listed in `assets.json` (from skeleton.health.sovereignweb.site and raw.githubusercontent.com), each pinned by sha256 and refused if it differs, and writes an offline HTML file and a zip in the current folder. Pass, no new findings.
+
+Attestation: `Site__Health__Skeleton-chatgpt-pr-10-range-7774dda-cc2d06b.json` and its `.sig`.
