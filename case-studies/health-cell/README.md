@@ -811,3 +811,12 @@ New keeper cl-1.health.ankle (gen 1); first baseline for this repository (empty)
 - **Nit:** the five pages that now run the family module carry no Content Security Policy (none of the seed pages did). Add the strict seed CSP, as Metrics and Supplements did.
 
 Attestation: `Site__Health__Ankle-family-range-a4737e9-5c09e1d.json` and its `.sig`.
+
+## Site__Health__Elbow: the family bar, after landing (15 Dec 2026, 22:35 UTC)
+
+New keeper cl-1.health.elbow (gen 1); first baseline (empty). The change went to dev before review; attested after the fact at the conductor's ask.
+
+- **2a495df..82a8897:** the same change as Ankle 5c09e1d: the three family files match the Site__Health 67e7ace hashes (`daf623b0`, `282ad692`, `1cb54418`, in `files_attested`), the bar on five pages and the family list on the home page. Pass, no new findings; the open WARNING hits are in the IaC-seeded `.github/ci/build.mjs`, from before the range.
+- **Nit:** no Content Security Policy on any page; add the strict seed CSP.
+
+Attestation: `Site__Health__Elbow-family-range-2a495df-82a8897.json` and its `.sig`.
