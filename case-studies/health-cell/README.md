@@ -710,3 +710,9 @@ Attestation: `Site__Health__Simulation-h1-tier-b-lai-range-73e59b4-826dc8e.json`
 Pass, nothing new above INFO. `sim/h3-tier-b/serve.py` simulates a tennis serve, not a network server: it imports only opensim, numpy and the standard library, takes the model path and output path from `argv`, and writes one JSON file. It makes no network call, subprocess, `eval`, `exec` or `pickle`; I read it and did not run it. `requirements.txt` carries the same hash pins I checked for H1 Tier B (48f4f35). The new page is static with the strict CSP.
 
 Attestation: `Site__Health__Simulation-h3-tier-b-range-73e59b4-650a455.json` and its `.sig`.
+
+## Simulation: H3 Tier B rebased, a516652..0708dcd (done 21:01 UTC, 15 Dec)
+
+Pass. a516652 on dev has the same tree as the attested 826dc8e. The added and removed lines in 0708dcd are identical to 73e59b4..650a455's (0b9763c). Re-scanned and attested.
+
+Attestation: `Site__Health__Simulation-h3-tier-b-range-a516652-0708dcd.json` and its `.sig`.
