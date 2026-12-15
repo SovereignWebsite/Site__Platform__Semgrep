@@ -704,3 +704,9 @@ Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-3a874c1.json` and
 Pass, nothing new above INFO. The base 73e59b4 on dev has the same tree as the attested 3a874c1. `run_static.py` gains a dict of known model files with their sources and licences, and picks labels by the model's file name. It is still offline, with no new dependency. The new page is static with the strict CSP, and `results.json` is static data.
 
 Attestation: `Site__Health__Simulation-h1-tier-b-lai-range-73e59b4-826dc8e.json` and its `.sig`.
+
+## Simulation: H3 Tier B synthetic overhead stroke, 73e59b4..650a455 (done 21:00 UTC, 15 Dec)
+
+Pass, nothing new above INFO. `sim/h3-tier-b/serve.py` simulates a tennis serve, not a network server: it imports only opensim, numpy and the standard library, takes the model path and output path from `argv`, and writes one JSON file. It makes no network call, subprocess, `eval`, `exec` or `pickle`; I read it and did not run it. `requirements.txt` carries the same hash pins I checked for H1 Tier B (48f4f35). The new page is static with the strict CSP.
+
+Attestation: `Site__Health__Simulation-h3-tier-b-range-73e59b4-650a455.json` and its `.sig`.
