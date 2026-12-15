@@ -1,0 +1,216 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Health__MyKneeScore",
+  "commit": "a90baab48e02a46ecabf35c7da83f0cbe6a71d3c",
+  "tree": "eb648adb23e7dd187f9e1dec07212f87e09605e6",
+  "scanned_at": "2026-12-15T16:47:41Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Health__MyKneeScore.json",
+    "baseline_sha256": "220fc66e372a5e4169264e0b33982eb8d72e47357d50a9f66dc8c880ee060928",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 156,
+    "dropped_by_tuning": 39,
+    "suppressed_by_baseline": 96,
+    "open": 21,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "robots-denied",
+      "path": "site/admin/requests.html",
+      "line": 26,
+      "severity": "INFO",
+      "fingerprint": "0d1c9a3029ad1abc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "site/advanced/assets/app.js",
+      "line": 172,
+      "severity": "INFO",
+      "fingerprint": "1b126ad32c494c5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "site/advanced/assets/app.js",
+      "line": 172,
+      "severity": "INFO",
+      "fingerprint": "1b126ad32c494c5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "102460fba434381c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "102460fba434381c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "102460fba434381c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/import-csv.mjs",
+      "line": 124,
+      "severity": "INFO",
+      "fingerprint": "102460fba434381c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/question-overrides.mjs",
+      "line": 192,
+      "severity": "INFO",
+      "fingerprint": "9d1373be21c403fa",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/question-overrides.mjs",
+      "line": 192,
+      "severity": "INFO",
+      "fingerprint": "9d1373be21c403fa",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/question-overrides.mjs",
+      "line": 209,
+      "severity": "INFO",
+      "fingerprint": "80d93a8585c63a1f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/api/v0/v0.8/question-overrides.mjs",
+      "line": 209,
+      "severity": "INFO",
+      "fingerprint": "80d93a8585c63a1f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/mks-drive.mjs",
+      "line": 57,
+      "severity": "INFO",
+      "fingerprint": "fe110ba6ed52a3eb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/mks-drive.mjs",
+      "line": 57,
+      "severity": "INFO",
+      "fingerprint": "fe110ba6ed52a3eb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "9823cc631091a8f8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "9823cc631091a8f8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "09b1d124895e0c50",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 177,
+      "severity": "INFO",
+      "fingerprint": "09b1d124895e0c50",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 315,
+      "severity": "INFO",
+      "fingerprint": "5cc84b46068ce09b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/js/my-scores.mjs",
+      "line": 315,
+      "severity": "INFO",
+      "fingerprint": "5cc84b46068ce09b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/ui-drive.test.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "60131509144d2886",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/ui-drive.test.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "60131509144d2886",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "fddf6ddc18776b4dcfd2af7cc56438942d4866c8",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

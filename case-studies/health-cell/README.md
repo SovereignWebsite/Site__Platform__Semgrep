@@ -529,3 +529,14 @@ Pass after triage, nothing new above INFO, with one finding and one point for th
 - **My slip:** while reading the config I printed the lane tokens in my own session output. They are public by design and served on the site, but my rule is never to print a token; I record it here.
 
 Attestation: `Site__Health__MyKneeScore-sg-obs-range-fddf6dd-a70da7f.json` and its `.sig`.
+
+## MyKneeScore: debug mode, held then fixed, fddf6dd..a90baab (done 16:47 UTC, 15 Dec)
+
+Pass after a hold. The debug panel wraps `fetch` and shows every call and the results after decryption, in page memory only.
+- **MKS-16 (medium), found by hand in 2464725, fixed in a90baab:** API v0.8 keeps the data key in Drive app data as a clear record (`kind: health-check-data-key`, `raw`). G17 calls `globalThis.fetch` at call time, so the wrapper saw that response. `mask()` only hid tokens, so the panel showed the key that decrypts everything, and Save wrote it to a file beside the decrypted results. Now `maskBody` masks key material by field when the body is JSON (`raw`, `wrappedKey`, `sealed` in a `*-key` record, JWK private parts) and by pattern otherwise (multipart), with a test over a real `createDataKey` record. Found by reading the code; I did not run it.
+- **MKS-17 (low), fixed:** `?debug=on` now lasts one page load and is removed from the address; the lasting switch is only on the admin page. Sign out empties the entries and turns debug off.
+- **Nit, fixed:** Save says the file holds results in clear.
+- **Token masking (the keeper's question):** `Bearer`, `ya29.` and token fields are masked in URLs, headers and bodies. GIS token responses arrive by `postMessage`, not `fetch`. All rendering is `textContent`.
+- **Triage:** three synthetic `ya29.` test strings (3 to 11 characters) are false positives.
+
+Attestation: `Site__Health__MyKneeScore-debug-mode-range-fddf6dd-a90baab.json` and its `.sig`.
