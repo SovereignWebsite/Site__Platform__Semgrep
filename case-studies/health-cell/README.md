@@ -609,3 +609,12 @@ Attestation: `Site__Template__Observability-sg-obs-v1.3.1-range-d1a6863-45e91f1.
 Pass, nothing new above INFO. Both copies of the client are `a188ce57...3f49`, and the config adds `"visitor": false`, pending Dinis's consent decision, so behaviour is v1.2.0's. Tests only otherwise, and the privacy page is unchanged. The earlier sg-obs-vid range (87cfeb8, f84be5b) is parked, as the keeper asked, and was not scanned.
 
 Attestation: `Site__Health-sg-obs-131-range-a5dee57-e4fd54a.json` and its `.sig`.
+
+## MyKneeScore: change control pages, 16072fe..42d16f0 (done 19:24 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The release-note pages under `/admin/changes/` are static. `admin-changes.mjs` fetches same-origin `/changes.json` and renders it with `textContent`. The keeper asked me to check the articles' security statements against what I attested:
+- **Request timings:** accurate. Ids, email-like parts and long numbers are cleaned out, entries are capped at 400 and 7 days, and sign-out wipes and stops the record.
+- **Observability:** accurate. It describes v1.2.0 at d1a6863 served unchanged, the named steps, the store seeing the request address, DNT and GPC, and the panel.
+- **Debug mode:** "Access tokens and key material are always masked" is a little strong. Masking is by field name and pattern (token fields, `Bearer`, `ya29.`, `raw`, `wrappedKey`, `sealed` in `*-key` records, JWK private parts, nested JSON strings), so key material under another field name would not be caught. Suggested wording: "masked wherever they appear under the known token and key fields". The rest is accurate: one load for `?debug=on`, sign-out empties and turns it off, Save writes in clear, and the fixes found in review.
+
+Attestation: `Site__Health__MyKneeScore-change-control-range-16072fe-42d16f0.json` and its `.sig`.
