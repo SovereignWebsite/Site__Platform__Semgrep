@@ -630,3 +630,15 @@ Pass after triage, nothing new above INFO, with one supply-chain finding. Asked 
 - **Triage:** 23 hits inside the two vendored libraries were accepted as library internals, and one `missing-integrity` hit (on a canonical link) is a false positive. This is the first baseline for this repository, and I rescanned before signing.
 
 Attestation: `Site__Health__Skeleton-atlas-range-a0aeb68-bd19550.json` and its `.sig`.
+
+## Site__Health: sg-obs v1.3.1 rebased onto seed-csp, c6a78ed..884d4ce (done 19:42 UTC, 15 Dec)
+
+Pass. 884d4ce is e4fd54a rebased onto c6a78ed. Its added and removed lines are identical to e4fd54a's (only a hunk offset moves in a test), and the scan agrees.
+
+Attestation: `Site__Health-sg-obs-131-range-c6a78ed-884d4ce.json` and its `.sig`.
+
+## MyKneeScore: change control corrections, 42d16f0..a10c284 (done 19:42 UTC, 15 Dec)
+
+Pass. Article text only: gen 7's corrections CC-1 to CC-8, which add sources for each claim and fix the release in which MKS-11 was fixed, and my masking nit, now worded "under the known token and key fields". The statements match my attestations.
+
+Attestation: `Site__Health__MyKneeScore-change-control-range-42d16f0-a10c284.json` and its `.sig`.
