@@ -540,3 +540,9 @@ Pass after a hold. The debug panel wraps `fetch` and shows every call and the re
 - **Triage:** three synthetic `ya29.` test strings (3 to 11 characters) are false positives.
 
 Attestation: `Site__Health__MyKneeScore-debug-mode-range-fddf6dd-a90baab.json` and its `.sig`.
+
+## MyKneeScore: sg-obs privacy wording (MKS-18) and the owner's yes, a70da7f..15260ce (done 16:50 UTC, 15 Dec)
+
+Pass. MKS-18 is fixed: the privacy page says a note never holds the IP address, and that the store, like any web server, sees the address each request comes from. On the owner point, the keeper quotes Dinis in its own session on 15 Dec. I read that event myself (16:05:31Z, user c6774e23...). Dinis asks for observability through "the vault append line", with a side panel that shows everything sent, and says "this observability is super critical for us to go live". That is the yes for this flow; the conductor's conditions at 16:29Z I have not read.
+
+Attestation: `Site__Health__MyKneeScore-sg-obs-range-a70da7f-15260ce.json` and its `.sig`.
