@@ -642,3 +642,9 @@ Attestation: `Site__Health-sg-obs-131-range-c6a78ed-884d4ce.json` and its `.sig`
 Pass. Article text only: gen 7's corrections CC-1 to CC-8, which add sources for each claim and fix the release in which MKS-11 was fixed, and my masking nit, now worded "under the known token and key fields". The statements match my attestations.
 
 Attestation: `Site__Health__MyKneeScore-change-control-range-42d16f0-a10c284.json` and its `.sig`.
+
+## Skeleton: review fixes, SK-1 closed, bd19550..bca9940 (done 19:51 UTC, 15 Dec)
+
+Pass after triage. SK-1 is closed: the unreproducible bundle and the r160 copy are gone. `site/assets/vendor/three/0.180.0/three.module.min.js` and `three.core.min.js` are byte-identical to npm three@0.180.0 (I checked both against the published tarball), and atlas-01 reaches them through a three-line module that sets the global. All 8 pages carry the strict family CSP (`connect-src 'self'`), held by `tests/csp.test.mjs`, and the inline styles moved to files. The CMU credit link stays `http://` (nit, accepted). The library-internals hits in the two official files were triaged, then rescanned.
+
+Attestation: `Site__Health__Skeleton-sk-fixes-range-bd19550-bca9940.json` and its `.sig`.
