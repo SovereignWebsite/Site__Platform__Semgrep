@@ -1246,3 +1246,9 @@ Site__Template__Observability 45e91f1..6c57829, `client/v1.4.0/sg-obs.js`, attes
 - **Scan:** pass, no new findings. The `no-stringify-keys` hit on line 79 is the same line I triaged in v1.2.0, carried over to v1.4.0 with that reason, and I rescanned before signing.
 
 Attestation: `Site__Template__Observability-sg-obs-v1.4.0-range-45e91f1-6c57829.json` and its `.sig`.
+
+## Site__Template__Health-Check: closed (15 Dec 2026, 23:56 UTC)
+
+Dinis has paused the template; work moves to health.sovereignweb.site. The last range, **67a8814..dad190c**, holds the v0.9 freeze (329ab10, manifest ab52506b, as checked before), v0.10 started as a byte-for-byte copy of v0.9 (47 of 48 files identical; only its release notes differ), keys (cl-1.google.dev gen 7 in, gen 6 retired), docs and a static notice on the home page. The v0.10 hits were carried from the v0.8 triage where the line is unchanged (v0.9's own hits had stayed open, not triaged); rescanned. Pass. Nothing further is expected here.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-67a8814-dad190c.json` and its `.sig`.

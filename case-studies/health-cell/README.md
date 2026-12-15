@@ -903,3 +903,10 @@ Attestations: `Site__Health__Skeleton-cast-range-d2fdd44-6c48d2a.json`, `Site__H
 All three rescanned after triage before signing. My slip: while those rescans ran, I stashed uncommitted baselines for a few seconds to push other work. The scan running then read only Shoulder's baseline, which is untracked, so it was not affected, and every result was checked after.
 
 Attestations: `Site__Health__Shoulder-family-csp-range-8679c44-94d8850.json`, `Site__Health__Simulation-h3-v0.2-range-6480fc3-47d3561.json` and `Site__Health__Ankle-character-0.1.0-range-a55e8e2-70555c1.json`, each with its `.sig`.
+
+## Site__Health: the hub, A and A2 (15 Dec 2026, 23:56 UTC)
+
+- **2edbbfc..c8f11ac (hub-a then hub-a2; supersedes the 243aae0 request, whose scan I stopped):** the hub first screen. `js/hub.mjs` writes only through `textContent` and `createElement`; its one `href` is copied from the list the sync writes, where every `family.json` value goes through `escHtml`. `health-nav.mjs` drops the signed-in redirect. `tools/sync-template.mjs` gains a page-shell option (build time, rewrites relative links in this site's own pages). DM Sans is self-hosted, with `font-src 'self'` on every page; every page keeps the strict CSP with nothing inline. Four build-tool hits in `sync-template.mjs` (escaped template strings, a lazy match over our own files) are false positives, triaged; rescanned. Pass.
+- **Family files, by hash (in `files_attested`):** `family.json` c6dbef55 (supersedes ff280d8a and daf623b0), `health-family.css` 2c1a522b (supersedes 1cb54418), `health-family.mjs` 282ad692 (unchanged), DM Sans 400 526a747e, 700 0d9f38fa, `OFL.txt` 9af36190. The fonts are the same bytes as in Site__Health__Skeleton PR #7 (5fc6676); the commit named in the request, 15326fc, is not in my clone, so I checked against 5fc6676. Sites copy these hashes.
+
+Attestation: `Site__Health-hub-a2-range-2edbbfc-c8f11ac.json` and its `.sig`.

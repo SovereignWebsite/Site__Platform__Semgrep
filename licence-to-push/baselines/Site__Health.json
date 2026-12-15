@@ -2549,6 +2549,24 @@
       "reason": "A Node test comparing JSON it built itself; nothing signs or hashes it (2edbbfc, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "821357f433b70d72",
+      "rule": "html-in-template-string",
+      "where": "tools/sync-template.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time sync tool: every family.json value in the hub list is passed through escHtml (c8f11ac, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "d50ff759f044a9d2",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/sync-template.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time sync tool: a lazy [\\s\\S]*? match over this site's own page files, never visitor input (c8f11ac, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }
