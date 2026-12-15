@@ -2477,6 +2477,51 @@
       "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.2.0 copied byte for byte (sha256 730d3667...7799, 808065f). (file byte-identical to client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "dd9b3da08a8d0844",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "accepted (test)",
+      "reason": "A Node test reading the site's own built pages; fixed input (65b0b65, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "3257dca65f93c84d",
+      "rule": "html-in-template-string",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "accepted (test)",
+      "reason": "A Node test building an expected HTML string; fixed input (65b0b65, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "6d11ae5772706f5d",
+      "rule": "html-in-template-string",
+      "where": "tools/sync-template.mjs",
+      "verdict": "accepted (build tool, escaped)",
+      "reason": "tools/sync-template.mjs writes the family bar and list at build time from overlay/files/family/family.json; every value goes through escHtml (& < > \") (65b0b65, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "74e33a58feac0411",
+      "rule": "html-in-template-string",
+      "where": "tools/sync-template.mjs",
+      "verdict": "accepted (build tool, escaped)",
+      "reason": "tools/sync-template.mjs writes the family bar and list at build time from overlay/files/family/family.json; every value goes through escHtml (& < > \") (65b0b65, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "473c766fd72427bc",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/sync-template.mjs",
+      "verdict": "accepted (build tool)",
+      "reason": "A lazy regex over this repository's own page files at build time; fixed input (65b0b65, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

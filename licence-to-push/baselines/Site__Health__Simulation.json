@@ -1,0 +1,61 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Health__Simulation",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": [
+    {
+      "fingerprint": "26ff5582688e5048",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "dae4730ebc74d01e",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "43c377b1d8147fdc",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "dbc5edcd85c69b22",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "16763cd42d653c78",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "667e85efa6e4c50e",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-tier-b/table.mjs",
+      "verdict": "accepted (build and test helper)",
+      "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    }
+  ]
+}

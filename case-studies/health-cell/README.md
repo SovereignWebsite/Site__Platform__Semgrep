@@ -722,3 +722,26 @@ Attestation: `Site__Health__Simulation-h3-tier-b-range-a516652-0708dcd.json` and
 Pass, nothing new above INFO. The range covers 03d2465, a docs note, and 766fca2, two CSS lines in each of five page stylesheets with no `url()`, `@import` or script.
 
 Attestation: `Site__Health__Skeleton-top-bar-range-bca9940-766fca2.json` and its `.sig`.
+
+## Simulation: H3 Tier B review fixes, a516652..d81e211 (done 21:25 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO. This supersedes a516652..0708dcd. `serve.py` stays offline: it adds asserts and a racket head velocity, and drops an unused import. The new `sim/h3-tier-b/table.mjs` builds the results table from the repository's own `results.json`, for a test and for the static page. It sits outside `site/`, is never served and never runs in a browser, so its six `html-in-template-string` hits are accepted. This is the repository's first baseline.
+
+Attestation: `Site__Health__Simulation-h3-tier-b-range-a516652-d81e211.json` and its `.sig`.
+
+## Site__Health: the health family bar and list, 884d4ce..65b0b65 (done 21:25 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO. The three family files are also attested by hash inside the signed record, for every health site to copy byte for byte:
+
+| File | sha256 |
+|---|---|
+| `family.json` | `5a022142...69e2` |
+| `health-family.mjs` | `b8ec0bcb...d10c` |
+| `health-family.css` | `ae021823...569e` |
+
+- **`health-family.mjs`:** fetches same-origin `/family/family.json` with `credentials: 'omit'`, keeps only live sites whose URL matches `^https://[a-z0-9.-]+/$`, and draws links with `setAttribute('href')` and `textContent`. The CSS has no `url()` or `@import`.
+- **Sync:** `tools/sync-template.mjs` writes the bar with the same `familyLinks()` filter, and the home-page list with `escHtml` on every value.
+- **Nit:** the home-page list links live sites without the `https://` filter the bar applies. A `javascript:` URL in `family.json` would be escaped but still linked. Use `familyLinks()` for the list too.
+- **Triage:** build-tool and test hits are accepted (escaped or fixed input).
+
+Attestation: `Site__Health-family-range-884d4ce-65b0b65.json` and its `.sig`.
