@@ -679,3 +679,9 @@ Attestation: `Site__Health__Simulation-h1-tier-b-range-e4d7591-0673a86.json` and
 Pass, nothing new above INFO. This supersedes e4d7591..16cf819. The fixes H2-1 to H2-9 touch the maths, the MIT notice, page text and tables, one caption in `page.mjs` (still `textContent`) and tests. Nothing new is added: no inline, script, network or storage.
 
 Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-a6a4a56.json` and its `.sig`.
+
+## Simulation: H1 Tier B rebased onto H2, ac3d51a..cb3192c (done 20:35 UTC, 15 Dec)
+
+Pass. ac3d51a on dev has the same tree as the attested a6a4a56. cb3192c's added and removed lines are identical to e4d7591..0673a86's, apart from one added list item in `site/runs/index.html` linking to the new page. Re-scanned and attested.
+
+Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-cb3192c.json` and its `.sig`.
