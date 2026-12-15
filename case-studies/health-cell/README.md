@@ -716,3 +716,9 @@ Attestation: `Site__Health__Simulation-h3-tier-b-range-73e59b4-650a455.json` and
 Pass. a516652 on dev has the same tree as the attested 826dc8e. The added and removed lines in 0708dcd are identical to 73e59b4..650a455's (0b9763c). Re-scanned and attested.
 
 Attestation: `Site__Health__Simulation-h3-tier-b-range-a516652-0708dcd.json` and its `.sig`.
+
+## Skeleton: family credit below the version bar, bca9940..766fca2 (done 21:08 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The range covers 03d2465, a docs note, and 766fca2, two CSS lines in each of five page stylesheets with no `url()`, `@import` or script.
+
+Attestation: `Site__Health__Skeleton-top-bar-range-bca9940-766fca2.json` and its `.sig`.
