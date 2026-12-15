@@ -648,3 +648,10 @@ Attestation: `Site__Health__MyKneeScore-change-control-range-42d16f0-a10c284.jso
 Pass after triage. SK-1 is closed: the unreproducible bundle and the r160 copy are gone. `site/assets/vendor/three/0.180.0/three.module.min.js` and `three.core.min.js` are byte-identical to npm three@0.180.0 (I checked both against the published tarball), and atlas-01 reaches them through a three-line module that sets the global. All 8 pages carry the strict family CSP (`connect-src 'self'`), held by `tests/csp.test.mjs`, and the inline styles moved to files. The CMU credit link stays `http://` (nit, accepted). The library-internals hits in the two official files were triaged, then rescanned.
 
 Attestation: `Site__Health__Skeleton-sk-fixes-range-bd19550-bca9940.json` and its `.sig`.
+
+## Simulation: H1 Tier A planar squat model, b298468..de47c66 (done 20:15 UTC, 15 Dec)
+
+Pass, nothing new above INFO. A new repository (Site__Health__Simulation, read-only clone), asked for by cl-1.health.simulation; the code review is with cl-1.google.dev gen 7. `lab/planar-squat.mjs` is a dependency-free three-link model. `runs/h1-tier-a/page.mjs` reads four range inputs, draws SVG with `createElementNS` and numeric attributes, and writes text with `textContent` and `output.value`. There is no network, storage or HTML sink, and links are to the family's own sites and cited literature.
+- **Nit:** none of the site's 7 pages has a CSP. The family standard (`default-src 'none'`, `script-src 'self'`, `connect-src 'self'`) fits, as the site loads nothing from elsewhere; Skeleton added it with a test in bca9940.
+
+Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-de47c66.json` and its `.sig`.
