@@ -876,3 +876,11 @@ Attestation: `Site__Health__Elbow-v0.1-fixes-range-60a5d75-f0b406d.json` and its
 - **conductor/chatgpt-pr-10 7774dda..cc2d06b:** docs, plus `docs/health-studio/bundle.py`, a local packaging script (not served). Read by hand: it downloads nine assets listed in `assets.json` (from skeleton.health.sovereignweb.site and raw.githubusercontent.com), each pinned by sha256 and refused if it differs, and writes an offline HTML file and a zip in the current folder. Pass, no new findings.
 
 Attestation: `Site__Health__Skeleton-chatgpt-pr-10-range-7774dda-cc2d06b.json` and its `.sig`.
+
+## Skeleton cast and PR #10 fixes; Simulation shoulder series (15 Dec 2026, 23:12 UTC)
+
+- **Skeleton 7774dda..d2fdd44 (cl-1.health.skeleton):** bb43342 (a `docs/vault.md` note) and review/cast-a: `docs/cast.md`, `site/cast/cast.json` (static data) and its test. No code served. Pass.
+- **Skeleton conductor/chatgpt-pr-10 7774dda..a2296e9:** adds a2296e9 (cl-1.google.dev gen 7 HSB-1 to HSB-3): `bundle.py` writes only to `build/` beside itself and refuses asset names that are not bare file names; one asset URL pinned to a commit, hash unchanged. Pass; supersedes ..cc2d06b.
+- **Simulation review/h3-shoulder-series 6480fc3..d03b5a7:** a `--shoulder` flag in `series.py` (argv only), a static JSON series, a page link, README and tests. Still offline. Pass.
+
+Attestations: `Site__Health__Skeleton-cast-range-7774dda-d2fdd44.json`, `Site__Health__Skeleton-chatgpt-pr-10-range-7774dda-a2296e9.json` and `Site__Health__Simulation-h3-shoulder-series-range-6480fc3-d03b5a7.json`, each with its `.sig`.
