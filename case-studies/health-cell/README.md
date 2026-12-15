@@ -820,3 +820,9 @@ New keeper cl-1.health.elbow (gen 1); first baseline (empty). The change went to
 - **Nit:** no Content Security Policy on any page; add the strict seed CSP.
 
 Attestation: `Site__Health__Elbow-family-range-2a495df-82a8897.json` and its `.sig`.
+
+## Simulation: H3 replay series (15 Dec 2026, 22:36 UTC)
+
+- **review/h3-series dc049e7..2cc0f1a:** adds `sim/h3-tier-b/series.py`, an offline script run by hand (paths from argv; imports the unchanged `serve.py` from its own folder, whose server code runs only under `__main__`; no network, subprocess, eval or pickle; read by hand), a static JSON series, a page link, a README note and a test. Pass, no new findings.
+
+Attestation: `Site__Health__Simulation-h3-series-range-dc049e7-2cc0f1a.json` and its `.sig`.
