@@ -821,6 +821,60 @@
       "reason": "MASKS is the encoder's own frozen table of the eight QR masks; mask is an integer 0..7 from its own loop or self-check. (231bc9e, B6 and HC67; latest is the same file; read 14 Dec) Same file at the same path as the template's frozen API v0.4 (ceae0f9, manifest e02d3959...ee7f), sha256 checked 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "ea9a18126f657ffd",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (a89f599, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "e3f3ac8be385cfd7",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (a89f599, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "750bf697feeb7f76",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (a89f599, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "01f08f3531a9589f",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (a89f599, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "2041879f07e21436",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (a89f599, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "6e45e6286ee35848",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML as fixed strings; no user input (212819a, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

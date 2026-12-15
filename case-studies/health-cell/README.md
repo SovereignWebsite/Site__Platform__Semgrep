@@ -777,3 +777,13 @@ Attestation: `Site__Health__Supplements-increment-2-range-2889fa0-75a6772.json` 
 Pass, nothing new above INFO. The base 6be924a has the same tree as the attested d81e211. `site/family/` holds byte-for-byte copies of the attested family files: `family.json` `daf623b0...`, `health-family.mjs` `282ad692...` and `health-family.css` `1cb54418...`, matching Site__Health 67e7ace (0d022d4), with the hashes pinned in `tests/family.test.mjs`. All 11 pages load them same-origin, and the strict CSP is unchanged (`connect-src 'self'` covers the fetch of `/family/family.json`). The home list is static.
 
 Attestation: `Site__Health__Simulation-family-range-6be924a-f500aa5.json` and its `.sig`.
+
+## Skeleton, Metrics and Supplements join the health family (done 22:07 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO, for all three. Each copies the three family files byte for byte at the final hashes (`daf623b0`, `282ad692`, `1cb54418`, as in Site__Health 67e7ace, 0d022d4). Every page loads them same-origin, and each site's existing CSPs are unchanged.
+- **Skeleton 766fca2..b06d00d:** also covers 7f82b8f (docs) and f9290de (the top-bar merge). All 8 pages keep the strict CSP.
+- **Metrics 7a5e0fb..a89f599**, then **a89f599..212819a** (MET-F1): the four IaC seed pages (`admin/`, `agents/`, `policy/`, `start/`) now carry the site's strict CSP, and their inline styles move to files. The range also holds 6291343, the IaC bot's licence seed.
+- **Supplements 75a6772..51d0a19:** the same four seed pages have no CSP yet. They predate this range, but now run the family module, so this is a nit to fix as Metrics and Site__Health did.
+- **Triage:** hits in each site's `tests/family.test.mjs` (fixed expected HTML) are false positives, and I rescanned before signing.
+
+Attestations: `Site__Health__Skeleton-family-bar-range-766fca2-b06d00d.json`, `Site__Health__Metrics-health-family-range-7a5e0fb-a89f599.json`, `Site__Health__Metrics-seed-csp-range-a89f599-212819a.json` and `Site__Health__Supplements-family-bar-range-75a6772-51d0a19.json`, each with its `.sig`.

@@ -344,6 +344,15 @@
       "reason": "tools/catalogue.mjs builds static pages at build time from this repository's data; after SUP-5 every text field goes through esc() and ids through slug()/safeId (75a6772, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "d0c16efaf4f0022b",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test building expected HTML (script tags, family links) as fixed strings to check the pages; no user input (51d0a19, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }
