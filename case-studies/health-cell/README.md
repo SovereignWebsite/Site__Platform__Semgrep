@@ -462,3 +462,9 @@ Attestation: `Site__Health__MyKneeScore-api-v0.8-range-49f0ef8-4d6d4e4.json` and
 Pass, nothing new above INFO. MKS-7: Remove my profile also empties the old `profile` sheet, and each read retries emptying it if a copy left rows behind, so a removed profile cannot come back. MKS-8: paper scores that cannot be opened or read are shown as a `textContent` message beside the list, never hidden.
 
 Attestation: `Site__Health__MyKneeScore-api-v0.8-range-4d6d4e4-de1672b.json` and its `.sig`.
+
+## MyKneeScore: paper-scores message placement (MKS-11), de1672b..92b4731 (done 02:25 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The paper-scores status paragraph moves outside the results, so it also shows with the empty card. It is still set with `textContent`. CSS and a test.
+
+Attestation: `Site__Health__MyKneeScore-paper-msg-range-de1672b-92b4731.json` and its `.sig`.
