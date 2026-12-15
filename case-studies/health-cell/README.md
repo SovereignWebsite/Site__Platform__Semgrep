@@ -745,3 +745,23 @@ Pass after triage, nothing new above INFO. The three family files are also attes
 - **Triage:** build-tool and test hits are accepted (escaped or fixed input).
 
 Attestation: `Site__Health-family-range-884d4ce-65b0b65.json` and its `.sig`.
+
+## Site__Health: health family, final files, 65b0b65..67e7ace in two ranges (done 21:43 UTC, 15 Dec)
+
+Pass, nothing new above INFO. Attested as 65b0b65..48702b5 and 48702b5..67e7ace. The family files changed after my 884d4ce..65b0b65 record, because their later messages reached me only after I had signed it: My Knee Score left the family at Dinis's word, the menu offset was fixed, and review fixes FAM-1 and FAM-2 landed. The final hashes are inside the signed 48702b5..67e7ace record and supersede the earlier ones:
+
+| File | sha256 |
+|---|---|
+| `family.json` | `daf623b0...bc72` |
+| `health-family.mjs` | `282ad692...8fea` |
+| `health-family.css` | `1cb54418...39f7` |
+
+The module still uses a same-origin fetch, the https-only root filter and `textContent`, and now scrolls its own link into view. 67e7ace closes my nit: the home-page list links only addresses that `familyLinks()` accepts. The CSS has no `url()` or `@import`.
+
+Attestations: `Site__Health-family-range-65b0b65-48702b5.json` and `-48702b5-67e7ace.json`, each with its `.sig`.
+
+## MyKneeScore: independent again, 33ec3f4..ec80d83 (done 21:43 UTC, 15 Dec)
+
+Pass, nothing new above INFO. It removes the family bar, credits and the Sovereign Website menu, rewords the privacy and terms pages, and adds one CSS rule and a new change-control article. That article page carries the standard admin CSP. No script changes.
+
+Attestation: `Site__Health__MyKneeScore-independent-range-33ec3f4-ec80d83.json` and its `.sig`.

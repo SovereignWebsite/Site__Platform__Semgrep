@@ -335,6 +335,15 @@
       "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "fd39b92097a52eb9",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's data; after SUP-5 every text field goes through esc() and ids through slug()/safeId (75a6772, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }
