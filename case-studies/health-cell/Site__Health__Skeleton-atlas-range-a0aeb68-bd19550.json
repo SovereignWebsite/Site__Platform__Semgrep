@@ -1,0 +1,1768 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SovereignWebsite/Site__Health__Skeleton",
+  "commit": "bd1955078520b64b0c9d37b92622c517c7400cfc",
+  "tree": "21a85844d648db6c96d75f7f95c64e3c99cab6e8",
+  "scanned_at": "2026-12-15T19:31:24Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "Site__Health__Skeleton.json",
+    "baseline_sha256": "ea09116bb60b2a02f5d05d4fd9e620e6841061d16b57a278b1b9abb94a4977e3",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 274,
+    "dropped_by_tuning": 13,
+    "suppressed_by_baseline": 48,
+    "open": 213,
+    "errors": 0,
+    "partial_parsing": 3
+  },
+  "coverage_gaps": [
+    {
+      "path": "site/experiments/atlas-01/atlas.js",
+      "line": 96,
+      "message": "Syntax error at line site/experiments/atlas-01/atlas.js:96:"
+    },
+    {
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "message": "Syntax error at line site/experiments/atlas-01/three.min.js:7:"
+    },
+    {
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "message": "Syntax error at line site/experiments/atlas/three-0.180.0.js:40:"
+    }
+  ],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "html-in-template-string",
+      "path": ".github/ci/build.mjs",
+      "line": 51,
+      "severity": "WARNING",
+      "fingerprint": "73fa44ddd41aa364",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": ".github/ci/build.mjs",
+      "line": 51,
+      "severity": "WARNING",
+      "fingerprint": "73fa44ddd41aa364",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": ".github/ci/build.mjs",
+      "line": 52,
+      "severity": "WARNING",
+      "fingerprint": "debb4ea14cdb49ba",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": ".github/ci/build.mjs",
+      "line": 59,
+      "severity": "WARNING",
+      "fingerprint": "0b42b89a72b89fb9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-lazy-any-regex-quadratic",
+      "path": ".github/ci/build.mjs",
+      "line": 74,
+      "severity": "WARNING",
+      "fingerprint": "064a1d4c0eb245c1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "eqeq-is-bad",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "2f99f504b84b3447",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "eqeq-is-bad",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "2f99f504b84b3447",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "7911485870141db6",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "ac23c5be6f7f4140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "site/experiments/atlas-01/three.min.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "7911485870141db6",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "733f8eb7522548bc",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "733f8eb7522548bc",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "733f8eb7522548bc",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "733f8eb7522548bc",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "e0eebc3dda8ff26e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1,
+      "severity": "INFO",
+      "fingerprint": "e0eebc3dda8ff26e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3,
+      "severity": "INFO",
+      "fingerprint": "e99b7cf223f7e629",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3,
+      "severity": "INFO",
+      "fingerprint": "e99b7cf223f7e629",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "7d54cef60af503d0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 5,
+      "severity": "INFO",
+      "fingerprint": "7d54cef60af503d0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 23,
+      "severity": "INFO",
+      "fingerprint": "f5002a72bb8c1e62",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 23,
+      "severity": "INFO",
+      "fingerprint": "f5002a72bb8c1e62",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "06eadb0cff320a9d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "06eadb0cff320a9d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "0f7c0ce670691d7e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "06eadb0cff320a9d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "0f7c0ce670691d7e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 40,
+      "severity": "INFO",
+      "fingerprint": "06eadb0cff320a9d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 42,
+      "severity": "INFO",
+      "fingerprint": "8e47fccf6f220a1e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 42,
+      "severity": "INFO",
+      "fingerprint": "8e47fccf6f220a1e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 106,
+      "severity": "INFO",
+      "fingerprint": "16a03e4638905c2b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 106,
+      "severity": "INFO",
+      "fingerprint": "16a03e4638905c2b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 148,
+      "severity": "INFO",
+      "fingerprint": "a4d6f80d04536d19",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 148,
+      "severity": "INFO",
+      "fingerprint": "a4d6f80d04536d19",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 162,
+      "severity": "INFO",
+      "fingerprint": "030860337078a3c9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 162,
+      "severity": "INFO",
+      "fingerprint": "030860337078a3c9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 225,
+      "severity": "INFO",
+      "fingerprint": "067465c207f9c8e8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 225,
+      "severity": "INFO",
+      "fingerprint": "067465c207f9c8e8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 246,
+      "severity": "INFO",
+      "fingerprint": "b6dbf8b2545bb6ac",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 246,
+      "severity": "INFO",
+      "fingerprint": "b6dbf8b2545bb6ac",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 325,
+      "severity": "INFO",
+      "fingerprint": "1e51d4959edaa820",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 325,
+      "severity": "INFO",
+      "fingerprint": "1e51d4959edaa820",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 399,
+      "severity": "INFO",
+      "fingerprint": "27dde8e4f4b89a2d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 399,
+      "severity": "INFO",
+      "fingerprint": "27dde8e4f4b89a2d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 535,
+      "severity": "INFO",
+      "fingerprint": "89b45031bf7240b7",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 535,
+      "severity": "INFO",
+      "fingerprint": "89b45031bf7240b7",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 543,
+      "severity": "INFO",
+      "fingerprint": "a7b5aaece7606b42",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 543,
+      "severity": "INFO",
+      "fingerprint": "a7b5aaece7606b42",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 604,
+      "severity": "INFO",
+      "fingerprint": "0f08b9760021ece3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 604,
+      "severity": "INFO",
+      "fingerprint": "0f08b9760021ece3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 641,
+      "severity": "INFO",
+      "fingerprint": "3ab5dbc4f25af071",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 641,
+      "severity": "INFO",
+      "fingerprint": "3ab5dbc4f25af071",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 658,
+      "severity": "INFO",
+      "fingerprint": "92b940a30e6d3223",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 658,
+      "severity": "INFO",
+      "fingerprint": "92b940a30e6d3223",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 672,
+      "severity": "INFO",
+      "fingerprint": "1e84d36b22bf9ebb",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 672,
+      "severity": "INFO",
+      "fingerprint": "1e84d36b22bf9ebb",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 788,
+      "severity": "INFO",
+      "fingerprint": "b9dca908d2dab9d0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 788,
+      "severity": "INFO",
+      "fingerprint": "b9dca908d2dab9d0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 822,
+      "severity": "INFO",
+      "fingerprint": "c64319f96bb56342",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 822,
+      "severity": "INFO",
+      "fingerprint": "c64319f96bb56342",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 838,
+      "severity": "INFO",
+      "fingerprint": "96dd11da8658ef9f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 838,
+      "severity": "INFO",
+      "fingerprint": "96dd11da8658ef9f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 855,
+      "severity": "INFO",
+      "fingerprint": "de365e1baba7c58e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 855,
+      "severity": "INFO",
+      "fingerprint": "de365e1baba7c58e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 941,
+      "severity": "INFO",
+      "fingerprint": "1c874069875fbabf",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 941,
+      "severity": "INFO",
+      "fingerprint": "1c874069875fbabf",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1242,
+      "severity": "INFO",
+      "fingerprint": "7e45d3b9a63609c8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1242,
+      "severity": "INFO",
+      "fingerprint": "7e45d3b9a63609c8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1431,
+      "severity": "INFO",
+      "fingerprint": "a71e15f2ee5cfc0c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1431,
+      "severity": "INFO",
+      "fingerprint": "a71e15f2ee5cfc0c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1437,
+      "severity": "INFO",
+      "fingerprint": "a550ad8d2ddbd082",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1437,
+      "severity": "INFO",
+      "fingerprint": "a550ad8d2ddbd082",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1446,
+      "severity": "INFO",
+      "fingerprint": "c9a6c14df1650075",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1446,
+      "severity": "INFO",
+      "fingerprint": "c9a6c14df1650075",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1451,
+      "severity": "INFO",
+      "fingerprint": "6c38eba044c0b864",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1451,
+      "severity": "INFO",
+      "fingerprint": "6c38eba044c0b864",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1465,
+      "severity": "INFO",
+      "fingerprint": "f455cb37ee5e6eb9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1465,
+      "severity": "INFO",
+      "fingerprint": "f455cb37ee5e6eb9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1544,
+      "severity": "INFO",
+      "fingerprint": "8ee949883b863383",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1544,
+      "severity": "INFO",
+      "fingerprint": "8ee949883b863383",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1592,
+      "severity": "INFO",
+      "fingerprint": "1414ae5bca00e23a",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1592,
+      "severity": "INFO",
+      "fingerprint": "1414ae5bca00e23a",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1673,
+      "severity": "INFO",
+      "fingerprint": "302dcd4957b2a6c3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1673,
+      "severity": "INFO",
+      "fingerprint": "302dcd4957b2a6c3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1686,
+      "severity": "INFO",
+      "fingerprint": "6f8c1e5e534bd11a",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1686,
+      "severity": "INFO",
+      "fingerprint": "6f8c1e5e534bd11a",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1881,
+      "severity": "INFO",
+      "fingerprint": "1db56a97b64eaaa7",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1881,
+      "severity": "INFO",
+      "fingerprint": "1db56a97b64eaaa7",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1922,
+      "severity": "INFO",
+      "fingerprint": "e5ce746a0c64c6fa",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1922,
+      "severity": "INFO",
+      "fingerprint": "e5ce746a0c64c6fa",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1954,
+      "severity": "INFO",
+      "fingerprint": "ea15802c0c0cc427",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1954,
+      "severity": "INFO",
+      "fingerprint": "ea15802c0c0cc427",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1991,
+      "severity": "INFO",
+      "fingerprint": "9f1ea55eaf1743f0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 1991,
+      "severity": "INFO",
+      "fingerprint": "9f1ea55eaf1743f0",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2035,
+      "severity": "INFO",
+      "fingerprint": "b92ae14a045f00a4",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2035,
+      "severity": "INFO",
+      "fingerprint": "b92ae14a045f00a4",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2153,
+      "severity": "INFO",
+      "fingerprint": "dfdfcc7029ab8ada",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2153,
+      "severity": "INFO",
+      "fingerprint": "dfdfcc7029ab8ada",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2523,
+      "severity": "INFO",
+      "fingerprint": "7aa46ef54da588a5",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2523,
+      "severity": "INFO",
+      "fingerprint": "7aa46ef54da588a5",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2528,
+      "severity": "INFO",
+      "fingerprint": "1e73865bdd222a86",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2528,
+      "severity": "INFO",
+      "fingerprint": "1e73865bdd222a86",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2540,
+      "severity": "INFO",
+      "fingerprint": "c16c2d7f28b73a10",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2540,
+      "severity": "INFO",
+      "fingerprint": "c16c2d7f28b73a10",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2547,
+      "severity": "INFO",
+      "fingerprint": "356852176287a3d8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2547,
+      "severity": "INFO",
+      "fingerprint": "356852176287a3d8",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2570,
+      "severity": "INFO",
+      "fingerprint": "32b17894b77daa61",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2570,
+      "severity": "INFO",
+      "fingerprint": "32b17894b77daa61",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2577,
+      "severity": "INFO",
+      "fingerprint": "139f48f0dbae186c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2577,
+      "severity": "INFO",
+      "fingerprint": "139f48f0dbae186c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2587,
+      "severity": "INFO",
+      "fingerprint": "38ba3889650836df",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2587,
+      "severity": "INFO",
+      "fingerprint": "38ba3889650836df",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2614,
+      "severity": "INFO",
+      "fingerprint": "6fb7c362fd4c0337",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2614,
+      "severity": "INFO",
+      "fingerprint": "6fb7c362fd4c0337",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2652,
+      "severity": "INFO",
+      "fingerprint": "05e064066794e2d1",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2652,
+      "severity": "INFO",
+      "fingerprint": "05e064066794e2d1",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2679,
+      "severity": "INFO",
+      "fingerprint": "1999cb52f6259a0b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2679,
+      "severity": "INFO",
+      "fingerprint": "1999cb52f6259a0b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2703,
+      "severity": "INFO",
+      "fingerprint": "aa80b94ab49a9a2e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2703,
+      "severity": "INFO",
+      "fingerprint": "aa80b94ab49a9a2e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2709,
+      "severity": "INFO",
+      "fingerprint": "b2bc2e849f2b2337",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2709,
+      "severity": "INFO",
+      "fingerprint": "b2bc2e849f2b2337",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2718,
+      "severity": "INFO",
+      "fingerprint": "cc04906c442a1b8f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2718,
+      "severity": "INFO",
+      "fingerprint": "cc04906c442a1b8f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2740,
+      "severity": "INFO",
+      "fingerprint": "afaae215de48b4cf",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2740,
+      "severity": "INFO",
+      "fingerprint": "afaae215de48b4cf",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2768,
+      "severity": "INFO",
+      "fingerprint": "f28c3e21a8328f39",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2768,
+      "severity": "INFO",
+      "fingerprint": "f28c3e21a8328f39",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2800,
+      "severity": "INFO",
+      "fingerprint": "ff3d0c1755e37a1f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2800,
+      "severity": "INFO",
+      "fingerprint": "ff3d0c1755e37a1f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2848,
+      "severity": "INFO",
+      "fingerprint": "48e0843216ce5ac3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2848,
+      "severity": "INFO",
+      "fingerprint": "48e0843216ce5ac3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2887,
+      "severity": "INFO",
+      "fingerprint": "c5d69f4f5ab86ac9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2887,
+      "severity": "INFO",
+      "fingerprint": "c5d69f4f5ab86ac9",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2944,
+      "severity": "INFO",
+      "fingerprint": "d3127ebd673dc864",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2944,
+      "severity": "INFO",
+      "fingerprint": "d3127ebd673dc864",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2978,
+      "severity": "INFO",
+      "fingerprint": "1fb7200efa328a62",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 2978,
+      "severity": "INFO",
+      "fingerprint": "1fb7200efa328a62",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3024,
+      "severity": "INFO",
+      "fingerprint": "090efcdfc4580ff4",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3024,
+      "severity": "INFO",
+      "fingerprint": "090efcdfc4580ff4",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3057,
+      "severity": "INFO",
+      "fingerprint": "898cc61c310ab798",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3057,
+      "severity": "INFO",
+      "fingerprint": "898cc61c310ab798",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3079,
+      "severity": "INFO",
+      "fingerprint": "c483537c7579a068",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3079,
+      "severity": "INFO",
+      "fingerprint": "c483537c7579a068",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3118,
+      "severity": "INFO",
+      "fingerprint": "6c151e80643a3d8c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3118,
+      "severity": "INFO",
+      "fingerprint": "6c151e80643a3d8c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3177,
+      "severity": "INFO",
+      "fingerprint": "d369840025b9b140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3177,
+      "severity": "INFO",
+      "fingerprint": "d369840025b9b140",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3220,
+      "severity": "INFO",
+      "fingerprint": "1f6c0c0a3bf51592",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3220,
+      "severity": "INFO",
+      "fingerprint": "1f6c0c0a3bf51592",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3345,
+      "severity": "INFO",
+      "fingerprint": "7f4a243b8e810e8b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3345,
+      "severity": "INFO",
+      "fingerprint": "7f4a243b8e810e8b",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3382,
+      "severity": "INFO",
+      "fingerprint": "07f151d75eff59e2",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3382,
+      "severity": "INFO",
+      "fingerprint": "07f151d75eff59e2",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3435,
+      "severity": "INFO",
+      "fingerprint": "26925f4e92ad4e25",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3435,
+      "severity": "INFO",
+      "fingerprint": "26925f4e92ad4e25",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3466,
+      "severity": "INFO",
+      "fingerprint": "4f784e0fb155f56d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3466,
+      "severity": "INFO",
+      "fingerprint": "4f784e0fb155f56d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3491,
+      "severity": "INFO",
+      "fingerprint": "15631b6998e51d4f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3491,
+      "severity": "INFO",
+      "fingerprint": "15631b6998e51d4f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3514,
+      "severity": "INFO",
+      "fingerprint": "f74413bcb31952a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3514,
+      "severity": "INFO",
+      "fingerprint": "f74413bcb31952a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3530,
+      "severity": "INFO",
+      "fingerprint": "63ccf97b8a0cf75e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3530,
+      "severity": "INFO",
+      "fingerprint": "63ccf97b8a0cf75e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3554,
+      "severity": "INFO",
+      "fingerprint": "5525a78979c41764",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3554,
+      "severity": "INFO",
+      "fingerprint": "5525a78979c41764",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3579,
+      "severity": "INFO",
+      "fingerprint": "8e46b595a2596781",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3579,
+      "severity": "INFO",
+      "fingerprint": "6956a88578aa64df",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3579,
+      "severity": "INFO",
+      "fingerprint": "6956a88578aa64df",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3639,
+      "severity": "INFO",
+      "fingerprint": "f4a759704e92f36d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3639,
+      "severity": "INFO",
+      "fingerprint": "f4a759704e92f36d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3658,
+      "severity": "INFO",
+      "fingerprint": "db0f8edcc1c8bc16",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3658,
+      "severity": "INFO",
+      "fingerprint": "db0f8edcc1c8bc16",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3674,
+      "severity": "INFO",
+      "fingerprint": "cde628832a89a128",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3674,
+      "severity": "INFO",
+      "fingerprint": "cde628832a89a128",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3759,
+      "severity": "INFO",
+      "fingerprint": "694562a82d15c5fc",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "96dbc26c47e82ccd",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "96dbc26c47e82ccd",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "96dbc26c47e82ccd",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "96dbc26c47e82ccd",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "96dbc26c47e82ccd",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "97cab3b3a9530f2c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3780,
+      "severity": "INFO",
+      "fingerprint": "97cab3b3a9530f2c",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3782,
+      "severity": "INFO",
+      "fingerprint": "324b245ce55401b2",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3782,
+      "severity": "INFO",
+      "fingerprint": "324b245ce55401b2",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3808,
+      "severity": "INFO",
+      "fingerprint": "14861e44ba69363f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3808,
+      "severity": "INFO",
+      "fingerprint": "14861e44ba69363f",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3813,
+      "severity": "INFO",
+      "fingerprint": "cba305787b0a585d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3813,
+      "severity": "INFO",
+      "fingerprint": "cba305787b0a585d",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3832,
+      "severity": "INFO",
+      "fingerprint": "bf2c22a69c7782a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3832,
+      "severity": "INFO",
+      "fingerprint": "bf2c22a69c7782a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3832,
+      "severity": "INFO",
+      "fingerprint": "bf2c22a69c7782a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3832,
+      "severity": "INFO",
+      "fingerprint": "bf2c22a69c7782a3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "useless-assignment",
+      "path": "site/experiments/atlas/three-0.180.0.js",
+      "line": 3832,
+      "severity": "INFO",
+      "fingerprint": "bf2c22a69c7782a3",
+      "new_in_this_change": true
+    }
+  ],
+  "base": {
+    "commit": "a0aeb68041feb71682f4c5f82f73e3c8f542cb93",
+    "new_open": 208
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

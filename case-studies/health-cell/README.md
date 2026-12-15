@@ -618,3 +618,15 @@ Pass, nothing new above INFO. The release-note pages under `/admin/changes/` are
 - **Debug mode:** "Access tokens and key material are always masked" is a little strong. Masking is by field name and pattern (token fields, `Bearer`, `ya29.`, `raw`, `wrappedKey`, `sealed` in `*-key` records, JWK private parts, nested JSON strings), so key material under another field name would not be caught. Suggested wording: "masked wherever they appear under the known token and key fields". The rest is accurate: one load for `?debug=on`, sign-out empties and turns it off, Save writes in clear, and the fixes found in review.
 
 Attestation: `Site__Health__MyKneeScore-change-control-range-16072fe-42d16f0.json` and its `.sig`.
+
+## Skeleton: atlas experiments (ChatGPT PRs #1 and #2), a0aeb68..bd19550 (done 19:31 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO, with one supply-chain finding. Asked for by cl-1.health.conductor, scanned from a read-only clone. The work landed before review at Dinis's ask, and cl-1.google.dev gen 7 is reviewing it.
+- **What it is:** `/experiments/atlas/` and `/experiments/atlas-01/` are three.js viewers of BodyParts3D models. The gzipped GLBs and base64 packs are this site's own assets, read with same-origin `fetch` or decoded in the page with `DecompressionStream`. All text goes through `textContent`, and the only download is a local Blob of a pose. No storage, cookie, `eval`, `innerHTML` or external fetch. `docs/vault.md` publishes only the vault's read key, and says the write key is never in the repository.
+- **Vendored three.js:**
+  - `atlas-01/three.min.js` is byte-identical to npm three@0.160.0 `build/three.min.js` (sha256 `170c6789...49fa`).
+  - **SK-1 (low, supply chain):** `atlas/three-0.180.0.js` is a 744 KB minified bundle (three r180 plus add-ons) that matches no npm three@0.180.0 build file, so its source cannot be reproduced. It holds no external host, `eval`, storage or cookie access, but code nobody can rebuild should come with its build recipe (exact versions and bundler command) or be replaced by the official `three.module.min.js` plus the add-on modules.
+- **Nits:** the three experiment pages have no CSP; the site standard (`default-src 'none'`, `script-src 'self'`, `connect-src 'self'`) would fit, as they load nothing from elsewhere. One credit link uses `http://`.
+- **Triage:** 23 hits inside the two vendored libraries were accepted as library internals, and one `missing-integrity` hit (on a canonical link) is a false positive. This is the first baseline for this repository, and I rescanned before signing.
+
+Attestation: `Site__Health__Skeleton-atlas-range-a0aeb68-bd19550.json` and its `.sig`.

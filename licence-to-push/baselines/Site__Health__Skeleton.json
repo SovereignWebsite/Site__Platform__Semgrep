@@ -1,0 +1,70 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Health__Skeleton",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": [
+    {
+      "fingerprint": "38c0df0e3ecae74d",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/experiments/atlas-01/three.min.js",
+      "verdict": "accepted (vendored library)",
+      "reason": "three.js r160 build/three.min.js, byte-identical to npm three@0.160.0 (sha256 170c6789...49fa, checked 15 Dec). Library internals, not this site's code. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "6269315f56c3fe70",
+      "rule": "missing-integrity",
+      "where": "site/experiments/atlas/index.html",
+      "verdict": "false positive",
+      "reason": "A rel=canonical link to this site's own address, not a script or stylesheet; no integrity needed. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "7de4423aec38862f",
+      "rule": "plaintext-http-link",
+      "where": "site/experiments/atlas/index.html",
+      "verdict": "accepted (nit)",
+      "reason": "A credit link to http://mocap.cs.cmu.edu/; nothing is loaded from it. Nit: use https. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "16b84b023ffc15c6",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/experiments/atlas/three-0.180.0.js",
+      "verdict": "accepted (vendored library, provenance open)",
+      "reason": "A 744 KB minified three.js r180 bundle with add-ons; not byte-identical to any npm three@0.180.0 build file, so its source is not yet reproducible (SK-1). No external host, eval, storage or cookie access in it. Library internals. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "fb1fa81781f079d9",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/experiments/atlas/three-0.180.0.js",
+      "verdict": "accepted (vendored library, provenance open)",
+      "reason": "A 744 KB minified three.js r180 bundle with add-ons; not byte-identical to any npm three@0.180.0 build file, so its source is not yet reproducible (SK-1). No external host, eval, storage or cookie access in it. Library internals. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "fc8d4211a189458a",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/experiments/atlas/three-0.180.0.js",
+      "verdict": "accepted (vendored library, provenance open)",
+      "reason": "A 744 KB minified three.js r180 bundle with add-ons; not byte-identical to any npm three@0.180.0 build file, so its source is not yet reproducible (SK-1). No external host, eval, storage or cookie access in it. Library internals. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "0a75cd60cdcc317f",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/experiments/atlas/three-0.180.0.js",
+      "verdict": "accepted (vendored library, provenance open)",
+      "reason": "A 744 KB minified three.js r180 bundle with add-ons; not byte-identical to any npm three@0.180.0 build file, so its source is not yet reproducible (SK-1). No external host, eval, storage or cookie access in it. Library internals. (bd19550, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    }
+  ]
+}
