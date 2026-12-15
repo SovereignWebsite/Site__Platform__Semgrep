@@ -692,3 +692,9 @@ Pass, nothing new above INFO. This supersedes ac3d51a..cb3192c. `run_static.py` 
 - **SIM-6 (info, supply chain):** `requirements.txt` pins `opensim==4.6` and `numpy==2.5.5`, and both exist on PyPI. The PyPI `opensim` project has only releases 3.3 and 4.6, and its page names "OpenSim Team" with opensim.stanford.edu, but OpenSim's own install route is conda (the `opensim-org` channel). Confirm the PyPI package is the project's own, or install from that channel, and pin by hash (`--require-hashes`) either way.
 
 Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-e201966.json` and its `.sig`.
+
+## Simulation: H1 Tier B pinned by hash, SIM-6 closed, ac3d51a..3a874c1 (done 20:44 UTC, 15 Dec)
+
+Pass. `requirements.txt` is pinned by hash for CPython 3.13 on Linux x86_64, to install with `--require-hashes`. I checked both hashes against PyPI's published digests: `opensim-4.6-2-cp313-...manylinux...whl` and `numpy-2.5.5-cp313-...manylinux...whl` both match. The keeper's provenance note (wheel metadata, and opensim-core's CHANGELOG #4189 on building PyPI wheels) answers the question of whose package it is. This supersedes ac3d51a..e201966.
+
+Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-3a874c1.json` and its `.sig`.
