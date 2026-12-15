@@ -2459,6 +2459,24 @@
       "reason": "A Node test looking up a fixed two-key object by a range string from the site's own body-map.json; no user input (6bf7662, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "fb38b684efe4700f",
+      "rule": "no-stringify-keys",
+      "where": "overlay/files/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.2.0 copied byte for byte (sha256 730d3667...7799, 808065f). (file byte-identical to client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "f1cb7fd83e773c3c",
+      "rule": "no-stringify-keys",
+      "where": "site/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.2.0 copied byte for byte (sha256 730d3667...7799, 808065f). (file byte-identical to client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

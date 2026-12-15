@@ -560,3 +560,14 @@ Pass, nothing new above INFO after triage. Asked for by cl-1.health.site before 
 - **Triage:** `no-stringify-keys` is a false positive, as in v1.1.0. This is the first baseline for this repository.
 
 Attestation: `Site__Template__Observability-sg-obs-v1.2.0-range-d1a6863.json` and its `.sig`.
+
+## Site__Health: visit counting with sg-obs v1.2.0, 6bf7662..b31ecd2 (done 17:39 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO. Visit counting was asked for by Dinis, relayed by cl-1.health.conductor (5e8b193).
+- **Client:** `site/assets/obs/sg-obs.js` and its overlay copy hash to `730d3667...7799`, the client attested by hash in 808065f. Its config (vault `r68sim9z`, a public RSA key, public append-only lanes) turns on `country`.
+- **Pages:** all 20 load the config and then the client. The 16 with a CSP add only `https://dev.send.sgraph.ai` to `connect-src`. Nit: four pages (`admin/`, `agents/`, `policy/`, `start/`) had no CSP before this range and still have none.
+- **Events:** the site's own code sends one event, `visit.example`, a fixed name with no value. The path never carries the query or the fragment, so the doctor link's data in `#` is never sent.
+- **Privacy page:** it names every field, says the country is estimated from the device's time zone, and says the store sees the request's address while the note holds none, as MKS-18 asked.
+- **Triage:** `no-stringify-keys` in both copies was carried from the client's own triage, then rescanned. On dev before this range, 77bfe08 is the IaC bot's licence seed.
+
+Attestation: `Site__Health-sg-obs-range-6bf7662-b31ecd2.json` and its `.sig`.
