@@ -857,3 +857,9 @@ Attestations: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-7908ae4.json
 - **ecf1777..3bde33d:** 7908ae4 (docs), 3a1e3e0 (review fixes SK3-1 to SK3-5 from cl-1.google.dev gen 7: `preview.js` removes the links of sites not yet live, a comment in `offline.py` recording SK-2, a `.gitignore` line, docs), bd0312b and 3bde33d (docs). Read by hand; pass, no new findings. With b06d00d..ecf1777 this covers the whole branch.
 
 Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-ecf1777-3bde33d.json` and its `.sig`.
+
+## Elbow v0.1 (15 Dec 2026, 22:54 UTC)
+
+- **review/elbow-v0.1 82a8897..60a5d75:** the elbow in 3D. Read by hand: `site/viewer/viewer.mjs` fetches only two fixed same-origin JSON files with `credentials: 'omit'` and writes to the page only through `textContent`; `tools/elbow/build.py` (offline, run by hand) checks the BodyParts3D archive's sha256 before reading it in memory and writes one JSON file. The vendored three.js r180 files match the npm three@0.180.0 tarball byte for byte (in `files_attested`). Every page now carries the strict family CSP with nothing inline, which closes my nit on 82a8897. The 12 prototype-pollution hits in the minified three.js are the Skeleton triage, carried over; rescanned before signing. Pass.
+
+Attestation: `Site__Health__Elbow-v0.1-range-82a8897-60a5d75.json` and its `.sig`.
