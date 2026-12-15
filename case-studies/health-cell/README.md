@@ -661,3 +661,9 @@ Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-de47c66.json` and
 Pass, nothing new above INFO. This supersedes b298468..de47c66. The CSP nit is closed: all 7 pages carry the strict family CSP, no inline style or script is left, and `tests/csp.test.mjs` holds it. The solver fixes are pure maths, and the live region is set with `textContent` after a 400 ms debounce.
 
 Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-6b25cd7.json` and its `.sig`.
+
+## Simulation: H2 Tier A forward bend, e4d7591..16cf819 (done 20:25 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The base e4d7591 on dev has the same tree as the attested 6b25cd7 (the H1 squash). Three pure-maths modules (forward bend, Rajagopal 2016 planar segment data) and one page drawn with `createElementNS` and numeric attributes, with text via `textContent`, `output.value` and a debounced live region. No network, storage or HTML sink. All 8 pages keep the strict CSP, with no inline left.
+
+Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-16cf819.json` and its `.sig`.
