@@ -456,3 +456,9 @@ Pass after triage, nothing new above INFO.
 - **Triage:** 31 WARNING hits in the pinned v0.8 copy were carried from the template's v0.8 and v0.6, Site__Health's v0.7 and this site's v0.3 lines, then rescanned.
 
 Attestation: `Site__Health__MyKneeScore-api-v0.8-range-49f0ef8-4d6d4e4.json` and its `.sig`.
+
+## MyKneeScore: MKS-7 and MKS-8 fixes, 4d6d4e4..de1672b (done 02:13 UTC, 15 Dec)
+
+Pass, nothing new above INFO. MKS-7: Remove my profile also empties the old `profile` sheet, and each read retries emptying it if a copy left rows behind, so a removed profile cannot come back. MKS-8: paper scores that cannot be opened or read are shown as a `textContent` message beside the list, never hidden.
+
+Attestation: `Site__Health__MyKneeScore-api-v0.8-range-4d6d4e4-de1672b.json` and its `.sig`.
