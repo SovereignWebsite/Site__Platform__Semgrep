@@ -571,3 +571,21 @@ Pass after triage, nothing new above INFO. Visit counting was asked for by Dinis
 - **Triage:** `no-stringify-keys` in both copies was carried from the client's own triage, then rescanned. The range also holds 77bfe08, the IaC bot's licence seed.
 
 Attestation: `Site__Health-sg-obs-range-6bf7662-b31ecd2.json` and its `.sig`.
+
+## Site__Health: privacy wording on the request address, b31ecd2..a5dee57 (done 17:50 UTC, 15 Dec)
+
+Pass. The privacy page now says the counting service sees the IP address a request comes from, while the note holds none. A test holds the wording.
+
+Attestation: `Site__Health-sg-obs-range-b31ecd2-a5dee57.json` and its `.sig`.
+
+## MyKneeScore: sg-obs v1.2.0 with country, e8e2c4f..c4e6a50 (done 17:50 UTC, 15 Dec)
+
+Pass after triage. `site/js/sg-obs/v1.2.0/sg-obs.js` hashes to `730d3667...7799` (808065f), and the config sets `country: true`. The privacy page now explains the estimated country and drops "never ... place" in favour of "precise location". The debug panel lists each note from `sg:obs.sent`; those notes hold only the counting fields, shown with `textContent`. `no-stringify-keys` was carried from the client's triage, then rescanned. Dinis's yes is recorded at cl-1.health.conductor decisions.md 5e8b193, as the keeper reports.
+
+Attestation: `Site__Health__MyKneeScore-sg-obs-country-range-e8e2c4f-c4e6a50.json` and its `.sig`.
+
+## MyKneeScore: My area load order, e8e2c4f..de76350 (done 17:50 UTC, 15 Dec)
+
+Pass, nothing new above INFO. My area shows the main results first, then adds the paper scores, then reads the profile, because the API runs one Google operation at a time. No new data path.
+
+Attestation: `Site__Health__MyKneeScore-faster-my-area-range-e8e2c4f-de76350.json` and its `.sig`.
