@@ -468,3 +468,13 @@ Attestation: `Site__Health__MyKneeScore-api-v0.8-range-4d6d4e4-de1672b.json` and
 Pass, nothing new above INFO. The paper-scores status paragraph moves outside the results, so it also shows with the empty card. It is still set with `textContent`. CSS and a test.
 
 Attestation: `Site__Health__MyKneeScore-paper-msg-range-de1672b-92b4731.json` and its `.sig`.
+
+## Site__Health: moves to template API v0.9, 5d6e575..6bf7662 (done 02:45 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO.
+- **API pin:** `site/api/v0/v0.9/` holds 50 files, byte-identical to the template's frozen v0.9 at 329ab10 (159db13). v0.7 is removed.
+- **Pages:** synced at 329ab10 and identical to the template's, except `js/api.mjs`, which has the pinned path and the site's settings set and locked first. They include the new `desk-figure.mjs` and `twin-surface.mjs` (canvas only).
+- **Privacy:** the page now describes the one rating scale and typed answers, and a new test holds its wording to the body map. No new storage.
+- **Triage:** 31 WARNING hits in the pinned v0.9 copy and synced pages were carried from triaged lines (this site's v0.7, MyKneeScore's v0.8 and the template's v0.8, v0.9 and pages). One test hit is a false positive. Rescanned before signing.
+
+Attestation: `Site__Health-api-v0.9-range-5d6e575-6bf7662.json` and its `.sig`.
