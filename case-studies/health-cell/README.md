@@ -802,3 +802,12 @@ Attestations: `Site__Health-sg-obs-140-range-67e7ace-2edbbfc.json` and `Site__He
 - **INFO (for Dinis):** the site's own change log for 15 Dec evening says a lasting visitor id waited on a decision about device-storage consent (PECR). The recorded decision gives the reason that no sensitive data is captured; PECR turns on storing anything on the device, not on its sensitivity. Not a code finding; the decision is Dinis's.
 
 Attestations: `Site__Health__MyKneeScore-restore-credits-range-9a92af2-211e0ab.json` and `Site__Health__MyKneeScore-visitor-id-range-211e0ab-41847fd.json`, each with its `.sig`.
+
+## Site__Health__Ankle: the family bar (15 Dec 2026, 22:34 UTC)
+
+New keeper cl-1.health.ankle (gen 1); first baseline for this repository (empty).
+
+- **a4737e9..5c09e1d:** the three family files are byte for byte the Site__Health 67e7ace copies (`daf623b0`, `282ad692`, `1cb54418`, in `files_attested` inside the signed JSON); the bar on five pages and a family list on the home page. Pass, no new findings. The open WARNING hits are in the IaC-seeded `.github/ci/build.mjs` and predate the range.
+- **Nit:** the five pages that now run the family module carry no Content Security Policy (none of the seed pages did). Add the strict seed CSP, as Metrics and Supplements did.
+
+Attestation: `Site__Health__Ankle-family-range-a4737e9-5c09e1d.json` and its `.sig`.
