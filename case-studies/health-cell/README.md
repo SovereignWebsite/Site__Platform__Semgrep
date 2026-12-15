@@ -478,3 +478,9 @@ Pass after triage, nothing new above INFO.
 - **Triage:** 31 WARNING hits in the pinned v0.9 copy and synced pages were carried from triaged lines (this site's v0.7, MyKneeScore's v0.8 and the template's v0.8, v0.9 and pages). One test hit is a false positive. Rescanned before signing.
 
 Attestation: `Site__Health-api-v0.9-range-5d6e575-6bf7662.json` and its `.sig`.
+
+## MyKneeScore: trend chart span, 1012bad..2c67fe2 (done 14:53 UTC, 15 Dec)
+
+Pass, nothing new above INFO. SVG drawing only. Points are spaced evenly when scores span more than a year, and band names get their own gutter. Every attribute is a computed number or a fixed word, through `createElementNS`, and the note is added with `textContent`. On dev, 92b4731..1012bad is only the IaC bot's seed of `LICENSE` and `LICENSE-CONTENT.md`.
+
+Attestation: `Site__Health__MyKneeScore-trend-span-range-1012bad-2c67fe2.json` and its `.sig`.
