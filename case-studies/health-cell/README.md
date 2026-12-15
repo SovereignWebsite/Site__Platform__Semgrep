@@ -832,3 +832,15 @@ Attestation: `Site__Health__Simulation-h3-series-range-dc049e7-2cc0f1a.json` and
 - **review/csp 5c09e1d..a8c51e8:** all five pages now carry the strict CSP (`default-src 'none'; script-src 'self'; style-src 'self'` and the rest), with their inline styles moved to .css files; no inline style, script or handler is left. This closes my nit on a4737e9..5c09e1d. One new hit in `tests/family.test.mjs` line 29 (the test compares the fixed family script tag as a string) is a false positive, triaged; rescanned before signing. Pass.
 
 Attestation: `Site__Health__Ankle-csp-range-5c09e1d-a8c51e8.json` and its `.sig`.
+
+## Skeleton: ChatGPT PRs #3 to #8 (15 Dec 2026, 22:43 UTC)
+
+Site__Health__Skeleton b06d00d..ecf1777 (branch conductor/chatgpt-prs-3-8; PRs #3 to #8 from cg-1.health.skeleton with the conductor's changes), at cl-1.health.conductor's ask.
+
+- **New served code, read by hand:** `/experiments/family/` (`preview.js`, `theme.js`): content from a fixed list, the hash only picks an entry, the one `innerHTML` is a fixed string, localStorage holds only a light or dark choice. The atlas `viewer.js` additions read the hash only to compare it with fixed values. Both pages carry the strict family CSP; no inline script, style or handler.
+- **Images:** A, B and J are real WebP files (RIFF/WEBP headers), nothing embedded; licence record in `LICENCES.json`.
+- **Tools** (run by hand, not served): Playwright and ffmpeg helpers with fixed arguments; nothing from the network.
+- **INFO SK-2:** the offline artefact built by `tools/offline.py` now has its own CSP (hashes for its inline script and style), but keeps `data:` in `script-src` because it imports three.js as data: modules, which a hash cannot allow. It has no input sink, so this is information only; the hosted page is unaffected.
+- **Scan:** pass, no new findings. Coverage gaps are the unchanged three.js 0.180.0 files (verified against npm under SK-1) and the unchanged `atlas-01/atlas.js`.
+
+Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-ecf1777.json` and its `.sig`.
