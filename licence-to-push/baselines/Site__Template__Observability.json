@@ -11,6 +11,24 @@
       "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "af14852a5df1d12a",
+      "rule": "no-stringify-keys",
+      "where": "client/v1.3.0/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.3.0; the line triaged in v1.2.0, unchanged. (same line as client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "bf97f8406a7a7793",
+      "rule": "no-stringify-keys",
+      "where": "client/v1.3.1/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.3.1; the line triaged in v1.2.0, unchanged. (same line as client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

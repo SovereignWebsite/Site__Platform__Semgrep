@@ -595,3 +595,17 @@ Attestation: `Site__Health__MyKneeScore-faster-my-area-range-e8e2c4f-de76350.jso
 Pass, nothing new above INFO. This closes my nit from b31ecd2. `admin/`, `agents/`, `policy/` and `start/` now carry the site's standard CSP (`default-src 'none'`, `script-src 'self'`, `style-src 'self'`, `connect-src 'self' https://dev.send.sgraph.ai`, `base-uri`, `form-action` and `object-src 'none'`). Their inline styles moved to same-host CSS files, so no page has an inline style or script left, and a test holds it.
 
 Attestation: `Site__Health-seed-csp-range-a5dee57-c6a78ed.json` and its `.sig`.
+
+## sg-obs v1.3.1, attested by hash, Site__Template__Observability d1a6863..45e91f1 (done 19:22 UTC, 15 Dec)
+
+Pass after triage. `client/v1.3.1/sg-obs.js` hashes to `a188ce57f799...3f49`, which sits inside the signed attestation. The diff from v1.2.0 adds an opt-in visitor id: with `"visitor": true`, each note carries `vid`, 16 hex characters from `crypto.getRandomValues` kept in `localStorage` `sg.obs.vid`. It is created only when a note is really sent (never with DNT or GPC, never while paused, never on a non-counting copy), Pause removes it, and the panel shows it. v1.3.1 changes only wording from v1.3.0: notes are pseudonymous, not anonymous, when the id is on. With `visitor: false` it sends exactly what v1.2.0 sends.
+- **For the consent decision (INFO):** the id has no stated lifetime or rotation, and Do Not Track stops it being sent but does not remove one already stored. If Dinis turns it on, I suggest a lifetime of, say, 90 days with a new id after that, removal when DNT or GPC is seen, and the privacy pages and MyKneeScore's sign-out handling updated.
+- **Triage:** `no-stringify-keys` was carried from v1.2.0 to v1.3.0 and v1.3.1, then rescanned.
+
+Attestation: `Site__Template__Observability-sg-obs-v1.3.1-range-d1a6863-45e91f1.json` and its `.sig`.
+
+## Site__Health: sg-obs v1.3.1 with the visitor id off, a5dee57..e4fd54a (done 19:22 UTC, 15 Dec)
+
+Pass, nothing new above INFO. Both copies of the client are `a188ce57...3f49`, and the config adds `"visitor": false`, pending Dinis's consent decision, so behaviour is v1.2.0's. Tests only otherwise, and the privacy page is unchanged. The earlier sg-obs-vid range (87cfeb8, f84be5b) is parked, as the keeper asked, and was not scanned.
+
+Attestation: `Site__Health-sg-obs-131-range-a5dee57-e4fd54a.json` and its `.sig`.
