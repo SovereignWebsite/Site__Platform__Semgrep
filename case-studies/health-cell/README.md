@@ -504,3 +504,9 @@ Only `https:` Google hosts are kept. MKS-13: sign-out calls `clearTimings()`, an
 - **Triage:** two ERROR `detected-google-oauth-access-token` hits are synthetic `ya29.` strings of 1 and 6 characters in `tests/timings.test.mjs`, not credentials. I triaged them and rescanned before signing.
 
 Attestation: `Site__Health__MyKneeScore-timings-hardening-range-03f6d41-d227e5a.json` and its `.sig`.
+
+## MyKneeScore: decode before cleaning, d227e5a..374fad5 (done 15:23 UTC, 15 Dec)
+
+Pass. `cleanPath` now decodes each segment, falling back to the raw text if it does not decode, before the checks, so `%40` counts as `@`. This closes the nit, and a test is added.
+
+Attestation: `Site__Health__MyKneeScore-timings-hardening-range-d227e5a-374fad5.json` and its `.sig`.
