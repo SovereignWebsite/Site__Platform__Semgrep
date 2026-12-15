@@ -1028,6 +1028,24 @@
       "reason": "Compares the sheet's header row with the expected header, both arrays of column names whose order is meant to count (9faf0c7, API v0.3; latest is the same file). (read 14 Dec) API v0.4 started as a copy of v0.3. (file byte-identical to site/api/v0/v0.3/store.mjs at 0090c76, sha256 checked 14 Dec). API v0.5 (frozen 23cc418) line carried from v0.4. (same line as site/api/v0/v0.4/store.mjs at ceae0f9, sha256 checked 14 Dec). Pinned API v0.7 (9c3faa4, manifest a28d26df); the triaged v0.5 line, unchanged. (same line as site/api/v0/v0.5/store.mjs at 934ae52, sha256 checked 14 Dec). API v0.8 started as a copy of v0.7; the line triaged in the v0.7 pin, unchanged. (same line as site/api/v0/v0.7/store.mjs at a9a5f82, sha256 checked 14 Dec). Pinned API v0.8 (839004d, manifest ae281117), byte-identical to the template's. (file byte-identical to site/api/v0/v0.8/store.mjs at 6446179, sha256 checked 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "9e9c20c685a21ceb",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/timings.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 1 to 6 characters (a real token is far longer), used to prove cleanPath() replaces a token-like segment. Not a credential (d227e5a, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "af727591a69f35d5",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/timings.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 1 to 6 characters (a real token is far longer), used to prove cleanPath() replaces a token-like segment. Not a credential (d227e5a, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

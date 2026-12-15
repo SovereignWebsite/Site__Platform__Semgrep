@@ -492,3 +492,15 @@ Pass, nothing new above INFO, with two findings for the keeper. `mks-timings.mjs
 - MKS-13 (info, as the template's HC88-1): sign-out does not clear `mykneescore.timings`, so on a shared computer the next person sees when visits happened and what was called.
 
 Attestation: `Site__Health__MyKneeScore-request-timings-range-1012bad-d2cb3bd.json` and its `.sig`.
+
+## MyKneeScore: timings hardening, MKS-12 and MKS-13 fixed, 03f6d41..d227e5a (done 15:20 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO. MKS-12: `cleanPath` now also replaces:
+- the segment after files, spreadsheets, values, users or messages;
+- any segment with `@` or `~`, a `ya29` token, or a run of six or more digits.
+
+Only `https:` Google hosts are kept. MKS-13: sign-out calls `clearTimings()`, and entries older than seven days are dropped on every read and write.
+- **Nit:** the test runs on the raw `pathname`, so a percent-encoded `%40` would not count as `@`. Decoding each segment first, as the template does, closes that.
+- **Triage:** two ERROR `detected-google-oauth-access-token` hits are synthetic `ya29.` strings of 1 and 6 characters in `tests/timings.test.mjs`, not credentials. I triaged them and rescanned before signing.
+
+Attestation: `Site__Health__MyKneeScore-timings-hardening-range-03f6d41-d227e5a.json` and its `.sig`.
