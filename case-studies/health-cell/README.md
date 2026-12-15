@@ -437,3 +437,11 @@ Pass, nothing new above INFO. Attested as 5b560cd..deea224 and deea224..49f0ef8.
 - **Privacy:** the page names the hosting.
 
 Attestations: `Site__Health__MyKneeScore-my-area-range-5b560cd-deea224.json` and `-deea224-49f0ef8.json`, each with its `.sig`.
+
+## Supplements: public catalogue v1, 942ec2d..2889fa0 (done 01:25 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO. A build-time generator, `tools/catalogue.mjs`, writes static product and ingredient pages and their JSON from this repository's own data. No new script runs in the site, the generated pages hold no `<script>` tags, and links go only to the site family, GitHub, the vault and a mail address. 2889fa0 makes the shell rewrite exact-count and $-safe (SUP-3, SUP-4) and drops frequency and timing, so it is a catalogue, not anyone's stack.
+- **Triage:** 10 `html-in-template-string` hits in the generator are accepted, as a build tool over its own data. Every text field goes through `esc()`, and product ids through `slug()`.
+- **SUP-5 (nit):** ingredient ids, amounts, units and the label photo path go into HTML and file paths unescaped. They are repository-owned, but `slug()` and `esc()` there would keep the generator safe if the data source changes.
+
+Attestation: `Site__Health__Supplements-catalogue-v1-range-942ec2d-2889fa0.json` and its `.sig`.

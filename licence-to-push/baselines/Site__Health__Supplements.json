@@ -245,6 +245,96 @@
       "reason": "HOST regex in token.mjs: measured under 1 ms at 16000-20000 characters. (same code, release copy (v0.9.0) of token.mjs) G17 v0.10.0 release copy; the same line as v0.9.0. (same line as site/api/v0/v0.9/v0.9.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). G17 v0.10.0 copy (Appdata b9ef2d7, manifest 3552b358...7d22). (file byte-identical to site/api/v0/v0.10/v0.10.0/token.mjs at b9ef2d7, sha256 checked 14 Dec). Same file at the same path as the template's frozen API v0.3 (8fd6e02, manifest f7eeda17...0303), sha256 checked 14 Dec.",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-14"
+    },
+    {
+      "fingerprint": "6afefa5424556573",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "7cbc6c97dead56dc",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "1c96670c6f3690cf",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "547118836f4e0ff5",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "d264e091fb7e2d52",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "1678aa2436827182",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "33827dbd7e55ec89",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "1dff5d281e0011f1",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "f141cac2df8e720e",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "37d9183b84937578",
+      "rule": "html-in-template-string",
+      "where": "tools/catalogue.mjs",
+      "verdict": "accepted (build tool, own data)",
+      "reason": "tools/catalogue.mjs builds static pages at build time from this repository's own data files; every text field goes through esc(), product ids through slug(). Not escaped, but repository-owned: ingredient ids (reference file keys), amounts, units and the label photo path; nit SUP-5 asks for slug()/esc() there too. Never runs in a browser (2889fa0, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }
