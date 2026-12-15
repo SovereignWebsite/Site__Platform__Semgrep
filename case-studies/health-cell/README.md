@@ -771,3 +771,9 @@ Attestation: `Site__Health__MyKneeScore-independent-range-33ec3f4-ec80d83.json` 
 Pass after triage, 0 open. SUP-5 is fixed in b3531db: catalogue ids go through `slug()` and `safeId`, photo paths and amounts are checked, and units and values are escaped. A person's record can link to `/products/<id>/` only through a `product_id` checked as `^[a-z0-9][a-z0-9-]*$`, both when it is entered and when it is read back, so a hand-edited cell never reaches a link. The expert briefing is set with `textContent`, and its clipboard copy is guarded (SUP-6). One `html-in-template-string` hit on the escaped catalogue line is accepted. The range also holds 0a3a076, the IaC bot's licence seed.
 
 Attestation: `Site__Health__Supplements-increment-2-range-2889fa0-75a6772.json` and its `.sig`.
+
+## Simulation: joins the health family, 6be924a..f500aa5 (done 22:00 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The base 6be924a has the same tree as the attested d81e211. `site/family/` holds byte-for-byte copies of the attested family files: `family.json` `daf623b0...`, `health-family.mjs` `282ad692...` and `health-family.css` `1cb54418...`, matching Site__Health 67e7ace (0d022d4), with the hashes pinned in `tests/family.test.mjs`. All 11 pages load them same-origin, and the strict CSP is unchanged (`connect-src 'self'` covers the fetch of `/family/family.json`). The home list is static.
+
+Attestation: `Site__Health__Simulation-family-range-6be924a-f500aa5.json` and its `.sig`.
