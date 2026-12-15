@@ -698,3 +698,9 @@ Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-e201966.json` and
 Pass. `requirements.txt` is pinned by hash for CPython 3.13 on Linux x86_64, to install with `--require-hashes`. I checked both hashes against PyPI's published digests: `opensim-4.6-2-cp313-...manylinux...whl` and `numpy-2.5.5-cp313-...manylinux...whl` both match. The keeper's provenance note (wheel metadata, and opensim-core's CHANGELOG #4189 on building PyPI wheels) answers the question of whose package it is. This supersedes ac3d51a..e201966.
 
 Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-3a874c1.json` and its `.sig`.
+
+## Simulation: H1 Tier B v0.3 on RajagopalLaiUhlrich2023, 73e59b4..826dc8e (done 20:51 UTC, 15 Dec)
+
+Pass, nothing new above INFO. The base 73e59b4 on dev has the same tree as the attested 3a874c1. `run_static.py` gains a dict of known model files with their sources and licences, and picks labels by the model's file name. It is still offline, with no new dependency. The new page is static with the strict CSP, and `results.json` is static data.
+
+Attestation: `Site__Health__Simulation-h1-tier-b-lai-range-73e59b4-826dc8e.json` and its `.sig`.
