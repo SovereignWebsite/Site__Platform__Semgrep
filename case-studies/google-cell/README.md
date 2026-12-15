@@ -1210,3 +1210,9 @@ Pass. `site/api/v0/v0.8/manifest.json` has sha256 `ae2811173ba1ac2132022e0e88b0d
 Pass, nothing new above INFO. ChatGPT PR #27 (cg-1.design): new `desk-figure.mjs` and `twin-surface.mjs`, with `me-desk.mjs` and `twin-view.mjs` changed. Canvas drawing and pointer events only. The attributes it sets (`aria-pressed`, `aria-label`, `display`) take fixed words or body-area names. No storage, network, API or HTML sink.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-839004d-8799e31.json` and its `.sig`.
+
+## Health-Check template: one rating per body area (B18), 8799e31..66c7e4b (done 01:48 UTC, 15 Dec)
+
+Pass, nothing new above INFO. API v0.9: one 0 to 10 rating per area, with the band (weakness 0 to 2, stiffness 3 to 6, pain 7 to 10) derived from the level. Ratings are still checked as a known area and a whole level from 0 to 10. Older entries fold to one per area (`foldPains`), and the doctor link and its words come from `bandFor` and fixed words. No new storage, request or HTML sink. `latest/` equals `v0.9/`, and older versions are untouched.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-8799e31-66c7e4b.json` and its `.sig`.
