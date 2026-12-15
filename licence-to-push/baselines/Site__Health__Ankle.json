@@ -11,6 +11,15 @@
       "reason": "A Node test checks that each page contains the fixed family script tag as a string; nothing is rendered (a8c51e8, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "ea2ab6e1e88e757a",
+      "rule": "no-stringify-keys",
+      "where": "tools/character/ankle.mjs",
+      "verdict": "false positive",
+      "reason": "An offline Node build tool prints a JSON summary to the console; nothing is signed, hashed or served (70555c1, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

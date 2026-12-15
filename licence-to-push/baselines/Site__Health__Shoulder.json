@@ -1,0 +1,16 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Health__Shoulder",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": [
+    {
+      "fingerprint": "d0c16efaf4f0022b",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test checks that each page contains the fixed family script tag as a string; nothing is rendered (94d8850, read 15 Dec; as Ankle a8c51e8).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    }
+  ]
+}

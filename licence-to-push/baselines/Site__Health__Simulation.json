@@ -56,6 +56,51 @@
       "reason": "sim/h3-tier-b/table.mjs builds the results table from the repository's own results.json for a test and for the static page; values are numbers (toFixed) and fixed words; it is not served and never runs in a browser (d81e211, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "b6145e46a195be22",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table.mjs",
+      "verdict": "false positive",
+      "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "e4f8cb32cbe08486",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table.mjs",
+      "verdict": "false positive",
+      "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "93b1a29032d7eaa9",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table.mjs",
+      "verdict": "false positive",
+      "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "43ecf9ab47287f61",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table.mjs",
+      "verdict": "false positive",
+      "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "b16baaa390e810d5",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table.mjs",
+      "verdict": "false positive",
+      "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

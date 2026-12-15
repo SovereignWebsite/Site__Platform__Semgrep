@@ -893,3 +893,13 @@ Attestations: `Site__Health__Skeleton-cast-range-7774dda-d2fdd44.json`, `Site__H
 - **Simulation 6480fc3..3015d50 (review/h3-shoulder-series with review fixes):** tests, page text, a table header and an output note. Pass; supersedes ..d03b5a7.
 
 Attestations: `Site__Health__Skeleton-cast-range-d2fdd44-6c48d2a.json`, `Site__Health__Elbow-shared-humerus-range-f0b406d-367acfd.json`, `Site__Health__Platform-pages-v0.1-range-77879bb-98494be.json` and `Site__Health__Simulation-h3-shoulder-series-range-6480fc3-3015d50.json`, each with its `.sig`.
+
+## Shoulder family and CSP, Simulation H3 v0.2, Ankle character 0.1.0 (15 Dec 2026, 23:48 UTC)
+
+- **Site__Health__Shoulder 8679c44..94d8850 (new keeper cl-1.health.shoulder; first baseline):** the family files are byte for byte the Site__Health 67e7ace copies (`daf623b0`, `282ad692`, `1cb54418`, in `files_attested`); the strict CSP is on all five pages, with nothing inline. The `tests/family.test.mjs` line 29 hit is the same test false positive as Ankle's, triaged. Pass.
+- **Simulation review/h3-v0.2 6480fc3..47d3561:** `backhand.py` (offline; argv check; imports the unchanged-in-kind `serve.py`), three more output fields in `serve.py`, a static page with the strict CSP, `results.json`, and `requirements.txt` pinned by hash (the same pins as h3-tier-b). The five template-string hits in `table.mjs` are false positives: it builds the table from formatted numbers only and is used by the page's test, not served. Pass.
+- **Ankle review/character-0.1.0 a55e8e2..70555c1:** `tools/character/ankle.mjs`, an offline Node tool (local OBJ files in, GLB and JSON out), tests, data and docs; no page or site script changes. The line 261 stringify hit is a console summary, triaged. Pass.
+
+All three rescanned after triage before signing. My slip: while those rescans ran, I stashed uncommitted baselines for a few seconds to push other work. The scan running then read only Shoulder's baseline, which is untracked, so it was not affected, and every result was checked after.
+
+Attestations: `Site__Health__Shoulder-family-csp-range-8679c44-94d8850.json`, `Site__Health__Simulation-h3-v0.2-range-6480fc3-47d3561.json` and `Site__Health__Ankle-character-0.1.0-range-a55e8e2-70555c1.json`, each with its `.sig`.
