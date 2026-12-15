@@ -2531,6 +2531,24 @@
       "reason": "tools/sync-template.mjs writes the home family list at build time; every value goes through escHtml, and only addresses familyLinks() accepts are linked (67e7ace, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "6e7960e7f7c9d787",
+      "rule": "no-stringify-keys",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test comparing JSON it built itself; nothing signs or hashes it (2edbbfc, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "275f167a16338e38",
+      "rule": "no-stringify-keys",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test comparing JSON it built itself; nothing signs or hashes it (2edbbfc, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

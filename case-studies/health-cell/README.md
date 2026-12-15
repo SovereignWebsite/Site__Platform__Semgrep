@@ -787,3 +787,10 @@ Pass after triage, nothing new above INFO, for all three. Each copies the three 
 - **Triage:** hits in each site's `tests/family.test.mjs` (fixed expected HTML) are false positives, and I rescanned before signing.
 
 Attestations: `Site__Health__Skeleton-family-bar-range-766fca2-b06d00d.json`, `Site__Health__Metrics-health-family-range-7a5e0fb-a89f599.json`, `Site__Health__Metrics-seed-csp-range-a89f599-212819a.json` and `Site__Health__Supplements-family-bar-range-75a6772-51d0a19.json`, each with its `.sig`.
+
+## Site__Health sg-obs v1.4.0 and seed CSP on Supplements (15 Dec 2026, 22:30 UTC)
+
+- **Site__Health 67e7ace..2edbbfc:** takes sg-obs v1.4.0. Both copies (`site/assets/obs/sg-obs.js`, `overlay/files/assets/obs/sg-obs.js`) match the attested hash `b7c3053e`. The config turns the visitor id on for 30 days. The privacy page says it is pseudonymous, what is stored, that it lasts 30 days, and that Pause and Do Not Track delete it. Two `no-stringify-keys` hits in `tests/template-sync.test.mjs` (lines 333, 335) compare JSON the test builds itself: false positives, triaged, rescanned before signing. Pass.
+- **Supplements 51d0a19..c75a958:** the four seed pages now carry the strict CSP, so every page has one; this closes my nit from 75a6772..51d0a19. Pass, 0 open.
+
+Attestations: `Site__Health-sg-obs-140-range-67e7ace-2edbbfc.json` and `Site__Health__Supplements-seed-csp-range-51d0a19-c75a958.json`, each with its `.sig`.

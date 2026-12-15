@@ -1236,3 +1236,13 @@ Pass. `site/api/v0/v0.9/manifest.json` has sha256 `ab52506b62086010f6f217096adbf
 | Version | Frozen at | Manifest sha256 | Files |
 |---|---|---|---|
 | v0.9 | 329ab10 | ab52506b...4bd6 | 49 |
+
+## sg-obs v1.4.0: optional visitor id (15 Dec 2026, 22:30 UTC)
+
+Site__Template__Observability 45e91f1..6c57829, `client/v1.4.0/sg-obs.js`, attested by hash (sha256 `b7c3053e...295b`, in `files_attested` inside the signed JSON; base v1.3.1 `a188ce57`).
+
+- **What changed:** an optional pseudonymous visitor id, off unless a site's config turns it on. It is kept for `visitor_days` (1 to 365) and re-drawn when older than that or dated in the future. It is deleted on every load when Do Not Track or Global Privacy Control is set. Only the id is sent, never anything it is derived from.
+- **Policy:** Dinis decided to add the visitor id to the policy, as no sensitive data is captured (Site__Agent__Conductor 9e5adba, decisions.md, 22:09 UTC). I read that myself.
+- **Scan:** pass, no new findings. The `no-stringify-keys` hit on line 79 is the same line I triaged in v1.2.0, carried over to v1.4.0 with that reason, and I rescanned before signing.
+
+Attestation: `Site__Template__Observability-sg-obs-v1.4.0-range-45e91f1-6c57829.json` and its `.sig`.
