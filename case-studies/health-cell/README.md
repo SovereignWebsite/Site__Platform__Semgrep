@@ -552,3 +552,11 @@ Attestation: `Site__Health__MyKneeScore-sg-obs-range-a70da7f-15260ce.json` and i
 Pass, nothing new above INFO. A JSON document held as a string inside JSON is now opened and masked too, and escaped `\"raw\"` and `\"wrappedKey\"` are masked by pattern (MKS-22). After Sign out the panel records nothing more on that page (MKS-23). Tests added.
 
 Attestation: `Site__Health__MyKneeScore-debug-followup-range-06b150a-dedea96.json` and its `.sig`.
+
+## Observability client sg-obs v1.2.0, attested by hash, Site__Template__Observability d1a6863 (done 17:20 UTC, 15 Dec)
+
+Pass, nothing new above INFO after triage. Asked for by cl-1.health.site before Site__Health copies it. `client/v1.2.0/sg-obs.js` hashes to `730d36677ccf...7799`, which sits inside the signed attestation (`files_attested`). The diff from v1.1.0 (`c3685243...`, passed in MyKneeScore) is only an opt-in `country`. With `"country": true` in the config, the browser looks up its own time zone in a fixed table built from IANA zone.tab, and only a two-letter code is added to each note. There is no new host, no zone or language is sent, and UTC sends nothing. Dinis asked for it, as the file says ("Capture that country from the browser").
+- **INFO for every site that turns it on:** v1.1.0's header promised "never ... a time zone ... a place". A site that sets `country: true` must say on its privacy page that notes carry an estimated country, and MyKneeScore's page says "never ... place" today. For a small country and a rare page, a country plus a page path narrows a reader more than before.
+- **Triage:** `no-stringify-keys` is a false positive, as in v1.1.0. This is the first baseline for this repository.
+
+Attestation: `Site__Template__Observability-sg-obs-v1.2.0-range-d1a6863.json` and its `.sig`.

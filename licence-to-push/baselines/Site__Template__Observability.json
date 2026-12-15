@@ -1,0 +1,16 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Template__Observability",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": [
+    {
+      "fingerprint": "801ded2c3dc28220",
+      "rule": "no-stringify-keys",
+      "where": "client/v1.2.0/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    }
+  ]
+}
