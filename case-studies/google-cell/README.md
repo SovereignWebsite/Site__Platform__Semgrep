@@ -1228,3 +1228,11 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-66c7e4b-0111757.j
 Pass, nothing new above INFO. One comment in v0.9 `entry-log.mjs`, recording HC77-2 as accepted: an undo trusts a stored entry's `previous`, which is checked only to be from 0 to 10, so a person's own log can hold a value outside an area's range. It is still within 0 to 10 and the person's own data, and the per-area range is presentation only. I agree. The rest is tests.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-0111757-67a8814.json` and its `.sig`.
+
+## Health-Check template: API v0.9 freeze check, 329ab10 (done 02:26 UTC, 15 Dec)
+
+Pass. `site/api/v0/v0.9/manifest.json` has sha256 `ab52506b62086010f6f217096adbfc05f5cb4a1331cad258095a622baf4f4bd6`, as the keeper stated. All 49 files match their sha256, and no file under `v0.9/` is missing from it (only the manifest itself). Since 67a8814, the last range attested, only the manifest and `notes/` changed under `v0.9/`, and older versions are untouched. `v0.10/` starts as a byte copy of `v0.9/` except `notes/release.md`.
+
+| Version | Frozen at | Manifest sha256 | Files |
+|---|---|---|---|
+| v0.9 | 329ab10 | ab52506b...4bd6 | 49 |
