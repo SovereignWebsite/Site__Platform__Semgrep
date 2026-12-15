@@ -1222,3 +1222,9 @@ Attestation: `pull-requests/Site__Template__Health-Check-range-8799e31-66c7e4b.j
 Pass, nothing new above INFO. `foldPains` keeps the highest level per area. An undo may now restore a value outside an area's range only when an earlier non-undo entry for that area wrote it; before, any undo skipped the range check. The rest is sample ranges and band labels. No new storage, request or HTML sink, and older versions are untouched.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-66c7e4b-0111757.json` and its `.sig`.
+
+## Health-Check template: HC77, 0111757..67a8814 (done 02:24 UTC, 15 Dec)
+
+Pass, nothing new above INFO. One comment in v0.9 `entry-log.mjs`, recording HC77-2 as accepted: an undo trusts a stored entry's `previous`, which is checked only to be from 0 to 10, so a person's own log can hold a value outside an area's range. It is still within 0 to 10 and the person's own data, and the per-area range is presentation only. I agree. The rest is tests.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-0111757-67a8814.json` and its `.sig`.
