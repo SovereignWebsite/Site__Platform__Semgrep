@@ -851,3 +851,9 @@ Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-ecf1777.json`
 - **Simulation review/h3-forearm 0fe42db..74a5736:** page text, a comment in `serve.py` and a usage check with `sys.exit` in `series.py`. Pass, no new findings.
 
 Attestations: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-7908ae4.json` and `Site__Health__Simulation-h3-forearm-range-0fe42db-74a5736.json`, each with its `.sig`.
+
+## Skeleton: final head 3bde33d (15 Dec 2026, 22:51 UTC)
+
+- **ecf1777..3bde33d:** 7908ae4 (docs), 3a1e3e0 (review fixes SK3-1 to SK3-5 from cl-1.google.dev gen 7: `preview.js` removes the links of sites not yet live, a comment in `offline.py` recording SK-2, a `.gitignore` line, docs), bd0312b and 3bde33d (docs). Read by hand; pass, no new findings. With b06d00d..ecf1777 this covers the whole branch.
+
+Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-ecf1777-3bde33d.json` and its `.sig`.
