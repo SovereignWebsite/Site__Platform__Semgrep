@@ -844,3 +844,10 @@ Site__Health__Skeleton b06d00d..ecf1777 (branch conductor/chatgpt-prs-3-8; PRs #
 - **Scan:** pass, no new findings. Coverage gaps are the unchanged three.js 0.180.0 files (verified against npm under SK-1) and the unchanged `atlas-01/atlas.js`.
 
 Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-ecf1777.json` and its `.sig`.
+
+## Skeleton head moved; Simulation forearm text (15 Dec 2026, 22:47 UTC)
+
+- **Skeleton b06d00d..7908ae4:** the same range as above plus 7908ae4, a docs-only change to `docs/vault-pending.md` (records the upload; a vault id and commit, no key). Pass; this attestation supersedes the one ending at ecf1777.
+- **Simulation review/h3-forearm 0fe42db..74a5736:** page text, a comment in `serve.py` and a usage check with `sys.exit` in `series.py`. Pass, no new findings.
+
+Attestations: `Site__Health__Skeleton-chatgpt-prs-3-8-range-b06d00d-7908ae4.json` and `Site__Health__Simulation-h3-forearm-range-0fe42db-74a5736.json`, each with its `.sig`.
