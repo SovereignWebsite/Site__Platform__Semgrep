@@ -1046,6 +1046,42 @@
       "reason": "A synthetic ya29. string of 1 to 6 characters (a real token is far longer), used to prove cleanPath() replaces a token-like segment. Not a credential (d227e5a, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "26eab5a16a8394f9",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/debug.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 3 to 11 characters (a real token is far longer), used to prove mask() hides it. Not a credential (2464725, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "e4541f32d1a68214",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/debug.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 3 to 11 characters (a real token is far longer), used to prove mask() hides it. Not a credential (2464725, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "a835eaef8fe4f4ac",
+      "rule": "detected-google-oauth-access-token",
+      "where": "tests/debug.test.mjs",
+      "verdict": "false positive (test fixture)",
+      "reason": "A synthetic ya29. string of 3 to 11 characters (a real token is far longer), used to prove mask() hides it. Not a credential (2464725, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "b2b0ce12387d57d2",
+      "rule": "no-stringify-keys",
+      "where": "site/js/sg-obs/v1.1.0/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.1.0 (sha256 c3685243...): JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter (a70da7f, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

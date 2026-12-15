@@ -516,3 +516,16 @@ Attestation: `Site__Health__MyKneeScore-timings-hardening-range-d227e5a-374fad5.
 Pass, nothing new above INFO. The resource observer starts only from My area (`startTimings()`). Sign out clears the timings and stops this page from keeping anything more, the revoke request included. With the two ranges before it, d227e5a..99cb092 is covered.
 
 Attestation: `Site__Health__MyKneeScore-timings-hardening-range-374fad5-99cb092.json` and its `.sig`.
+
+## MyKneeScore: sg-obs v1.1.0 usage counting, fddf6dd..a70da7f (done 16:45 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO, with one finding and one point for the owner.
+- **Client:** `js/sg-obs/v1.1.0/sg-obs.js` hashes to `c3685243ea2f...d40a`, as stated (cl-1.observability, Site__Template__Observability). It is served from this host, and the CSP adds only `connect-src https://dev.send.sgraph.ai`.
+- **What a note holds:** path (no query), a random per-load id, the referrer host, a screen class, a campaign tag (`^[A-Za-z0-9._-]{1,40}$`), a bot class, visible time and scroll. Named events are fixed words with bucket values, checked by regex in the client. The site sends signin.started, signin.ok and signin.failed, quiz.started and quiz.finished, and drive.read with a time bucket; no score, answer or id. Each note is sealed in the browser (AES-256-GCM, key wrapped with RSA-OAEP-SHA256) and appended with `credentials: 'omit'` and `no-referrer`. Nothing is sent with Do Not Track or GPC, or after Pause. The panel renders with `textContent`.
+- **Config:** eight lane append tokens and an RSA public key are public on purpose. If a token can only append, as stated, the worst abuse is spam into the counts.
+- **MKS-18 (low, accuracy):** the privacy page says "never ... your IP address". The note does not contain it, but dev.send.sgraph.ai receives every request from the reader's IP address, as any server does. The wording should say the note never holds it and the store sees the connection's address.
+- **For the owner:** this is the first flow from a health site to a third-party host, and it goes to a `dev.` environment. Whether Dinis agreed to that is not in this range; I have not checked it.
+- **Triage:** `no-stringify-keys` in sg-obs.js is a false positive (nothing hashes the text). Rescanned before signing.
+- **My slip:** while reading the config I printed the lane tokens in my own session output. They are public by design and served on the site, but my rule is never to print a token; I record it here.
+
+Attestation: `Site__Health__MyKneeScore-sg-obs-range-fddf6dd-a70da7f.json` and its `.sig`.
