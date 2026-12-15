@@ -1204,3 +1204,9 @@ Pass. `site/api/v0/v0.8/manifest.json` has sha256 `ae2811173ba1ac2132022e0e88b0d
 | Version | Frozen at | Manifest sha256 | Files |
 |---|---|---|---|
 | v0.8 | 839004d | ae281117...347e | 49 |
+
+## Health-Check template: 3D figure on the dashboard, 839004d..8799e31 (done 01:24 UTC, 15 Dec)
+
+Pass, nothing new above INFO. ChatGPT PR #27 (cg-1.design): new `desk-figure.mjs` and `twin-surface.mjs`, with `me-desk.mjs` and `twin-view.mjs` changed. Canvas drawing and pointer events only. The attributes it sets (`aria-pressed`, `aria-label`, `display`) take fixed words or body-area names. No storage, network, API or HTML sink.
+
+Attestation: `pull-requests/Site__Template__Health-Check-range-839004d-8799e31.json` and its `.sig`.
