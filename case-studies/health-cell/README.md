@@ -884,3 +884,12 @@ Attestation: `Site__Health__Skeleton-chatgpt-pr-10-range-7774dda-cc2d06b.json` a
 - **Simulation review/h3-shoulder-series 6480fc3..d03b5a7:** a `--shoulder` flag in `series.py` (argv only), a static JSON series, a page link, README and tests. Still offline. Pass.
 
 Attestations: `Site__Health__Skeleton-cast-range-7774dda-d2fdd44.json`, `Site__Health__Skeleton-chatgpt-pr-10-range-7774dda-a2296e9.json` and `Site__Health__Simulation-h3-shoulder-series-range-6480fc3-d03b5a7.json`, each with its `.sig`.
+
+## Skeleton cast, Elbow shared humerus, Platform pages, Simulation shoulder fixes (15 Dec 2026, 23:38 UTC)
+
+- **Skeleton d2fdd44..6c48d2a (review/cast-a):** docs, `site/cast/cast.json` (static data) and its test. Pass.
+- **Elbow f0b406d..367acfd (review/shared-humerus):** `tools/humerus/build_shared.py`, offline, runs `tools/elbow/build.py` (which still checks the BodyParts3D archive's sha256) without writing, then writes JSON to the folder given; `build.py`'s own write is now under `__main__`. 0b88980's served humerus JSON is reverted by 367acfd. Pass.
+- **Site__Health__Platform 77879bb..98494be (new keeper cl-1.health.platform; first, empty baseline):** nine static pages from `tools/build_pages.py` (every value through `html.escape`), each with a strict CSP, no script, no inline style, no form. Pass. Nits: the three IaC seed pages (admin, policy, start) have no CSP; the family files are the 2edbbfc copies (`family.json` daf623b0), which Site__Health's hub branch supersedes.
+- **Simulation 6480fc3..3015d50 (review/h3-shoulder-series with review fixes):** tests, page text, a table header and an output note. Pass; supersedes ..d03b5a7.
+
+Attestations: `Site__Health__Skeleton-cast-range-d2fdd44-6c48d2a.json`, `Site__Health__Elbow-shared-humerus-range-f0b406d-367acfd.json`, `Site__Health__Platform-pages-v0.1-range-77879bb-98494be.json` and `Site__Health__Simulation-h3-shoulder-series-range-6480fc3-3015d50.json`, each with its `.sig`.
