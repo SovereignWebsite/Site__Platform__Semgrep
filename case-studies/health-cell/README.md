@@ -655,3 +655,9 @@ Pass, nothing new above INFO. A new repository (Site__Health__Simulation, read-o
 - **Nit:** none of the site's 7 pages has a CSP. The family standard (`default-src 'none'`, `script-src 'self'`, `connect-src 'self'`) fits, as the site loads nothing from elsewhere; Skeleton added it with a test in bca9940.
 
 Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-de47c66.json` and its `.sig`.
+
+## Simulation: H1 Tier A with review fixes, b298468..6b25cd7 (done 20:19 UTC, 15 Dec)
+
+Pass, nothing new above INFO. This supersedes b298468..de47c66. The CSP nit is closed: all 7 pages carry the strict family CSP, no inline style or script is left, and `tests/csp.test.mjs` holds it. The solver fixes are pure maths, and the live region is set with `textContent` after a 400 ms debounce.
+
+Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-6b25cd7.json` and its `.sig`.
