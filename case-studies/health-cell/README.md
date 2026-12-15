@@ -673,3 +673,9 @@ Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-16cf819.json` and
 Pass, nothing new above INFO. This is the repository's first Python: `sim/h1-tier-b/*.py`, an offline OpenSim pipeline run by hand. It takes a model path and an output folder from `argv`, writes `.sto`, `.mot`, `.xml` and `summary.json` there, and reads back only its own outputs. It makes no network call, subprocess, `eval`, `exec` or `pickle`. It never runs on the site; I read it and did not run it. The new page is static HTML (no script), links to a static `results.json`, and keeps the strict CSP.
 
 Attestation: `Site__Health__Simulation-h1-tier-b-range-e4d7591-0673a86.json` and its `.sig`.
+
+## Simulation: H2 Tier A with review fixes, e4d7591..a6a4a56 (done 20:33 UTC, 15 Dec)
+
+Pass, nothing new above INFO. This supersedes e4d7591..16cf819. The fixes H2-1 to H2-9 touch the maths, the MIT notice, page text and tables, one caption in `page.mjs` (still `textContent`) and tests. Nothing new is added: no inline, script, network or storage.
+
+Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-a6a4a56.json` and its `.sig`.
