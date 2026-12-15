@@ -685,3 +685,10 @@ Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-a6a4a56.json` and
 Pass. ac3d51a on dev has the same tree as the attested a6a4a56. cb3192c's added and removed lines are identical to e4d7591..0673a86's, apart from one added list item in `site/runs/index.html` linking to the new page. Re-scanned and attested.
 
 Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-cb3192c.json` and its `.sig`.
+
+## Simulation: H1 Tier B v0.2 review fixes, ac3d51a..e201966 (done 20:42 UTC, 15 Dec)
+
+Pass, nothing new above INFO. This supersedes ac3d51a..cb3192c. `run_static.py` still runs offline by hand. It now prepends its own folder to `sys.path` (to import `pose.py`), takes an optional third `argv` for where `results.json` goes, and reads back only its own outputs. It makes no network call, subprocess, `eval`, `exec` or `pickle`; I read it and did not run it. The page stays static, with no script and the strict CSP.
+- **SIM-6 (info, supply chain):** `requirements.txt` pins `opensim==4.6` and `numpy==2.5.5`, and both exist on PyPI. The PyPI `opensim` project has only releases 3.3 and 4.6, and its page names "OpenSim Team" with opensim.stanford.edu, but OpenSim's own install route is conda (the `opensim-org` channel). Confirm the PyPI package is the project's own, or install from that channel, and pin by hash (`--require-hashes`) either way.
+
+Attestation: `Site__Health__Simulation-h1-tier-b-range-ac3d51a-e201966.json` and its `.sig`.
