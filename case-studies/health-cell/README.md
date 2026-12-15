@@ -863,3 +863,10 @@ Attestation: `Site__Health__Skeleton-chatgpt-prs-3-8-range-ecf1777-3bde33d.json`
 - **review/elbow-v0.1 82a8897..60a5d75:** the elbow in 3D. Read by hand: `site/viewer/viewer.mjs` fetches only two fixed same-origin JSON files with `credentials: 'omit'` and writes to the page only through `textContent`; `tools/elbow/build.py` (offline, run by hand) checks the BodyParts3D archive's sha256 before reading it in memory and writes one JSON file. The vendored three.js r180 files match the npm three@0.180.0 tarball byte for byte (in `files_attested`). Every page now carries the strict family CSP with nothing inline, which closes my nit on 82a8897. The 12 prototype-pollution hits in the minified three.js are the Skeleton triage, carried over; rescanned before signing. Pass.
 
 Attestation: `Site__Health__Elbow-v0.1-range-82a8897-60a5d75.json` and its `.sig`.
+
+## Elbow v0.1: review fixes (15 Dec 2026, 22:58 UTC)
+
+- **60a5d75..f0b406d:** ead4e7d (H3 forearm mapping, family test, `docs/vault.md`), e09dc04 (cl-1.google.dev gen 7 fixes EL-2 to EL-7: pointer handling, rig fit, tests) and f0b406d (one sentence in `vault.md`). Read by hand: the viewer changes add no fetch, no HTML sink and no use of the URL; `build.py` changes the geometry fit only. Pass, no new findings. With 82a8897..60a5d75 this covers the branch to f0b406d.
+- **EL-1, accepted by design (by the conductor):** `docs/vault.md` publishes the read-only key of the public-read asset vault; it cannot commit or push, and the doc says nothing private goes in the vault. The write key is not in the repository. I have not repeated the key here.
+
+Attestation: `Site__Health__Elbow-v0.1-fixes-range-60a5d75-f0b406d.json` and its `.sig`.
