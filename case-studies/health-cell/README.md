@@ -445,3 +445,14 @@ Pass after triage, nothing new above INFO. A build-time generator, `tools/catalo
 - **SUP-5 (nit):** ingredient ids, amounts, units and the label photo path go into HTML and file paths unescaped. They are repository-owned, but `slug()` and `esc()` there would keep the generator safe if the data source changes.
 
 Attestation: `Site__Health__Supplements-catalogue-v1-range-942ec2d-2889fa0.json` and its `.sig`.
+
+## MyKneeScore: moves to template API v0.8, paper scores and profile note, 49f0ef8..4d6d4e4 (done 02:09 UTC, 15 Dec)
+
+Pass after triage, nothing new above INFO.
+- **API pin:** `site/api/v0/v0.8/` holds 50 files, byte-identical to the template's frozen v0.8 at 839004d (13374cc). v0.3 is removed.
+- **`js/paper.mjs`:** scores typed in from a paper test, through v0.8 `saveTyped`. The carrier is a number from 0 to 100, the earliest date is 1990, the row is saved at local noon (HC94-1 applies), and the note is optional.
+- **`js/profile.mjs`:** the profile moves to an "about" sheet with an optional text note (always encrypted and padded under v0.8). The old `profile` sheet's latest row is copied once, then that sheet is emptied.
+- **My area:** typed rows and notes are shown with `textContent` and text nodes, and the privacy page names both new sheets.
+- **Triage:** 31 WARNING hits in the pinned v0.8 copy were carried from the template's v0.8 and v0.6, Site__Health's v0.7 and this site's v0.3 lines, then rescanned.
+
+Attestation: `Site__Health__MyKneeScore-api-v0.8-range-49f0ef8-4d6d4e4.json` and its `.sig`.
