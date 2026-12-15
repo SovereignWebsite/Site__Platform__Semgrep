@@ -667,3 +667,9 @@ Attestation: `Site__Health__Simulation-h1-tier-a-range-b298468-6b25cd7.json` and
 Pass, nothing new above INFO. The base e4d7591 on dev has the same tree as the attested 6b25cd7 (the H1 squash). Three pure-maths modules (forward bend, Rajagopal 2016 planar segment data) and one page drawn with `createElementNS` and numeric attributes, with text via `textContent`, `output.value` and a debounced live region. No network, storage or HTML sink. All 8 pages keep the strict CSP, with no inline left.
 
 Attestation: `Site__Health__Simulation-h2-tier-a-range-e4d7591-16cf819.json` and its `.sig`.
+
+## Simulation: H1 Tier B OpenSim static squat, e4d7591..0673a86 (done 20:31 UTC, 15 Dec)
+
+Pass, nothing new above INFO. This is the repository's first Python: `sim/h1-tier-b/*.py`, an offline OpenSim pipeline run by hand. It takes a model path and an output folder from `argv`, writes `.sto`, `.mot`, `.xml` and `summary.json` there, and reads back only its own outputs. It makes no network call, subprocess, `eval`, `exec` or `pickle`. It never runs on the site; I read it and did not run it. The new page is static HTML (no script), links to a static `results.json`, and keeps the strict CSP.
+
+Attestation: `Site__Health__Simulation-h1-tier-b-range-e4d7591-0673a86.json` and its `.sig`.
