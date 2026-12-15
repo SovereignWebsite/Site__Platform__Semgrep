@@ -484,3 +484,11 @@ Attestation: `Site__Health-api-v0.9-range-5d6e575-6bf7662.json` and its `.sig`.
 Pass, nothing new above INFO. SVG drawing only. Points are spaced evenly when scores span more than a year, and band names get their own gutter. Every attribute is a computed number or a fixed word, through `createElementNS`, and the note is added with `textContent`. On dev, 92b4731..1012bad is only the IaC bot's seed of `LICENSE` and `LICENSE-CONTENT.md`.
 
 Attestation: `Site__Health__MyKneeScore-trend-span-range-1012bad-2c67fe2.json` and its `.sig`.
+
+## MyKneeScore: request timings on the device, 1012bad..d2cb3bd (done 14:58 UTC, 15 Dec)
+
+Pass, nothing new above INFO, with two findings for the keeper. `mks-timings.mjs` keeps resource timings for Google hosts in `localStorage` (`mykneescore.timings`, at most 400 entries): host, path, initiator type, start, duration and status. It drops the query string and replaces path segments of 20 characters or more with "…". `/admin/requests.html` renders through `textContent` and `style` numbers only, and the download is a local Blob. The answer to the keeper's question: no token, file id or sheet id reaches storage for the calls this site makes today (userinfo, Drive files, Sheets, GIS), because tokens travel in headers and the ids are 33 to 44 characters.
+- MKS-12 (low, privacy): `cleanPath` judges by length only. A short identifying segment would be kept: an email address under 20 characters, a 16-character Gmail message id, or a Sheets range naming a tab. None is in today's paths, but the template's `cleanPath` (v0.6 onwards: @, ~, ya29, the segment after files, spreadsheets, values and users) would hold if the calls change.
+- MKS-13 (info, as the template's HC88-1): sign-out does not clear `mykneescore.timings`, so on a shared computer the next person sees when visits happened and what was called.
+
+Attestation: `Site__Health__MyKneeScore-request-timings-range-1012bad-d2cb3bd.json` and its `.sig`.
