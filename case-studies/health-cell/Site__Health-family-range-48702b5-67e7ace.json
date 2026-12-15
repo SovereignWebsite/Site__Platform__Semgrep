@@ -3,7 +3,7 @@
   "repository": "SovereignWebsite/Site__Health",
   "commit": "67e7aced7bb0ef5bcba4c69b9681e0441e664810",
   "tree": "d54e7e63c08694392df792cad21e809e00c6a6b1",
-  "scanned_at": "2026-12-15T21:43:13Z",
+  "scanned_at": "2026-12-15T21:51:10Z",
   "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
   "ruleset": {
     "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
@@ -15,7 +15,7 @@
     },
     "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
     "baseline": "Site__Health.json",
-    "baseline_sha256": "fcd03bb2800adcf62510067cc1c165ebb6903b599431f59770048636a23e29ee",
+    "baseline_sha256": "8eba2568053d2c89d36fdc4e40dcc4f863f9eb0633f8bcb0b51e4ab7472ae602",
     "shared_baselines": {
       "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
     }
@@ -24,8 +24,8 @@
     "rules_run": null,
     "results": 377,
     "dropped_by_tuning": 24,
-    "suppressed_by_baseline": 118,
-    "open": 235,
+    "suppressed_by_baseline": 121,
+    "open": 232,
     "errors": 0,
     "partial_parsing": 3
   },
@@ -1865,30 +1865,6 @@
       "new_in_this_change": false
     },
     {
-      "rule": "html-in-template-string",
-      "path": "tools/sync-template.mjs",
-      "line": 113,
-      "severity": "WARNING",
-      "fingerprint": "790cc0206fe60f9f",
-      "new_in_this_change": true
-    },
-    {
-      "rule": "html-in-template-string",
-      "path": "tools/sync-template.mjs",
-      "line": 113,
-      "severity": "WARNING",
-      "fingerprint": "790cc0206fe60f9f",
-      "new_in_this_change": true
-    },
-    {
-      "rule": "html-in-template-string",
-      "path": "tools/sync-template.mjs",
-      "line": 113,
-      "severity": "WARNING",
-      "fingerprint": "790cc0206fe60f9f",
-      "new_in_this_change": true
-    },
-    {
       "rule": "missing-template-string-indicator",
       "path": "tools/sync-template.mjs",
       "line": 192,
@@ -1931,7 +1907,7 @@
   ],
   "base": {
     "commit": "48702b50ddb12c0afa8df68c5023f0f37f6bb3b1",
-    "new_open": 3
+    "new_open": 0
   },
   "verdict": "pass",
   "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",

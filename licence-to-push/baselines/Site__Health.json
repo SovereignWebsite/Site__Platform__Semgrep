@@ -2522,6 +2522,15 @@
       "reason": "A lazy regex over this repository's own page files at build time; fixed input (65b0b65, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "790cc0206fe60f9f",
+      "rule": "html-in-template-string",
+      "where": "tools/sync-template.mjs",
+      "verdict": "accepted (build tool, escaped)",
+      "reason": "tools/sync-template.mjs writes the home family list at build time; every value goes through escHtml, and only addresses familyLinks() accepts are linked (67e7ace, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

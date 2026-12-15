@@ -746,9 +746,9 @@ Pass after triage, nothing new above INFO. The three family files are also attes
 
 Attestation: `Site__Health-family-range-884d4ce-65b0b65.json` and its `.sig`.
 
-## Site__Health: health family, final files, 65b0b65..67e7ace in two ranges (done 21:43 UTC, 15 Dec)
+## Site__Health: health family, final files, 65b0b65..67e7ace in two ranges (done 21:43 UTC, re-signed 21:54 UTC, 15 Dec)
 
-Pass, nothing new above INFO. Attested as 65b0b65..48702b5 and 48702b5..67e7ace. The family files changed after my 884d4ce..65b0b65 record, because their later messages reached me only after I had signed it: My Knee Score left the family at Dinis's word, the menu offset was fixed, and review fixes FAM-1 and FAM-2 landed. The final hashes are inside the signed 48702b5..67e7ace record and supersede the earlier ones:
+Pass after triage, nothing new above INFO. **My slip:** I first signed 48702b5..67e7ace at 21:43 without triaging its three new `html-in-template-string` hits on the changed line in `tools/sync-template.mjs`, and wrote "nothing new above INFO". I then triaged them as a build tool with escaped values, rescanned (pass), and re-signed the same file at 21:54. Attested as 65b0b65..48702b5 and 48702b5..67e7ace. The family files changed after my 884d4ce..65b0b65 record, because their later messages reached me only after I had signed it: My Knee Score left the family at Dinis's word, the menu offset was fixed, and review fixes FAM-1 and FAM-2 landed. The final hashes are inside the signed 48702b5..67e7ace record and supersede the earlier ones:
 
 | File | sha256 |
 |---|---|
@@ -765,3 +765,9 @@ Attestations: `Site__Health-family-range-65b0b65-48702b5.json` and `-48702b5-67e
 Pass, nothing new above INFO. It removes the family bar, credits and the Sovereign Website menu, rewords the privacy and terms pages, and adds one CSS rule and a new change-control article. That article page carries the standard admin CSP. No script changes.
 
 Attestation: `Site__Health__MyKneeScore-independent-range-33ec3f4-ec80d83.json` and its `.sig`.
+
+## Supplements: increment 2, catalogue links and expert briefing, 2889fa0..75a6772 (done 21:54 UTC, 15 Dec)
+
+Pass after triage, 0 open. SUP-5 is fixed in b3531db: catalogue ids go through `slug()` and `safeId`, photo paths and amounts are checked, and units and values are escaped. A person's record can link to `/products/<id>/` only through a `product_id` checked as `^[a-z0-9][a-z0-9-]*$`, both when it is entered and when it is read back, so a hand-edited cell never reaches a link. The expert briefing is set with `textContent`, and its clipboard copy is guarded (SUP-6). One `html-in-template-string` hit on the escaped catalogue line is accepted. The range also holds 0a3a076, the IaC bot's licence seed.
+
+Attestation: `Site__Health__Supplements-increment-2-range-2889fa0-75a6772.json` and its `.sig`.
