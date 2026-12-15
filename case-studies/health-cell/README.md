@@ -568,6 +568,6 @@ Pass after triage, nothing new above INFO. Visit counting was asked for by Dinis
 - **Pages:** all 20 load the config and then the client. The 16 with a CSP add only `https://dev.send.sgraph.ai` to `connect-src`. Nit: four pages (`admin/`, `agents/`, `policy/`, `start/`) had no CSP before this range and still have none.
 - **Events:** the site's own code sends one event, `visit.example`, a fixed name with no value. The path never carries the query or the fragment, so the doctor link's data in `#` is never sent.
 - **Privacy page:** it names every field, says the country is estimated from the device's time zone, and says the store sees the request's address while the note holds none, as MKS-18 asked.
-- **Triage:** `no-stringify-keys` in both copies was carried from the client's own triage, then rescanned. On dev before this range, 77bfe08 is the IaC bot's licence seed.
+- **Triage:** `no-stringify-keys` in both copies was carried from the client's own triage, then rescanned. The range also holds 77bfe08, the IaC bot's licence seed.
 
 Attestation: `Site__Health-sg-obs-range-6bf7662-b31ecd2.json` and its `.sig`.
