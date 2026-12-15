@@ -826,3 +826,9 @@ Attestation: `Site__Health__Elbow-family-range-2a495df-82a8897.json` and its `.s
 - **review/h3-series dc049e7..2cc0f1a:** adds `sim/h3-tier-b/series.py`, an offline script run by hand (paths from argv; imports the unchanged `serve.py` from its own folder, whose server code runs only under `__main__`; no network, subprocess, eval or pickle; read by hand), a static JSON series, a page link, a README note and a test. Pass, no new findings.
 
 Attestation: `Site__Health__Simulation-h3-series-range-dc049e7-2cc0f1a.json` and its `.sig`.
+
+## Site__Health__Ankle: seed CSP (15 Dec 2026, 22:38 UTC)
+
+- **review/csp 5c09e1d..a8c51e8:** all five pages now carry the strict CSP (`default-src 'none'; script-src 'self'; style-src 'self'` and the rest), with their inline styles moved to .css files; no inline style, script or handler is left. This closes my nit on a4737e9..5c09e1d. One new hit in `tests/family.test.mjs` line 29 (the test compares the fixed family script tag as a string) is a false positive, triaged; rescanned before signing. Pass.
+
+Attestation: `Site__Health__Ankle-csp-range-5c09e1d-a8c51e8.json` and its `.sig`.

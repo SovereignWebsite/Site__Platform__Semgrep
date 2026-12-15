@@ -2,5 +2,15 @@
   "schema": "semgrep.baseline/1",
   "target": "SovereignWebsite/Site__Health__Ankle",
   "about": "Triaged findings that do not block, for this repository.",
-  "suppressions": []
+  "suppressions": [
+    {
+      "fingerprint": "d0c16efaf4f0022b",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test checks that each page contains the fixed family script tag as a string; nothing is rendered (a8c51e8, read 15 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
+    }
+  ]
 }
