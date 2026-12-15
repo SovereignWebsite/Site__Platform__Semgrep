@@ -589,3 +589,9 @@ Attestation: `Site__Health__MyKneeScore-sg-obs-country-range-e8e2c4f-c4e6a50.jso
 Pass, nothing new above INFO. My area shows the main results first, then adds the paper scores, then reads the profile, because the API runs one Google operation at a time. No new data path.
 
 Attestation: `Site__Health__MyKneeScore-faster-my-area-range-e8e2c4f-de76350.json` and its `.sig`.
+
+## Site__Health: CSP on the four seed pages, a5dee57..c6a78ed (done 19:13 UTC, 15 Dec)
+
+Pass, nothing new above INFO. This closes my nit from b31ecd2. `admin/`, `agents/`, `policy/` and `start/` now carry the site's standard CSP (`default-src 'none'`, `script-src 'self'`, `style-src 'self'`, `connect-src 'self' https://dev.send.sgraph.ai`, `base-uri`, `form-action` and `object-src 'none'`). Their inline styles moved to same-host CSS files, so no page has an inline style or script left, and a test holds it.
+
+Attestation: `Site__Health-seed-csp-range-a5dee57-c6a78ed.json` and its `.sig`.
