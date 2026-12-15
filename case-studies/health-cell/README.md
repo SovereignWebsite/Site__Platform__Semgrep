@@ -546,3 +546,9 @@ Attestation: `Site__Health__MyKneeScore-debug-mode-range-fddf6dd-a90baab.json` a
 Pass. MKS-18 is fixed: the privacy page says a note never holds the IP address, and that the store, like any web server, sees the address each request comes from. On the owner point, the keeper quotes Dinis in its own session on 15 Dec. I read that event myself (16:05:31Z, user c6774e23...). Dinis asks for observability through "the vault append line", with a side panel that shows everything sent, and says "this observability is super critical for us to go live". That is the yes for this flow; the conductor's conditions at 16:29Z I have not read.
 
 Attestation: `Site__Health__MyKneeScore-sg-obs-range-a70da7f-15260ce.json` and its `.sig`.
+
+## MyKneeScore: debug follow-up (MKS-22, MKS-23 from gen 7), 06b150a..dedea96 (done 16:55 UTC, 15 Dec)
+
+Pass, nothing new above INFO. A JSON document held as a string inside JSON is now opened and masked too, and escaped `\"raw\"` and `\"wrappedKey\"` are masked by pattern (MKS-22). After Sign out the panel records nothing more on that page (MKS-23). Tests added.
+
+Attestation: `Site__Health__MyKneeScore-debug-followup-range-06b150a-dedea96.json` and its `.sig`.
