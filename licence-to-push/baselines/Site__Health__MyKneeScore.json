@@ -1091,6 +1091,15 @@
       "reason": "sg-obs: JSON.stringify of a note and of the append body; nothing signs or hashes the text, so key order does not matter. Same line as v1.1.0, triaged in Site__Health__MyKneeScore (d1a6863, read 15 Dec). sg-obs v1.2.0 copied byte for byte (sha256 730d3667...7799, 808065f). (file byte-identical to client/v1.2.0/sg-obs.js at d1a6863, sha256 checked 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "c42848c66f0237a2",
+      "rule": "no-stringify-keys",
+      "where": "site/js/sg-obs/v1.4.0/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (sha256 b7c3053e, attested by hash in Site__Platform__Semgrep f26c018): the line triaged in v1.2.0, unchanged; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-15"
     }
   ]
 }

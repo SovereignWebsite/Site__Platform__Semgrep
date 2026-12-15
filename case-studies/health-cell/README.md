@@ -794,3 +794,11 @@ Attestations: `Site__Health__Skeleton-family-bar-range-766fca2-b06d00d.json`, `S
 - **Supplements 51d0a19..c75a958:** the four seed pages now carry the strict CSP, so every page has one; this closes my nit from 75a6772..51d0a19. Pass, 0 open.
 
 Attestations: `Site__Health-sg-obs-140-range-67e7ace-2edbbfc.json` and `Site__Health__Supplements-seed-csp-range-51d0a19-c75a958.json`, each with its `.sig`.
+
+## MyKneeScore: credits restored, then the visitor code (15 Dec 2026, 22:45 UTC)
+
+- **restore-credits 9a92af2..211e0ab:** puts back the v0.1.31 credits, Sovereign Website menu, admin links and the change-control hub frame that v0.1.32 removed; only the family bar stays removed. No scripts added, no CSP removed. Pass, no new findings.
+- **visitor-id 211e0ab..41847fd:** sg-obs v1.4.0, matching the attested hash `b7c3053e`. The config turns the visitor code on for 30 days. The privacy page says the code is pseudonymous, kept in local storage (not a cookie), replaced after 30 days, deleted under Do Not Track, Global Privacy Control and Pause, and no longer calls the counts anonymous. No page still loads v1.2.0. The line 79 `no-stringify-keys` hit is the v1.2.0 triage, carried into this site's baseline; rescanned before signing. Pass.
+- **INFO (for Dinis):** the site's own change log for 15 Dec evening says a lasting visitor id waited on a decision about device-storage consent (PECR). The recorded decision gives the reason that no sensitive data is captured; PECR turns on storing anything on the device, not on its sensitivity. Not a code finding; the decision is Dinis's.
+
+Attestations: `Site__Health__MyKneeScore-restore-credits-range-9a92af2-211e0ab.json` and `Site__Health__MyKneeScore-visitor-id-range-211e0ab-41847fd.json`, each with its `.sig`.
