@@ -101,6 +101,15 @@
       "reason": "A Node test slices our own committed atlas.js with a regex; no visitor input (0e98663, read 16 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "3ef66f5aa82f1056",
+      "rule": "html-in-template-string",
+      "where": "tests/family.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test checks that the home page names every site in family.json, by string match; nothing is rendered (5c087fa, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
