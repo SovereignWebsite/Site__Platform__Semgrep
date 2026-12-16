@@ -1,0 +1,6 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SovereignWebsite/Site__Health__Wellness",
+  "about": "Triaged findings that do not block, for this repository.",
+  "suppressions": []
+}
