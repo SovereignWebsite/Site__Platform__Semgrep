@@ -955,3 +955,5 @@ The container restarted while these scans ran; the scans that had finished were 
 - **MyKneeScore** handover-keys 117e4a9..0e0fd1d: HANDOVER.md names key fingerprints, a repository path, a file name and a file hash, no key material: pass.
 
 My slip: I queued Elbow's obs scan as 2ea6f3c..20213d6 (a docs commit already on dev) before finding that review/obs is f2ea166 on top of it; that scan was not attested, and 20213d6..f2ea166 was scanned and attested instead.
+
+- **Simulation H3 v0.2c 2d6751f..55522f1** (02:34 UTC): `backhand_contact.py` offline (argv paths, JSON out; reuses `backhand_ball`); `table_c.mjs` numbers only and test-only, triaged; the page keeps the strict CSP with nothing inline; rescanned. Pass.

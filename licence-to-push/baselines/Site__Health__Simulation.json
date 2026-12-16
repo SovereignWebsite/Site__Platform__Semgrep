@@ -191,6 +191,96 @@
       "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "a7ed6c3eb83d8bff",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "819e31fe8f3f0ed4",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "122392337a336d9a",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "6b4a6052977ce928",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "1b0ca05bc74714e2",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "7c57df219ee37fef",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "1dff50e7b2a2c49b",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "24121cf3cd3a6fde",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "e170e7fce899da00",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "3ee4fb5883c4e7de",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_c.mjs",
+      "verdict": "false positive",
+      "reason": "table_c.mjs builds static tables from results.json numbers only (every value through u(), a toFixed formatter); used by the page's test, not served (55522f1, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
