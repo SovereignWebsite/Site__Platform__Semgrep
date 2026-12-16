@@ -92,6 +92,15 @@
       "reason": "A credit link to http://mocap.cs.cmu.edu/; nothing is loaded from it. Nit: use https. (bca9940, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "901127bddfa8b979",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/atlas-01-knee.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test slices our own committed atlas.js with a regex; no visitor input (0e98663, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
