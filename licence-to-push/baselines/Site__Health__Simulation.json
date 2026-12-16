@@ -101,6 +101,96 @@
       "reason": "table.mjs builds a static table from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (47d3561, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "6556540c4a7a8192",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "a4a9b1e540222d71",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "65bbc18b35b0737a",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "f4778f10961219a7",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "b9c448332cb6604c",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "325adabee502208d",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "9de207760968be45",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "060135a5e9b0127e",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "10c1759e95e67023",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "d2e693a6b55198fb",
+      "rule": "html-in-template-string",
+      "where": "sim/h3-v0.2/table_b.mjs",
+      "verdict": "false positive",
+      "reason": "table_b.mjs builds static tables from results.json numbers only (toFixed and fixed labels); used by the page's test, not served (2d6751f, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }

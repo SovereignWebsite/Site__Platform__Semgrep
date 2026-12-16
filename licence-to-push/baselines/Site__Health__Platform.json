@@ -2,5 +2,24 @@
   "schema": "semgrep.baseline/1",
   "target": "SovereignWebsite/Site__Health__Platform",
   "about": "Triaged findings that do not block, for this repository.",
-  "suppressions": []
+  "suppressions": [
+    {
+      "fingerprint": "f1cb7fd83e773c3c",
+      "rule": "no-stringify-keys",
+      "where": "site/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (sha256 b7c3053e, attested by hash in f26c018): the line triaged in v1.2.0, unchanged; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "b2778780e7b94941",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/family-pins.test.mjs",
+      "verdict": "false positive",
+      "reason": "A Node test scans our own pages for script tags with a lazy regex; no visitor input (ab67a81, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    }
+  ]
 }

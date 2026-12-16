@@ -794,6 +794,42 @@
       "reason": "Build-time sync: the template string inserts fixed constants (SITE_NAME, SOURCE) into this site's own pages (e9381ca, read 16 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "fb38b684efe4700f",
+      "rule": "no-stringify-keys",
+      "where": "overlay/files/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (sha256 b7c3053e, attested by hash in f26c018): the line triaged in v1.2.0, unchanged; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "f1cb7fd83e773c3c",
+      "rule": "no-stringify-keys",
+      "where": "site/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (sha256 b7c3053e, attested by hash in f26c018): the line triaged in v1.2.0, unchanged; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "6e7960e7f7c9d787",
+      "rule": "no-stringify-keys",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "false positive",
+      "reason": "A Node test compares JSON it builds itself; nothing is signed or hashed (a869cf4, read 16 Dec; as Site__Health 2edbbfc).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "275f167a16338e38",
+      "rule": "no-stringify-keys",
+      "where": "tests/template-sync.test.mjs",
+      "verdict": "false positive",
+      "reason": "A Node test compares JSON it builds itself; nothing is signed or hashed (a869cf4, read 16 Dec; as Site__Health 2edbbfc).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
