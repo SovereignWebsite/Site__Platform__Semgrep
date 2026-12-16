@@ -20,6 +20,15 @@
       "reason": "Official three.js r180, byte-identical to npm three@0.180.0 build/three.module.min.js (checked 15 Dec). Library internals. (bca9940, read 15 Dec). Carried from Site__Health__Skeleton: Elbow 60a5d75 has the same official three@0.180.0 files (sha256 61ba0df0..., e2b5ee6b..., matched against the npm tarball, 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "f1cb7fd83e773c3c",
+      "rule": "no-stringify-keys",
+      "where": "site/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (sha256 b7c3053e, attested by hash in f26c018): the line triaged in v1.2.0, unchanged; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
