@@ -1252,3 +1252,7 @@ Attestation: `Site__Template__Observability-sg-obs-v1.4.0-range-45e91f1-6c57829.
 Dinis has paused the template; work moves to health.sovereignweb.site. The last range, **67a8814..dad190c**, holds the v0.9 freeze (329ab10, manifest ab52506b, as checked before), v0.10 started as a byte-for-byte copy of v0.9 (47 of 48 files identical; only its release notes differ), keys (cl-1.google.dev gen 7 in, gen 6 retired), docs and a static notice on the home page. The v0.10 hits were carried from the v0.8 triage where the line is unchanged (v0.9's own hits had stayed open, not triaged); rescanned. Pass. Nothing further is expected here.
 
 Attestation: `pull-requests/Site__Template__Health-Check-range-67a8814-dad190c.json` and its `.sig`.
+
+## Site__Template__Health-Check: d543c86 (16 Dec 2026, 00:31 UTC)
+
+dad190c..d543c86, keys only (cl-1.google.dev gen 8 in, gen 7 retired): pass. Attestation: `pull-requests/Site__Template__Health-Check-range-dad190c-d543c86.json`.

@@ -2567,6 +2567,24 @@
       "reason": "Build-time sync tool: a lazy [\\s\\S]*? match over this site's own page files, never visitor input (c8f11ac, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "4c05c96720d322ce",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/dark-theme.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time tool: a lazy /\\*[\\s\\S]*?\\*/ strips comments from this site's own CSS files, never visitor input (3b60e77, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "7889965309e92ebf",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tools/sync-template.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time tool: a lazy /\\*[\\s\\S]*?\\*/ strips comments from this site's own CSS files, never visitor input (3b60e77, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
