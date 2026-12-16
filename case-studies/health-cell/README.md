@@ -926,3 +926,15 @@ Read by hand, then scanned one after another; triaged hits rescanned before sign
 - **Site__Health** hub-a3b c8f11ac..3b60e77 (supersedes hub-a3, which will not be merged; rebuilt to remove a person's name from a commit message and from `family.json`): site-wide Light/Dark (`health-theme.js` reads one localStorage value, nothing sent), the hub's policies unchanged in kind, nothing inline; two build-time comment-stripping regex hits triaged. Family files by hash: `family.json` 06db6865 (supersedes c6dbef55: Shoulder, Wellness and Platform join), `health-family.css` 2c1a522b and `health-family.mjs` 282ad692 unchanged. Pass after rescan (pending at writing).
 
 All rescans done by 00:43 UTC. Attestations for this batch: `Site__Health__Skeleton-{nose-cartilage,cast-parts-b,knee-flex}-range-*.json`, `Site__Health__Shoulder-{csp-test-vault,viewer-v0.1}-range-*.json` (the viewer's with three.js and the pinned humerus in `files_attested`), `Site__Health__Ankle-{character-0.1.0-range-a55e8e2-5441241,csp-test-range-a55e8e2-ee60435}.json`, `Site__Health__Elbow-v0.2-range-367acfd-dc40197.json`, `Site__Health__Simulation-h3-v0.2-range-7a6d8db-e98e8d7.json`, `Site__Health__Platform-pages-v0.3-range-98494be-6cddbbc.json`, `Site__Health__Supplements-pr1-range-c75a958-fc3c4aa.json`, `Site__Health__Metrics-pr1-range-212819a-e4a906e.json`, `Site__Health__MyKneeScore-version-bottom-range-*.json` and `Site__Health-hub-a3b-range-c8f11ac-3b60e77.json` (family files in `files_attested`), each with its `.sig`.
+
+## ChatGPT PRs on Ankle, Shoulder, Elbow and Simulation; small ranges (16 Dec 2026, 01:11 UTC)
+
+- **Ankle a55e8e2..fa864d3** (ChatGPT PR #1 with fixes): `ankle.mjs` fetches two fixed same-origin JSON files with credentials omitted; `ankle-rig.mjs` maths only; `mode.mjs` no storage; `build_foot.py` offline, asserts its input's sha256; three.js r180 matches npm (in `files_attested`; Skeleton triage carried). Pass after rescan.
+- **Shoulder 69293e5..d744a85** (ChatGPT PR #1): `rig.mjs` maths only; viewer fetches fixed same-origin files, `parts.json` only on the viewer page; one test-regex hit (`tests/rig.test.mjs`, over our own `viewer.mjs`) triaged. Pass after rescan.
+- **Elbow dc40197..8ab1853** (cg-pr1b; tree identical to 09ee16b, checked, only the commit message differs): `mode.mjs` no storage, no fetch; CSP unchanged. Pass.
+- **Simulation 957333f..434d195** (ChatGPT PR #2 with fixes): `mode.mjs` no storage; CSP unchanged, nothing inline. Pass.
+- **Skeleton 5d57ccc..558bf39** (ankle 0.1.0 release files: a real glTF, JSON, a test): pass.
+- **MyKneeScore 932e34b..afb547b** (CSS) and **36d508f..1c3ee26** (HANDOVER.md: checked it names no secret, only repository names, session ids, paths and vault ids already public in site.json; its security statements match what was reviewed): pass.
+- **Site__Health 3b60e77..5c5c395** (footer links, no scripts, no family files): pass.
+
+The container restarted while these scans ran; the scans that had finished were kept, and the rest were run again from the start.

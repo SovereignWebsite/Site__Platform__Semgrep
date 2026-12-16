@@ -20,6 +20,24 @@
       "reason": "An offline Node build tool prints a JSON summary to the console; nothing is signed, hashed or served (70555c1, read 15 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-15"
+    },
+    {
+      "fingerprint": "e12b0924cf8e0d6b",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/assets/vendor/three/0.180.0/three.core.min.js",
+      "verdict": "accepted (vendored library)",
+      "reason": "Official three.js r180, byte-identical to npm three@0.180.0 build/three.core.min.js (checked 15 Dec). Library internals. (bca9940, read 15 Dec). Carried from Site__Health__Skeleton: Ankle fa864d3 has the same official three@0.180.0 files (61ba0df0, e2b5ee6b, matched against npm, 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "acdedebe9271e193",
+      "rule": "prototype-pollution-assignment",
+      "where": "site/assets/vendor/three/0.180.0/three.module.min.js",
+      "verdict": "accepted (vendored library)",
+      "reason": "Official three.js r180, byte-identical to npm three@0.180.0 build/three.module.min.js (checked 15 Dec). Library internals. (bca9940, read 15 Dec). Carried from Site__Health__Skeleton: Ankle fa864d3 has the same official three@0.180.0 files (61ba0df0, e2b5ee6b, matched against npm, 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
