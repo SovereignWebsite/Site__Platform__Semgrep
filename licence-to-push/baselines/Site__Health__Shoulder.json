@@ -38,6 +38,15 @@
       "reason": "A Node test builds a fixture body and flips one byte to prove a sha256 mismatch stops the load; nothing is signed or served (69293e5, read 16 Dec).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-16"
+    },
+    {
+      "fingerprint": "b3197c3e7aad5179",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/rig.test.mjs",
+      "verdict": "false positive (test)",
+      "reason": "A Node test matches a lazy regex over our own committed viewer.mjs; no visitor input (d744a85, read 16 Dec).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-16"
     }
   ]
 }
