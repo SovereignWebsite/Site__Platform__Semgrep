@@ -1,0 +1,6 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "the-cyber-boardroom/SGraph-AI__App__Send",
+  "about": "Triaged findings that do not block, for this repository (S-09).",
+  "suppressions": []
+}
