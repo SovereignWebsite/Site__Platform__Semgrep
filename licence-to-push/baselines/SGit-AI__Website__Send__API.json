@@ -1,0 +1,97 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SGit-AI/SGit-AI__Website__Send__API",
+  "about": "Triaged findings that do not block, for this repository (S-09).",
+  "suppressions": [
+    {
+      "fingerprint": "069bf5e927d87dfd",
+      "rule": "html-in-template-string",
+      "where": "releases/v0.1.2/send/send-qr.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "05072ccef1a8574d",
+      "rule": "html-in-template-string",
+      "where": "releases/v0.1.2/send/send-qr.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "416a201c0ea0ccf6",
+      "rule": "html-in-template-string",
+      "where": "releases/v0.1.2/send/send-qr.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "7ed1687798a49097",
+      "rule": "detect-non-literal-fs-filename",
+      "where": "releases/v0.1.2/tests/_lib.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "6753f482be6006d7",
+      "rule": "insecure-document-method",
+      "where": "releases/v0.1.2/tests/browser.html",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "fdeda480c6d8cbd5",
+      "rule": "webcrypto-kdf-cost-from-data",
+      "where": "releases/v0.1.2/tests/compat.test.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "4d376be9c2ddb5a9",
+      "rule": "unknown-value-with-script-tag",
+      "where": "releases/v0.1.2/tests/qr.test.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e8f603f2dc05ddc5",
+      "rule": "no-stringify-keys",
+      "where": "releases/v0.1.2/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "afa2ab602b6e3b82",
+      "rule": "no-stringify-keys",
+      "where": "releases/v0.1.2/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "34ff40c0941e3a9c",
+      "rule": "no-stringify-keys",
+      "where": "releases/v0.1.2/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "verdict": "false positive",
+      "reason": "Read by hand 22 Dec (S-09): built from escaped or fixed values.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    }
+  ]
+}

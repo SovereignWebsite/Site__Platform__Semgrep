@@ -1,0 +1,718 @@
+{
+  "schema": "semgrep.baseline/1",
+  "target": "SGit-AI/SGit-AI__Website__Send",
+  "about": "Triaged findings that do not block, for this repository (S-09).",
+  "suppressions": [
+    {
+      "fingerprint": "4be02648d7d74503",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_home.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "5450d3a5ad6e32f8",
+      "rule": "html-in-template-string",
+      "where": "tests/test_home.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "8d6936536f0f8cef",
+      "rule": "html-in-template-string",
+      "where": "tools/preview.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "0c5268cb4e130c7b",
+      "rule": "dom-html-from-value",
+      "where": "website/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "dee8c92527204a22",
+      "rule": "insecure-document-method",
+      "where": "website/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "2cceb9b0098cf88c",
+      "rule": "insecure-innerhtml",
+      "where": "website/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "c647c640fe58ca93",
+      "rule": "html-in-template-string",
+      "where": "website/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "90f723e86f890d39",
+      "rule": "google-broad-scope",
+      "where": "website/assets/secret/templates.mjs",
+      "verdict": "false positive",
+      "reason": "Help text naming mail.google.com in a secret template; no OAuth scope is requested (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "106a2fa9f8624bdd",
+      "rule": "missing-integrity",
+      "where": "www/admin/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e6267f4abbd73957",
+      "rule": "dom-html-from-value",
+      "where": "www/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "6212cf69fb066317",
+      "rule": "insecure-document-method",
+      "where": "www/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "95685b4658a0d8da",
+      "rule": "insecure-innerhtml",
+      "where": "www/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "9cb81862510b56ea",
+      "rule": "html-in-template-string",
+      "where": "www/assets/app/open.js",
+      "verdict": "false positive",
+      "reason": "Every value through esc() (all five HTML characters); the link has a fixed /secret/# prefix (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "8b8e36588d58642c",
+      "rule": "google-broad-scope",
+      "where": "www/assets/secret/templates.mjs",
+      "verdict": "false positive",
+      "reason": "Help text naming mail.google.com in a secret template; no OAuth scope is requested (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "2ea824aa23526cc8",
+      "rule": "missing-integrity",
+      "where": "www/secret/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "959f0092494fa2d8",
+      "rule": "missing-integrity",
+      "where": "www/send/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "6c5408bfeee6b3f0",
+      "rule": "no-stringify-keys",
+      "where": "website/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (b7c3053e, attested in f26c018): the line triaged in v1.2.0; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "0e4808609635dd1a",
+      "rule": "missing-integrity",
+      "where": "www/about/privacy/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e6219855588265a2",
+      "rule": "no-stringify-keys",
+      "where": "www/assets/obs/sg-obs.js",
+      "verdict": "false positive",
+      "reason": "sg-obs v1.4.0 (b7c3053e, attested in f26c018): the line triaged in v1.2.0; the JSON is sent, never signed or hashed.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "444711fc159fd9dd",
+      "rule": "missing-integrity",
+      "where": "www/secret/done/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "c9c25f0b693499f3",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "f18c3b1c3c764288",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e7bb19e750643bf4",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "fb6351daf52aed01",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "cd898221158634c2",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "d089e739d59cb143",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "660353ce10e3af26",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "a75aa3c88d6f92d7",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "17052fbebc6d3d51",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "0a00f7113c5667ef",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "6198f19dd840326a",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "c4d0e0961706ffd7",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "560573d9bb4a630a",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "c57c7a470309d416",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e0feab233fa683c6",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "841a67ae7347e010",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "d1776550d1e472e5",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "a1ee5cfffc668ebf",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "db7e51390f11896c",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "7380776bd80e3877",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "43b5232149bb9ea9",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "22b793dcafbdb300",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "0dd395a723691121",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "c853efc8a39a9334",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e2f574276b87cbc6",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e2b332c72abb6232",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "846340a5430df422",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "afb40e66427a6ddb",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "711a3ed26b58ef2e",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "29a963bcf196ed90",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "70e1567eb2d11bc7",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "98a381283250a569",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "9b0b413c4bfbd8ea",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "36b469850b2b1e18",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "806ec1a3d75167b2",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "5d70a18047f5c24a",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "ba1eaeb547dd4513",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "40975470413882ba",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "323f21379e9e9617",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "4435ab3c4d5a2466",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "18b8f9bd18de0cfa",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "af8119bd15bf5034",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "2e3506a48ff086b5",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "e1f47d628d9d0935",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "682c90cf1fb4e399",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "fd94b705dbdb301b",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "2e5485439281ec6d",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "2dfdbb5e77072cdc",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "d058f1b24982c080",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "b0a7b217f434a661",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "3af5564ddada4497",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "44c57102f67c2698",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "bf164aaed36869af",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "4ec4d731beecfa0a",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "a8531c5a8eca5f96",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "b75456232290c6c3",
+      "rule": "missing-integrity",
+      "where": "www/for/ai-agents/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "881cc8776769d1f3",
+      "rule": "missing-integrity",
+      "where": "www/for/handing-over-logins/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "7bcce1bae3b75fae",
+      "rule": "missing-integrity",
+      "where": "www/for/index.html",
+      "verdict": "false positive",
+      "reason": "The flagged tag is a canonical or licence link, not a loaded resource (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    },
+    {
+      "fingerprint": "637dda789dfdc8b3",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_secret.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 22 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-22"
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SGit-AI/SGit-AI__Website__Send__API",
+  "commit": "a5cbd8202d6cbc11b0f60f8d895ddafb65724735",
+  "tree": "11d279b73b36a4c31ffb217a2821b279d7a573ca",
+  "scanned_at": "2026-12-22T23:35:01Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "SGit-AI__Website__Send__API.json",
+    "baseline_sha256": "acdbe8de72853c5a2f847bb94bc1e7463458e49e427d2340f257565fa942d2d4",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 111,
+    "dropped_by_tuning": 25,
+    "suppressed_by_baseline": 10,
+    "open": 76,
+    "errors": 0,
+    "partial_parsing": 0
+  },
+  "coverage_gaps": [],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/ci.yml",
+      "line": 16,
+      "severity": "WARNING",
+      "fingerprint": "a42643783a171c03",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/ci.yml",
+      "line": 19,
+      "severity": "WARNING",
+      "fingerprint": "aa5392ce867b9b51",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/ci.yml",
+      "line": 22,
+      "severity": "WARNING",
+      "fingerprint": "a21b0a5d7e2558ba",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 22,
+      "severity": "WARNING",
+      "fingerprint": "6d1abe730b4334e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 23,
+      "severity": "WARNING",
+      "fingerprint": "2f1106209e67a6d7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 26,
+      "severity": "WARNING",
+      "fingerprint": "e1ce08180de75115",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 37,
+      "severity": "WARNING",
+      "fingerprint": "6d1abe730b4334e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 59,
+      "severity": "WARNING",
+      "fingerprint": "6d1abe730b4334e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 62,
+      "severity": "WARNING",
+      "fingerprint": "bb8e18c8995b8154",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 63,
+      "severity": "WARNING",
+      "fingerprint": "3adf7cf9fcce6072",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 67,
+      "severity": "WARNING",
+      "fingerprint": "7bf4cf5ee06060ec",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gha-action-not-pinned-to-sha",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 72,
+      "severity": "WARNING",
+      "fingerprint": "6d1abe730b4334e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.0/send/send-qr.js",
+      "line": 31,
+      "severity": "WARNING",
+      "fingerprint": "a44113b1d9594a62",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.0/send/send-qr.js",
+      "line": 32,
+      "severity": "WARNING",
+      "fingerprint": "32af78323f735282",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.0/send/send-qr.js",
+      "line": 33,
+      "severity": "WARNING",
+      "fingerprint": "1e714fe642315cab",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "releases/v0.1.0/tests/_lib.mjs",
+      "line": 9,
+      "severity": "WARNING",
+      "fingerprint": "214f937041e58e44",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "insecure-document-method",
+      "path": "releases/v0.1.0/tests/browser.html",
+      "line": 14,
+      "severity": "WARNING",
+      "fingerprint": "d7f8101512b8af16",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unknown-value-with-script-tag",
+      "path": "releases/v0.1.0/tests/qr.test.mjs",
+      "line": 27,
+      "severity": "WARNING",
+      "fingerprint": "067c964a5a6f511a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.0/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "69e03d40c314e9ea",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.0/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "69e03d40c314e9ea",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.0/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "a69193154964eb33",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.0/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "a69193154964eb33",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 91,
+      "severity": "WARNING",
+      "fingerprint": "b2e4f0da204cd1c3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 93,
+      "severity": "WARNING",
+      "fingerprint": "b05c87d755e9458b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 97,
+      "severity": "WARNING",
+      "fingerprint": "080c7673c6abdcaf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.1/send/send-qr.js",
+      "line": 31,
+      "severity": "WARNING",
+      "fingerprint": "de01a53fbed4a9db",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.1/send/send-qr.js",
+      "line": 32,
+      "severity": "WARNING",
+      "fingerprint": "ab4424801e09f914",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "releases/v0.1.1/send/send-qr.js",
+      "line": 33,
+      "severity": "WARNING",
+      "fingerprint": "262986f600f2cf85",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "releases/v0.1.1/tests/_lib.mjs",
+      "line": 9,
+      "severity": "WARNING",
+      "fingerprint": "5e2b66ccf90c989f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "insecure-document-method",
+      "path": "releases/v0.1.1/tests/browser.html",
+      "line": 14,
+      "severity": "WARNING",
+      "fingerprint": "9168819b6416d2e9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unknown-value-with-script-tag",
+      "path": "releases/v0.1.1/tests/qr.test.mjs",
+      "line": 27,
+      "severity": "WARNING",
+      "fingerprint": "f8192432338b0069",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.1/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "622dc9858bc76e0e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.1/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "622dc9858bc76e0e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.1/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "6b0823044c34c2ab",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.1/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "6b0823044c34c2ab",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.1/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 91,
+      "severity": "WARNING",
+      "fingerprint": "2785da1bcc8d6131",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.1/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 93,
+      "severity": "WARNING",
+      "fingerprint": "3e69413ce10d952e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "no-stringify-keys",
+      "path": "releases/v0.1.1/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js",
+      "line": 97,
+      "severity": "WARNING",
+      "fingerprint": "7f64fc2303eb3975",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "releases/v0.1.2/tests/fixtures/v0.1.1.json",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "a2e3b6b99d04635e",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "releases/v0.1.2/tests/fixtures/v0.1.1.json",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "9ff4fa8cb63a7e47",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "releases/v0.1.2/tests/fixtures/v0.1.1.json",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "6119f410fb830003",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "releases/v0.1.2/tests/fixtures/v0.1.1.json",
+      "line": 42,
+      "severity": "INFO",
+      "fingerprint": "0503b9995cda4def",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "releases/v0.1.2/tests/secret.test.mjs",
+      "line": 12,
+      "severity": "INFO",
+      "fingerprint": "f0905bad021542d3",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.2/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "3477cb7f2308d842",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.2/tests/vault.test.mjs",
+      "line": 34,
+      "severity": "INFO",
+      "fingerprint": "3477cb7f2308d842",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.2/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "c8d41dbc6e760970",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "releases/v0.1.2/tests/vault.test.mjs",
+      "line": 35,
+      "severity": "INFO",
+      "fingerprint": "c8d41dbc6e760970",
+      "new_in_this_change": true
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_browser.mjs",
+      "line": 29,
+      "severity": "WARNING",
+      "fingerprint": "157d8cc3b6f54638",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_browser.mjs",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "2ceba496806adf6b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_browser.mjs",
+      "line": 30,
+      "severity": "WARNING",
+      "fingerprint": "2ceba496806adf6b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_browser.mjs",
+      "line": 31,
+      "severity": "WARNING",
+      "fingerprint": "b39bc5b2c83a418a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/brief/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "776586da6f9b8611",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/corrections/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "bd45fe262dcba22e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "35b4e48e81ccf71e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/needs/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "adbc03e9e4656015",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/participant/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "88808e1840adc359",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/reality/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "199257f7c8d97036",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/team/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "b06b4a1e9b153353",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/agents/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "45b77f2b63a97009",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/articles/independent-releases.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "753fcb7a78143fc4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/articles/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "f82143fdf033d57a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/articles/the-first-release.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "c73cf2ca8c88ae3a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/docs/contracts/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "c06ae4144db890c3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/docs/hosting/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "8c539a9cad372596",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/docs/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "b9d1869e2decc29b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/docs/server/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "e25d9b04f5d07f6a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/docs/versioning/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "d35548d139de3561",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/for-developers/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "905a449ca25c5e1b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/for-evaluators/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "739e841282ee4e05",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/how-to/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "1ce844b44a449874",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/how-to/make-a-release/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "2d7f6e04073264df",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/how-to/run-the-tests/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "90acfc3a79e72260",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "2daf69830a27bae0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/releases/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "3f478bd8ed7610c9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/start/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "d249d6c17f5aacc1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/versions/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "135c9048cf2a2d85",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "1c9056b72dd9a39b2685d267978cdfd492287909",
+    "new_open": 9
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 2,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}
