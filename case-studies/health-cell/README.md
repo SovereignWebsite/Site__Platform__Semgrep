@@ -957,3 +957,11 @@ The container restarted while these scans ran; the scans that had finished were 
 My slip: I queued Elbow's obs scan as 2ea6f3c..20213d6 (a docs commit already on dev) before finding that review/obs is f2ea166 on top of it; that scan was not attested, and 20213d6..f2ea166 was scanned and attested instead.
 
 - **Simulation H3 v0.2c 2d6751f..55522f1** (02:34 UTC): `backhand_contact.py` offline (argv paths, JSON out; reuses `backhand_ball`); `table_c.mjs` numbers only and test-only, triaged; the page keeps the strict CSP with nothing inline; rescanned. Pass.
+
+## The visitor id: Dinis's decision (22 Dec 2026, 22:23 UTC)
+
+Dinis Cruz, in this session (~22:20 UTC): "Yes keep a visitor id that is not identifiable to the user but allow us to understand traffic and detect any potential malicious use". This settles the INFO I raised on MyKneeScore's change log (device-storage consent, PECR): the visitor id stays.
+
+How sg-obs v1.4.0 (b7c3053e) meets it: the id is 16 random hex characters made in the browser, tied to no name, email, account or answer; only the id is sent, not the date it was made; it is replaced after `visitor_days` (30 on every site), and deleted under Do Not Track, Global Privacy Control and Pause. It lets the counts tell returning visitors from new ones and spot one browser behaving abnormally (a burst of notes, scripted visits), without saying who the person is.
+
+One gap: the privacy pages give understanding traffic as the reason, but none of Site__Health, MyKneeScore or Wellness names the second purpose, spotting misuse (I searched their privacy and policy pages at dev today). Each site with the visitor id should add it, so the stated purpose matches Dinis's.
