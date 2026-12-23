@@ -336,3 +336,5 @@ The live site, 416975c, has the same tree as 5687a28 (round 22).
 - **(3) /secret/share/ and the old person link (0ee6326).** An old link for one person pasted on `/secret/` goes to `/open/` as a one-time `person` note, never in an address, and `/open/` takes only that kind. A note left behind is removed on load. `tools/hashes.py --check` now keeps every `#` that the code uses in one list.
 - **(4) a8a965d** is data and its check.
 - **Scan.** Three new hits, all false positives: test code and a build-time generator. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-demo-tidy-v0.1.33-range-5687a28-df7acb6.json` and its `.sig`.
+
+**Round 23, one more: df7acb6..879f953 (23 Dec 23:42 UTC).** After "Remove everything" the page's key store refuses to open again (`keepNoMore()`, and a late open is closed at once), so a busy part of the page cannot make an empty store again. The page drops the databases again for up to two seconds before it says that something is left. Sound. Scan: no new hits, pass. Attestation: `SGit-AI__Website__Send-device-range-df7acb6-879f953.json`.
