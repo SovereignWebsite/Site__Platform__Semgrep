@@ -1568,6 +1568,33 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "fba7f105e8836546",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_bounty.mjs",
+      "verdict": "false positive",
+      "reason": "A test builds the pattern from literal security.txt field names it wrote itself; nothing from outside reaches it (read 23 Dec, S-09, v0.1.23).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "278134b2f31cbb2f",
+      "rule": "missing-integrity",
+      "where": "www/learn/security/bounty/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.23).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "3111fa1bb03484f9",
+      "rule": "missing-integrity",
+      "where": "www/learn/security/found/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.23).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }

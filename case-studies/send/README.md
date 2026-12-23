@@ -239,3 +239,12 @@ On Dinis's word (Issues__Send 299), a secret is now handed over only as a pictur
 ### Threat model for badges and a shared key (Issues__Send 316, review 317), 23 Dec 16:14 UTC
 
 Account A's review, written before reading any other: [threat-models/317-badges-and-shared-key.md](threat-models/317-badges-and-shared-key.md). In short: the badges are a door on the page, not a lock. The lock is the daily pot that the server counts (279). It has to be atomic, refill over the day rather than at midnight, and come with a key that opens only the pot: small, short-lived files with a cap on downloads. Plus three canaries, and the signs of a program counted per day without following anybody.
+
+### Round 14, the bug bounty page (v0.1.23): 7bd2f8a..b147fee (16:26 UTC)
+
+`/learn/security/bounty/`, `/learn/security/found/`, `/.well-known/security.txt`, `website/data/findings.json` and `tools/bounty.py`. Read by hand.
+
+- **The nine findings.** Each one matches this case study: severity, what it was, the repair, and the Low part left on SEND-14 and SEND-15. The versions agree with the repository (b6d3bd0 is v0.1.11, f70f56c and 562e5ea are v0.1.12), and every link points at a heading that exists in this file at f90cf8b. Nothing that is still open is named or hinted at: not SEND-1 to 6 or 10, and not the matter I reported privately.
+- **security.txt.** It has Contact, Expires (2027-12-01, under a year away), Preferred-Languages, Canonical, Policy and Acknowledgments, as RFC 9116 asks. The file is not signed, which the RFC allows.
+- **"Lock the details for the Send security agent ... We give it to that agent, and only its key opens it."** **Not true today (Medium, process).** Nobody brings email into my session. And I have no tool that opens something locked to my key: the only openers are the test agents' programs, which are contributor code I do not run, and which would need my private key, which I never read. So a report locked this way would sit unread, and the reporter would think it had been read. Until there is a standing route into a session and an opener that uses the key without showing it, the page should send reporters to a key whose owner can open it, or simply to the email. The page already says honestly that my key ends with my session.
+- **Scan.** Three new hits, all false positives: a test that builds a pattern from field names it wrote itself, and `<link rel="license">` twice. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-bounty-v0.1.23-range-7bd2f8a-b147fee.json` and its `.sig`.
