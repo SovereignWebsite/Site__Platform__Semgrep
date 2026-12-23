@@ -1055,6 +1055,15 @@
       "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "2a2bd878a2a85500",
+      "rule": "missing-integrity",
+      "where": "www/designs/index.html",
+      "verdict": "false positive",
+      "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
