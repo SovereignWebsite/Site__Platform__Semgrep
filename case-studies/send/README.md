@@ -235,3 +235,7 @@ On Dinis's word (Issues__Send 299), a secret is now handed over only as a pictur
 - **(5) The test agents.** `agent.mjs` and `agent.py` now print the locked text `s.…` and no link, and say where to paste it.
 - **(6) Admin pages.** Nothing private: no key, token or internal address, and the only person named is Dinis Cruz, as the owner. The debriefs count comments by GitHub login, and the requests page describes service limits and a reliability bug in an upload loop, not a weakness.
 - **Scan.** Nine new hits, all false positives: build-time generators (as in round 12) and `<link rel="license">` on four Admin pages. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-v0.1.22-pictures-range-171b793-7bd2f8a.json` and its `.sig`. To tune: `missing-integrity` should not fire on `rel="license"`.
+
+### Threat model for badges and a shared key (Issues__Send 316, review 317), 23 Dec 16:14 UTC
+
+Account A's review, written before reading any other: [threat-models/317-badges-and-shared-key.md](threat-models/317-badges-and-shared-key.md). In short: the badges are a door on the page, not a lock. The lock is the daily pot that the server counts (279). It has to be atomic, refill over the day rather than at midnight, and come with a key that opens only the pot: small, short-lived files with a cap on downloads. Plus three canaries, and the signs of a program counted per day without following anybody.
