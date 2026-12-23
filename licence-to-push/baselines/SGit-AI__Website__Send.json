@@ -1244,6 +1244,267 @@
       "reason": "block(name) is only ever called with the four literal PEM labels in this file; nothing from the user reaches the pattern (read 23 Dec, S-09, v0.1.21).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "029b69b899308ddc",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "0ceeba8b5959fa64",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c03fb08516ccebc0",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "7dd0f48d2c757811",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "40dfb0532f758f1e",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "b68be814e39a626f",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "05b7d649c1ce212f",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "6b71e2e74447788c",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "6a32e2e890f93fad",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "30fdf9405fc7f723",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "842eda6eeb5e7a02",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c653bc16eb78a96c",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "87100334041b6ede",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c1cf57cca6e39ac8",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time lookup of a drawing or product by an id from the repository's own use-cases.json; an unknown id throws at build, and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e075c0fe21c46ec1",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "adcdb79d0784bef6",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e2afa6b10a2529bc",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time lookup of a drawing or product by an id from the repository's own use-cases.json; an unknown id throws at build, and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "f1e8757e0ba4a900",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "d6b2797f23d9aa86",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c0038530fff58b09",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time lookup of a drawing or product by an id from the repository's own use-cases.json; an unknown id throws at build, and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c0c71bb9c5c7d285",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "5b584c219acc72e5",
+      "rule": "unsafe-dynamic-method",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time lookup of a drawing or product by an id from the repository's own use-cases.json; an unknown id throws at build, and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "1e04172a7c9b831c",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "0377fd76e74fb9d5",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "20c9788a9ed3a296",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "aa647f62c496420b",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "62eb7efd42a2a2ce",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "216963b4b9d99ec1",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "4ae3976d8a96adde",
+      "rule": "missing-integrity",
+      "where": "www/use-cases/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
