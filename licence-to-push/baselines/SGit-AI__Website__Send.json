@@ -1145,6 +1145,51 @@
       "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "43fab9ff10d8a108",
+      "rule": "google-broad-scope",
+      "where": "tests/test_google.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "ffeccfc9ec10cd1b",
+      "rule": "google-redirect-token-left-in-url",
+      "where": "website/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "google-return.js clears the address with history.replaceState on line 10, right after reading it on line 9; the rule misses the earlier call (read 23 Dec, S-09; rule to be tuned).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "ae9867932d145bb7",
+      "rule": "google-token-reaches-unsafe-sink",
+      "where": "website/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one host in this page's connect-src: that is the point of the fix (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "9c9cddea6fa6fa59",
+      "rule": "google-redirect-token-left-in-url",
+      "where": "www/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "google-return.js clears the address with history.replaceState on line 10, right after reading it on line 9; the rule misses the earlier call (read 23 Dec, S-09; rule to be tuned).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e286b1ffed087ec3",
+      "rule": "google-token-reaches-unsafe-sink",
+      "where": "www/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one host in this page's connect-src: that is the point of the fix (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }

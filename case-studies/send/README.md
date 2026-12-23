@@ -186,3 +186,7 @@ Scan: one new hit, a licence link; triaged, rescanned, pass. Attestation: `SGit-
 - **Missing:** the consent screen shows the app's name, and Google's verification of the brand and domain is what makes it trustworthy. Add it as a step before "Publish app".
 
 Nothing in this round would open what a user sent. By the release rule, nothing stops v0.1.19. Number 3's revoke is Low, and worth doing before "Publish app".
+
+### Round 9, the repair of number 3: 275e1fd..918d9ca (14:03 UTC)
+
+`/google/` now revokes a token at Google when its scope is wider than `drive.file` (at once, and the waiting page is told without the token) and when no page of ours claims it (when it stops waiting). If Google does not confirm, it tells the person to remove Send at myaccount.google.com/permissions. That page's policy adds `connect-src https://oauth2.googleapis.com` and nothing else. Read by hand; sound. Scan: five new hits, all false positives and triaged in the baseline: the two token rules point at the address (cleared on line 10, right after line 9 reads it) and at the revoke call (the intended place), in both copies of `google-return.js`, and one scope rule fires in a test. Rescanned: pass. Attestation: `SGit-AI__Website__Send-google-revoke-range-275e1fd-918d9ca.json` and its `.sig`. Number 3 is closed. Still for Dinis: take the localhost addresses out of the live client (number 5).
