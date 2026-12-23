@@ -1730,6 +1730,42 @@
       "reason": "The index is a colour class from nearest(), always 0 to 3, and j is 0 to 3 over an array; no key from outside can reach it (read 23 Dec, S-09, v0.1.29).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "2083538feceb884b",
+      "rule": "html-in-template-string",
+      "where": "tools/preview.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator (tools/), run by the keeper on the repository's own files; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.31).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "1acaf8bec96157d2",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator (tools/), run by the keeper on the repository's own files; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.31).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "68a03a1c30858f41",
+      "rule": "unsafe-dynamic-method",
+      "where": "website/assets/app/paper.js",
+      "verdict": "false positive",
+      "reason": "which is one of three fixed names chosen by our own callers (CARDS); never from a picture or a visitor (read 23 Dec, S-09, v0.1.31).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "50ac32777b2a9edd",
+      "rule": "unsafe-dynamic-method",
+      "where": "www/assets/app/paper.js",
+      "verdict": "false positive",
+      "reason": "which is one of three fixed names chosen by our own callers (CARDS); never from a picture or a visitor (read 23 Dec, S-09, v0.1.31).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
