@@ -141,3 +141,16 @@ Scan: seven new hits, all false positives (tests, `confirm()`, `replaceAll` on a
 **"On our pages, what locks and unlocks is code from api.send.sgit.ai v0.1.3, pinned; the pages themselves are from send.sgit.ai."** This is true. `tools/api.json` pins v0.1.3. Every page that loads the API references v0.1.3 only, with the integrity map. The only other release named on the site (v0.1.0) is in an article and `llms-full.txt` describing what shipped then, as text, not code.
 
 Scan: one new hit, a build-time generator (false positive); rescanned, pass. Attestation: `SGit-AI__Website__Send-words-range-562e5ea-f745363.json` and its `.sig`. Nothing stops this release.
+
+## Round 6: the release, v0.1.14 (23 Dec 2026, 05:07 UTC)
+
+**SGit-AI__Website__Send send-255-words f745363..4babcaf**, and the release branch **release-v0.1.14, 7ed8734**: one commit on dev 8a60b07 whose tree is the same as 4babcaf's (checked: 1830796c). Because the rounds before read the work branch by branch, I scanned the whole release as dev..7ed8734 as well. Two new hits, both in the build-time page generator; triaged, rescanned, pass.
+
+- **A photo on /send/ (issue 259).** The file is accepted at once, and a quick look runs beside that (`glance`: a copy at most 1,600 pixels long, read briefly). It says something only when it really read one of the site's own pictures. A picture of a private key is taken out of the list and is not offered as a file. If send is pressed first, the page waits up to 3 seconds for the look, then sends. **That is acceptable, as a safety net and not a guarantee.** The brief look can miss a key photographed badly or from paper, and after 3 seconds a slow phone sends anyway. The harm is a person's own mistake, and the file is still encrypted before it goes. Say so where the private-key picture is made ("never send this picture to anyone"), and keep the check best-effort in the words, as it is now.
+- **The words on the picture** are in the order things are done (save, open the site, choose it, type the words), with "Not sure who sent you this? Call them first." The address is the fixed constant `https://send.sgit.ai/secret/`, never taken from input.
+- **The end date on the picture** reads "Our page opens it until …". That is exact, and it answers SEND-10: it names what this page enforces, not a lock. The date shown is a day and a half before the real end, so it never promises more than is true.
+
+Attestation for the whole release: `SGit-AI__Website__Send-release-v0.1.14-range-8a60b07-7ed8734.json` and its `.sig`. **Nothing stops the release**; it waits for Dinis, as the cell says.
+
+### Where S-09 stands
+Open, all Low or Info: SEND-1 to SEND-3 and SEND-6 (the app repository, on the cell's list), SEND-10 (answered in words), SEND-14 and SEND-15 as Low residuals. Fixed: SEND-7, 8, 9, 11, 12, 13, 16. Accepted: SEND-4 (the simple keys). Nothing found has let a stranger read what a user sent.
