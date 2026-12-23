@@ -269,3 +269,13 @@ Six badges, kept in `localStorage` only. Read by hand: `badges.js`, `badge-keep.
 - **(3) My round 15 notes.** The first-secret time is now the end of its minute, and the Theme menu says only "Your choice is kept in this browser only, as `sgit.send.ui.theme`." Done.
 - **(4)** `*.amazonaws.com` cannot be made exact from the site's side, because no bucket or region is named in our repositories. That one waits for the team that runs the server. It matters less now that a secret needing no key no longer opens on `/open/`.
 - **Scan.** One new hit, a build-time generator (false positive). Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-cards-v0.1.25-range-8a6f8b2-94547cb.json` and its `.sig`.
+
+### Round 17, the first quality pass (v0.1.26): 94547cb..f5759ce (19:14 UTC)
+
+Read by hand: `settings.js`, `api.js`, `open.js`, `ui.js`, `picture.js`, `send.js`, `keys.js`, and for the key check the server's route in SGraph-AI__App__Send at 522192c.
+
+- **keyWorks().** The page asks whether the access key works by calling `POST /transfers/complete/access-key-check` with the key in the header. In the server's code (`Routes__Transfers.complete__transfer_id`), `check_access_token` runs first and refuses a wrong or ended key with 401. Then `complete_transfer` finds nothing and the route answers 404 before `token_use` is reached. So nothing is made and no use is counted, and the key never goes in an address, which `check-token` would need. Sound. **Info:** this leans on the order inside that one route, which is not a promise. If the new server (send-287) changes it, the check could start counting or creating, so the server team should be asked for a header-based check. The server caches a good answer for 60 seconds, so a key that has just been switched off can still read as working for up to a minute.
+- **#check.** It asks the server nothing unless the page was reloaded (`performance` navigation type `reload`), which is what Save does. A link to `#check` only cleans the address. A person who then presses reload asks about their own key, which is harmless.
+- **No message shows a key.** The new sentences in `ui.js` come from a fixed table, with the error code after them. `canBeKey` refuses a key with characters that a header cannot carry before it is saved, and says so without repeating it.
+- **/open/.** Only the newest link may speak (`voice(current)`), and an opened secret is taken out of the page and out of memory by one `forget()`, on Close, on the next link and on `pagehide`. A link that has ended is refused from the server's own information before anything is offered.
+- **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-quality-v0.1.26-range-94547cb-f5759ce.json` and its `.sig`.
