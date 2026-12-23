@@ -1631,6 +1631,15 @@
       "reason": "A deliberate confirm before removing the badges from this browser (read 23 Dec, S-09, v0.1.24).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "259f98e54cf8e378",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.25).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
