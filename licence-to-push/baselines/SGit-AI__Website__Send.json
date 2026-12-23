@@ -1190,6 +1190,24 @@
       "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one host in this page's connect-src: that is the point of the fix (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "3323fcbdd377dd0e",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/contacts.js",
+      "verdict": "accepted",
+      "reason": "The same confirm() as before, moved into the shared conflict() helper: a deliberate second step before an old key is replaced, which shows both fingerprints and says to do it only after asking on a call or in person (read 23 Dec, S-09, v0.1.20).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "13a979caabcce388",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/contacts.js",
+      "verdict": "accepted",
+      "reason": "The same confirm() as before, moved into the shared conflict() helper: a deliberate second step before an old key is replaced, which shows both fingerprints and says to do it only after asking on a call or in person (read 23 Dec, S-09, v0.1.20).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
