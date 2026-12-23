@@ -1064,6 +1064,87 @@
       "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "99832b4fe101d873",
+      "rule": "html-in-template-string",
+      "where": "tests/test_problems.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "db3320e6dba3f1c8",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "60cf31697719d901",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "95c31995fbe9fabd",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "37ad1076241c25a8",
+      "rule": "detected-google-api-key",
+      "where": "website/assets/app/google-config.js",
+      "verdict": "accepted by design",
+      "reason": "The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-72 threat-model.md); it opens no file by itself. The client secret is not in the repository.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "7a09957ddf54f3bf",
+      "rule": "detected-google-cloud-api-key",
+      "where": "website/assets/app/google-config.js",
+      "verdict": "accepted by design",
+      "reason": "The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-72 threat-model.md); it opens no file by itself. The client secret is not in the repository.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "04c497b3f1e7be30",
+      "rule": "detected-google-api-key",
+      "where": "www/assets/app/google-config.js",
+      "verdict": "accepted by design",
+      "reason": "The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-72 threat-model.md); it opens no file by itself. The client secret is not in the repository.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "29014e4df8b91a48",
+      "rule": "detected-google-cloud-api-key",
+      "where": "www/assets/app/google-config.js",
+      "verdict": "accepted by design",
+      "reason": "The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-72 threat-model.md); it opens no file by itself. The client secret is not in the repository.",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "a40493ac9403d8a7",
+      "rule": "missing-integrity",
+      "where": "www/learn/problems/index.html",
+      "verdict": "false positive",
+      "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
