@@ -1667,6 +1667,69 @@
       "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.28).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "070ab9c02c5e448e",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "bf2a57a3bf7c0add",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "4cdffc0fc363b5dc",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "3ac38e46a3f65a2a",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "252dfd16adb3f5b4",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "0ce9f613c2dffc77",
+      "rule": "prototype-pollution-assignment",
+      "where": "website/assets/secret/drawn/engine.mjs",
+      "verdict": "false positive",
+      "reason": "The index is a colour class from nearest(), always 0 to 3, and j is 0 to 3 over an array; no key from outside can reach it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "2b8da7385fbb77f7",
+      "rule": "prototype-pollution-assignment",
+      "where": "www/assets/secret/drawn/engine.mjs",
+      "verdict": "false positive",
+      "reason": "The index is a colour class from nearest(), always 0 to 3, and j is 0 to 3 over an array; no key from outside can reach it (read 23 Dec, S-09, v0.1.29).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
