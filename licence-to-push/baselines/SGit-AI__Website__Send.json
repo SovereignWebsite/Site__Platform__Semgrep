@@ -1019,6 +1019,15 @@
       "reason": "An HTML-escaped listing of agent.py shown on the page; nothing is unescaped (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "fb54e5e1d40713a9",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }

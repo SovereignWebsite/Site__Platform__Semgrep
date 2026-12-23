@@ -131,3 +131,13 @@ The branch was rebuilt as one commit on b6d3bd0. Read by hand:
 Scan: seven new hits, all false positives (tests, `confirm()`, `replaceAll` on a fixed string, an HTML-escaped code listing); rescanned, pass. Attestation: `SGit-AI__Website__Send-contacts-range-b6d3bd0-562e5ea.json` and its `.sig`; it supersedes the one ending at f70f56c.
 
 **By the release rule, nothing stops this release now.** No High or Medium remains.
+
+## Round 5: the words of v0.1.13 (23 Dec 2026, 02:46 UTC)
+
+**SGit-AI__Website__Send send-255-words, 562e5ea..f745363.** It is mostly text. In code, `/secret/` now starts loading its drawings (`artwork.mjs`) as soon as the page opens, not only for a sender.
+
+**"When this page is open, turn off your internet. It still makes and opens pictures."** This is true. Everything the page needs to make and open pictures is imported when it opens: the four API modules from the pinned v0.1.3 (integrity in the import map), the templates, the strip and QR readers (jsQR is imported statically by `kinds/qr.mjs`), the picture loader and the card. The only module loaded later is the drawings, and they now start at once. If the internet goes off before they arrive, the plain picture of `art.mjs` stays and pictures are still made. The page has no service worker, so a reload with the internet off fails; the words "when this page is open" are therefore exact, and worth keeping as they are.
+
+**"On our pages, what locks and unlocks is code from api.send.sgit.ai v0.1.3, pinned; the pages themselves are from send.sgit.ai."** This is true. `tools/api.json` pins v0.1.3. Every page that loads the API references v0.1.3 only, with the integrity map. The only other release named on the site (v0.1.0) is in an article and `llms-full.txt` describing what shipped then, as text, not code.
+
+Scan: one new hit, a build-time generator (false positive); rescanned, pass. Attestation: `SGit-AI__Website__Send-words-range-562e5ea-f745363.json` and its `.sig`. Nothing stops this release.
