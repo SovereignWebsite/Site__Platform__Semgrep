@@ -848,6 +848,114 @@
       "reason": "The flagged tag is a licence link, not a loaded resource (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "f06722fb81420506",
+      "rule": "insecure-object-assign",
+      "where": "tools/agents.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time tool writing the site's own data (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "ddf5bf61c54f6258",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "ee98f198f10c6bb7",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c4243cf910239619",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "53af0dbc7eb33b01",
+      "rule": "unsafe-dynamic-method",
+      "where": "website/assets/app/paper.js",
+      "verdict": "false positive",
+      "reason": "Draws a test picture on a canvas and reads it back to check it; the method name is fixed by the page (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "0ac4177ee533202b",
+      "rule": "gcm-no-tag-length",
+      "where": "website/static/test-agents/agent.mjs",
+      "verdict": "false positive",
+      "reason": "The tag is m.subarray(-18,-2) and every message is checked to be at least 30 bytes, so it is always 16 bytes; setting authTagLength: 16 is still advised (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "188f4f7d7f140006",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "246395d05f231700",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "a18538f4cd945ecb",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "aae53cd0c1ccb8bd",
+      "rule": "unsafe-dynamic-method",
+      "where": "www/assets/app/paper.js",
+      "verdict": "false positive",
+      "reason": "Draws a test picture on a canvas and reads it back to check it; the method name is fixed by the page (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "dbc55c6dcfbb6684",
+      "rule": "gcm-no-tag-length",
+      "where": "www/test-agents/agent.mjs",
+      "verdict": "false positive",
+      "reason": "The tag is m.subarray(-18,-2) and every message is checked to be at least 30 bytes, so it is always 16 bytes; setting authTagLength: 16 is still advised (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e19609f2fea1ac2e",
+      "rule": "missing-integrity",
+      "where": "www/test-agents/index.html",
+      "verdict": "false positive",
+      "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
