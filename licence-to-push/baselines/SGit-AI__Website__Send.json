@@ -1595,6 +1595,42 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.23).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "25a81db34b565294",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_badges.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the pattern is a fingerprint the test itself made; nothing from outside reaches it (read 23 Dec, S-09, v0.1.24).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c065773b1f2ce164",
+      "rule": "incomplete-sanitization",
+      "where": "tests/test_badges.mjs",
+      "verdict": "false positive",
+      "reason": "Test code that builds a contacts file for a browser test; not served and not a sanitiser (read 23 Dec, S-09, v0.1.24).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "dfa948d5058eecad",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/badge-shelf.js",
+      "verdict": "accepted",
+      "reason": "A deliberate confirm before removing the badges from this browser (read 23 Dec, S-09, v0.1.24).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "ffddbef829cf5f62",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/badge-shelf.js",
+      "verdict": "accepted",
+      "reason": "A deliberate confirm before removing the badges from this browser (read 23 Dec, S-09, v0.1.24).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
