@@ -1208,6 +1208,42 @@
       "reason": "The same confirm() as before, moved into the shared conflict() helper: a deliberate second step before an old key is replaced, which shows both fingerprints and says to do it only after asking on a call or in person (read 23 Dec, S-09, v0.1.20).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "7240762f05937e82",
+      "rule": "javascript-confirm",
+      "where": "website/assets/tools/key-pair.mjs",
+      "verdict": "accepted",
+      "reason": "A deliberate guard: asks before an unsaved private key is thrown away for a new one (read 23 Dec, S-09, v0.1.21).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "26d16fa7328b6d5f",
+      "rule": "detect-non-literal-regexp",
+      "where": "website/assets/tools/read.mjs",
+      "verdict": "false positive",
+      "reason": "block(name) is only ever called with the four literal PEM labels in this file; nothing from the user reaches the pattern (read 23 Dec, S-09, v0.1.21).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "8bca379fcd69cb3b",
+      "rule": "javascript-confirm",
+      "where": "www/assets/tools/key-pair.mjs",
+      "verdict": "accepted",
+      "reason": "A deliberate guard: asks before an unsaved private key is thrown away for a new one (read 23 Dec, S-09, v0.1.21).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "9f0161a8fd304beb",
+      "rule": "detect-non-literal-regexp",
+      "where": "www/assets/tools/read.mjs",
+      "verdict": "false positive",
+      "reason": "block(name) is only ever called with the four literal PEM labels in this file; nothing from the user reaches the pattern (read 23 Dec, S-09, v0.1.21).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
