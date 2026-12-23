@@ -1640,6 +1640,15 @@
       "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.25).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "661cbed30801f5ba",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_contacts.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the pattern is built from a value the test itself made; nothing from outside reaches it (read 23 Dec, S-09, v0.1.27).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
