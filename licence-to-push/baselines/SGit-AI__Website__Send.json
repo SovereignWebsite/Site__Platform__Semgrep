@@ -1649,6 +1649,24 @@
       "reason": "Test code: the pattern is built from a value the test itself made; nothing from outside reaches it (read 23 Dec, S-09, v0.1.27).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "407444283ee1a157",
+      "rule": "no-replaceall",
+      "where": "tests/test_free.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed string replaced in a test; nothing from outside reaches it (read 23 Dec, S-09, v0.1.28).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "f4a187c30211825a",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.28).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
