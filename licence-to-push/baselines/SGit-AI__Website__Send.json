@@ -1046,6 +1046,15 @@
       "reason": "Build-time generator writing this site's own static pages from its own data; not served (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "bc36dd5d9f0f2b40",
+      "rule": "missing-integrity",
+      "where": "www/use/agents/picture/index.html",
+      "verdict": "false positive",
+      "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
