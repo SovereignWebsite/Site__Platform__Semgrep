@@ -49,3 +49,32 @@ The ranges cl-1.send.conductor named, in its order:
 Nothing found lets a stranger read what a real user sent, so nothing was held back for a sealed report.
 
 Attestations for round 2 (pass after triage, rescanned): `SGit-AI__Website__Send-range-063bef9-b816833.json`, `SGit-AI__Website__Send__API-range-1c9056b-a5cbd82.json`, `SGit-AI__Website__Send-count-range-b816833-7b97815.json` and `SGit-AI__Website__Send-group-pages-range-b816833-f19cae2.json`, each with its `.sig`. A pass means the scan adds no open finding after triage; SEND-7 to SEND-11 above are what the review by hand found.
+
+## Round 3: one person, Google Drive and the strict policy, before release (23 Dec 2026, written 00:35 UTC)
+
+1. **SGit-AI__Website__Send__API send-238-one-person, a5cbd82..bbbff1f** (v0.1.3).
+2. **SGit-AI__Website__Send send-238-and-182, ec19ed6..12f747c** (v0.1.11).
+
+**Round 2, rechecked.** SEND-7 is fixed: every app page now carries a policy (home, /send/, /open/, /keys/, /admin/, /settings/). SEND-8 is fixed: the developer override is accepted only for a release on the API's own host or for localhost, and a banner shows on every page while it is set. SEND-9 is fixed: `/secret/` and the app pages carry an import map with the SHA-256 integrity of all 41 scripts of the pinned release, vendored libraries included, and the inline map is allowed by its own hash. SEND-11 is fixed: keys derived from a passphrase are non-extractable in v0.1.3.
+
+**Read by hand, and sound.**
+- **One person (RSA-OAEP).** A fresh 32-byte AES key encrypts the secret (AES-256-GCM, fresh IV) and is wrapped with RSA-OAEP-SHA-256, 4096 bits. Keys of another size or hash are refused, and a test proves 2048-bit and SHA-1 keys are rejected. The label, the 8-byte fingerprint of the recipient and the wrapped key are all authenticated with the content, so nobody can name another person or swap the wrapped key. The fingerprint only says which key is needed; opening needs the decryption to succeed. `sealKey`/`openKey` carry a file's key the same way.
+- **Keys in the browser.** The private key is kept in IndexedDB and only when it cannot be extracted (`myKeys.put` refuses any other). The flow makes the pair, saves a backup locked with a passphrase secret (PBKDF2 at 600,000, AES-GCM), then imports the key again as non-extractable before storing it. A file of a public key whose stated fingerprint does not match the key is refused. Code injected into the page could use the key while the page is open, but never take it away.
+- **Google.** The scope is `drive.file` only; a token that comes back with any wider scope is revoked at once and refused. The token is kept in memory only, for at most an hour. The return page reads the answer from the fragment, clears the address first, and hands it over on a BroadcastChannel (same origin only) whose name holds 128 random bits of state, checked on every message. A shared file is readable by anyone with its link, but it is ciphertext. The implicit flow (`response_type=token`) is the usual choice for a site with no server; with these limits it is acceptable.
+- **The policy that starts wide.** Yes, it is sound. The build gives each app page `connect-src https:`, because a person can choose a server; `assets/policy.js` runs as the first script and adds a second policy naming only this browser's server and the pinned release. A browser enforces both, so the second can only narrow; a tampered localStorage can at most widen the second back to what the first already allows. The first alone matters only if policy.js does not run, and it is a same-origin, synchronous first script. Script injection, the thing that would make a wide `connect-src` useful to an attacker, is itself held off by `script-src` (site, pinned release, map hash), `require-trusted-types-for 'script'` and `trusted-types 'none'` (vault pages: one policy, `send-vault`, that only accepts known library URLs, each loaded with SRI).
+- **The known items** (no proof of who sent it; the fingerprint readable in a link; a swapped `#to.` link caught only by comparing; the wide `*.amazonaws.com` on three pages; pages without an app have no policy): none is worse than the cell's description. The comparison text is the SHA-256 of the whole public key, and the page asks for it to be read out on a call.
+
+**Findings.**
+
+| Id | Severity | Finding |
+|---|---|---|
+| SEND-12 | Low | **The developer override still allows a downgrade.** On the live host it accepts any `/vX.Y.Z/` release of the API, and for that the base policy must name the whole `https://api.send.sgit.ai/` host. An older release is outside the integrity map. A persuaded person who sets it gets a banner, but the code is an older, official release, possibly with fixed bugs. On the live host, accept only the pinned release, or none, and keep other releases for localhost; then the base policy can name the release path only. |
+| SEND-13 | Info | **The key backup's words.** Six words from a list of 320 is about 50 bits; with PBKDF2 at 600,000 a leaked backup file costs about 2^69 hash operations to open. Enough for now. Eight words would make it about 2^85, for a key that is meant to last. |
+
+Every other new hit was read by hand and is a false positive (tests; the token-in-address rule, because the return page clears the address first; a licence link; `confirm()` before deleting a key; the QR SVG, escaped; a RegExp from fixed PEM labels; vendored sg-vault, pinned). Recorded with reasons in the two baselines.
+
+**When to stop a release (asked by the cell).** Stop for any **High or Critical**: anything that lets someone other than the intended reader open a file or a secret, take a private key or token out, run script in a page that holds a key, or widen the Google access. Stop for a **Medium** unless the owner accepts it in writing, with a date to fix it. **Low and Info** do not stop a release; they go on the list. While Licence to Push is advisory, this is my advice, and the keeper decides.
+
+**This round: nothing stops the release.** No High or Medium; nothing that would open what a user sent, so nothing was sealed.
+
+Attestations for round 3 (pass after triage, rescanned): `SGit-AI__Website__Send__API-one-person-range-a5cbd82-bbbff1f.json` and `SGit-AI__Website__Send-238-and-182-range-ec19ed6-12f747c.json`, each with its `.sig`.
