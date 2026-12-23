@@ -1766,6 +1766,51 @@
       "reason": "which is one of three fixed names chosen by our own callers (CARDS); never from a picture or a visitor (read 23 Dec, S-09, v0.1.31).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "03ddd062274aa0af",
+      "rule": "unsafe-dynamic-method",
+      "where": "website/assets/designs/popup.js",
+      "verdict": "false positive",
+      "reason": "The name comes from a CustomEvent that only our own design page, framed by frame-src and same-origin, dispatches; a name outside the five is at most Object.prototype's, called with no arguments, which does nothing (read 23 Dec, S-09, v0.1.32).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "da1063ade3b13094",
+      "rule": "unsafe-dynamic-method",
+      "where": "www/assets/designs/popup.js",
+      "verdict": "false positive",
+      "reason": "The name comes from a CustomEvent that only our own design page, framed by frame-src and same-origin, dispatches; a name outside the five is at most Object.prototype's, called with no arguments, which does nothing (read 23 Dec, S-09, v0.1.32).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "b7d17342c0ec2354",
+      "rule": "missing-integrity",
+      "where": "www/designs/6/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.32).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "1867e5960b7dde29",
+      "rule": "missing-integrity",
+      "where": "www/designs/7/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.32).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "52261d80cfd3bcff",
+      "rule": "missing-integrity",
+      "where": "www/designs/8/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.32).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
