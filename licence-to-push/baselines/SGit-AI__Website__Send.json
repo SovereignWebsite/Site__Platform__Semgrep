@@ -956,6 +956,69 @@
       "reason": "A licence link, not a loaded resource (read 23 Dec, S-09).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "273be33159ead9b0",
+      "rule": "no-replaceall",
+      "where": "tests/test_agents.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "3658824cbb51246c",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_agents.mjs",
+      "verdict": "false positive",
+      "reason": "Test code, not served (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "d8eb7a8de6e3584b",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing a contact's key, showing both fingerprints (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "a0c96084c2db4c5c",
+      "rule": "no-replaceall",
+      "where": "website/static/test-agents/agent.mjs",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll on a fixed string; correct as written (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "9814e46b699dbef1",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/contacts.js",
+      "verdict": "false positive",
+      "reason": "A plain confirm() before replacing a contact's key, showing both fingerprints (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "c2ad8959f25b90bf",
+      "rule": "no-replaceall",
+      "where": "www/test-agents/agent.mjs",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll on a fixed string; correct as written (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "b69219eb1ec9a453",
+      "rule": "template-explicit-unescape",
+      "where": "www/test-agents/index.html",
+      "verdict": "false positive",
+      "reason": "An HTML-escaped listing of agent.py shown on the page; nothing is unescaped (read 23 Dec, S-09).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
