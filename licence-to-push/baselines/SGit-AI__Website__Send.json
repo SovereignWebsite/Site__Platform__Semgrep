@@ -1817,27 +1817,27 @@
       "rule": "unsafe-dynamic-method",
       "where": "tests/test_modes.mjs",
       "verdict": "false positive",
-      "reason": "Test code: a lookup by a name the test itself lists; nothing from outside reaches it (read 24 Dec, S-09, v0.1.33).",
+      "reason": "Test code: a lookup by a name the test itself lists; nothing from outside reaches it (read 23 Dec, S-09, v0.1.33).",
       "reviewer": "cl-1.security.semgrep@dinis",
-      "date": "2026-12-24"
+      "date": "2026-12-23"
     },
     {
       "fingerprint": "b2786187d92db862",
       "rule": "html-in-template-string",
       "where": "tools/use-cases/pages.mjs",
       "verdict": "false positive",
-      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.33).",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.33).",
       "reviewer": "cl-1.security.semgrep@dinis",
-      "date": "2026-12-24"
+      "date": "2026-12-23"
     },
     {
       "fingerprint": "e3c80667b0183dfa",
       "rule": "html-in-template-string",
       "where": "tools/use-cases/pages.mjs",
       "verdict": "false positive",
-      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.33).",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.33).",
       "reviewer": "cl-1.security.semgrep@dinis",
-      "date": "2026-12-24"
+      "date": "2026-12-23"
     }
   ]
 }
