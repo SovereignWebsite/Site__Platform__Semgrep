@@ -1505,6 +1505,69 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e0667c96099a7126",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "27ca29394a6594db",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "e1f27c5fc664a086",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; text fields go through esc() and nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "27c2dd2fc5af1160",
+      "rule": "missing-integrity",
+      "where": "www/admin/debriefs/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "2f6e996fb9ef86cc",
+      "rule": "missing-integrity",
+      "where": "www/admin/debriefs/several-accounts-one-list.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "69b28a68760626e3",
+      "rule": "missing-integrity",
+      "where": "www/admin/debriefs/who-is-who-on-github.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "fbbfb943c2914e0b",
+      "rule": "missing-integrity",
+      "where": "www/admin/requests/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 23 Dec, S-09, v0.1.22).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-23"
     }
   ]
 }
