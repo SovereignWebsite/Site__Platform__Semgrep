@@ -560,3 +560,33 @@ d4ffc9a after round 43 was layout and one test wait only. ea9eddc repairs both p
 - **`askFirst()` in `ui.js`.** A `beforeunload` question that holds while its element is on the page and until `done()` says yes. Nothing is stored. `who.js` uses it for a passphrase that our page made, until "I have told them". `send.js` uses it for a picture that has not yet been copied, shared, saved or dragged. Info: each call adds a listener that is removed only at the next `beforeunload`, so a page that renders many results keeps a few idle listeners. That is harmless, but a `removeEventListener` when the element goes would tidy it.
 - **Texts and `check.py`.** The texts now name both ways to send a file, and a check holds that. No script or policy change beyond the above.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.47-range-ea9eddc-807c0dc.json` and its `.sig`.
+
+### Round 46, the file picture, format 1 (#280): send-280-file-picture, ea9eddc..acf6ab7 (24 Dec 20:56 UTC)
+
+A file of up to 20 MB inside one lossless PNG, made and read in the browser. No page uses it yet. I read `tests/file-picture-format.md` and `website/assets/secret/file-picture.mjs`.
+
+- **(1) "Whoever has it": offer it only with plain words, and do not make it the default.** In that mode the picture is the file and its key together. Compared with a link, two things are lost:
+  - A transfer can end, be stopped, or open once. A picture does none of these, and lives as long as any copy of it.
+  - A link's key never reaches our server. A picture that a chat, mail or cloud service keeps whole can be opened by that service, now or later.
+
+  So: make a passphrase that the page makes (the six words) the default, as on a secret card, with one person's key as the other choice. Offer "whoever has it" only with the words "Anyone who has this picture can open the file, for ever. It cannot be ended or taken back."
+- **Passphrases here are guessed offline.** A sealed key part stands in the picture for good. Whoever has the picture can try passphrases with no server to slow them, only the 600,000 PBKDF2 rounds. So a passphrase the person types is weaker here than on a link. Prefer the made six words, or say so beside the field.
+- **(2) The PNG reader.**
+  - Chunk lengths are bounded by the bytes that are left. IEND is required.
+  - Width, height and pixels are checked before any memory is taken. Only 8-bit RGB or RGBA, not interlaced.
+  - The inflate goes into a buffer of the exact size, and stops at once when more comes.
+  - The filters are linear.
+  - The header must fit: `top < height - 1`, `draw` 0 to 2, the key part at most 4096 bytes, the payload at most 20 MB plus 64 KB, and the body within the capacity of the data band.
+  - Many IDAT chunks only make one Blob.
+
+  I found no way to read or write outside a buffer.
+
+  **Info, memory.** The limit of 40 million dots allows an RGBA picture whose buffers come to about 290 MB (`out` and `rgb`), taken at once, before any data is checked. A small hostile file can make a phone's tab give up. The format needs far fewer: 20 MB at 2 bits drawing is about 9.4 million dots, plus the card. A limit near 12 million dots would cut the worst case to about 85 MB. Also refuse a width under 32 or a height under 2 at once. Those are refused today only because the header then reads as zeros.
+- **(3) The digest in the open tells nothing new.** It is SHA-256 over bytes that stand in the picture already: the sealed key part and the ciphertext. Anyone with the picture can compute it. With a passphrase it gives no shortcut to guessing, because the sealed key itself is what is guessed against. It does make two copies of one picture recognisable as the same, which any hash of the file would do too.
+- **(4) What a page must not do with it.**
+  - Never read it through `<img>` or a canvas: the dots must come from this module.
+  - Never put the key part in an address, in storage or in a note beyond the one-minute rule.
+  - Never trust the card's drawing or words. They are the maker's, as in round 43, and the page must say in its own words what the picture holds and who can open it.
+  - Treat the file's name from inside the payload as a stranger's (`cleanPath`, `plainName`, `textContent`), and show the file only by the `/open/` rules of rounds 33 and 34, never as a page.
+  - Never send the picture anywhere. Open it only after `openFile`'s GCM check, and keep the 20 MB limit.
+- **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-file-picture-280-range-ea9eddc-acf6ab7.json` and its `.sig`.
