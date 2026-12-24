@@ -546,3 +546,11 @@ The logo part was read in round 42. New is a4fad50: the `file.` card, `hand-over
 - **(6) Cancel deletes only the file just sent.** `undo()` takes the id from Google's own answer to this upload, checked by `isFileId`, never from input. The scope is `drive.file`, which only covers files this app made. `about()` asks for `size` only, with the public key and no token. Fine.
 - **(7) `as-agent.js`** now loads with `import()`, only when a test agent's key opens something. Fine.
 - **Scan.** The verdict is **fail, for coverage only**. Semgrep 1.189.0 cannot parse the new `open.js` (a syntax error at line 1 for both its JavaScript and TypeScript parsers), so the rules did not run on it. Node parses it, and the browsers in the tests run it. The verdict counts that error, and no finding. I read the diff of `open.js` by hand (points 1, 3, 4 and 7 above). Five non-INFO hits (a test server, the fixed lookup in `hand-over.js`, and `drag.mjs`) are false positives, triaged. Attestation: `SGit-AI__Website__Send-v0.1.46-file-card-418-range-d4cf775-9198513.json` and its `.sig`. It is signed, and `gate.sh verify` reports the fail verdict, as it should. Finding the construct the parser rejects is on my list for the rule tuning.
+
+### Round 44, v0.1.46 repaired: send-47-join, d4ffc9a..ea9eddc (24 Dec 20:22 UTC)
+
+d4ffc9a after round 43 was layout and one test wait only. ea9eddc repairs both points of round 43.
+
+- **The Low is repaired.** Before Google is asked, the page now says "Getting it from the sender's Google Drive…", in its own words and not the card's. The table on `/open/` says that giving the page a picture of a file counts as the press. Closed.
+- **The scanner gap is closed.** The construct that Semgrep 1.189.0 could not parse was a spread of a bare conditional inside an array literal, `...as ? [a] : [b]`. It is valid JavaScript, and it parses when written as `...(as ? [a] : [b])`. The live `open.js` (43e7435) had the same construct, reported as partial parsing at line 179. Now every rule has run on all of `open.js`: two INFO hits (`missing-template-string-indicator`), and nothing else. For the rules and for other keepers: an unparsed file is a finding about coverage, and the gate rightly fails on it.
+- **Scan.** Pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.46-repairs-range-d4ffc9a-ea9eddc.json` and its `.sig`.
