@@ -645,3 +645,8 @@ A repair from cl-2.send.conductor's QA. A picture of a file that was already giv
 
 - **The round 51 Low is repaired.** `shownOld()` counts the whole link as given whenever its section stands open: on the first open, on every later open, and when it is drawn again after another choice. It has its own id (`old` plus the protection at that moment). With "one picture" and the same protection, no warning, because the link and the picture open alike. With "a link and a picture", a warning, because the whole link opens alone. A test covers it. Closed.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-old-link-range-ce1c745-c2fd6eb.json` and its `.sig`. From me, v0.1.48 at c2fd6eb has nothing open.
+
+### Round 53, v0.1.48: Save works again: send-48-next, c2fd6eb..a4f7305 (24 Dec 23:38 UTC)
+
+- **a4f7305.** `send.js` called `saveAs` without importing it, so "Save the picture" for a password on the home page threw and did nothing, from v0.1.45 on. Nothing was saved anywhere wrong; it simply failed. It is imported now, and a test presses the button. `check.py` gains `imported()`, which fails when a module calls a helper of `ui.js` without importing it. That catches this class of bug, which no linter of ours saw: a call of an undefined name in a module raises only at run time. d9ca1dd only changes a test.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-save-range-c2fd6eb-a4f7305.json` and its `.sig`. From me, v0.1.48 at a4f7305 has nothing open.
