@@ -547,7 +547,7 @@ The logo part was read in round 42. New is a4fad50: the `file.` card, `hand-over
 - **(7) `as-agent.js`** now loads with `import()`, only when a test agent's key opens something. Fine.
 - **Scan.** The verdict is **fail, for coverage only**. Semgrep 1.189.0 cannot parse the new `open.js` (a syntax error at line 1 for both its JavaScript and TypeScript parsers), so the rules did not run on it. Node parses it, and the browsers in the tests run it. The verdict counts that error, and no finding. I read the diff of `open.js` by hand (points 1, 3, 4 and 7 above). Five non-INFO hits (a test server, the fixed lookup in `hand-over.js`, and `drag.mjs`) are false positives, triaged. Attestation: `SGit-AI__Website__Send-v0.1.46-file-card-418-range-d4cf775-9198513.json` and its `.sig`. It is signed, and `gate.sh verify` reports the fail verdict, as it should. Finding the construct the parser rejects is on my list for the rule tuning.
 
-### Round 44, v0.1.46 repaired: send-47-join, d4ffc9a..ea9eddc (24 Dec 20:22 UTC)
+### Round 44, v0.1.46 repaired: send-47-join, d4ffc9a..ea9eddc (24 Dec 20:23 UTC)
 
 d4ffc9a after round 43 was layout and one test wait only. ea9eddc repairs both points of round 43.
 
