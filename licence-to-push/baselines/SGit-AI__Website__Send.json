@@ -1883,6 +1883,24 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.36).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "9cf5645960076e56",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.40).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "433940ca2cbdc85a",
+      "rule": "missing-integrity",
+      "where": "www/learn/start/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.40).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
