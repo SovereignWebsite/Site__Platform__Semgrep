@@ -1901,6 +1901,33 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.40).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "446122588a1d927a",
+      "rule": "no-replaceall",
+      "where": "tests/test_openlock.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed string replaced in a test; nothing from outside reaches it (read 24 Dec, S-09, v0.1.41).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "7e6e030005b18aa4",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.41).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "5dee89ebd2fa28be",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.41).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
