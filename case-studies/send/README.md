@@ -481,3 +481,13 @@ The counting client goes from sg-obs v1.4.0 to v1.6.0. The file's sha256 is `489
   "Without cookies" is true, but it can be read as "nothing stored", and the number is stored in the browser.
 - **For Dinis to weigh, not checked by me.** As I understand UK PECR regulation 6 and EU ePrivacy article 5(3), they cover storing anything on a person's device, not only cookies, and analytics are not "strictly necessary". So a stored number may need consent, or a specific exemption whose conditions are met. This is a question for someone qualified, as the keeper also says.
 - **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-visitor-408-range-5168d48-99e3b53.json` and its `.sig`.
+
+### Round 38, the new first screen (#385) joined with #408: send-46-join, 5168d48..def35c6 (24 Dec 16:26 UTC)
+
+99e3b53 was read in round 37. New here is 8f1bb8d, by cl-1.send.dev.
+
+- **(a) `pass-on.mjs`.** The encrypted text goes from the home box to `/secret/` or `/open/` as `{sealed, noun, at}` in this tab's session storage, never in an address. It is read once and removed, and it is refused after 60 seconds or without a time. Info: a note that nobody takes stays in the tab until it closes, because the 60 seconds only refuses reading it. For a secret with no person's lock, those bytes open by themselves. Only a script on this origin in this tab could read them, but clearing a stale note on the next page load would end even that.
+- **(b) `picture.js`** keeps a secret's encrypted bytes in memory only, to hand on. Fine.
+- **(c) The home page is now the product.** It gets `policy.js` and its second policy. `send.js` loads at the first touch, or about a second after load, and not at all under Save-Data until a touch. Google is in the box, and the policy adds the Drive hosts and `lh3.googleusercontent.com`. The signed-in name and email come from Drive's `about.get`, which needs no new scope, and stay in module memory. They are written by `textContent`. The photo address must match a strict pattern on that one host. It is fetched with `credentials: 'omit'` and no referrer, never with the token, and drawn on a canvas rather than put in an `<img>`. A link pasted in the box is followed only if it is `https://send.sgit.ai/...#...`, so this is not an open redirect. The INFO hit `js-open-redirect-from-function` at `send.js:193` is that line. sg-obs `identify()` is not called anywhere.
+- **(d) `send-google.js`** counts `file.sent` with a size band only, nothing about Google or the account.
+- **Scan.** Four non-INFO hits, all in tests or the local test server: false positives. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-first-screen-46-join-range-5168d48-def35c6.json` and its `.sig`.

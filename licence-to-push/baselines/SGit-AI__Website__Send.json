@@ -1991,6 +1991,42 @@
       "reason": "Test code: fixed <img> lines for the speed budget test, built from a counter (read 24 Dec, S-09, round 35, v0.1.44 speed).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "0c1124a3dc5c166e",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/browser.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed regexp over our own count.js in a Playwright route (read 24 Dec, S-09, round 38, first screen #385).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "8dee78da76ba86be",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_badges.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a RegExp from a fixed fingerprint in the test (read 24 Dec, S-09, round 38, first screen #385).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "b00f1f29f1d4e77a",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/test_google.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed regexp over our own count.js in a Playwright route (read 24 Dec, S-09, round 38, first screen #385).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "dd46fcdb9c202756",
+      "rule": "no-replaceall",
+      "where": "tools/serve.mjs",
+      "verdict": "false positive",
+      "reason": "Local test server only, run on Node with replaceAll; never served (read 24 Dec, S-09, round 38, first screen #385).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
