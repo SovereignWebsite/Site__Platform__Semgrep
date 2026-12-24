@@ -590,3 +590,8 @@ A file of up to 20 MB inside one lossless PNG, made and read in the browser. No 
   - Treat the file's name from inside the payload as a stranger's (`cleanPath`, `plainName`, `textContent`), and show the file only by the `/open/` rules of rounds 33 and 34, never as a page.
   - Never send the picture anywhere. Open it only after `openFile`'s GCM check, and keep the 20 MB limit.
 - **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-file-picture-280-range-ea9eddc-acf6ab7.json` and its `.sig`.
+
+### Round 47, v0.1.47: one listener: send-47-next, 807c0dc..83b401c (24 Dec 21:04 UTC)
+
+- **`askFirst()`** now keeps a set of what to ask about. There is one `beforeunload` listener: the same function, so it is added once. It drops entries whose element has gone or whose `done()` says yes, and removes itself when the set is empty. The round 45 Info is closed. `/settings/` gains a sentence naming both ways to send a file.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.47-asks-range-807c0dc-83b401c.json` and its `.sig`.
