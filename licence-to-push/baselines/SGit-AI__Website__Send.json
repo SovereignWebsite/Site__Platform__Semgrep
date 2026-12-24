@@ -1874,6 +1874,15 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.35).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "38965696d0bd3eb9",
+      "rule": "missing-integrity",
+      "where": "www/use/phone/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.36).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
