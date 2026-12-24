@@ -1973,6 +1973,24 @@
       "reason": "The built copy of website/assets/app/zip-look.js:81; same as a9561a1b7d1d7600 (read 24 Dec, S-09, round 34, v0.1.44 viewers).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "c57843691e972b41",
+      "rule": "html-in-template-string",
+      "where": "tests/test_policy.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the test puts a copy of the hashed head script after the second policy and checks that it does not run (read 24 Dec, S-09, round 35, v0.1.44 speed).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "3adaa0b992fdbd61",
+      "rule": "html-in-template-string",
+      "where": "tests/test_speed.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed <img> lines for the speed budget test, built from a counter (read 24 Dec, S-09, round 35, v0.1.44 speed).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
