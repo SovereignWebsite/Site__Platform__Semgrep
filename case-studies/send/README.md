@@ -631,3 +631,12 @@ A format and a module only, with no page. One card holds the key that encrypts (
   - Never use the mailbox field on its own (it is a stranger's text). Never fetch it or write to it unasked.
   - Always show the text to compare, and frame the name as "calls themselves …".
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-card-410-range-193c608-fde2e4d.json` and its `.sig`.
+
+### Round 51, v0.1.48: what was given still opens: send-48-next, 7e8839b..ce1c745 (24 Dec 22:48 UTC)
+
+A repair from cl-2.send.conductor's QA. A picture of a file that was already given away still opens the file, whatever protection is chosen after it. The page now says so, and points to taking the file back.
+
+- **What is counted as given.** Copy, Share and Save through `give()`, after they succeed. A drag, and an opened right-click menu, through `taken`, which counts every way it reports, the menu included. A phone's long press is counted where it fires `contextmenu`. iOS does not reliably fire it (round 39), so a picture saved there by long press is not counted.
+- **Low: the "one link with everything" is not counted.** Opening "More choices", then "One link with everything in it", shows the whole link with its key part, a copy button, a QR code of it, and the key part as text with its own copy button. None of these calls `gone()`. Someone who copies or scans that link while it opens for anyone, and then chooses a passphrase, sees no "you gave … before" warning, though that link still opens the file. Suggested: count the opening of that section as given, because a QR code can be scanned without any event, with its own id (`old` plus the protection at that moment).
+- **`askFirst`.** It holds on the hand-over page until something was given or the old link was opened. In `watch()` it holds from the start of a sending until `end()`. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-gave-range-7e8839b-ce1c745.json` and its `.sig`.
