@@ -2027,6 +2027,69 @@
       "reason": "Local test server only, run on Node with replaceAll; never served (read 24 Dec, S-09, round 38, first screen #385).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "98f7477e6e397020",
+      "rule": "html-in-template-string",
+      "where": "tests/test_pictures.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML built in a Playwright test for drops and pastes (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "0f0e71654da01ff4",
+      "rule": "html-in-template-string",
+      "where": "tests/test_pictures.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML built in a Playwright test for drops and pastes (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "cbb9a1cb7d77abdd",
+      "rule": "html-in-template-string",
+      "where": "tests/test_secret.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML built in a Playwright test for drops and pastes (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "d6902e016162bc70",
+      "rule": "html-in-template-string",
+      "where": "tests/test_secret.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML built in a Playwright test for drops and pastes (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "10a544492c7424e9",
+      "rule": "html-in-template-string",
+      "where": "tests/test_secret.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML built in a Playwright test for drops and pastes (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "048b9f12af88a7de",
+      "rule": "html-in-template-string",
+      "where": "website/assets/secret/drag.mjs",
+      "verdict": "false positive",
+      "reason": "The drag puts <img src=\"data:image/png;base64,...\"> of our own card in the drag data: the type is our own image/png and the rest is base64, so no markup can get in (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "05cab2de89641045",
+      "rule": "html-in-template-string",
+      "where": "www/assets/secret/drag.mjs",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/secret/drag.mjs; same as 048b9f12af88a7de (read 24 Dec, S-09, round 39, live drawing #406).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
