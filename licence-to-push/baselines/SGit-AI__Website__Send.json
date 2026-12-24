@@ -1937,6 +1937,42 @@
       "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.43).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "c179466f9b5f5978",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a RegExp built from a fixed test file name with . ( ) escaped, in a Playwright test; never in the site (read 24 Dec, S-09, round 34, v0.1.44 viewers).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "2b906d5be1034ad1",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a made-up zip built in a Playwright test; no script tag reaches a page (read 24 Dec, S-09, round 34, v0.1.44 viewers).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "a9561a1b7d1d7600",
+      "rule": "no-replaceall",
+      "where": "website/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "ReplaceAll on a folder path for display, put in by textContent (h); every browser the site supports has replaceAll; correctness rule, not security (read 24 Dec, S-09, round 34, v0.1.44 viewers).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "a67bf72865925731",
+      "rule": "no-replaceall",
+      "where": "www/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/app/zip-look.js:81; same as a9561a1b7d1d7600 (read 24 Dec, S-09, round 34, v0.1.44 viewers).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
