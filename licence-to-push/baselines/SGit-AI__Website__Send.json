@@ -2144,6 +2144,24 @@
       "reason": "The built copy of website/assets/app/send.js; same as f7491f8ec9fd2b75 (read 24 Dec, S-09, round 40, the release on send-46-join).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "0d84dc65bc66bb87",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator: fixed SVG drawings with our own words, the fingerprint changed only by the words change (read 24 Dec, S-09, round 41, v0.1.45).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "070b0cdc4dfdb578",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/draw.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator: fixed SVG drawings with our own words, the fingerprint changed only by the words change (read 24 Dec, S-09, round 41, v0.1.45).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
