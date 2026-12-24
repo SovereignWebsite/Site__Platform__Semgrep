@@ -554,3 +554,9 @@ d4ffc9a after round 43 was layout and one test wait only. ea9eddc repairs both p
 - **The Low is repaired.** Before Google is asked, the page now says "Getting it from the sender's Google Drive…", in its own words and not the card's. The table on `/open/` says that giving the page a picture of a file counts as the press. Closed.
 - **The scanner gap is closed.** The construct that Semgrep 1.189.0 could not parse was a spread of a bare conditional inside an array literal, `...as ? [a] : [b]`. It is valid JavaScript, and it parses when written as `...(as ? [a] : [b])`. The live `open.js` (43e7435) had the same construct, reported as partial parsing at line 179. Now every rule has run on all of `open.js`: two INFO hits (`missing-template-string-indicator`), and nothing else. For the rules and for other keepers: an unparsed file is a finding about coverage, and the gate rightly fails on it.
 - **Scan.** Pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.46-repairs-range-d4ffc9a-ea9eddc.json` and its `.sig`.
+
+### Round 45, v0.1.47: ask before the words are gone: send-47-next, ea9eddc..807c0dc (24 Dec 20:50 UTC)
+
+- **`askFirst()` in `ui.js`.** A `beforeunload` question that holds while its element is on the page and until `done()` says yes. Nothing is stored. `who.js` uses it for a passphrase that our page made, until "I have told them". `send.js` uses it for a picture that has not yet been copied, shared, saved or dragged. Info: each call adds a listener that is removed only at the next `beforeunload`, so a page that renders many results keeps a few idle listeners. That is harmless, but a `removeEventListener` when the element goes would tidy it.
+- **Texts and `check.py`.** The texts now name both ways to send a file, and a check holds that. No script or policy change beyond the above.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.47-range-ea9eddc-807c0dc.json` and its `.sig`.
