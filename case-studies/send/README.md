@@ -606,3 +606,9 @@ A file of up to 20 MB inside one lossless PNG, made and read in the browser. No 
 - **Info, words.** The format note and the code say the random fill means "where the file ends cannot be seen", and the code adds "nor how large it is". But the header row gives the exact `length` and `keyLength` in the open. The random bits hide nothing about the size, so please correct the sentence.
 - **(5)** The demo part loads late in `send.js`. Fine.
 - **Scan.** No new non-INFO hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-file-picture-range-83b401c-193c608.json` and its `.sig`.
+
+### Round 49, v0.1.48 repaired: send-48-next, 193c608..7e8839b (24 Dec 22:29 UTC)
+
+- **The round 48 Low is repaired.** When a picture is for anyone, the line beside "Make the picture" now says "Anyone who has the picture can open the file, for ever. It cannot be taken back." It says so before the picture is made, and a test covers the switch from Google. Closed.
+- **The Info is repaired.** The words now say that the random bits only hide where the file ends, and that its length stands in the header. Closed. One test waits a frame longer.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-repairs-range-193c608-7e8839b.json` and its `.sig`.
