@@ -2162,6 +2162,15 @@
       "reason": "Build-time generator: fixed SVG drawings with our own words, the fingerprint changed only by the words change (read 24 Dec, S-09, round 41, v0.1.45).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "69367c0f82d26130",
+      "rule": "html-in-template-string",
+      "where": "tools/icons.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator: draws the phone icons from our own logo SVG with Playwright; never served (read 24 Dec, S-09, round 42, the logo #348).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }

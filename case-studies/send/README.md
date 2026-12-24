@@ -523,3 +523,13 @@ This is the last read before the release. Dinis has said yes to the release, and
 - **b216bf6: words only.** "Encrypted" replaces "locked", and "public key" replaces "open lock", in text the person reads. `tools/words.py` joins the gate. The name of a new Drive file changes too. `driveName()` is used only when a file is made, never to look one up, so no earlier file is lost. No behaviour changes.
 - **f73cc25.** (1) Text from a composing keyboard (IME) moves to the secret field only after `compositionend`, or after 1.5 s with no more input, so the first letter is no longer doubled. (2) Our link, or our encrypted text (`LINK` or `LOCKED`, the same strict patterns as the box), pasted into the empty secret field opens instead of being encrypted. Info: someone who means to send one of our links as a secret has to type around it. That is not a weakness, but it is worth a word on the page. (3) `beforeunload` asks before the only copy of a file from a link that opens once is lost, and stops asking once it is saved or shared. It is off for test agents. Fine.
 - **Scan.** Two hits in `tools/groups/draw.mjs`, a build-time generator whose fingerprints changed with the words: false positives. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-v0.1.45-range-3d99b9f-f73cc25.json` and its `.sig`.
+
+### Round 42, the new logo (#348): send-348-logo, 43e7435..d4cf775 (24 Dec 19:17 UTC)
+
+The base is the v0.1.45 release on dev (43e7435). Two commits.
+
+- **The cards.** `drawLogo()` in `drawn/engine.mjs` draws the bird and the name from fixed paths. On a card it takes the place of the old sign, in the box at the top left only. The marks that carry the message, and their corners, are not touched, so old cards open in the new reader and new ones in the old. `card.mjs` draws the same logo on the plain cards.
+- **The SVGs.** `logo.svg`, `icon.svg` and the one inline in the top bar have no script, no event attributes, no links and no `foreignObject`.
+- **The known PNGs in `check.py`.** Six sums are replaced and one added: the phone icons, made by `tools/icons.mjs` from our own SVG, and the redrawn public-key pictures of the test agents. Tests in `test_cases.mjs` and `test_contacts.mjs` read the crumb and lamp public-key pictures and expect their published fingerprints, and `test_agents.mjs` reads knot's. So a key cannot change unseen.
+- No policy change and no crypto change. d4cf775 extends the "encrypted" words check to the phone app's manifest.
+- **Scan.** One hit in `tools/icons.mjs`, a build-time generator: false positive. Triaged, rescanned: pass. Attestation: `SGit-AI__Website__Send-logo-348-range-43e7435-d4cf775.json` and its `.sig`.
