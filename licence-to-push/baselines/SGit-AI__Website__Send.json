@@ -2090,6 +2090,60 @@
       "reason": "The built copy of website/assets/secret/drag.mjs; same as 048b9f12af88a7de (read 24 Dec, S-09, round 39, live drawing #406).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "f219afb882ea62b2",
+      "rule": "js-lazy-any-regex-quadratic",
+      "where": "tests/test_google.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed regexp over our own file in a Playwright route (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "ea1f7aa96ce68193",
+      "rule": "html-in-template-string",
+      "where": "tests/test_home.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: fixed HTML in a Playwright test (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "62700e6af8ed9c99",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator: fixed HTML of our own pages, never run in a browser (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "bb1922925383c943",
+      "rule": "html-in-template-string",
+      "where": "tools/use-cases/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time generator: a script tag naming our own module path, never run in a browser (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "f7491f8ec9fd2b75",
+      "rule": "unsafe-dynamic-method",
+      "where": "website/assets/app/send.js",
+      "verdict": "false positive",
+      "reason": "A lookup on a fixed object of three ways (copy, share, save), chosen by the page's own buttons (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "6c624b38271c5c04",
+      "rule": "unsafe-dynamic-method",
+      "where": "www/assets/app/send.js",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/app/send.js; same as f7491f8ec9fd2b75 (read 24 Dec, S-09, round 40, the release on send-46-join).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
