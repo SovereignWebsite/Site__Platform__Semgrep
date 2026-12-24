@@ -2171,6 +2171,51 @@
       "reason": "Build-time generator: draws the phone icons from our own logo SVG with Playwright; never served (read 24 Dec, S-09, round 42, the logo #348).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "1e3acaaaf7a86c9c",
+      "rule": "html-in-template-string",
+      "where": "tests/pretend-google.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a pretend Google server for Playwright (read 24 Dec, S-09, round 43, v0.1.46 #418).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "476d50cf9d10707f",
+      "rule": "unsafe-dynamic-method",
+      "where": "website/assets/app/hand-over.js",
+      "verdict": "false positive",
+      "reason": "A lookup on a fixed object of three ways (copy, share, save), chosen by the page's own buttons (read 24 Dec, S-09, round 43, v0.1.46 #418).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "df2eb5d3b0909af3",
+      "rule": "unsafe-dynamic-method",
+      "where": "www/assets/app/hand-over.js",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/app/hand-over.js; same as 476d50cf9d10707f (read 24 Dec, S-09, round 43, v0.1.46 #418).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "676e635cb3d7ba9a",
+      "rule": "html-in-template-string",
+      "where": "website/assets/secret/drag.mjs",
+      "verdict": "false positive",
+      "reason": "As 048b9f12af88a7de (round 39): <img src=\"data:image/png;base64,...\"> of our own card; the line changed only to set the custom type when there is a block (read 24 Dec, S-09, round 43, v0.1.46 #418).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "7e5901b203e2e927",
+      "rule": "html-in-template-string",
+      "where": "www/assets/secret/drag.mjs",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/secret/drag.mjs; same as 676e635cb3d7ba9a (read 24 Dec, S-09, round 43, v0.1.46 #418).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
