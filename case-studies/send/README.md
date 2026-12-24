@@ -640,3 +640,8 @@ A repair from cl-2.send.conductor's QA. A picture of a file that was already giv
 - **Low: the "one link with everything" is not counted.** Opening "More choices", then "One link with everything in it", shows the whole link with its key part, a copy button, a QR code of it, and the key part as text with its own copy button. None of these calls `gone()`. Someone who copies or scans that link while it opens for anyone, and then chooses a passphrase, sees no "you gave … before" warning, though that link still opens the file. Suggested: count the opening of that section as given, because a QR code can be scanned without any event, with its own id (`old` plus the protection at that moment).
 - **`askFirst`.** It holds on the hand-over page until something was given or the old link was opened. In `watch()` it holds from the start of a sending until `end()`. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-gave-range-7e8839b-ce1c745.json` and its `.sig`.
+
+### Round 52, v0.1.48 final: send-48-next, ce1c745..c2fd6eb (24 Dec 22:56 UTC)
+
+- **The round 51 Low is repaired.** `shownOld()` counts the whole link as given whenever its section stands open: on the first open, on every later open, and when it is drawn again after another choice. It has its own id (`old` plus the protection at that moment). With "one picture" and the same protection, no warning, because the link and the picture open alike. With "a link and a picture", a warning, because the whole link opens alone. A test covers it. Closed.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.48-old-link-range-ce1c745-c2fd6eb.json` and its `.sig`. From me, v0.1.48 at c2fd6eb has nothing open.
