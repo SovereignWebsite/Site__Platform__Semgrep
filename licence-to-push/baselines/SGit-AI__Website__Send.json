@@ -1928,6 +1928,15 @@
       "reason": "Build-time drawing generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.41).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "3692f3271c2c85f3",
+      "rule": "missing-integrity",
+      "where": "www/policy/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.43).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
