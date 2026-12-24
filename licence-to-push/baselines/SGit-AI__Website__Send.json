@@ -1838,6 +1838,42 @@
       "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 23 Dec, S-09, v0.1.33).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-23"
+    },
+    {
+      "fingerprint": "9e56d4300bb31624",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.35).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "9168d9f835298ed3",
+      "rule": "html-in-template-string",
+      "where": "tools/groups/pages.mjs",
+      "verdict": "false positive",
+      "reason": "Build-time page generator (tools/), run by the keeper on the repository's own data; nothing from a visitor reaches it (read 24 Dec, S-09, v0.1.35).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "9a56b431406f872a",
+      "rule": "missing-integrity",
+      "where": "www/designs/10/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.35).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "02ede5db16e90762",
+      "rule": "missing-integrity",
+      "where": "www/designs/9/index.html",
+      "verdict": "false positive",
+      "reason": "The line is <link rel=\"license\">, a link to the licence text and not a resource the browser loads (read 24 Dec, S-09, v0.1.35).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-24"
     }
   ]
 }
