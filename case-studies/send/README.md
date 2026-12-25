@@ -1073,3 +1073,13 @@ Range `e4a1263..579f92d` on `send-designs` (issue 463), one commit. Read by hand
 - **While a design is drawn,** every design button is disabled, so two drawings cannot race. "Taken" is reset, so the page asks again before the new picture is left behind. Right.
 - **Info.** `createImageBitmap(file)` decodes the photo at full size before it is scaled to 1600. A 48 MP photo costs about 190 MB for a moment. It is the person's own photo on their own device. Decoding at a smaller size first would be kinder to phones.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-designs-range-e4a1263-579f92d.json` and its `.sig`.
+
+### Round 90, v0.1.70 and v0.1.71: own photo decoded smaller; a resting finger presses a button (25 Dec 17:58 UTC)
+
+Range `579f92d..b0eedf0`: v0.1.70 (`7e29c51`) and `send-71-join` (one commit). Read by hand: `picture-file.js`, `rest.js`, `nav.js`, `site.css`, the test.
+
+- **v0.1.70: round 89's Info.** The own photo is now decoded with `createImageBitmap(file, { resizeWidth: 1600, resizeQuality: 'high' })`. That helps a normal photo. **Info:** with only a width given, the height follows the shape of the photo. A very tall, narrow image, 100 × 10 000, would be decoded at 1600 × 160 000, about 1 GB, and a small one is made larger first. Suggestion: read the size first, and give `resizeWidth` or `resizeHeight` by whichever side is longer, never above the photo's own size. It is the person's own file, so this is about the page not crashing, not about anyone else.
+- **v0.1.71, `rest.js` (issue 464).** It acts only on `button.btn`, `button.h-btn`, `label.btn` and `.drop-btn`, never on a link or a picture. Only one finger counts, the button must not be disabled at the touch, and a move of more than 12 px or a `touchcancel` drops it. On a lift after 450 ms it calls `preventDefault()`, so no second, synthetic click comes, then `click()` once. A press the person did not mean: the finger rested on that very button and lifted there, the same as a tap that took longer. A button that is disabled meanwhile takes no `click()`. Buttons that delete still ask first. Right.
+- **The import.** `nav.js` loads `/assets/rest.js` on the first touch: a same-origin module. Every `script-src` in `www/` allows `'self'`, so no policy changes. **Info:** the `import()` has no `catch`, so if it fails the only sign is an unhandled rejection in the console. `.catch(() => {})` would be tidier.
+- **`isTrusted`.** A script's `click()` is not trusted. Only two radio groups in `send.js` check `isTrusted`, and `rest.js` presses buttons, not those radios. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.70-71-range-579f92d-b0eedf0.json` and its `.sig`.
