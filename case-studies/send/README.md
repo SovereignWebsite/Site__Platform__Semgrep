@@ -761,3 +761,16 @@ v0.1.51 (86f3270) waits for Dinis. Read whole against it.
 
 - **`shortNames()` in `send-look.js`.** A name longer than 20 characters in the list of the box that sends becomes its first 8 and last 8 characters in a button. One press shows the whole name. Every piece goes in by `textContent`, through `h`, and the button's `aria-label` carries the whole name for a screen reader. The `MutationObserver` marks what it has done (`data-short`), so its own changes do not set it off again. It is disconnected on close. Fine.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.53-names-range-dba8fb7-d36285a.json` and its `.sig`. With rounds 63 and 64, v0.1.53 at d36285a has nothing open from me. The question of one press before a key is made inside an app is with Dinis.
+
+### Round 66, v0.1.54: the words of /learn/security/: send-54-docs, d36285a..e4ebbf1 (25 Dec 06:49 UTC)
+
+Words only. I checked each new sentence against the code and against this report.
+
+- **"From 22 to 25 December 2026 it read every change of this site from v0.1.5 to v0.1.53".** The dates and the range are right: round 1 was on 22 December at 23:24 UTC, and round 65 read the end of v0.1.53. But "every" is more than I can show. This report reads ranges as the keeper sent them, and it does not name v0.1.6, v0.1.10, v0.1.17 or v0.1.30 on their own. They may sit inside a range, but I did not check that version by version. Suggested words: "From 22 to 25 December 2026 it read the changes of this site from v0.1.5 to v0.1.53, range by range as they were sent to it, most of them before they went live".
+- **"Swapping keys shows if somebody stands in between".** One sentence needs a change. "The number proves that these two keys belong together, and the call is what proves who has them" mixes up two things. "Belong together" is what the round trip proves (round 50), not the number. The number, read to each other on a call, is what proves that nobody stands in between. Suggested words:
+  - "Compare it on a call: if it differs, stop. Somebody may have changed a key on the way, or one of you has made a new key, and then you swap again."
+  - "The same number on both phones, read to each other on a call, proves that each of you has the other's real key, with nobody in between."
+  - "After a swap, a secret or a file that you send that person is signed with your key (ECDSA P-256). Their page says who signed it, by the name they keep for you, and whether they compared your key. When your browser cannot sign it, it says so, and it goes unsigned."
+- **"Inside another app, the app can look too"** is true: such an app can run its own script in the page, past any policy (round 63).
+- **"A file inside a picture … no server of ours gets it"** is true (rounds 46 and 48). The new "Whoever has the picture or the link …" is true for all three choices.
+- **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-v0.1.54-security-page-range-d36285a-e4ebbf1.json` and its `.sig`.
