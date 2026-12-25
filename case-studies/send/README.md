@@ -1438,3 +1438,14 @@ Range `0baddb4..fef1a96` on `send-82-svg`, two commits, for after v0.2.0. Read b
 - **Scan.** Four new test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.82-svg-range-0baddb4-fef1a96.json` and its `.sig`.
 
 Verdict: the clip fix should come first; then it may be joined.
+
+### Round 112, v0.2.0: the first release (25 Dec 22:54 UTC)
+
+Range `e8903f3..24bb79b` on `send-200-join`, two commits on the live v0.1.81. Dinis said yes to v0.2.0 at about 22:54 UTC, per the keeper.
+
+- **What was read before, unchanged.** `release.yml`, `tools/release.py`, `ci.yml`, `deploy-pages.yml`, `tools/bounty.py` and `releases/v0.2.0.md` are byte for byte what rounds 107 and its follow-up read (`63b2de30`). Every action in every workflow is pinned by a full commit. The HEIC code (`heic-jpeg.mjs`, `heic-show.js`) is byte for byte what round 110 passed.
+- **New.** The version (`v0.2.0`) and its entry, and two sentences: `features.json`, where Markdown, CSV and folders are now shown and a PDF is still saved, and `/learn/start/`. Both are true by the rounds that read those viewers. No code of a page changes.
+- **Open, carried and known** (round 107): SEND-4 accepted, SEND-10 answered in words, the Low residuals of SEND-14 and SEND-15, the hvcC coded-size Info, and the notes by design. Nothing that stops a release.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.0-range-e8903f3-24bb79b.json` and its `.sig`.
+
+Verdict: pass. v0.2.0 may be released.
