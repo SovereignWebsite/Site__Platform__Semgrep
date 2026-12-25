@@ -1168,3 +1168,20 @@ Range `c1c4ac8..a8e29a2` on `send-75-join`: the Markdown page as joined on top o
   - the table separator test (now line 110) is quadratic;
   - nothing strips or isolates the bidi controls around the shown host.
 - **Scan.** Only the two true `detect-redos` hits on the separator test are new and open. Pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.75-range-c1c4ac8-a8e29a2.json` and its `.sig`.
+
+### Round 96, v0.1.75 final: round 95's points for Markdown (25 Dec 19:17 UTC)
+
+Range `a8e29a2..93c7f46` on `send-75-join`, one commit. Read by hand: `markdown.js`, `markdown.css`, the tests.
+
+- **Low 1 is closed.** `isSeparator()` tests the pattern only on a line of at most 1000 characters. I measured that length: about 0.5 ms a line, so a whole 1 MB file made of such lines costs about half a second, not minutes. A test opens a 1 MB line. The two new `detect-redos` hits on the guarded pattern are baselined with that measurement.
+- **Low 2 is closed.** The bidi controls (U+061C, U+200E, U+200F, U+202A to U+202E, U+2066 to U+2069) are taken out of the whole text before it is read. The host is a `<bdi dir="ltr">`, and links have `unicode-bidi: isolate`. Right.
+- **The Infos are closed:**
+  - Pictures: one unpack and one address per path, one after another, at most 100, and no more starts once 200 MB is shown.
+  - The whole `mailto:` is shown, query included.
+  - For our own host: "a link to Send: …" with path, query and fragment, up to 200 characters.
+  - A link to another file of the zip is a `<button>`.
+
+  Right.
+- **Scan.** After the baseline: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.75-final-range-a8e29a2-93c7f46.json` and its `.sig`.
+
+Verdict: v0.1.75 has nothing open from round 95. It may go live.

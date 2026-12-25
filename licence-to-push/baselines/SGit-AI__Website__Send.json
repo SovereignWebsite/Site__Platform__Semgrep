@@ -2450,6 +2450,24 @@
       "reason": "Measured, not assumed: the paragraph stop (line 109) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "bf0d151ff9aa56f7",
+      "rule": "detect-redos",
+      "where": "website/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Guarded: isSeparator() tests the pattern only on a line of at most 1000 characters; measured at that length about 0.5 ms a line, so a whole 1 MB file of such lines costs about half a second, and a test opens a 1 MB line fast (read 25 Dec, S-09, round 96, v0.1.75 final).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "23012154bdede53f",
+      "rule": "detect-redos",
+      "where": "www/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Guarded: isSeparator() tests the pattern only on a line of at most 1000 characters; measured at that length about 0.5 ms a line, so a whole 1 MB file of such lines costs about half a second, and a test opens a 1 MB line fast (read 25 Dec, S-09, round 96, v0.1.75 final).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
