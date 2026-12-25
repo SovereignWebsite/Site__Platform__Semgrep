@@ -1292,3 +1292,23 @@ Range `ea2021a..06d565e` on `send-80-join`, one commit. Read by hand: `gallery.j
 ### Round 104, v0.1.80 final: a long folder cut, and "Paste picture" when its code does not load (25 Dec 21:44 UTC)
 
 Range `ea2021a..cc53c0e` on `send-80-join`: round 103's commit and one more (`cc53c0e`). A folder over 80 characters is cut in the middle on a card, keeping 40 characters at the start and 39 at the end, and the opened file still shows all of it. Round 103's Info is closed. On `/open/`, a failed `import('./clip.js')` now says "That did not load. Press again." instead of failing in silence. The tests have a clipboard of their own. Right. One cosmetic point: the cut can split a surrogate pair, the same as round 99's cell. Scan: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.80-final-range-ea2021a-cc53c0e.json` and its `.sig`. Verdict: v0.1.80 may go live.
+
+### Round 105, v0.1.81: a HEIC photo shown where the browser can (issue 467, step 5) (25 Dec 21:49 UTC)
+
+Range `cc53c0e..b1cf612` on `send-81-join`, one commit. Read by hand: `heic-show.js`, `viewers.js`, the lines in `file-look.js` and `gallery.js`, the tests.
+
+- **What holds.**
+  - A HEIC is known by its first bytes, never by its name, and the late viewers are loaded only for their kind.
+  - The picture is an `<img>` from a `blob:` address of type `image/heic`, which runs nothing. Where the `<img>` cannot draw it, a PNG made from the decoded dots is shown instead, so nothing of the file but its picture.
+  - The place line of `photo-said.js` comes under it, and every address is revoked on close. Where the browser cannot draw it at all, one plain sentence and Save.
+- **Low: the limit of dots comes after the decoder.** The keeper asked what a file that claims to be huge would do. `use.decode()` is `createImageBitmap`, then an `<img>`, and either decodes the whole picture before `width * height <= MOST_PIXELS` is checked. A file that says, honestly or not, that it is tens of thousands of dots wide makes the browser's decoder try to allocate it first. In Safari, the one browser that decodes HEIC, that can cost the tab. In the gallery it happens without a press, for a card near the screen.
+
+  Fix:
+  - Before any decode, read the size cheaply with `shownSize()` from `heic-jpeg.mjs` (`ispe`, `clap`, `irot`) and refuse above `MOST_PIXELS`.
+  - When the primary item is a `grid`, also read the grid's own output width and height and its tile count, and refuse when they exceed the limit or do not match `ispe`.
+  - Keep the check after decoding as a second guard.
+  - In the gallery, give HEIC cards the card limit (25 MP) on the size read before decoding.
+- **Info.** For a photo near 100 MP, the PNG way allocates a canvas of about 400 MB and encodes a PNG of it. Where the `<img>` itself cannot draw, a smaller limit for that way would spare older phones.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-range-cc53c0e-b1cf612.json` and its `.sig`.
+
+**The trial copy with the five points (issue 311).** It lies in Issues__Send, which I do not read: it may be private. I asked the keeper to paste the README and the patch, or to put them where I may read them.
