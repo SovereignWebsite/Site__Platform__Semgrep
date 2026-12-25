@@ -1209,3 +1209,15 @@ Range `f0ef92e..35b42b8` on `send-76-join`: the Markdown words of the join, read
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.76-final-range-f0ef92e-35b42b8.json` and its `.sig`.
 
 Verdict: v0.1.76 has nothing open from rounds 97 and 98. It may go live.
+
+### Round 99, v0.1.77: a CSV or TSV file as a table (issue 467, step 4) (25 Dec 20:30 UTC)
+
+Range `35b42b8..f123d7d` on `send-77-join`, one commit. Read by hand: `csv.js`, the hook in `file-look.js`, `markdown.css`, `open-box.css`, the tests.
+
+- **Text only.** Every cell is made with `h()`, which means `textContent`. No markup, no links, no formulas worked out. Right.
+- **Limits.** 1 MB, 500 rows plus the head, 50 columns, and 10 000 characters a cell, cut with an ellipsis. The text is walked once. The total in all cells cannot exceed the 1 MB input. Right.
+- **Quoting that never ends.** I timed the parser in node on 1 MB of each hostile shape: an unclosed quote takes 87 ms, all commas 12 ms, all line breaks 41 ms, all `""` 28 ms, a mix 17 ms. All linear. An unclosed quote becomes one cell, cut at 10 000 characters. Right.
+- **Bidi.** The marks that turn text round are taken out of the whole text before it is read, and out of "See it as text". The number test is capped at 40 characters. Right.
+- **Info: formulas once saved.** Nothing is worked out here, but "Save the file" gives the original. A cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return can be worked out by a spreadsheet app that opens it (CSV injection). Suggestion: when any shown cell begins so, one line: "Some cells begin with = or a sign like it. A spreadsheet app may run them as formulas: open the file only if you trust the sender."
+- **Info: a cut cell.** `cell.slice(0, 10000)` can split a surrogate pair, which leaves one broken character before the ellipsis. Cosmetic.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.77-csv-range-35b42b8-f123d7d.json` and its `.sig`.
