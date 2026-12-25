@@ -2468,6 +2468,24 @@
       "reason": "Guarded: isSeparator() tests the pattern only on a line of at most 1000 characters; measured at that length about 0.5 ms a line, so a whole 1 MB file of such lines costs about half a second, and a test opens a 1 MB line fast (read 25 Dec, S-09, round 96, v0.1.75 final).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "1bcb69ab2a70d7be",
+      "rule": "no-replaceall",
+      "where": "website/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll('/', ' / ') on a folder name already stripped of bidi marks, shown by textContent; the same line as before with plain() added, so a new fingerprint (read 25 Dec, S-09, round 97, v0.1.76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "c73317bffcf03ab0",
+      "rule": "no-replaceall",
+      "where": "www/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll('/', ' / ') on a folder name already stripped of bidi marks, shown by textContent; the same line as before with plain() added, so a new fingerprint (read 25 Dec, S-09, round 97, v0.1.76).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
