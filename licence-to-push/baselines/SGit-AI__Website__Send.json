@@ -2216,6 +2216,15 @@
       "reason": "The built copy of website/assets/secret/drag.mjs; same as 676e635cb3d7ba9a (read 24 Dec, S-09, round 43, v0.1.46 #418).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-24"
+    },
+    {
+      "fingerprint": "6bff84436d514099",
+      "rule": "detect-redos",
+      "where": "tests/test_file_picture_page.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a fixed regexp over our own page text in a Playwright test, bounded by the page; never in the site (read 25 Dec, S-09, round 70, v0.1.57).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }

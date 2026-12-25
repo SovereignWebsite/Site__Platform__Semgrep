@@ -3,7 +3,7 @@
   "repository": "SGit-AI/SGit-AI__Website__Send",
   "commit": "21eb2628dd40d125fa2bf5145fb085f55bc3d108",
   "tree": "6fc326ec56c3f4fec91dfb80a5e1b22bb3f75b14",
-  "scanned_at": "2026-12-25T10:38:27Z",
+  "scanned_at": "2026-12-25T10:41:24Z",
   "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
   "ruleset": {
     "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
@@ -15,7 +15,7 @@
     },
     "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
     "baseline": "SGit-AI__Website__Send.json",
-    "baseline_sha256": "524462f7ba398361dee31df1ebeb84907f3b4ff84ff236f4b41eabbafb4d23a3",
+    "baseline_sha256": "92cd5e29a3d65bb8c1bc34443b34a5d406f9af1197337d2d62d453a56f103ace",
     "shared_baselines": {
       "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
     }
@@ -24,8 +24,8 @@
     "rules_run": null,
     "results": 606,
     "dropped_by_tuning": 108,
-    "suppressed_by_baseline": 229,
-    "open": 269,
+    "suppressed_by_baseline": 230,
+    "open": 268,
     "errors": 0,
     "partial_parsing": 49
   },
@@ -717,14 +717,6 @@
       "severity": "INFO",
       "fingerprint": "2465acfa83b1ed29",
       "new_in_this_change": false
-    },
-    {
-      "rule": "detect-redos",
-      "path": "tests/test_file_picture_page.mjs",
-      "line": 189,
-      "severity": "WARNING",
-      "fingerprint": "6bff84436d514099",
-      "new_in_this_change": true
     },
     {
       "rule": "missing-template-string-indicator",
@@ -2433,7 +2425,7 @@
   ],
   "base": {
     "commit": "9b7782ccac3106cdd2dd7f3e6ce78d7647a26307",
-    "new_open": 1
+    "new_open": 0
   },
   "verdict": "pass",
   "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
