@@ -1385,3 +1385,21 @@ Range `ca36def..5546ab5` on `send-82-svg`, one commit, for after v0.2.0. The rul
 - **Scan.** Four new test warnings, `html-in-template-string` on made-up SVG texts, baselined as false positives. The two parse errors stand.
 
 Verdict: not yet. The parse fix, and the three Lows, should come before it is joined. Then I read it again.
+
+### Round 109, v0.1.81: the size of a HEIC read before any decoder (the repair of round 105) (25 Dec 22:17 UTC)
+
+Range `b1cf612..0baddb4` on `send-81-join`, one commit. Read by hand: `heic-jpeg.mjs` `shownSize()`, `itemType()`, `refsFrom()`, `itemStart()`, `heic-show.js`, `gallery.js`, the tests. `itemStart()` was run in node on hostile tables.
+
+- **What holds.**
+  - `shownSize()` now runs before any decoder in both the viewer and the gallery, where the gallery uses the card limit. A size that cannot be read means the photo is not shown.
+  - Only `hvc1`, `av01` and `grid` primaries pass.
+  - For a grid, the output size must equal its `ispe`, the rows times the columns must equal the `dimg` count, and there are 4096 tiles at most. The number of pixels counted is the larger of the output and the tiles times the first tile.
+  - The PNG way is capped at 50 MP. A hostile offset in `iloc` ends in null.
+
+  Round 105's Low is closed for an honest size and a grid that agrees.
+- **Low A, measured: the `iloc` reader can be made to loop for minutes.** The offset, length and index sizes may be 0, as the format allows, so an extent reads nothing. Each item may declare 65 535 extents, and the items are bounded only by the box's end, at 6 bytes an item. With the grid's own entry last: 1000 items take 317 ms, and 10 000 items, an 80 KB table, take 3.2 s. A table near the 4 MB cap would take minutes, on the main thread, and in the gallery with no press. Fix: cap the extents for the whole table, check the end inside the extent loop, and stop at the first entry of the wanted item.
+- **Low B: only the first tile's size is read.** The format wants all tiles the same size, but a decoder may decode each tile by its own size. A second tile that claims 60 000 × 60 000 passes. Fix: require every tile's `ispe` to equal the first.
+- **Info, a residual.** Every size here is what the file claims. A decoder allocates by the coded stream (the SPS in `hvcC`), so a file whose `ispe` and grid agree but whose stream says more passes the check before decoding, and only the check after decoding sees it. Reading the SPS's width and height would close it.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-final-range-b1cf612-0baddb4.json` and its `.sig`.
+
+Verdict: pass under the release rule (Low). I recommended the two small fixes before v0.1.81 goes live, since this commit is there to keep a file from holding up the tab. The owner decides.
