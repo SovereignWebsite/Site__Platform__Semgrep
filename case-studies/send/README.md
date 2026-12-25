@@ -995,3 +995,26 @@ Range `5fc3de8..83fa5ff` on `send-68-join`, one commit. Read by hand: `google.js
 - **Round 83's Info is closed.** `whoAmI()` now captures the token of its own sign-in and gives back `end()`, which calls the existing `revoke()` with that token. `other()` calls it only when both addresses are known and differ: for the same account, ending the old grant would end the new sign-in too, and the test checks that nothing is ended then. The page says "has ended" only when Google confirmed it, and "ends by itself within the hour" otherwise. Right.
 - **A second fault, found by the keeper in `google-return.js`, is repaired in the same commit.** It was live, so its details wait for the release. I read the repair line by line: the token never reaches Send's page, no request goes anywhere but the one Google host the page's policy allows, and when Google does not confirm, the page stays open and says where to remove Send. Right.
 - **Scan.** Two new ERROR hits, both `google-token-reaches-unsafe-sink` on the revoke line in `website/` and `www/`: the same false positive triaged on 23 Dec, with a new fingerprint because the line changed. Baselined, rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.68-revoke-range-5fc3de8-83fa5ff.json` and its `.sig`.
+
+### Round 85, HEIC second reading: round 81 and 82 answered (25 Dec 16:42 UTC)
+
+Range `baec1bb..daa59f3` on `send-66-heic`, three commits. Read by hand: `photo-heic.mjs`, `photo-data.mjs` `unpack()`, the tests and the CI line. The question: can it be connected to Send, with everything it does not know going as it is?
+
+- **`unpack()` in 8 KB pieces (round 81).** A writer feeds the stream 8 KB at a time and stops once `most` bytes have come out. The reader cancels, which makes a waiting write fail, and that failure is caught. One read now holds what 8 KB can unpack to, not what the whole input can. Right.
+- **What no item points to (round 82, point 1).** The parts of each `mdat` and `idat` outside every item's extents, and the contents of top-level and `meta`-level `free` and `skip` boxes (their headers kept), are written over with zeros. This is done 256 KB at a time, and only where the bytes are not zero already. More than 64 MB of such bytes means the file goes unchanged. The proof reads every zeroed range back and checks that it is zero. Right.
+- **Properties and groups (round 82, point 2).** `ipco` may hold only `hvcC`, `ispe`, `pixi`, `colr`, `irot`, `imir`, `clap`, `pasp`, `auxC`, `rloc` and `lsel`, and `iprp` only `ipco` and `ipma`. `grpl` may hold only `altr` and `ster`. Anything else: unchanged. `udes` (a user description) is rightly not on the list. `colr` can carry an ICC profile, as JPEG, PNG and WebP keep theirs. Right.
+- **Item names (round 82, point 3).** Each name must be empty, or at most 32 plain characters. The refusal does not repeat the name. Right.
+- **The XMP of an auxiliary picture by a keep-list, EMPTY as shipped (round 80, terms 1 to 7).** `technicalOnly()` reads tokens and refuses all of these:
+  - entities, DOCTYPE, CDATA, comments, other processing instructions;
+  - a default namespace, or an undeclared or unknown namespace;
+  - text outside a property, more than 512 elements, nesting below a property;
+  - a value that is not a number, a boolean or a short version;
+  - a name not on the list for its namespace's version.
+
+  With the list empty, any auxiliary XMP with content means unchanged, as before. The Exif of an auxiliary picture is now blanked like the main one's, and proven. `pillow-heif` is pinned in CI. Right.
+- **Info: slack inside `meta`'s leaf boxes.** `boxes()` makes the boxes fill their parent exactly. But the bytes inside a leaf after its known fields stay as they are, and the proof keeps them. These are the `hdlr` name string, and anything after an `infe`'s strings or after `iloc`'s entries. Suggestion: give the `hdlr` name the same rule as item names, and refuse leftover bytes after an `infe`'s fields.
+- **Info, for when the keep-list is filled.** `technicalOnly()` refuses any attribute on `x:xmpmeta`. XMP writers often put a toolkit attribute there. Check the real files when they are looked at. Until then it fails safe: the file goes unchanged.
+- **For the record.** After `83fa5ff`, v0.1.68 changed two CSS lines (which element is `position: relative`) and a test, in `ddc7614`. Read; nothing for security.
+- **Scan.** One new WARNING, `html-in-template-string`, in `tests/test_photo.mjs`. It is test code that builds made-up XMP for `technicalOnly()` to refuse. Baselined as a false positive and rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-second-range-baec1bb-daa59f3.json` and its `.sig`.
+
+Verdict: good enough to connect to Send. The two Infos do not stop a release.

@@ -2360,6 +2360,15 @@
       "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one Google host in this page's connect-src; the line changed only by adding keepalive, so the request outlives the window (read 25 Dec, S-09, round 84, v0.1.68).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "1b96447ecd7a975b",
+      "rule": "html-in-template-string",
+      "where": "tests/test_photo.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the template strings build made-up XMP packets passed as bytes to technicalOnly(), which must refuse them; nothing reaches a page (read 25 Dec, S-09, round 85, HEIC second reading).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
