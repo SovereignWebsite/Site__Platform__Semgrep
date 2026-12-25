@@ -756,3 +756,8 @@ v0.1.51 (86f3270) waits for Dinis. Read whole against it.
 - **The round 63 Low is repaired.** Nothing of the browser is replaced any more. The two places that save, `saveAs()` in `ui.js` and `secret.mjs`, dispatch one `saved` event on `document` with that blob. `inside.js` listens only inside an app, and holds that one blob until its box closes, when its address is revoked. The event fires outside apps too, with no listener there. Any script on the page could already reach the blob, so the event gives away nothing new. Closed. The Info about one press before a key is made inside an app has gone to Dinis as a question.
 - d369733 adds a line to the starter guide and its check in the gate.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.53-saved-range-f06c09c-dba8fb7.json` and its `.sig`.
+
+### Round 65, v0.1.53 complete: long file names on a phone (#437): send-53-inside, dba8fb7..d36285a (25 Dec 05:43 UTC)
+
+- **`shortNames()` in `send-look.js`.** A name longer than 20 characters in the list of the box that sends becomes its first 8 and last 8 characters in a button. One press shows the whole name. Every piece goes in by `textContent`, through `h`, and the button's `aria-label` carries the whole name for a screen reader. The `MutationObserver` marks what it has done (`data-short`), so its own changes do not set it off again. It is disconnected on close. Fine.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.53-names-range-dba8fb7-d36285a.json` and its `.sig`. With rounds 63 and 64, v0.1.53 at d36285a has nothing open from me. The question of one press before a key is made inside an app is with Dinis.
