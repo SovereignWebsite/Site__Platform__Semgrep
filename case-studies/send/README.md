@@ -1062,3 +1062,14 @@ Range `2c64b99..e4a1263` on `send-69-heic-connect`, one commit. Read by hand: `s
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.69-preview-range-2c64b99-e4a1263.json` and its `.sig`.
 
 **v0.1.69, from my side:** rounds 85 to 88 pass. What is left is Info only: the slack of `iref` entries and of `ipma` (round 87), and the `x:xmpmeta` note for when the keep-list gets its first names. Nothing stops the release. The owner decides.
+
+### Round 89, designs for the file picture (25 Dec 17:40 UTC)
+
+Range `e4a1263..579f92d` on `send-designs` (issue 463), one commit. Read by hand: `picture-file.js`, `file-picture-art.mjs`, `file-picture-card.mjs`, the tests.
+
+- **The same locked file for each drawing.** `again(design)` passes the same `keyPart` and `payload` to `makePicture()`, and only the card's colours and the drawing differ. The keeper asked whether that is a problem. It is not. Nothing is encrypted again: the same ciphertext is carried a second time, so no nonce meets a second plaintext. Two pictures of one file can be seen to belong together, but either picture with the words already opens that file, so linking them tells nobody more. Someone who wants two pictures that cannot be linked, for two people, sends the file twice. That could be one line on the page. Right.
+- **A person's own photo.** It goes through `createImageBitmap`, is drawn on a canvas at most 1600 wide or high, and only `getImageData` is kept, so no Exif, XMP or other hidden data comes along. The canvas is released after. The page says that everybody who sees the picture sees that photo. A file the browser cannot read says "did not work" and the picture stays as it was. Right.
+- **Object URLs.** Each new drawing gets a new URL and the old one is revoked. `close()` revokes the last one. Right.
+- **While a design is drawn,** every design button is disabled, so two drawings cannot race. "Taken" is reset, so the page asks again before the new picture is left behind. Right.
+- **Info.** `createImageBitmap(file)` decodes the photo at full size before it is scaled to 1600. A 48 MP photo costs about 190 MB for a moment. It is the person's own photo on their own device. Decoding at a smaller size first would be kinder to phones.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-designs-range-e4a1263-579f92d.json` and its `.sig`.
