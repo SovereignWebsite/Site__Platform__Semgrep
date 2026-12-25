@@ -946,3 +946,17 @@ v0.1.64 now has the sentence beside "Check if they still work" (3239307).
    - HEIC sequences (Exif under `moov`): unchanged, as planned.
 6. **AVIF** has the same structure (an `ftyp` of `avif` or `avis`). Either cover it with the same tests or keep refusing it by name. Never let it slip through because it looks like HEIC.
 7. **Tests.** Made-up files only: libheif's `heif-enc` with a place in the open sea, pillow-heif to read them back. Add grid images (tiles), a depth or alpha auxiliary image, a thumbnail with and without Exif, `iloc` versions 1 and 2 with a `base_offset`, a `largesize` box, a trailer, and every hostile case on the list. Use the same review before it ships.
+
+### Round 81, v0.1.67: a place in the packed text of a PNG (#450): send-67-join, 1b68928..3e2cc46 (25 Dec 15:43 UTC)
+
+Also noted here: the HEIC auxiliary-XMP keep-list of 25 December 15:39 UTC. It is accepted on terms: read as tokens under limits, namespace URIs pinned from real files, fixed names per version, short numeric values only, the aux Exif blanked or else unchanged, and the tests to prove it. The keeper says that list starts empty until there is a real file that may be looked at.
+
+- **`photo-data.mjs`.**
+  - `pngText()` reads `tEXt`, `iTXt` and `zTXt`, and unpacks packed text with `unpack()`, at most 64 KB out, so XMP in packed form is also read for the words.
+  - `iptcPlace()` tests the IPTC bytes for the four place fields directly.
+  - `text()` decodes as `latin1` with `TextDecoder`, in place of the long spread (the round 79 Info). Closed.
+
+  What is taken off did not change: these only make the words more exact. Right.
+- **`photo-read.mjs`** now shows the unpacked text of `zTXt` and packed `iTXt` (cut, as text), using the same `unpack()`.
+- **Info: the 64 KB cap is on what is kept, not on what one read can bring.** `unpack()` hands the whole packed input, up to 64 KB, to `DecompressionStream` as one blob, so a single `read()` can return what that input expands to before the cap applies. Deflate can expand about a thousandfold, so that is tens of megabytes for a moment. Round 34 named the same effect, and `zip.js` feeds 8 KB pieces for it. Feed the input in small pieces through a writer here too, stopping as soon as 64 KB have come.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.67-png-text-range-1b68928-3e2cc46.json` and its `.sig`.
