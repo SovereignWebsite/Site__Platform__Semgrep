@@ -1115,3 +1115,15 @@ Commit `dd320ae` on `send-70-heic-jpeg`, read against `e4a1263`. Read by hand: `
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-jpeg-range-e4a1263-dd320ae.json` and its `.sig`.
 
 Verdict: may be joined switched off. Switch it on only after the trial on a real iPhone named in the module.
+
+### Round 93, v0.1.73: the last slack, 461 by round 92's points, and a page to measure on an iPhone (25 Dec 18:44 UTC)
+
+Range `9015194..4293af7` on `send-73-heic-jpeg`, three commits: the first is `dd320ae` of round 92, brought over. Read by hand: `photo-heic.mjs`, `heic-jpeg.mjs`, `several.js`, `heic-test.mjs` and its page, the tests.
+
+- **Round 87's Info is closed.** Each `iref` reference must end exactly where its ids end. `ipma` is now parsed: the count, each item's id and associations, 1 or 2 bytes each by the flag. The count is capped, each step is bounded, and it must end exactly. Right.
+- **Round 92's points.** Still `use.on = false`. The decoder is found by trying (`createImageBitmap` first, then an `<img>`), never by the browser's name. A half turn or a mirror, which the size check cannot see, is cleaned in place, and so is a photo above 16 777 216 pixels. The JPEG's size is read from its frame header. Every `img-src` that uses it allows `blob:`. Right.
+- **Round 92's Info is closed.** A name that is already taken in a folder or zip gets a number (case is ignored). Right.
+- **`/tools/heic-test/`.** The page is `noindex` and in no menu. With `default-src 'none'` and no `connect-src`, the page cannot send the photo anywhere. "Copy the results" copies sizes, dimensions, the turn, the kinds of auxiliary pictures, times and the browser's user agent. It never copies the file's name or anything read from its Exif or XMP. The test file is named `IMG_0001.HEIC` and is checked not to appear. Its object URLs are revoked on the next run. Right. **Info:** the description says "Nothing leaves the page", but the page has the site's counter frame like every page, so "Nothing of the photo leaves the page" would be exact.
+- **Scan.** One new WARNING, `detect-non-literal-regexp`, in `tests/test_photo.mjs`, built from the test's own literal pattern. Baselined as a false positive, then rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.73-range-9015194-4293af7.json` and its `.sig`.
+
+Verdict: v0.1.73 may go live. Making a JPEG stays off until the iPhone results are in.

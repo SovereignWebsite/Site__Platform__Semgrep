@@ -2369,6 +2369,15 @@
       "reason": "Test code: the template strings build made-up XMP packets passed as bytes to technicalOnly(), which must refuse them; nothing reaches a page (read 25 Dec, S-09, round 85, HEIC second reading).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "7b55258f79fbe238",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_photo.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the RegExp is built from the test's own literal pattern (want[0].source) to wait for the result lines; no input from outside (read 25 Dec, S-09, round 93, v0.1.73).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
