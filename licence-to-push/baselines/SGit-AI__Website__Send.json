@@ -2549,6 +2549,42 @@
       "reason": "Test code: template strings build made-up SVG texts given to the viewer under test; nothing reaches a page but through svg.js, which draws only on a canvas (read 25 Dec, S-09, round 108, v0.1.82).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "4e2872198390c033",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse; nothing reaches a page (read 25 Dec, S-09, round 111, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "1324af5202da6119",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse; nothing reaches a page (read 25 Dec, S-09, round 111, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "14f0dfd0352be202",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse; nothing reaches a page (read 25 Dec, S-09, round 111, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "c40711f92604edcb",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse; nothing reaches a page (read 25 Dec, S-09, round 111, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }

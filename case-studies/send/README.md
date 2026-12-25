@@ -1415,3 +1415,26 @@ Range `b1cf612..e594732` on `send-81-join`: round 109's commit and its repair (`
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-repaired-range-b1cf612-e594732.json` and its `.sig`.
 
 Verdict: v0.1.81 may go live.
+
+### Round 111, v0.1.82: SVG as a picture, round 108 repaired (25 Dec 22:45 UTC)
+
+Range `0baddb4..fef1a96` on `send-82-svg`, two commits, for after v0.2.0. Read by hand: `svg.js` and the tests. `checked()` was run in node on every hostile file of round 108 and on new ones, and the drawing was timed in headless Chromium.
+
+- **Round 108 is closed.**
+  - Semgrep now parses the file (`/<!-{2}[^]*?-->/g`), so the gate covers it.
+  - 80 000 attributes are refused in 3 ms: at most 256 attributes, kept in a `Set`.
+  - Elements come from the allow-list as given, without `image`, so nothing animates and there is no `marker`, `pattern` or `mask`. `<set>` and `marker` are refused.
+  - CSS with a backslash, any `@` rule, `image-set` or `filter` is refused, and `url(` is matched in any case.
+  - The use budget sums the size of each target, once for each use. 5000 uses of a 4990-element group are refused.
+  - **The keeper's question.** A use that points into a tree whose own uses point on is refused, because "a use that holds a use" stops any chain before the budget counts. So the budget only ever counts plain trees.
+
+  Right.
+- **Low, measured: `clipPath` multiplies like `use`.** Each element with `clip-path="url(#c)"` makes the browser clip by the whole `clipPath`, and nothing counts that. A `<style>` rule such as `*{clip-path:url(#c)}` can apply it to every element. `checked()` accepts 5000 rectangles clipped by a 4990-element `clipPath`: 565 KB, inside every limit. Drawn on a 2048 px canvas in headless Chromium:
+  - 100 × 100 takes 1.3 s;
+  - 1000 × 1000 takes 12 s;
+  - 5000 × 4990 takes 69 s, on the main thread.
+
+  Fix: take `clipPath` out for step 7, or count every clip reference in the budget (the clip's size for each element that uses it). In that case refuse `clip-path` inside CSS, where a selector makes the count unknowable, and lower the budget, since 10 000 still costs about a second.
+- **Scan.** Four new test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.82-svg-range-0baddb4-fef1a96.json` and its `.sig`.
+
+Verdict: the clip fix should come first; then it may be joined.
