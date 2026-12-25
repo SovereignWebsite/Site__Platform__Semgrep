@@ -1221,3 +1221,27 @@ Range `35b42b8..f123d7d` on `send-77-join`, one commit. Read by hand: `csv.js`, 
 - **Info: formulas once saved.** Nothing is worked out here, but "Save the file" gives the original. A cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return can be worked out by a spreadsheet app that opens it (CSV injection). Suggestion: when any shown cell begins so, one line: "Some cells begin with = or a sign like it. A spreadsheet app may run them as formulas: open the file only if you trust the sender."
 - **Info: a cut cell.** `cell.slice(0, 10000)` can split a surrogate pair, which leaves one broken character before the ellipsis. Cosmetic.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.77-csv-range-35b42b8-f123d7d.json` and its `.sig`.
+
+### Round 100, v0.1.78: the trial copy of the site, and the folders of a zip as a tree (25 Dec 20:44 UTC)
+
+Range `f123d7d..30deaec` on `send-78-join`, two commits. Read by hand: `tools/twin.py`, `tools/twin/*` (`first.js`, `door.mjs`, `send.mjs`, `drive.mjs`, `settings.mjs`), `tools/serve.mjs`, `tests/test_twin.mjs`, `zip-look.js` and `.css`.
+
+**The trial copy** (account B, never deployed with the site). The keeper asked: can any page of it reach something real? And what must hold before it stands at an address of its own?
+
+- **What holds.**
+  - Each page gets a second policy, `connect-src 'none'`, right after the charset, and a browser applies both. So `fetch`, XHR, beacons and sockets reach nothing, even past `first.js`. The test proves a fresh frame's `fetch` is refused.
+  - `first.js` replaces `fetch`, XHR and `window.open` for `accounts.google.com`. `door.mjs` answers only `/api/`, Google Drive and revoke, all from twins in the browser, and refuses anything else.
+  - The counting script and `/count/` are gone. `CNAME` and `sitemap.xml` are gone. `robots.txt` disallows all, every page has `noindex` and a bar, and the twin's Google user has no photo link.
+  - No page uses workers, beacons, sockets or WebRTC. Every `img-src` is `'self'` (and `blob:`), and every form has `form-action 'none'`.
+- **The one real reach.** `script-src` still allows `https://api.send.sgit.ai/v0.1.3/`, and the import map loads the API modules from there, pinned by integrity. The test allows those GETs. So every page of the copy fetches modules from our real API host: it reveals the visitor's IP address and that the copy is in use. No file, key or token goes. Suggestion: vendor those modules into the copy with the same hashes, and add `default-src 'self'; script-src 'self' <the page hashes>; frame-src 'none'` to the copy's second policy, so even a slip reaches nothing.
+- **Before it stands at an address of its own** (Dinis has not decided):
+  1. **Never the origin of the real site**, not even a path on it. "Empty it" clears all localStorage and deletes every IndexedDB, and `first.js` writes a made-up access key into the keyring. On `send.sgit.ai` that would wipe a person's real keys. So `first.js` and `empty()` should refuse to run on a real host (`send.sgit.ai`, `send.sgraph.ai`, …), as a guard in code, not only in practice.
+  2. **Headers of its own:** a CSP header with `frame-ancestors 'none'` (a meta policy cannot set it), `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
+  3. **The sign-in.** Only `window.open` of `accounts.google.com` is caught. If `google.js` ever signs in another way, a real Google window would open with our real client id. Ship the copy with a made-up client id in `google-config.js`, so that Google itself refuses.
+  4. **Easy to tell apart:** a title prefix ("Trial copy:") and another icon, so a tab never looks like the real Send. A host name that says so too.
+  5. **The modules** vendored, as above, so that nothing reaches our hosts.
+- **`serve.mjs`** now takes a folder. It is a local tool only.
+
+**The tree of folders.** Below six levels, the rest of a path stands as one folder, so a made-up path cannot make a deep page. Folders are kept in a `Map`, so a name like `__proto__` is only a name. Names go through `plain()` and `textContent`. Right.
+
+- **Scan.** Three new `no-replaceall` hits: two on the folder line, moved into the tree, and one in the twin's own code. Baselined as false positives, then rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.78-range-f123d7d-30deaec.json` and its `.sig`.

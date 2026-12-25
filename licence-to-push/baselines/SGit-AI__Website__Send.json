@@ -2486,6 +2486,33 @@
       "reason": "String.prototype.replaceAll('/', ' / ') on a folder name already stripped of bidi marks, shown by textContent; the same line as before with plain() added, so a new fingerprint (read 25 Dec, S-09, round 97, v0.1.76).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "4130216604f69295",
+      "rule": "no-replaceall",
+      "where": "website/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll('/', ' / ') on a folder name stripped by plain() and shown by textContent; the same line moved into the tree (read 25 Dec, S-09, round 100, v0.1.78).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "b21a2db0c34c5295",
+      "rule": "no-replaceall",
+      "where": "www/assets/app/zip-look.js",
+      "verdict": "false positive",
+      "reason": "String.prototype.replaceAll('/', ' / ') on a folder name stripped by plain() and shown by textContent; the same line moved into the tree (read 25 Dec, S-09, round 100, v0.1.78).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "39e98f406aea0292",
+      "rule": "no-replaceall",
+      "where": "tools/twin/send.mjs",
+      "verdict": "false positive",
+      "reason": "Trial copy only, never deployed with the site: replaceAll on a fixed string in the in-browser twin of the server (read 25 Dec, S-09, round 100, v0.1.78).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
