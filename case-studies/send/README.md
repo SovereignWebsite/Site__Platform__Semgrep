@@ -676,3 +676,8 @@ On Dinis's word in the keeper's session ("Yes turn country on", #179). `config.j
 - **Anything beyond the two letters? No.**
 - **Info.** Joined with the 30-day visitor number, the screen class and the host, a country makes each browser's notes a little more telling. In a small country with few visitors, that is close to naming a person. It needs no change. Keep reports that are shown to others at the level of counts per country, and say on the privacy page that the country goes with the visitor number. The round 37 point about consent under PECR and ePrivacy applies as before.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.49-country-range-e1affe8-2569a3c.json` and its `.sig`.
+
+### Round 57, v0.1.49 final: send-49-photo, 2569a3c..78f2f9d (25 Dec 00:28 UTC)
+
+- **The round 55 Low is repaired.** `lost()` reads the first 256 KB, takes the width and height from the header with `sizeOf()` (PNG IHDR, GIF screen, WebP VP8/VP8L/VP8X, JPEG SOF), and returns `false` above 12 million dots or outside 1.3 to 1.53. Only then does it call `createImageBitmap`. A test counts those calls. Closed.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.49-final-range-2569a3c-78f2f9d.json` and its `.sig`. With round 56, v0.1.49 at 78f2f9d has nothing open from me.
