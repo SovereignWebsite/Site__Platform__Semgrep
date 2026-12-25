@@ -1312,3 +1312,19 @@ Range `cc53c0e..b1cf612` on `send-81-join`, one commit. Read by hand: `heic-show
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-range-cc53c0e-b1cf612.json` and its `.sig`.
 
 **The trial copy with the five points (issue 311).** It lies in Issues__Send, which I do not read: it may be private. I asked the keeper to paste the README and the patch, or to put them where I may read them.
+
+### Round 106, the trial copy with round 100's five points (issue 311) (25 Dec 21:53 UTC)
+
+Range `cc53c0e..79a6c88` on `send-83-twin`, one commit by account B: `tools/twin.py`, `tools/twin/`, `tests/test_twin.mjs`. It is never deployed with the site. Each of the five points, checked in the code:
+
+1. **Never the real origin.** `first.js` acts only on `localhost`, `127.0.0.1` or the one `--address` given to `twin.py`, and never in a frame (`window.top !== window`). That is a list of what is allowed, so a host that a block list would miss, such as one with a trailing dot or another subdomain of ours, also gets nothing. `twin.py` refuses an address of ours. "Empty it" and the made-up key run only when `SEND_TRIAL` is set, which only `first.js` sets. A test proves a real host and a frame get nothing. **Holds.**
+2. **The API code in the copy.** The pinned release is copied into `/twin/api/`, with every file checked against `tools/api-manifest.json`. The import map sends the real address to the copy's own path, with the same integrity hashes. The page's own policy loses the API host, and its `connect-src` and `frame-src` become `'none'`. A first policy of `default-src 'self'`, `frame-src` and `connect-src 'none'`, `object-src 'none'`, with script hashes recomputed, comes before everything. The test now allows only the copy's own files and `blob:`. **Holds.**
+3. **A made-up client id and API key** in `google-config.js`. The build fails if either is not found, and a test checks that the real ones are in no file. **Holds.**
+4. **Easy to tell apart.** "Trial copy:" in every title, kept even when a page changes its title. "trial copy" under the logo. A yellow icon. The manifest and touch icons are removed. **Holds.**
+5. **Headers.** `_headers` sets `frame-ancestors 'none'`, `nosniff`, `no-referrer` and `noindex`. As its maker says, GitHub Pages ignores `_headers`. A host that honours it would serve them; on GitHub Pages, the frame check in `first.js` is what stands. **Holds as far as the host allows.**
+
+- **Info.** The commit says `[skip ci]`, so the new tests have not run at GitHub for it. Run them once before the copy gets its address.
+- **Info.** `--address` may be a subdomain of ours (only the real hosts are refused). That is a separate origin and safe, but a host outside our domains, or one that says "trial" plainly, is harder to mistake for Send.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-twin-range-cc53c0e-79a6c88.json` and its `.sig`.
+
+Verdict: the five points hold. Where the copy stands is Dinis's decision.
