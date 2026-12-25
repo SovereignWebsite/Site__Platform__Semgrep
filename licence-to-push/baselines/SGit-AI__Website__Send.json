@@ -2306,6 +2306,42 @@
       "reason": "A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itself kept; a style rule, not a weakness (read 25 Dec, S-09, round 78, v0.1.64).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "d225dff4cee6c809",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "The same two deliberate confirm() questions as in round 78, their text now with the time; plain text, a style rule, not a weakness (read 25 Dec, S-09, round 80, v0.1.66).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "516819cadaf47cd1",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "The same two deliberate confirm() questions as in round 78, their text now with the time; plain text, a style rule, not a weakness (read 25 Dec, S-09, round 80, v0.1.66).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "6c0dc9e23bd3ed69",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "The same two deliberate confirm() questions as in round 78, their text now with the time; plain text, a style rule, not a weakness (read 25 Dec, S-09, round 80, v0.1.66).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "c138a29d5b20641d",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "The same two deliberate confirm() questions as in round 78, their text now with the time; plain text, a style rule, not a weakness (read 25 Dec, S-09, round 80, v0.1.66).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
