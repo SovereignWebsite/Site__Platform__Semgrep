@@ -781,3 +781,13 @@ Words only. I checked each new sentence against the code and against this report
 - **#441, `send.js`.** One sentence for a file too large for a picture inside an app. Words only.
 - **The help page and the security page** carry the round 66 words as suggested. Checked.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.54-range-d36285a-c4db468.json` and its `.sig`. From me, v0.1.54 at c4db468 has nothing open beyond that one sentence, which is advice.
+
+### Round 68, v0.1.55: the list of what exists (/about/reality/): send-55-reality, 80069a5..898d133 (25 Dec 08:28 UTC)
+
+Words and data only (`features.json`, and a check in `check.py`). I read the rows on signatures, swapping keys, files in pictures, handing over and counting against the code and this report.
+
+- **Handing over a file (v0.1.46).** Its evidence says "our security agent has not read it yet". That is no longer true. It was read before it went live, in rounds 43 and 44, and the way with a link and a picture again in rounds 51, 52 and 62. Suggested words: "read by our own security agent before it went live (rounds 43 and 44 of its report, and the link with a picture in rounds 51, 52 and 62)".
+- **Signed (v0.1.50).** True, with one case missing. When this browser cannot tell which of your keys was used in the swap, or that key is gone, it says so and the secret or file goes unsigned (rounds 62 and 63). Suggested addition: "When this browser cannot tell which of your keys to sign with, it says so, and it goes unsigned."
+- **Swapping keys (v0.1.50).** True. "Nobody types a name" reads as if there were no name field, but there is one, with a made-up name in it. "Nobody has to type a name" would be exact.
+- **A file in a picture (v0.1.48)**, **folder as a zip**, **inside another app (v0.1.53)**, **the visitor number (v0.1.45)**, **the country (v0.1.49)** and the counting row: true as written.
+- **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-v0.1.55-reality-range-80069a5-898d133.json` and its `.sig`.
