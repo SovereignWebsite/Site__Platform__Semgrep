@@ -1032,3 +1032,15 @@ Range `79cb884..76915fe` on `send-69-heic-connect`, one commit. Read by hand: `p
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-connect-range-79cb884-76915fe.json` and its `.sig`.
 
 Verdict: may be joined. The Info does not stop a release.
+
+### Round 87, v0.1.69: the slack of leaf boxes, and When something goes wrong (25 Dec 17:29 UTC)
+
+Range `76915fe..2c64b99` on `send-69-heic-connect`, three commits (one a merge of `send-69-docs`). Read by hand: `photo-heic.mjs`, `/learn/problems/`, the tests.
+
+- **`hdlr`.** The name is read at offset 24 of the content: version and flags, `pre_defined`, `handler_type`, then 12 reserved bytes. It must be empty, or at most 32 plain characters, and end exactly at the box's end. A name with no terminating zero stops as damage, and the file goes unchanged. Right.
+- **`infe`.** After the name, a `mime` item may have its content type and an optional content encoding, which must be a short word or empty. Nothing more may follow. Right.
+- **`iloc`.** Its entries must end exactly at the box's end. Right.
+- **Round 85's second Info** is now a note above `technicalOnly()`, for when the keep-list gets its first names. Right.
+- **Info: two leaf boxes still keep their slack.** In `iref`, each reference box is checked only for room for its ids, not that it ends with them. `ipma` is not parsed at all, so its bytes stay as they are. Suggestion: the same "ends exactly" check for each `iref` entry, and a parse of `ipma` that ends exactly. Property contents such as `hvcC` are rightly left alone, because they are needed to decode the picture.
+- **`/learn/problems/`.** The page quotes Send's own sentences, adds HEIC to the kinds cleaned, and explains the preview note. Its advice for a photo that cannot be cleaned is to send a screenshot. Nothing on it is about a fault that is not yet released. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.69-slack-range-76915fe-2c64b99.json` and its `.sig`.
