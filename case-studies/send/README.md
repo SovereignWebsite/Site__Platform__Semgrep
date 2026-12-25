@@ -1257,3 +1257,26 @@ Range `30deaec..68b49f6` on `send-79-join`, one commit. Read by hand: `csv.js`, 
 ### Round 102, v0.1.79 final: the formula line counts the whole file (25 Dec 21:06 UTC)
 
 Range `30deaec..ea2021a` on `send-79-join`: round 101's commit and one more (`ea2021a`). `rowsOf()` now runs `formulaLike()` on every cell in its one walk, before any cut, including rows past 500 and columns past 50. It stops looking once one is found (`||=`). The whole text is still walked once, and the tests hold a late row, a far column and two more slow shapes. Round 101's Info is closed. Right. Scan: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.79-final-range-30deaec-ea2021a.json` and its `.sig`. Verdict: v0.1.79 has nothing open. It may go live.
+
+### Advice, before it is built: SVG as a picture (issue 467, step 7) (25 Dec 21:15 UTC)
+
+The keeper asked whether cl-1.send.dev's plan is safe enough. The plan: load the SVG once into an `<img>` from a blob address, draw it on a canvas of at most 4096 px, let the address go at once, and show only the canvas, with 1 MB, no DOCTYPE or ENTITY, 10 000 elements and a timeout. My answer: yes, with changes. Dinis decides.
+
+- **Why it can be safe.** An SVG drawn through `<img>` runs no script, loads nothing from outside and takes no input. The real dangers are the SVG becoming a document, and a file built to be slow.
+- **It must never become a document.** A `blob:` SVG opened in a tab runs its scripts with our origin. So: one `<img>` off the page, the address revoked as soon as it loads or fails, only the canvas shown, never `<object>`, `<embed>`, `<iframe>`, inline SVG or a link to it, and Save by download.
+- **Limits on the content, not a timeout.** `drawImage` is synchronous, so a timeout stops only the wait. Parse with `DOMParser` first and refuse:
+  - a parse error, a doctype, or any processing instruction but the XML declaration;
+  - svgz, or more than 1 MB;
+  - more than 10 000 elements, or nesting too deep;
+  - every filter element;
+  - `foreignObject`, `script`, or an `on*` attribute;
+  - `<use>` that multiplies, counted transitively (about 10 levels of 10 make 10^10 copies from under 200 elements);
+  - any reference that is not a local `#id` (or a `data:` PNG, JPEG or WebP);
+  - attributes or path data that are too large.
+
+  Then draw the tree that was checked.
+- **Size.** Read width, height and viewBox, refuse absurd ones, scale to 4096 at most, and cap the aspect.
+- **Gallery.** Draw an SVG card on a press, or one at a time.
+- **Tests.** I sent the keeper a list of hostile files: script and `javascript:`, outside references of every kind, billion laughs and external entities, `<use>` amplification, heavy filters, absurd sizes, deep nesting, a 1 MB path, `foreignObject`, reference cycles, svgz and UTF-16, a file that is not well-formed, and a look-alike of Send's buttons. Each must make no request and run nothing, and either draw fast or stay text.
+
+If the first three cannot be held, the answer is no: an SVG stays text and Save.
