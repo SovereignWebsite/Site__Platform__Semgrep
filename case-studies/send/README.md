@@ -894,3 +894,16 @@ All six points of round 73 are in.
 - **The keeper's question: can `asItIs` come from anywhere else than that note? No.** It is set in one place: `take()` in `photo-in.js` sets it as an own property of the File it makes, and only from the `own` field of the `photo` note. That note is only in this tab's `sessionStorage`, which only this site's scripts can write. A file that is chosen, dropped or pasted never carries it, and a stranger's file cannot set it. A tab duplicated from this one copies `sessionStorage`, but the store is single-use and gone after the first `take()`. **Info, to check in a test:** `toBox()` puts the File through a `DataTransfer` into `#send-form #file`. If a browser hands back new File objects from `d.files`, the property is lost, and the photo is cleaned again. That is the safe way to fail, but then what the person kept or typed on purpose would be taken off without a word. A test that sends an `asItIs` photo and checks the line would settle it.
 - **`send-look.js`.** With `asItIs` the line opens as "as it is", says what is in the photo, and still offers "Take it off again". Right.
 - **Scan.** Two new hits, `insecure-object-assign` at `photo-in.js:30`. The source is the literal `{ asItIs: own }`, and nothing of the parsed note is spread: false positives, triaged and rescanned: pass. Attestation: `SGit-AI__Website__Send-v0.1.62-photo-edit-range-f14847f-8f10c64.json` and its `.sig`.
+
+### Round 77, v0.1.63: the photo tool never says "nothing" when there is something: send-63-join, 8f10c64..f460563 (25 Dec 14:47 UTC)
+
+- **The false "Nothing in it" is closed.** Before the tool says "nothing", it now asks the cleaner (`strip`). If anything would be removed that this page cannot read, it says so (`d.other`). The reader also learns XMP values by name (`xmpAll`), a place written in XMP (`xmpPlace`), the IPTC words (`iptcOf`: city, country, sublocation and so on), and the names of people in the picture. Right.
+- **The new readers are bounded.**
+  - `xmpAll` walks each name with `indexOf`, at most 20 values and 4,000 characters for each element, so no pattern runs over the whole text twice.
+  - `xmpPlace` is an anchored pattern with ranges checked (latitude at most 90, longitude at most 180).
+  - `iptcOf` checks each `8BIM` block against the bytes, moves forward on every step, refuses an extended length above 0x7fff, and cuts every value.
+
+  Every value is shown as text.
+- **The round 76 Info is repaired.** The mark for "kept" is no longer a property of the File. The home page writes it on the box, as `data-kept` with the file's size, when it takes the photo from the tool. `send-look.js` reads it for the file of that size and deletes it at once, so it is said once. It can still come only from `take()` of the tool's note. Closed.
+- **#455.** The count beside the button. Words.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.63-photo-read-range-8f10c64-f460563.json` and its `.sig`.
