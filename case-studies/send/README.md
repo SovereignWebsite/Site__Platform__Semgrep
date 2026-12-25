@@ -979,3 +979,11 @@ v0.1.66 is live. `photo-heic.mjs` overwrites the Exif and XMP items of a HEIC in
 
 **Small points.** `prove()` should also check items 1 and 2 above once they are built. And tests should add a file with an old Exif in a `free` box, an orphan Exif in `mdat`, a `udes` property and a named item, each expected to end cleaned (by zeroing) or unchanged, never "removed" with the place still in it.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-module-range-1b4edfa-baec1bb.json` and its `.sig`.
+
+### Round 83, v0.1.68: "Drive connected" (#448, point 3): send-68-join, 3e2cc46..5fc3de8 (25 Dec 16:04 UTC)
+
+- **`signIn({ another })`** adds `prompt=select_account` to the same request, with the same scope and `state`. Right.
+- **`whoAmI()`** is now one promise for each sign-in. A new token sets `me = null`, a failed answer clears only its own promise, and `drive-menu.js` draws only the newest round's answer. So an answer for the first account cannot show for the second. Right.
+- **The address** is written by `textContent` and stands in no link. The "See them in Drive" link is a fixed search for the name Send gives its files, with `noopener noreferrer`, so it cannot say which account is meant, and the menu says so. The photo is drawn on a canvas, as round 38 asked. Right.
+- **Info: `keep()` forgets the first token without ending it at Google.** It is gone from the page's memory at once, so the page cannot use it again, and the page says that it ends "within the hour". But the module already has `revoke()`, used on Disconnect, and the policy already allows that host. So when the new account is another one, revoke the old token right after the new sign-in succeeds, and say "ended" when Google confirms, as Disconnect does.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.68-drive-range-3e2cc46-5fc3de8.json` and its `.sig`.
