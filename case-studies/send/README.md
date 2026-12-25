@@ -1328,3 +1328,31 @@ Range `cc53c0e..79a6c88` on `send-83-twin`, one commit by account B: `tools/twin
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-twin-range-cc53c0e-79a6c88.json` and its `.sig`.
 
 Verdict: the five points hold. Where the copy stands is Dinis's decision.
+
+### Round 107, v0.2.0 prepared: the first merge of dev into main (25 Dec 21:58 UTC)
+
+Range `cc53c0e..0e88fe2` on `send-200-release`, one commit: `release.yml`, a step in `ci.yml`, `tools/release.py`, and the notes of v0.2.0. The keeper asked whether anything from a pull request reaches a shell or the token, and whether a release page can be made only for exactly the tested, tagged files.
+
+- **Nothing from a pull request reaches the token.**
+  - `release.yml` runs only on a push to `main`, which needs write access to the repository. The workflow's permissions are `contents: read`, with `contents: write` only for its one job.
+  - The new step in `ci.yml` runs on `pull_request`, never `pull_request_target`, with `contents: read` and no secrets. A pull request from a fork gets a read-only token there.
+  - `github.base_ref` stands only in an `if:` expression, and `github.event.before` reaches the shell only through `env`, quoted.
+  - The version is read from `tools/version.json` and accepted only as `v<n>.<n>.<n>` before it touches a shell or a file name.
+
+  Right.
+- **Only exactly the tagged files.**
+  - The job stops unless a tag of that version exists, and unless `git diff --quiet <tag> HEAD` finds main's tree identical to the tag.
+  - `gh release create --verify-tag` writes the page for the tag, not for the merge commit, and an existing release is never overwritten.
+  - A tag is made when the version goes live from `dev`, after every check has run. So the page is for exactly those files, as far as the tag is trusted, and a tag can be moved by anyone who can push.
+
+  Right.
+- **`release.py`.** The middle number must go up and the last must be 0, and the notes must not be empty. A `before` commit that is missing, such as all zeros, stops the job. The self-test has 13 cases. Right.
+- **Low: actions pinned by tag.** `actions/checkout@v4` runs in the one job that holds `contents: write`. A moved tag would run someone else's code with the power to write releases and tags. The scan found the same thing (`gha-action-not-pinned-to-sha`, true, left open). Fix: pin it by its full commit SHA, with the version in a comment, at least in `release.yml`.
+- **The notes.** The claims match what the rounds read:
+  - nothing of a file runs;
+  - photos lose place, time and phone;
+  - "more than 100 rounds" is true;
+  - Safari and phones only tried by hand;
+  - HEIC to JPEG built and switched off.
+- **The commit says `[skip ci]`.** The pull request into main will run the checks.
+- **Scan.** One new WARNING, true, left open: the pin above. Verdict: pass, no errors. Attestation: `SGit-AI__Website__Send-v0.2.0-release-range-cc53c0e-0e88fe2.json` and its `.sig`.
