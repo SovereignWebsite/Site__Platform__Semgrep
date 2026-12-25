@@ -1018,3 +1018,17 @@ Range `baec1bb..daa59f3` on `send-66-heic`, three commits. Read by hand: `photo-
 - **Scan.** One new WARNING, `html-in-template-string`, in `tests/test_photo.mjs`. It is test code that builds made-up XMP for `technicalOnly()` to refuse. Baselined as a false positive and rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-second-range-baec1bb-daa59f3.json` and its `.sig`.
 
 Verdict: good enough to connect to Send. The two Infos do not stop a release.
+
+### Round 86, HEIC connected to Send (25 Dec 17:07 UTC)
+
+Range `79cb884..76915fe` on `send-69-heic-connect`, one commit. Read by hand: `photo-data.mjs` `strip()`, `send-look.js`, `several.js`, `photo-said.js`, `tools/photo-data.mjs`, `photo-read.mjs`. The question: is a photo ever called clean, or "removed", when the result was unchanged?
+
+- **`strip()`** hands a HEIC (and AVIF, which `photo-heic.mjs` refuses by name) to `heic()`, loaded only then. `heic()` returns `unchanged` with a `say` for every `Stop` and for damage. Any other error is thrown, and every caller catches it, as below. Right.
+- **Send (`send-look.js`).** When the result is unchanged, the line says the kind goes as it is, and why. When something is thrown, `notCleaned()` says so. The check that draws both pictures is left out for HEIC, because most browsers cannot draw it. `prove()` stands in for it: it parses the result again and compares every byte outside the written ranges, and those ranges never overlap a picture's extents. Right.
+- **A folder or several files (`several.js`).** When the result is unchanged, the item is marked uncleaned and the line says so. When something is thrown, `makeZip()` fails, so no zip goes out with a photo left uncleaned. Right.
+- **Open, "Save it without this" (`photo-said.js`).** When the result is unchanged, it gives the reason and nothing is saved. Right.
+- **The photo tool.** "Remove it all and save", "Send it" and the zip all stop when the result is unchanged. After a save, the copy is read again, and "nothing of this left" is said only when that reading finds nothing. One kind at a time and the change controls are offered only for JPEG, PNG and WebP. Right.
+- **Info: the preview note can be lost.** `heic()`'s note that a small preview stays, and can show the picture before it was cropped, is drawn only on Send's line. That line is drawn only when something was found. When nothing was found or removed, and in a folder or zip, the note is not shown. Suggestion: show it whenever `notes` is not empty.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-connect-range-79cb884-76915fe.json` and its `.sig`.
+
+Verdict: may be joined. The Info does not stop a release.
