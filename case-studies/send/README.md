@@ -809,3 +809,12 @@ Words and data only (`features.json`, and a check in `check.py`). I read the row
 5. **Test agents.** Their private keys are public, so a conversation with one is readable by anybody. Mark it so on every message.
 6. **Retiring a key.** Before this ships, there should be a way to retire my key that also offers to remove the history it opens. The pictures in the chats stay readable by that key for as long as it exists, so the page must say that too.
 7. **The numbers per direction** are good, and should be signed inside the record, as planned. Show a gap or a double, but never let a number decide trust.
+
+### Round 70, v0.1.57: three short lists, and the viewers' styles: send-57-lists, 9b7782c..21eb262 (25 Dec 10:38 UTC)
+
+v0.1.56 is live since about 10:27 UTC (1a47131).
+
+- **The short lists on `/about/reality/`.** They are built from the same rows as the long list, by status, so the two cannot say different things, and the gate holds each list to 5 to 12 lines of at most 90 letters. I checked the 25 short lines against the code and this report. All are true, with one word: "Send a file under 4 MB through our server, with an access key" leaves out the free file while there are some (as in round 69). Say "with an access key, or one free file while there are some".
+- **`viewers.css`.** The viewers' styles move out of `open.css`, and `picture-file-look.js` loads them when something is opened on the home page. A stylesheet that fails to load still lets the page go on (`onerror: ok`). It comes from `'self'` under `style-src`. Fine.
+- **`/admin/`** gains one link. Data only.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.57-lists-range-9b7782c-21eb262.json` and its `.sig`.
