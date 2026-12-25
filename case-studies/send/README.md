@@ -1199,3 +1199,13 @@ Range `93c7f46..f0ef92e` on `send-76-gallery`, two commits. Read by hand: `galle
 ### Round 97, as joined: v0.1.76 (25 Dec 20:12 UTC)
 
 Range `93c7f46..046daaa` on `send-76-join`. The only change after `f0ef92e`: for a Markdown file, `wordsOf()` takes out pictures, link marks and emphasis marks from the first 4 KB, with three patterns whose pieces are capped at 200 and 500 characters. I measured them on 4096 characters of the worst shapes I could make (`[`, `![`, `[a](`, an open link of 4000 characters, back-quotes, `*a`): at most 0.1 ms each. The output is still written with `textContent`. Right. Round 97's two Infos stand. Scan: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.76-range-93c7f46-046daaa.json` and its `.sig`.
+
+### Round 98, v0.1.76 final: round 97's two Infos (25 Dec 20:15 UTC)
+
+Range `f0ef92e..35b42b8` on `send-76-join`: the Markdown words of the join, read in round 97 as joined, and one more commit.
+
+- **The sweep.** It now reads the one stored entry and leaves it alone when its age is between 0 and `FRESH`, which is a photo on its way in another tab. It deletes one that is older, from the future, empty or broken: any failure gives `NaN`, and `NaN` is deleted. Right.
+- **Cards.** `MOST_PIXELS` is 25 million, so at most about 100 MB of RGBA for each small square. A larger picture keeps its sign and opens with a press. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.76-final-range-f0ef92e-35b42b8.json` and its `.sig`.
+
+Verdict: v0.1.76 has nothing open from rounds 97 and 98. It may go live.
