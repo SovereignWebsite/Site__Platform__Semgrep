@@ -1127,3 +1127,12 @@ Range `9015194..4293af7` on `send-73-heic-jpeg`, three commits: the first is `dd
 - **Scan.** One new WARNING, `detect-non-literal-regexp`, in `tests/test_photo.mjs`, built from the test's own literal pattern. Baselined as a false positive, then rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.73-range-9015194-4293af7.json` and its `.sig`.
 
 Verdict: v0.1.73 may go live. Making a JPEG stays off until the iPhone results are in.
+
+### Round 94, v0.1.74: from Make a password on to the box that sends (25 Dec 18:48 UTC)
+
+Range `4293af7..c1c4ac8` on `send-74-join`, one commit: the rest of issue 415, from account B. Read by hand: `hand-on.mjs`, `photo-in.js`, `home.js`, `send.js`, the tool pages' policy, the tests.
+
+- **The password on its way.** The secret becomes a small text file and goes through `put()`, the same way a photo goes from `/tools/photo-data/` (#451). It is encrypted with AES-GCM under a fresh key, the ciphertext goes to IndexedDB, and the raw key goes in the tab's one-minute note. `take()` deletes the database first, then accepts only a fresh entry and decrypts it. If the tab closes on the way, the key goes with the tab's sessionStorage, and only ciphertext stays until the next `put()` or `take()` deletes it. Right. **Info:** if the person never uses the way again, that ciphertext stays in IndexedDB. It cannot be read without the key, but deleting it on any visit to the home page with no note would leave nothing behind.
+- **The tool pages still reach no server.** Their policy is `default-src 'none'` with no `connect-src`. `hand-on.mjs` imports `google.js` only to ask `canSend()`, which reads the page and sessionStorage and sends nothing. The check for an access key reads only each keyring entry's kind and endpoint, never the token. Nothing is sent before the person presses on the home page. Right.
+- **The choice of who opens it.** `choose(how)` accepts only `way` of `google` or `transfer` and `who` of `passphrase`. It presses only a radio that exists, is enabled and is not hidden. The `change` event carries `detail: 'tool'`, so `send.js` counts it as the person's choice. That is right, because the person did choose it on the tool page, and they can choose otherwise in the box. For one person, `goTo()` takes their key to the home page. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.74-range-4293af7-c1c4ac8.json` and its `.sig`.
