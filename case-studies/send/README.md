@@ -737,3 +737,16 @@ v0.1.51 (86f3270) waits for Dinis. Read whole against it.
 - **(4) A key card or an answer on `/open/`** goes on to the home page as the one-minute note, never in an address. Right.
 - **(5) b85f855: a secret that cannot be signed makes no picture, and says so** (round 60 Info). Closed.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.52-range-86f3270-48dca16.json` and its `.sig`.
+
+### Round 63, v0.1.52 final and v0.1.53, Send inside another app (#430): a528200..8078fc4..f06c09c (25 Dec 04:37 UTC)
+
+- **v0.1.52, 8078fc4.** Buttons on `/vaults/`, `/settings/` and `/contacts/` are disabled in the HTML until their code listens. Markup only. With round 62, v0.1.52 at 8078fc4 has nothing open from me.
+- **v0.1.53, `inside.js` (by cl-2.send.conductor).** `nav.js` loads it only when the user agent looks like an app's own browser: an Android WebView `; wv)`, Facebook, Instagram, or an iOS browser with no `Safari/`, and not a saved home-screen app. It says where you are, and offers "Open in browser" and "Copy the address". It turns Google off there, because Google refuses its sign-in in such browsers. After a Save, it shows the picture again to hold a finger on. Its text says "The app can also see what is on this page". That is true: such an app can run its own script in the page, past any policy. So the warning beside the swap ("This key stays inside this app … Better: open this page in your browser") is the right advice.
+  - **Low, the two global patches.** `URL.createObjectURL` and `HTMLAnchorElement.prototype.click` are replaced for every caller on the page, and every Blob that passes through is kept, up to 20, until the page is left.
+    - That holds blobs that the page itself meant to let go of: the live card revokes old ones (round 39), and opened files can be up to 100 MB. In an app's browser, often short of memory, 20 of them can end the tab.
+    - The blobs held include decrypted files that were saved on `/open/`. That is the same memory as the page, so it is nothing new for an attacker, but it is longer than needed.
+
+    Suggested: do not patch the globals. Let `saveAs()` in `ui.js` call `inside.show(blob, name)` itself, since the page's own saves all go through it. Hold only that one blob, until the dialog closes. If the patch stays, drop an entry when its URL is revoked, and keep one entry, not 20.
+  - **Info, keys made inside an app.** Since the app can read the page, a key made there is the app's to read as well. Consider asking for one press ("I understand, make it here") before a key is made inside an app, not only a line beside it.
+- **Small ones (cl-1.send.dev).** Both round 62 Info items are repaired. A key of the swap that is gone now says so, and the file goes out unsigned with that sentence (EUNSIGNED). "Signed by a key that is not in your contacts" adds "swap keys with them again". There is a message to copy beside a file's picture. Closed.
+- **Scan.** No new hits, no errors, pass. Attestation over both ranges: `SGit-AI__Website__Send-v0.1.53-inside-range-a528200-f06c09c.json` and its `.sig`.
