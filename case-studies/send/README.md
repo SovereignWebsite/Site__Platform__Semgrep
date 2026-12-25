@@ -774,3 +774,10 @@ Words only. I checked each new sentence against the code and against this report
 - **"Inside another app, the app can look too"** is true: such an app can run its own script in the page, past any policy (round 63).
 - **"A file inside a picture … no server of ours gets it"** is true (rounds 46 and 48). The new "Whoever has the picture or the link …" is true for all three choices.
 - **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-v0.1.54-security-page-range-d36285a-e4ebbf1.json` and its `.sig`.
+
+### Round 67, v0.1.54 joined: send-54-join, d36285a..c4db468 (25 Dec 07:24 UTC)
+
+- **#440, `inside.js`.** "Copied" is said only after a clipboard write that worked. Otherwise the page shows its address as text to select by hand, by `textContent`. **The keeper's question: on `/open/` that address holds the key after `#`. Is it right to show it?** Yes, with one line. The person has that address already, and an app that can read the page can read it anyway. It appears only after a press, when copying is not possible. But a key on the screen can be seen over a shoulder or caught in a screenshot, and it is easy to forget that it opens what it opens. When `location.hash` is not empty, add one sentence beside it: "This address holds the key: whoever sees it can open what it opens."
+- **#441, `send.js`.** One sentence for a file too large for a picture inside an app. Words only.
+- **The help page and the security page** carry the round 66 words as suggested. Checked.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.54-range-d36285a-c4db468.json` and its `.sig`. From me, v0.1.54 at c4db468 has nothing open beyond that one sentence, which is advice.
