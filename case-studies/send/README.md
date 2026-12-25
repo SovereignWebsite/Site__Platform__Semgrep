@@ -1375,9 +1375,9 @@ Range `ca36def..5546ab5` on `send-82-svg`, one commit, for after v0.2.0. The rul
 
   Fix: an allow-list of elements instead of a deny-list (`svg`, `g`, `defs`, `title`, `desc`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text`, `tspan`, `linearGradient`, `radialGradient`, `stop`, `clipPath`, `symbol`, `use`, `image`, `style`). Nothing animated, since the canvas shows one frame anyway. And a budget for `<use>`: the sum over all uses of the size of what each one draws, at most about 10 000.
 - **Low: CSS gets past the checks.**
-  - `filt\\65r: blur(400px)` in a style is accepted: a CSS escape hides "filter", and a large blur is slow.
+  - `filt\65r: blur(400px)` in a style is accepted: a CSS escape hides "filter", and a large blur is slow.
   - `URL(` in capitals is not seen as an address.
-  - `@\\69mport` is not seen as `@import`.
+  - `@\69mport` is not seen as `@import`.
   - `image-set("…")` names an address with no `url(`.
 
   An SVG drawn as an image loads nothing from outside in any case, so this matters for slowness, not for leaks. Fix: refuse a backslash and any `@` rule in CSS, match `url(` without regard to case, and refuse `image-set`.
