@@ -1449,3 +1449,22 @@ Range `e8903f3..24bb79b` on `send-200-join`, two commits on the live v0.1.81. Di
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.0-range-e8903f3-24bb79b.json` and its `.sig`.
 
 Verdict: pass. v0.2.0 may be released.
+
+### Round 113, v0.2.1: the coded size of a HEIC, and SVG with round 111 repaired (25 Dec 23:26 UTC)
+
+Range `f4b6e4b..2aa1c61` on `send-201-join`, one commit. Read by hand: `heic-jpeg.mjs` (`codedSize`, `spsOf`, `spsRead`), `svg.js`, the tests. `checked()` was run in node, and drawing was timed in headless Chromium.
+
+- **The HEIC size from the SPS (round 109's Info).** Read field by field against H.265 7.3.2.2 and ISO/IEC 14496-15 8.3.3:
+  - `numOfArrays` at `hvcC` + 22, and every array and NAL checked against the box. A NAL of length 0 still moves on two bytes. The SPS is cut at 1024 bytes, and its emulation-prevention bytes are removed.
+  - The fields: VPS id, sub-layers, nesting, the 96 bits of profile, tier and level, the sub-layer flags with their reserved bits, the sub-layer profile and level, SPS id, chroma (with its separate-plane flag), width, height, and the conformance window scaled by chroma.
+  - Reading past the end, or a code with more than 31 leading zeros, gives null.
+  - The coded or cropped size must equal `ispe`, the pixels counted are the coded size, and every tile must agree.
+
+  Right. **Info, residuals:** only the first SPS in `hvcC` is checked; check all and require that they agree. A decoder might honour an SPS inside the item data, so the check after decoding stays. AV1 goes by `ispe` alone; where `av1C` holds a sequence header, its maximum frame size is easy to read.
+- **SVG: round 111 is closed.** `clipPath` and `clip-path` are refused in elements, attributes and CSS.
+- **Low 1, measured: dashes.** `stroke-dasharray="0.01 0.01"` on one four-segment path across a 2048 px canvas takes 2.1 s to draw, and ten such paths 23.5 s. 2000 of them, which `checked()` accepts, ran past a nine-minute timeout. Fix: refuse `stroke-dasharray`, `stroke-dashoffset` and `pathLength` (which rescales dashes), in attributes and in CSS, or set a floor on dash length.
+- **Low 2, measured: gradient stops.** One gradient of 4990 stops used by 5000 full-size rectangles, 9993 elements and accepted, takes 49 s to draw. Fix: about 256 stops at most per gradient, and the gradient references counted in the use budget, inherited stops included.
+- **To test while there:** nested `<g opacity>`, since each is an offscreen layer. Not measured here.
+- **Scan.** Two test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-range-f4b6e4b-2aa1c61.json` and its `.sig`.
+
+Verdict: the HEIC part may go. I recommended holding the SVG viewer until the two Lows are in. The owner decides.
