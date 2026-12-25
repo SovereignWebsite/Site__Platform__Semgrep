@@ -960,3 +960,22 @@ Also noted here: the HEIC auxiliary-XMP keep-list of 25 December 15:39 UTC. It i
 - **`photo-read.mjs`** now shows the unpacked text of `zTXt` and packed `iTXt` (cut, as text), using the same `unpack()`.
 - **Info: the 64 KB cap is on what is kept, not on what one read can bring.** `unpack()` hands the whole packed input, up to 64 KB, to `DecompressionStream` as one blob, so a single `read()` can return what that input expands to before the cap applies. Deflate can expand about a thousandfold, so that is tens of megabytes for a moment. Round 34 named the same effect, and `zip.js` feeds 8 KB pieces for it. Feed the input in small pieces through a writer here too, stopping as soon as 64 KB have come.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.67-png-text-range-1b68928-3e2cc46.json` and its `.sig`.
+
+### Round 82, the HEIC module (#450), not connected to any page: send-66-heic, 1b4edfa..baec1bb (25 Dec 16:01 UTC)
+
+v0.1.66 is live. `photo-heic.mjs` overwrites the Exif and XMP items of a HEIC in place, at the same length. It comes with `tests/photos/heif.py` (41 made-up files, 26 of them hostile). It follows the plan of round 80 closely:
+- It writes an empty IFD and an empty XMP packet.
+- It refuses AVIF, sequences, other top-level boxes, a second `meta`, a non-`pict` handler, other item types and mime items, protected items, `infe` before version 2, and `iloc` above version 2 or with odd sizes.
+- It refuses data references, 0 lengths, numbers above 2^53, extents outside the file or outside an `mdat` or `idat`, overlaps with any item, Exif or XMP as a `dimg` or `auxl` target or describing an auxiliary picture, and loops in `dimg`.
+- Every count is capped. The trailer is cut when nothing points to it.
+- It proves the result by parsing it again and comparing every byte outside the written extents.
+
+**The keeper's reading: `construction_method` 2 refused for every item, and 1 refused only for Exif and XMP. Right.** libheif writes a grid's descriptor into `idat` (method 1), and a picture's own bytes are never written here. What matters is that the bytes we overwrite are never in `idat`, and that nothing else overlaps them. Both are checked.
+
+**Ways to a result called "cleaned" that still holds a place. Fix all three before the module is connected.**
+1. **Bytes that no item points to are copied as they are.** Only the extents of Exif and XMP items are written. Everything else in an `mdat` or `idat` stays: bytes inside them that no item's extent covers, and the whole contents of `free` and `skip` boxes, at top level and in `meta`. An editor that rewrote the metadata, or a tool that marks old boxes as `free`, can leave the old Exif there, with its place, and the result would say "removed". Because nothing points to these bytes, writing zeros over them moves no offset and changes no picture. So zero every byte of every `mdat` and `idat` that no item's extent covers, and the contents of every `free` and `skip` box, and include them in the proof. Or refuse such a file, if zeroing is not wanted.
+2. **The item properties (`iprp`/`ipco`) are not read.** HEIF has properties that can hold words, such as a user description, and `iprp` is copied as it is. Read the property types in `ipco`, and allow only a keep-list of technical ones (for example `hvcC`, `ispe`, `pixi`, `colr`, `irot`, `imir`, `clap`, `pasp`, `auxC`, `rloc`, `lsel`, and those of grids). Anything else is "This photo holds data that we cannot read, so it goes as it is."
+3. **Item names in `infe` are skipped, not checked.** An `infe` can carry a name for each item, and this module reads past it. Require it to be empty, or short and plain, and otherwise leave the photo unchanged with the same sentence. The `grpl` groups are fine to keep, but read their types against a short list too.
+
+**Small points.** `prove()` should also check items 1 and 2 above once they are built. And tests should add a file with an old Exif in a `free` box, an orphan Exif in `mdat`, a `udes` property and a named item, each expected to end cleaned (by zeroing) or unchanged, never "removed" with the place still in it.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-module-range-1b4edfa-baec1bb.json` and its `.sig`.
