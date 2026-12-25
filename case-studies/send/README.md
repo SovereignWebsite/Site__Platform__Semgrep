@@ -681,3 +681,23 @@ On Dinis's word in the keeper's session ("Yes turn country on", #179). `config.j
 
 - **The round 55 Low is repaired.** `lost()` reads the first 256 KB, takes the width and height from the header with `sizeOf()` (PNG IHDR, GIF screen, WebP VP8/VP8L/VP8X, JPEG SOF), and returns `false` above 12 million dots or outside 1.3 to 1.53. Only then does it call `createImageBitmap`. A test counts those calls. Closed.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.49-final-range-2569a3c-78f2f9d.json` and its `.sig`. With round 56, v0.1.49 at 78f2f9d has nothing open from me.
+
+### Round 58, the swap repaired, and signed files (#410): send-410-key-card, d358315..e7d57aa (25 Dec 00:35 UTC)
+
+- **The round 54 Medium, now repaired and so described here.** A mixed card could take over a compared contact's signature. It held another person's key that encrypts, its maker's key that signs, and the name of that person. Contacts were kept by the fingerprint of the key that encrypts, so the page took such a card for Ana: it titled it "Ana, compared" and gave no warning. "Answer with my key" then replaced Ana's stored card with it and kept `compared`. Secrets that its maker signed then read "From Ana, compared". Its maker could not read what was sent to Ana, but could sign in her name. c1b709d repairs it:
+  - `comparedCard` stands beside `compared`, and names the card id that was compared.
+  - `keepAs()` writes nothing when a contact with this key that encrypts has no card or another card. It returns a conflict, with the large warning.
+  - Only "Use this card for …" replaces the card, in `replaceCard()`, and that starts a fresh entry with `compared: null` and none of the old numbers or seen records.
+  - `verify()`, for secrets and files, says "compared" only when the signer's card id is `comparedCard`.
+
+  Closed.
+- **(1) One press after the warning is enough.** It grants nothing: the card becomes "not compared yet". A card with the same name and another key that encrypts never reaches that button. It goes the way of a new contact, through the same-name warning of `keepContact`. **Info:** after a replace, the entry keeps the old contact's name, so a signed secret reads "calls themselves Ana" though the card may call itself something else. "Kept as Ana, not compared yet" would be exact.
+- **(2) Contacts from before** (compared, no `comparedCard`): signed messages show "not compared yet", because `comparedCard` is null. A new comparison on `/contacts/` (`markCompared`) records the card id of the card that is stored. The text shown there for a contact with a card is the card's text over both keys, so the mark fits what was compared. Right.
+- **(3) Signed files.** The record signs the SHA-256 of the stored encrypted file, its name and its kind. It travels in the file card's key text (version 2), inside what is sealed for the person, so it is signed first and then encrypted. `/open/` checks it before the file is shown, and refuses the file on a changed hash or name (ESIGNED). "A link and a picture" carries no record, so it goes unsigned. **Low, two edges of the name:**
+  - `fileRecord()` signs `name.slice(0, 200)`, but `checkFile()` compares it with the whole name inside the file. A file whose name is longer than 200 characters is refused at the other end as "something was changed", a false alarm that withholds a good file.
+  - 200 characters of a non-Latin script can be more than the 255 bytes that `signRecord` allows. It then throws, the `.catch(() => null)` turns that into "no record", and the file goes out unsigned without a word.
+
+  Suggested: cut by bytes, on a character boundary, to at most 255, and compare against the same cut. Make a failure to sign visible to the sender. Say on the sender's page that "a link and a picture" is not signed.
+- **(4) No "usually signs" hint: agreed.** An unsigned secret names only its recipient, so the page cannot know who sent it. A hint outside the encryption would tell an onlooker who the sender is. Leave it out.
+- **e7d57aa.** The old picture is taken off at once when the recipient changes (round 54, Low 2). The backup words now say that the tab is the only moment, and what is lost (Low 1). Both closed.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-swap-410-repairs-range-d358315-e7d57aa.json` and its `.sig`.
