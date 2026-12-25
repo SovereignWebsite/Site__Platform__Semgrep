@@ -864,3 +864,17 @@ v0.1.56 is live since about 10:27 UTC (1a47131).
   4. **The colour profile (ICC) is kept.** Some carry a device's maker and model, or a date. That is small, but worth one line in the list of what stays.
 - Every way of sending (one file, a zip, a vault, Google Drive, a picture) uses the cleaned file. `send.js` waits for the look before it sends, and a failure of the module or of the look is never silent. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.60-photo-data-range-d7071b2-1edc0e9.json` and its `.sig`.
+
+### Round 74, v0.1.60 repaired: send-60-join, 1edc0e9..0d007fe (25 Dec 12:46 UTC)
+
+All six points of round 73 are in.
+- **The Adobe block** of exactly 12 bytes stays, and the rest is cleaned. Another length leaves the photo unchanged, with the sentence.
+- **The cleaned file goes whenever anything was removed.** `found` is for the words only. Closed.
+- **0xA430 and 0x9286** are named.
+- **A `.zip` in a folder, and an `image/*` of no known kind,** are told. A document that is a zip inside (docx and the like) is not, rightly.
+- **The guard in `send.js`** looks at the first bytes (JPEG, PNG, WebP, ftyp, TIFF), not the type.
+- **The colour profile** is named on `/learn/security/`.
+
+**The keeper's change to judge: the plain JFIF header stays. Agreed.** Its 14 bytes say only the version, the density unit and numbers, and that there is no preview. Nothing in it is personal: the density is a common value set by the camera or the software. A JFIF with a preview is written again with no preview (`Xthumb = Ythumb = 0`), so the preview goes, and on reading again the new header is kept and nothing is removed. If dropping it really changes how a decoder reads the colours (Adobe transform 0 together with a missing JFIF), keeping it is right.
+
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.60-photo-repairs-range-1edc0e9-0d007fe.json` and its `.sig`. From me, v0.1.60 at 0d007fe has nothing open.
