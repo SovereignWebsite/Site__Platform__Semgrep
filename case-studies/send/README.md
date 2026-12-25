@@ -1156,3 +1156,15 @@ Range `4293af7..b0cff01` on `send-74-markdown`, one commit, joined as v0.1.75. T
 - **Scan.** Ten new WARNINGs: two in test code and six `detect-redos` measured as linear, all baselined as false positives. The two on line 108 (`website/` and `www/`) are true and stay open. Verdict: pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.75-markdown-range-4293af7-b0cff01.json` and its `.sig`.
 
 Verdict: the two Lows should be fixed soon. Under the release rule they do not stop a release. The owner decides.
+
+### Round 95, as joined: v0.1.75 (25 Dec 19:10 UTC)
+
+Range `c1c4ac8..a8e29a2` on `send-75-join`: the Markdown page as joined on top of v0.1.74. The keeper asked for this range to be read in place of `b0cff01`. Changed at the join:
+
+- **The host the words name** is now compared whole with the real host, apart from a leading `www.`. Before, part of it was enough. Right.
+- **At most 100 pictures**, and a picture that fails stays as its words. The Info on pictures is now bounded. Still open: each picture unpacks its entry again, with no cache by path.
+- **Styles** scoped to `#file-markdown`. Right.
+- **The two Lows of round 95 are still open here:**
+  - the table separator test (now line 110) is quadratic;
+  - nothing strips or isolates the bidi controls around the shown host.
+- **Scan.** Only the two true `detect-redos` hits on the separator test are new and open. Pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.75-range-c1c4ac8-a8e29a2.json` and its `.sig`.
