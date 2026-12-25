@@ -2378,6 +2378,78 @@
       "reason": "Test code: the RegExp is built from the test's own literal pattern (want[0].source) to wait for the result lines; no input from outside (read 25 Dec, S-09, round 93, v0.1.73).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "bc0e18bff729df3b",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the template builds a RegExp to match the rendered page in an assertion; nothing reaches a page (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "d2a538cc99117f1a",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: made-up Markdown files zipped for the viewer test; nothing reaches a page but through the viewer under test (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "09043dffa89da1cb",
+      "rule": "detect-redos",
+      "where": "website/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "3745ff267b04b412",
+      "rule": "detect-redos",
+      "where": "website/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: the rule line (line 103) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "9b56b132e9d79997",
+      "rule": "detect-redos",
+      "where": "website/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: the paragraph stop (line 109) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "c2beba4c41943c72",
+      "rule": "detect-redos",
+      "where": "www/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "fa725d96f954ac64",
+      "rule": "detect-redos",
+      "where": "www/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: the rule line (line 103) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "2509f2d718e19518",
+      "rule": "detect-redos",
+      "where": "www/assets/app/markdown.js",
+      "verdict": "false positive",
+      "reason": "Measured, not assumed: the paragraph stop (line 109) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link words by AHEAD, or one line) (read 25 Dec, S-09, round 95, v0.1.75).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }

@@ -1136,3 +1136,23 @@ Range `4293af7..c1c4ac8` on `send-74-join`, one commit: the rest of issue 415, f
 - **The tool pages still reach no server.** Their policy is `default-src 'none'` with no `connect-src`. `hand-on.mjs` imports `google.js` only to ask `canSend()`, which reads the page and sessionStorage and sends nothing. The check for an access key reads only each keyring entry's kind and endpoint, never the token. Nothing is sent before the person presses on the home page. Right.
 - **The choice of who opens it.** `choose(how)` accepts only `way` of `google` or `transfer` and `who` of `passphrase`. It presses only a radio that exists, is enabled and is not hidden. The `change` event carries `detail: 'tool'`, so `send.js` counts it as the person's choice. That is right, because the person did choose it on the tool page, and they can choose otherwise in the box. For one person, `goTo()` takes their key to the home page. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.74-range-4293af7-c1c4ac8.json` and its `.sig`.
+
+### Round 95, v0.1.75: a stranger's Markdown as a page (issue 467, step 1) (25 Dec 19:07 UTC)
+
+Range `4293af7..b0cff01` on `send-74-markdown`, one commit, joined as v0.1.75. The keeper asked for a reading as an attacker would read it: links that look like ours, a page that looks like one of ours, slow patterns, and what a file in a zip can reach. Read by hand: `markdown.js`, `markdown.css`, the hooks in `file-look.js` and `zip-look.js`, `ui.js` `h()`, the tests.
+
+- **Low: a slow pattern, measured.** The table separator test on line 108 is quadratic in trailing whitespace: two `\s*` side by side backtrack. In node, `'|-' + ' '.repeat(n) + 'x'` takes 464 ms at 32 000, 1.9 s at 64 000 and 7.3 s at 128 000. So the 1 MB the limit allows would freeze the tab for about eight minutes as the file opens. Fix: skip the test for a line over 1000 characters, or trim the line's end first, and add a test with a 1 MB line. I measured the other three `detect-redos` hits (lines 32, 103, 109) on inputs up to 96 000 characters: they stay linear, so they are baselined.
+- **Low: the host shown after a link can be turned round.** An unclosed right-to-left override (U+202E) in the link words carries on past the link to the end of the paragraph. It then reverses the "(host)" after it: a domain `moc.elgoog.ai` shows as "(ia.google.com)". Fix: strip the bidi controls from link words, and isolate the link and the host (`unicode-bidi: isolate`, `dir="ltr"` or `<bdi>`).
+- **Info: pictures.** Each picture unpacks its entry again (up to 100 MB each), with no cache and no cap, all at once before the page shows. A few thousand references to one large entry crash the tab. Suggestion: one unpack per path, and a cap on the pictures and the bytes.
+- **Info: mailto.** Only the address is shown, so `cc`, `bcc` and `body` are hidden. Show the whole address when it has a query.
+- **Info: links to Send itself.** They show only "(send.sgit.ai)", though for us the fragment is what matters. Show the path and the fragment for our own host.
+- **Info: inside links.** `#md-N` opened in a new tab lands on `/open/#md-N`. That is harmless but odd.
+- **Right.**
+  - Every element is made with `createElement`, `setAttribute` and `textContent`, so HTML in the file stays text.
+  - Links are only `https:` and `mailto:`, through `new URL()`. The host is shown in punycode, so `user@host` shows the real host. "(it goes to …)" appears when the words look like another address. Links carry `rel="noopener noreferrer nofollow"`.
+  - Ids are ours, and headings go only from h2 to h4. A line says the sender wrote the page, not Send.
+  - `within()`: one decode, no "..", no leading "/" or backslash, no scheme. Pictures come only from the same zip, by exact path, known by their first bytes, never SVG, never from the web.
+  - There are limits on size, depth, elements, cells and rows, and the inline marks look only 1000 characters ahead.
+- **Scan.** Ten new WARNINGs: two in test code and six `detect-redos` measured as linear, all baselined as false positives. The two on line 108 (`website/` and `www/`) are true and stay open. Verdict: pass, no errors. Attestation: `SGit-AI__Website__Send-v0.1.75-markdown-range-4293af7-b0cff01.json` and its `.sig`.
+
+Verdict: the two Lows should be fixed soon. Under the release rule they do not stop a release. The owner decides.
