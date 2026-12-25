@@ -1356,3 +1356,32 @@ Range `cc53c0e..0e88fe2` on `send-200-release`, one commit: `release.yml`, a ste
   - HEIC to JPEG built and switched off.
 - **The commit says `[skip ci]`.** The pull request into main will run the checks.
 - **Scan.** One new WARNING, true, left open: the pin above. Verdict: pass, no errors. Attestation: `SGit-AI__Website__Send-v0.2.0-release-range-cc53c0e-0e88fe2.json` and its `.sig`.
+
+### Round 108, v0.1.82: SVG as a picture (issue 467, step 7), read before it is joined (25 Dec 22:10 UTC)
+
+Range `ca36def..5546ab5` on `send-82-svg`, one commit, for after v0.2.0. The rules are those of the advice above, with one change: no `DOMParser`, because `/open/` enforces Trusted Types. Instead `svg.js` has its own small XML reader, `read()`, and draws exactly what it read. The keeper asked for that reader to be read most carefully. I ran `read()` and `checked()` in node on hostile files.
+
+- **Gate: fail, as in round 43.** Semgrep cannot parse `svg.js`. On line 67, the regex literal `/<!--[^]*?-->/g` holds `<!--`, which the parser takes for the start of an HTML-like comment. So the gate does not cover the file. Browsers read it correctly. Fix: write that regex so it does not hold `<!--` (for example `/<!-{2}[^]*?-->/g`). Attestation, honest as a fail: `SGit-AI__Website__Send-v0.1.82-svg-range-ca36def-5546ab5.json` and its `.sig`.
+- **What holds.**
+  - It is never a document. One `<img>` that is never on the page, its address revoked on load, on error or after 10 s, and only a canvas shown.
+  - The reader refuses DOCTYPE, ENTITY, CDATA, processing instructions, prefixed elements, unknown entities, a duplicate attribute and a tag that does not close. Text and values are decoded for the five entities and numbers only.
+  - What is drawn is written out again from the tree, with every value and text escaped, so the browser parses only what was checked.
+  - The size rules are right.
+- **Low: the duplicate-attribute check is quadratic.** Each new attribute is compared with all before it, and attributes have no cap. Timed: 20 000 attributes on one element take 1.6 s, and 80 000 take 43 s, inside `read()`, on the main thread, before any other guard. A 1 MB file freezes the tab for about a minute. Fix: cap attributes (say 256 an element) and keep them in a `Set`.
+- **Low: drawing that multiplies is still possible.** I measured `checked()` accepting each of these:
+  - **`<use>` of a large group many times.** "A use that holds a use" is refused, but 5000 `<use>` of one group of 4990 rectangles is accepted: about 25 million drawn shapes, inside the element limit.
+  - **`<set>` and `<animate>` can change an `href` while it runs** (`attributeName="href" to="#b"`). The checks see only the first value, so a use can point at a use after they have passed. Their `to`, `values`, `from` and `by` are not checked at all.
+  - **`marker`**, which repeats its content at every vertex of a path: a 100-element marker on a path of 1000 vertices is accepted. `pattern` and `mask` can chain in the same way.
+
+  Fix: an allow-list of elements instead of a deny-list (`svg`, `g`, `defs`, `title`, `desc`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text`, `tspan`, `linearGradient`, `radialGradient`, `stop`, `clipPath`, `symbol`, `use`, `image`, `style`). Nothing animated, since the canvas shows one frame anyway. And a budget for `<use>`: the sum over all uses of the size of what each one draws, at most about 10 000.
+- **Low: CSS gets past the checks.**
+  - `filt\\65r: blur(400px)` in a style is accepted: a CSS escape hides "filter", and a large blur is slow.
+  - `URL(` in capitals is not seen as an address.
+  - `@\\69mport` is not seen as `@import`.
+  - `image-set("…")` names an address with no `url(`.
+
+  An SVG drawn as an image loads nothing from outside in any case, so this matters for slowness, not for leaks. Fix: refuse a backslash and any `@` rule in CSS, match `url(` without regard to case, and refuse `image-set`.
+- **Info: embedded pictures.** A `data:` PNG, JPEG or WebP of up to about 1 MB can hold a picture of tens of thousands of pixels a side, which is decoded when the SVG is drawn. Read its size from its header and cap it, or leave embedded pictures out of step 7.
+- **Scan.** Four new test warnings, `html-in-template-string` on made-up SVG texts, baselined as false positives. The two parse errors stand.
+
+Verdict: not yet. The parse fix, and the three Lows, should come before it is joined. Then I read it again.

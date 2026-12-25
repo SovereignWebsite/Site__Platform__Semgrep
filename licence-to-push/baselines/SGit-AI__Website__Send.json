@@ -2513,6 +2513,42 @@
       "reason": "Trial copy only, never deployed with the site: replaceAll on a fixed string in the in-browser twin of the server (read 25 Dec, S-09, round 100, v0.1.78).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "63ee38bb03290ad0",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up SVG texts given to the viewer under test; nothing reaches a page but through svg.js, which draws only on a canvas (read 25 Dec, S-09, round 108, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "3122477d725ab429",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up SVG texts given to the viewer under test; nothing reaches a page but through svg.js, which draws only on a canvas (read 25 Dec, S-09, round 108, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "f84a03997fbe967b",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up SVG texts given to the viewer under test; nothing reaches a page but through svg.js, which draws only on a canvas (read 25 Dec, S-09, round 108, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "110b577a2cced7e8",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up SVG texts given to the viewer under test; nothing reaches a page but through svg.js, which draws only on a canvas (read 25 Dec, S-09, round 108, v0.1.82).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
