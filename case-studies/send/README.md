@@ -1044,3 +1044,12 @@ Range `76915fe..2c64b99` on `send-69-heic-connect`, three commits (one a merge o
 - **Info: two leaf boxes still keep their slack.** In `iref`, each reference box is checked only for room for its ids, not that it ends with them. `ipma` is not parsed at all, so its bytes stay as they are. Suggestion: the same "ends exactly" check for each `iref` entry, and a parse of `ipma` that ends exactly. Property contents such as `hvcC` are rightly left alone, because they are needed to decode the picture.
 - **`/learn/problems/`.** The page quotes Send's own sentences, adds HEIC to the kinds cleaned, and explains the preview note. Its advice for a photo that cannot be cleaned is to send a screenshot. Nothing on it is about a fault that is not yet released. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.69-slack-range-76915fe-2c64b99.json` and its `.sig`.
+
+### Round 84, after the release: the /google/ fault (25 Dec 17:30 UTC)
+
+v0.1.68 is live, on the default branch `dev` at `26efd30`: its `google-return.js` has the repair. So the fault that round 84 kept private can now be told. The keeper found it behind a flaky test and wrote it on issue 448. I did not find it.
+
+- **The fault.** On `/google/`, an answer that asked for more access than Send needs (more than `drive.file`) was given back at once: a POST of the token to `https://oauth2.googleapis.com/revoke`. But Send's own page answered so fast that the window closed while that request was still on its way, and closing cut it off. So the wider permission could stay at Google while the page said it had been given back.
+- **The token itself never leaked.** It never reached Send's page, and Send never used the wider access. What could stay was a grant at Google that the person believed had ended.
+- **Weight, as I read it: Low.** Nothing went to anyone else. Google's own permissions page could still remove the grant, and access tokens expire within the hour. But the page told the person something that might not be true.
+- **The repair (`83fa5ff`, read in round 84).** The revoke request carries `keepalive`, so it outlives the window. The window closes only after Google has answered. With no answer, it stays open and names `myaccount.google.com/permissions`, where Send can be removed. A test holds the revoke for 1.5 s and checks that the window closes only after it. Another test refuses it and checks that the window stays and says so.
