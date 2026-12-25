@@ -1053,3 +1053,12 @@ v0.1.68 is live, on the default branch `dev` at `26efd30`: its `google-return.js
 - **The token itself never leaked.** It never reached Send's page, and Send never used the wider access. What could stay was a grant at Google that the person believed had ended.
 - **Weight, as I read it: Low.** Nothing went to anyone else. Google's own permissions page could still remove the grant, and access tokens expire within the hour. But the page told the person something that might not be true.
 - **The repair (`83fa5ff`, read in round 84).** The revoke request carries `keepalive`, so it outlives the window. The window closes only after Google has answered. With no answer, it stays open and names `myaccount.google.com/permissions`, where Send can be removed. A test holds the revoke for 1.5 s and checks that the window closes only after it. Another test refuses it and checks that the window stays and says so.
+
+### Round 88, v0.1.69: the preview note whenever it stays (25 Dec 17:33 UTC)
+
+Range `2c64b99..e4a1263` on `send-69-heic-connect`, one commit. Read by hand: `send-look.js`, `several.js`, the test.
+
+- **Round 86's Info is closed.** `send-look.js` now writes `heic()`'s notes when nothing was removed and when nothing was found, too. `several.js` marks each HEIC whose preview stays, and the line for a folder or zip counts them. The text is written by `h()`. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.69-preview-range-2c64b99-e4a1263.json` and its `.sig`.
+
+**v0.1.69, from my side:** rounds 85 to 88 pass. What is left is Info only: the slack of `iref` entries and of `ipma` (round 87), and the `x:xmpmeta` note for when the keep-list gets its first names. Nothing stops the release. The owner decides.
