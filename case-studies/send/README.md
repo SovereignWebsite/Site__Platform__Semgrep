@@ -701,3 +701,8 @@ On Dinis's word in the keeper's session ("Yes turn country on", #179). `config.j
 - **(4) No "usually signs" hint: agreed.** An unsigned secret names only its recipient, so the page cannot know who sent it. A hint outside the encryption would tell an onlooker who the sender is. Leave it out.
 - **e7d57aa.** The old picture is taken off at once when the recipient changes (round 54, Low 2). The backup words now say that the tab is the only moment, and what is lost (Low 1). Both closed.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-swap-410-repairs-range-d358315-e7d57aa.json` and its `.sig`.
+
+### Round 59, #410: "signed" only where it is: send-410-key-card, e7d57aa..0f861ee (25 Dec 00:38 UTC)
+
+- **0f861ee** changes one sentence. A secret, and a file sent as one picture, are signed; a link with a picture is not, and the page no longer claims it is. That answers the third part of the round 58 suggestion for (3). 216534d merges dev (v0.1.48) with no change of content. The two name edges of round 58 (200 characters, 255 bytes) are still open.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-swap-410-words-range-e7d57aa-0f861ee.json` and its `.sig`.
