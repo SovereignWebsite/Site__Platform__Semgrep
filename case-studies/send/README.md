@@ -707,7 +707,7 @@ On Dinis's word in the keeper's session ("Yes turn country on", #179). `config.j
 - **0f861ee** changes one sentence. A secret, and a file sent as one picture, are signed; a link with a picture is not, and the page no longer claims it is. That answers the third part of the round 58 suggestion for (3). 216534d merges dev (v0.1.48) with no change of content. The two name edges of round 58 (200 characters, 255 bytes) are still open.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-swap-410-words-range-e7d57aa-0f861ee.json` and its `.sig`.
 
-### Round 60, v0.1.50 joined: send-50-button, 78f2f9d..b31014e (25 Dec 00:57 UTC)
+### Round 60, v0.1.50 joined: send-50-button, 78f2f9d..b31014e (25 Dec 00:56 UTC)
 
 The swap and signed files (passed to 0f861ee, rounds 54 to 59) are joined with v0.1.49 (passed at 78f2f9d, round 57). New: 84c2620, the merges, and the phone button (#426).
 
