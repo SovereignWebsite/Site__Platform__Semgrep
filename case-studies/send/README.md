@@ -1093,3 +1093,25 @@ Range `b0eedf0..e540c28` on `send-72-join`, two commits. Read by hand: `open-box
 - **Round 90, Info 1.** `sizeOf()` reads the size from the first 256 KB. Only when the longer side is over 1600 is it decoded smaller, by that side, so a small photo is not made larger. When the size cannot be read, it is decoded as before, at full size, but then it is the person's own file. Right.
 - **Round 90, Info 2.** `import('/assets/rest.js')` now has a rejection handler. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.72-range-b0eedf0-e540c28.json` and its `.sig`.
+
+### Round 92, a HEIC as a JPEG, built and switched off (issue 461) (25 Dec 18:10 UTC)
+
+Commit `dd320ae` on `send-70-heic-jpeg`, read against `e4a1263`. Read by hand: `heic-jpeg.mjs`, `send-look.js`, `several.js`, `tools/photo-data.mjs`, the tests. It follows the seven points of round 87.
+
+- **Switched off.** `use.on` is `false`, so `toJpeg()` gives `{ why }` and every HEIC is cleaned in place, as in v0.1.69. Right.
+- **When it is on, every doubt falls back to the clean in place.** These all do:
+  - a size the file does not say, or a see-through part (alpha);
+  - a browser that cannot show a HEIC (an `<img>` that does not decode);
+  - a drawing whose size differs from the photo's, read from `ispe`, `clap` and `irot`;
+  - a canvas that is too large or stays empty (three dots checked for full opacity);
+  - output that is not a JPEG, a JPEG that does not open again at the same size, or one that `strip()` cannot read.
+
+  The canvas writes no hidden data, and `strip()` would take off any that a browser ever wrote. The person is told what is lost: quality, HDR, depth. Right.
+- **"Send it as it is"** sends the original HEIC, and says that it goes with the place where it was taken. It does not send the copy cleaned in place. That is the same choice as for a JPEG. Right.
+- **For the trial on a real iPhone**, beyond the list in the module:
+  - the `<img>` loads a `blob:` address, so `img-src` must allow `blob:` on every page that uses it, or it falls back in silence;
+  - check that a photo turned 180° or mirrored comes out the right way, because the size check cannot see that.
+- **Info.** In a folder or zip, `a.heic` becomes `a.jpg` beside an `a.jpg` that may already be there, so two entries share one name and one is lost when unpacked. Suggestion: add a number when the name is taken.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-heic-jpeg-range-e4a1263-dd320ae.json` and its `.sig`.
+
+Verdict: may be joined switched off. Switch it on only after the trial on a real iPhone named in the module.
