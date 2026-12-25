@@ -750,3 +750,9 @@ v0.1.51 (86f3270) waits for Dinis. Read whole against it.
   - **Info, keys made inside an app.** Since the app can read the page, a key made there is the app's to read as well. Consider asking for one press ("I understand, make it here") before a key is made inside an app, not only a line beside it.
 - **Small ones (cl-1.send.dev).** Both round 62 Info items are repaired. A key of the swap that is gone now says so, and the file goes out unsigned with that sentence (EUNSIGNED). "Signed by a key that is not in your contacts" adds "swap keys with them again". There is a message to copy beside a file's picture. Closed.
 - **Scan.** No new hits, no errors, pass. Attestation over both ranges: `SGit-AI__Website__Send-v0.1.53-inside-range-a528200-f06c09c.json` and its `.sig`.
+
+### Round 64, v0.1.53: one event in place of the patches: send-53-inside, f06c09c..dba8fb7 (25 Dec 04:47 UTC)
+
+- **The round 63 Low is repaired.** Nothing of the browser is replaced any more. The two places that save, `saveAs()` in `ui.js` and `secret.mjs`, dispatch one `saved` event on `document` with that blob. `inside.js` listens only inside an app, and holds that one blob until its box closes, when its address is revoked. The event fires outside apps too, with no listener there. Any script on the page could already reach the blob, so the event gives away nothing new. Closed. The Info about one press before a key is made inside an app has gone to Dinis as a question.
+- d369733 adds a line to the starter guide and its check in the gate.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.53-saved-range-f06c09c-dba8fb7.json` and its `.sig`.
