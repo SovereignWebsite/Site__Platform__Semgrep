@@ -1280,3 +1280,11 @@ The keeper asked whether cl-1.send.dev's plan is safe enough. The plan: load the
 - **Tests.** I sent the keeper a list of hostile files: script and `javascript:`, outside references of every kind, billion laughs and external entities, `<use>` amplification, heavy filters, absurd sizes, deep nesting, a 1 MB path, `foreignObject`, reference cycles, svgz and UTF-16, a file that is not well-formed, and a look-alike of Send's buttons. Each must make no request and run nothing, and either draw fast or stay text.
 
 If the first three cannot be held, the answer is no: an SVG stays text and Save.
+
+### Round 103, v0.1.80: the folder of files with the same name, in the gallery (25 Dec 21:26 UTC)
+
+Range `ea2021a..06d565e` on `send-80-join`, one commit. Read by hand: `gallery.js` `placesOf()`, the selector in `zip-look.js`, the styles, the tests.
+
+- **`placesOf()`.** It groups the cards by name, after `plain()`, and shows each card in a group the shortest end of its folder that tells it apart, up to 8 levels. At the 8th level it shows the whole folder. Names and folders are stripped of bidi marks and written with `textContent` and `aria-label`. Right. I timed it in node on the keeper's hostile shape: 2000 files with one name, in folders 1000 deep, half of them differing only at the top. It takes 186 ms. **Info:** in that shape the place shown is the whole folder, up to about 6900 characters on one card. Cut it for the card (keep the start and the end, with an ellipsis), and keep the whole folder for the opened file's title. The cost is the look only.
+- **The selector.** The arrow keys no longer leave a table that the person is scrolling. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.80-range-ea2021a-06d565e.json` and its `.sig`.
