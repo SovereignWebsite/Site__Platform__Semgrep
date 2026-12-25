@@ -2270,6 +2270,42 @@
       "reason": "The built copy of website/assets/app/photo-in.js; same as dc843d372ec8c74f (read 25 Dec, S-09, round 76, v0.1.62).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "075c9815c55d7b4e",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itself kept; a style rule, not a weakness (read 25 Dec, S-09, round 78, v0.1.64).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "20887d27ae3d7381",
+      "rule": "javascript-confirm",
+      "where": "website/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itself kept; a style rule, not a weakness (read 25 Dec, S-09, round 78, v0.1.64).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "4592f0331bd2be2e",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itself kept; a style rule, not a weakness (read 25 Dec, S-09, round 78, v0.1.64).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "5676bd83fe2f12a8",
+      "rule": "javascript-confirm",
+      "where": "www/assets/app/sent.js",
+      "verdict": "false positive",
+      "reason": "A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itself kept; a style rule, not a weakness (read 25 Dec, S-09, round 78, v0.1.64).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
