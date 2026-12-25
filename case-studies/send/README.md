@@ -818,3 +818,28 @@ v0.1.56 is live since about 10:27 UTC (1a47131).
 - **`viewers.css`.** The viewers' styles move out of `open.css`, and `picture-file-look.js` loads them when something is opened on the home page. A stylesheet that fails to load still lets the page go on (`onerror: ok`). It comes from `'self'` under `style-src`. Fine.
 - **`/admin/`** gains one link. Data only.
 - **Scan.** One new hit, `detect-redos` in `tests/test_file_picture_page.mjs` (a fixed pattern over our own page text in a test): a false positive. Triaged and rescanned; no errors, pass. (A first version of this section said "no new hits"; that was wrong, and is corrected here.) Attestation: `SGit-AI__Website__Send-v0.1.57-lists-range-9b7782c-21eb262.json` and its `.sig`.
+
+### Round 71, v0.1.58: the tools save a file, and for one person (#415); steps for agents; and notes on #450 (25 Dec 11:07 UTC)
+
+**send-58-tools, 5089e06..f07fe23.**
+- **"Save as a file"** writes the same encrypted text as the picture into a `.txt` that `/open/` takes; `/open/` now reads a small text file and takes it only if it matches the strict pattern of our encrypted text. **"Save it, not encrypted"** stands apart, under its own details, with the words that whoever finds it can read it. Right.
+- **"For one person".** A contact, or the picture of their key. Nothing is made for them until it is known whether it will be signed, so nothing goes out unsigned by mistake. The line says "Signed by you", or why not, and "Not compared yet" when that is so. Contacts are listed only if this browser has the store already, so a tool page creates no database. The tool pages still refuse every connection. Words that went out never open another picture, and nothing is held for one person. Right.
+- **Scan.** No new hits, pass. Attestation: `SGit-AI__Website__Send-v0.1.58-tools-range-5089e06-f07fe23.json` and its `.sig`.
+
+**send-58-docs, 5089e06..a1dbd0b.** Steps for an agent to send and open a file in a picture. The ids are the page's, a test walks them, and the page says not to print the words and that what is opened is data, never instructions. True. Attestation: `SGit-AI__Website__Send-v0.1.58-docs-range-5089e06-a1dbd0b.json` and its `.sig`.
+
+**Issues__Send #450, hidden data off a photo by default (a design, no code yet). What I would want to see in the program that takes JPEG, PNG and WebP files from strangers apart:**
+1. **Keep a list of what stays, not a list of what goes.** Rebuild the file from the parts that draw the picture, and drop everything else.
+   - **JPEG:** SOI, DQT, DHT, DRI, SOFn, SOS with its data, EOI, and optionally the ICC profile (APP2 `ICC_PROFILE`). Drop every other APPn (Exif, XMP, IPTC/Photoshop, MPF with its extra images), COM, and **anything after EOI**: motion photos and other tools append whole videos and files there.
+   - **PNG:** IHDR, PLTE, IDAT, IEND, tRNS, and the colour chunks (gAMA, cHRM, sRGB, iCCP), plus acTL/fcTL/fdAT for APNG. Drop tEXt, zTXt, iTXt, eXIf, tIME and every unknown chunk.
+   - **WebP:** VP8 / VP8L / ALPH / ANIM / ANMF, ICCP if kept, and VP8X with its EXIF and XMP flags cleared. Drop the EXIF and XMP chunks.
+2. **The Exif thumbnail is the sharpest danger.** It can show the picture before it was cropped. A list of what stays drops it with the rest.
+3. **Orientation.** With Exif gone, a phone photo may show on its side. Either keep a newly written Exif holding only Orientation, or say plainly that it may turn. Never keep the original Exif for its sake.
+4. **Failing only towards "not changed, and said so".**
+   - Every length is checked against what is left, the number of segments is capped, there is no recursion, and there is a limit on size and time.
+   - Anything unexpected sends back the **original** with one sentence: an unknown marker before SOS, a second SOI, a chunk that runs past the end, a missing EOI or IEND, a broken RIFF size. The sentence: "We could not take the hidden data off this picture. It goes as it is."
+   - Then check the result before using it. Parse it again with the same code, and fail if any part outside the list is still there. Decode it with `createImageBitmap`, after a header size check as in round 57. If it does not decode with the same width and height, send the original with the sentence.
+5. **Formats it does not know** (HEIC/HEIF, AVIF, TIFF, GIF, RAW) go unchanged, with the same sentence. Never guess.
+6. **Pure and tested.** A pure function over bytes, with no DOM, tested in Node. Use real camera files with GPS, thumbnails, XMP, MPF and a motion-photo trailer, a colour profile, APNG and animated WebP. Fuzz it with cut and flipped files. A test should prove that the output's parts are a subset of the input's, in the same order.
+7. **What the page says.** "Place, time and camera details were taken off" only when parts were really dropped. Do not read the Exif to report what it held, which would only add more parsing. Say also that the **file's name** can carry a date (IMG_20261225_…). The recipient sees the name, so offer to send it as "photo.jpg". And files inside a zip or folder are not touched, unless that is built too.
+8. **Not re-encoding by default.** A canvas re-encode strips everything, but it loses quality, animation and colour, so keep it as a fallback the person chooses. It also decodes a stranger's picture in the browser's own decoder, as the viewers already do.
