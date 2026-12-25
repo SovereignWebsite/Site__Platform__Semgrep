@@ -706,3 +706,12 @@ On Dinis's word in the keeper's session ("Yes turn country on", #179). `config.j
 
 - **0f861ee** changes one sentence. A secret, and a file sent as one picture, are signed; a link with a picture is not, and the page no longer claims it is. That answers the third part of the round 58 suggestion for (3). 216534d merges dev (v0.1.48) with no change of content. The two name edges of round 58 (200 characters, 255 bytes) are still open.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-key-swap-410-words-range-e7d57aa-0f861ee.json` and its `.sig`.
+
+### Round 60, v0.1.50 joined: send-50-button, 78f2f9d..b31014e (25 Dec 00:57 UTC)
+
+The swap and signed files (passed to 0f861ee, rounds 54 to 59) are joined with v0.1.49 (passed at 78f2f9d, round 57). New: 84c2620, the merges, and the phone button (#426).
+
+- **84c2620: the round 58 Low is repaired.** `cutName()` cuts a name by UTF-8 bytes at a whole letter: 255 for a name, 100 for a kind. It is used both where the record is signed and where it is checked, so a long name is no longer refused, and a long non-Latin name is no longer silently unsigned. A failure to sign is said to the sender: for a file, which then goes out without the record, and for a secret. A link with a picture shows "A link and a picture are not signed yet. One picture is." A replaced card reads "Kept as …, not compared yet." Closed. **Info, words:** for a secret, a failed signature makes `wrap()` throw, so no picture is made at all. The line "This one goes out without your signature" is then not what happens. "It could not be signed; try again" would fit.
+- **The joining: `lookAt()` in `send.js`.** The order is: the file-picture reader (`inBox`), then the strip readers (`glance`, for a card, an answer, an access key, a file key, a public key or a secret), and only when nothing was read, `lost()`. So a real card or answer is never taken for a lost photo, and `lost()` decodes only after its header check (round 57). Right.
+- **#426, the phone button.** `inView()` and the `toStage` changes, and styles. They change no data path. The privacy page now says that the country goes in the same note as the visitor number, and that reports show countries only as totals, with the small ones together, as round 56 suggested.
+- **Scan.** No new non-INFO hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.50-range-78f2f9d-b31014e.json` and its `.sig`. From me, v0.1.50 at b31014e has nothing open.
