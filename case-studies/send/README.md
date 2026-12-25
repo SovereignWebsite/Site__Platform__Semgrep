@@ -726,3 +726,14 @@ v0.1.50 is live since 01:53 UTC (dev e2788f4). `signed.js comparing()` gives the
 - **(4) "This is your own key"** is detected by card id over all of my keys, and nothing is kept. Right. The sentence for different numbers, "If not, do not send: somebody may be in between", is right. Once (1) is repaired, add "or one of you has made a new key: swap again".
 - The name field now refuses more than 64 bytes before making a card, and a line "For Ana" stays above the box until another person is chosen. Fine.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.51-swap-range-e2788f4-c6d73ea.json` and its `.sig`.
+
+### Round 62, v0.1.52: send-51-keys, 86f3270..48dca16 (25 Dec 04:11 UTC)
+
+v0.1.51 (86f3270) waits for Dinis. Read whole against it.
+
+- **(1) The round 61 Low is repaired.** `mineCard` is kept with the contact on both sides of a swap (`cardGiven`, `answerGiven`), and `keystore.js` now keeps the field. `mineFor()` picks that key for the number and for every signature. With several keys and none remembered, it shows one number per key, each labelled, and the secret or file goes out unsigned with a sentence, never a guess. Closed. **Info, old contacts:** a contact from before with no `mineCard`, when I now have only one key, gets that key written down at its first use. If the swap was made with a key that has since gone, the signature then comes from a key they do not know, and they read "Signed by a key that is not in your contacts". That is honest, but "swap again" in that line would help. And when `mineCard` names a key that is gone, `signerFor()` returns nothing and the secret goes out unsigned with no sentence. Say it, as the several-keys case does.
+- **(2) A link and a picture are signed too.** The record goes into the key picture of way B. `file-key.js` passes it on when the link arrives first and when the picture does. Right. The "not signed yet" line has gone, as it should.
+- **(3) `/keys/` makes a sent file's picture again, and gets `img-src 'self' blob:`.** I looked at that with care, because that page holds the private keys. `img-src` governs only what images the page may load. A `blob:` image is made by this page's own script from its own bytes, so it opens no way out to the network and adds nothing an injected script could not do already. `connect-src`, `script-src` and the rest are unchanged. The picture is made only where the keyring keeps the bare key, which `/keys/` already shows and copies. Where only the encrypted key is kept, it says that it cannot make the picture. Acceptable.
+- **(4) A key card or an answer on `/open/`** goes on to the home page as the one-minute note, never in an address. Right.
+- **(5) b85f855: a secret that cannot be signed makes no picture, and says so** (round 60 Info). Closed.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.52-range-86f3270-48dca16.json` and its `.sig`.
