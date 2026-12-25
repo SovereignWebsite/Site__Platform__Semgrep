@@ -2342,6 +2342,24 @@
       "reason": "The same two deliberate confirm() questions as in round 78, their text now with the time; plain text, a style rule, not a weakness (read 25 Dec, S-09, round 80, v0.1.66).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "3804cf2fcb7eb60a",
+      "rule": "google-token-reaches-unsafe-sink",
+      "where": "website/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one Google host in this page's connect-src; the line changed only by adding keepalive, so the request outlives the window (read 25 Dec, S-09, round 84, v0.1.68).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "4f24e5cfc1186ce0",
+      "rule": "google-token-reaches-unsafe-sink",
+      "where": "www/assets/app/google-return.js",
+      "verdict": "false positive",
+      "reason": "The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one Google host in this page's connect-src; the line changed only by adding keepalive, so the request outlives the window (read 25 Dec, S-09, round 84, v0.1.68).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
