@@ -1083,3 +1083,13 @@ Range `579f92d..b0eedf0`: v0.1.70 (`7e29c51`) and `send-71-join` (one commit). R
 - **The import.** `nav.js` loads `/assets/rest.js` on the first touch: a same-origin module. Every `script-src` in `www/` allows `'self'`, so no policy changes. **Info:** the `import()` has no `catch`, so if it fails the only sign is an unhandled rejection in the console. `.catch(() => {})` would be tidier.
 - **`isTrusted`.** A script's `click()` is not trusted. Only two radio groups in `send.js` check `isTrusted`, and `rest.js` presses buttons, not those radios. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.70-71-range-579f92d-b0eedf0.json` and its `.sig`.
+
+### Round 91, v0.1.72: the box of the home page, and round 90's two Infos (25 Dec 18:08 UTC)
+
+Range `b0eedf0..e540c28` on `send-72-join`, two commits. Read by hand: `open-box.css`, `picture-file-look.js`, `picture-file.js`, `nav.js`, the test.
+
+- **`open-box.css`.** It is a same-origin style sheet, loaded only with the picture viewer, and uses selectors and layout only. What it hides visually (the hero title and lead, the stage title, an `ok` status) stays readable to a screen reader. No warning is hidden, and nothing is laid over one. Right.
+- **`picture-file-look.js`.** Two sheets now instead of one, each added once, and the page goes on even when a sheet fails to load. Right.
+- **Round 90, Info 1.** `sizeOf()` reads the size from the first 256 KB. Only when the longer side is over 1600 is it decoded smaller, by that side, so a small photo is not made larger. When the size cannot be read, it is decoded as before, at full size, but then it is the person's own file. Right.
+- **Round 90, Info 2.** `import('/assets/rest.js')` now has a rejection handler. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.72-range-b0eedf0-e540c28.json` and its `.sig`.
