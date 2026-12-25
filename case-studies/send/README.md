@@ -1403,3 +1403,15 @@ Range `b1cf612..0baddb4` on `send-81-join`, one commit. Read by hand: `heic-jpeg
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-final-range-b1cf612-0baddb4.json` and its `.sig`.
 
 Verdict: pass under the release rule (Low). I recommended the two small fixes before v0.1.81 goes live, since this commit is there to keep a file from holding up the tab. The owner decides.
+
+### Round 110, v0.1.81: round 109's two Lows repaired (25 Dec 22:22 UTC)
+
+Range `b1cf612..e594732` on `send-81-join`: round 109's commit and its repair (`e594732`).
+
+- **Low A is closed.** There are at most 65 536 extents for the whole `iloc`, the end of the box is checked inside the extent loop, and the wanted item with no extent gives null at once. Timed again in node with the new reader: 10 000 items of 65 535 empty extents now take 2 to 3 ms, against 3.2 s before for an 80 KB table, and a 4.8 MB table under 10 ms. Right.
+- **Low B is closed.** Every tile of a grid must say the same size as the first, and the pixels are counted from that one size, for at most 4096 tiles. Right.
+- **The hvcC residual** (the coded size) stays on the keeper's list as an Info.
+- The keeper's tests hold both of my files and fail without the repair.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.81-repaired-range-b1cf612-e594732.json` and its `.sig`.
+
+Verdict: v0.1.81 may go live.
