@@ -2225,6 +2225,15 @@
       "reason": "Test code: a fixed regexp over our own page text in a Playwright test, bounded by the page; never in the site (read 25 Dec, S-09, round 70, v0.1.57).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "b34a021578105266",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_paste.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a RegExp built from fixed test text in a Playwright test; never in the site (read 25 Dec, S-09, round 72, v0.1.59).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
