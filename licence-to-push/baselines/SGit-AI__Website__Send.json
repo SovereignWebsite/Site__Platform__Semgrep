@@ -2252,6 +2252,24 @@
       "reason": "The built copy of website/assets/secret/photo-read.mjs; same as 2fac6e97ddb71946 (read 25 Dec, S-09, round 75, v0.1.61).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "dc843d372ec8c74f",
+      "rule": "insecure-object-assign",
+      "where": "website/assets/app/photo-in.js",
+      "verdict": "false positive",
+      "reason": "Object.assign(new File(...), { asItIs: own }): the source is a literal with one key, and own is only read from the parsed note; nothing of the parsed object is spread, so no prototype pollution (read 25 Dec, S-09, round 76, v0.1.62).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "421741a0573b262d",
+      "rule": "insecure-object-assign",
+      "where": "www/assets/app/photo-in.js",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/app/photo-in.js; same as dc843d372ec8c74f (read 25 Dec, S-09, round 76, v0.1.62).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
