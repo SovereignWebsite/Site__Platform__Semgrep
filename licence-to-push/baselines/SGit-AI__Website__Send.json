@@ -2234,6 +2234,24 @@
       "reason": "Test code: a RegExp built from fixed test text in a Playwright test; never in the site (read 25 Dec, S-09, round 72, v0.1.59).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "2fac6e97ddb71946",
+      "rule": "detect-non-literal-regexp",
+      "where": "website/assets/secret/photo-read.mjs",
+      "verdict": "false positive",
+      "reason": "fromXmp() builds its RegExp only from seven fixed names in this file (dc:creator, dc:title and the like); the stranger's XMP is the text searched, never the pattern (read 25 Dec, S-09, round 75, v0.1.61).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "dc5a90a06c294bf8",
+      "rule": "detect-non-literal-regexp",
+      "where": "www/assets/secret/photo-read.mjs",
+      "verdict": "false positive",
+      "reason": "The built copy of website/assets/secret/photo-read.mjs; same as 2fac6e97ddb71946 (read 25 Dec, S-09, round 75, v0.1.61).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
