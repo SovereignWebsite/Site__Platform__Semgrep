@@ -1468,3 +1468,33 @@ Range `f4b6e4b..2aa1c61` on `send-201-join`, one commit. Read by hand: `heic-jpe
 - **Scan.** Two test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-range-f4b6e4b-2aa1c61.json` and its `.sig`.
 
 Verdict: the HEIC part may go. I recommended holding the SVG viewer until the two Lows are in. The owner decides.
+
+### Round 114, v0.2.1: SVG by allow-lists, and every SPS asked (25 Dec 23:53 UTC)
+
+Range `2aa1c61..f3d2e56` on `send-201-join`, one commit. Read by hand: `svg.js`, `heic-jpeg.mjs`, the tests. Drawing was timed in headless Chromium.
+
+- **Round 113 is closed, at the root.**
+  - Attributes and CSS properties go by an allow-list. What is not on it is left out of the written tree, so a dash pattern or a `pathLength` is simply not drawn.
+  - A selector in `<style>` may hold only names, classes, ids, `*` and combinators.
+  - A gradient has at most 256 stops, inherited ones included, and stops times users count in the budget. A gradient named in `<style>` counts against every element.
+  - Opacity nests at most 8 deep, through `<use>` too.
+  - Every SPS in `hvcC`, at most 32, must agree.
+
+  Right.
+- **Measured, the keeper's question.** Each of these was accepted by `checked()`:
+  - font-size 3000 with 900 000 characters: 0.2 s;
+  - 3000 texts of mixed scripts at growing sizes: 2.1 s;
+  - 200 rules of 12 chained `~` over 9000 siblings: 15 ms;
+  - 200 rules of 120 descendant steps over 60-deep nesting: 12 ms.
+
+  The selector filter does its job.
+- **Low, measured: what remains is elements times canvas area.** Any element on the list may cover the whole canvas:
+  - 9000 full-size rectangles at 4096 px take 23.5 s;
+  - the same with a stroke 9000 wide take 65 s;
+  - at 2048 px, about 6 s;
+  - with opacity 0.5 at 2048 px, 8.4 s.
+
+  No list can catch a plain rectangle. Fix: two constants. A largest side of 2048 instead of 4096, a quarter of the area, and about 2000 elements at most for drawing, with a larger file staying text with Save. That brings the worst case to about 1 to 3 s. Or draw a first preview at 1024 px.
+- **Scan.** Eight test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-final-range-2aa1c61-f3d2e56.json` and its `.sig`.
+
+Verdict: the HEIC part passes. The SVG part passes under the rule, and I recommended the two constants first. The owner decides.

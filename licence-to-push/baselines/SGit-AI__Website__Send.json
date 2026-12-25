@@ -2603,6 +2603,78 @@
       "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse; nothing reaches a page (read 25 Dec, S-09, round 113, v0.2.1).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "65c64e43da9342af",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "d4813a14dd1cd29f",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "053ac5d58958190f",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "1518ac3509d9757b",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "599fb223f45af65e",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "5dc152139f0787f3",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "33036cc47509da45",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "ce000733dbf4084b",
+      "rule": "html-in-template-string",
+      "where": "tests/test_viewers.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: template strings build made-up hostile SVG texts for svg.js to refuse or trim; nothing reaches a page (read 25 Dec, S-09, round 114, v0.2.1).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-25"
     }
   ]
 }
