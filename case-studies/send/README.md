@@ -1245,3 +1245,11 @@ Range `f123d7d..30deaec` on `send-78-join`, two commits. Read by hand: `tools/tw
 **The tree of folders.** Below six levels, the rest of a path stands as one folder, so a made-up path cannot make a deep page. Folders are kept in a `Map`, so a name like `__proto__` is only a name. Names go through `plain()` and `textContent`. Right.
 
 - **Scan.** Three new `no-replaceall` hits: two on the folder line, moved into the tree, and one in the twin's own code. Baselined as false positives, then rescanned: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.78-range-f123d7d-30deaec.json` and its `.sig`.
+
+### Round 101, v0.1.79: the table says when a cell looks like a formula (25 Dec 21:02 UTC)
+
+Range `30deaec..68b49f6` on `send-79-join`, one commit. Read by hand: `csv.js`, the tests.
+
+- **Round 99, Info 1.** `formulaLike()` flags a cell that begins, after leading whitespace (a tab or a carriage return included), with `=` or `@`. It also flags one that begins with `+` or `-` and is not number-like. Number-like means at most 40 characters of digits, `.`, `,`, spaces, brackets and `-`, such as a phone number. That shape has no letters and no `|`, so even if a spreadsheet works it out, there is no function call and no DDE. When a flagged cell is there, one line says so. Right. **Info:** only the cells shown are checked: 500 rows, 50 columns, each cell cut at 10 000 characters. "Save the file" gives all of it, so a formula in row 501 goes unmentioned. Suggestion: check every cell in `rowsOf()`'s single walk, which costs nothing, or say "in the rows shown".
+- **Round 99, Info 2.** A cut cell drops a trailing high surrogate before the ellipsis. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.1.79-range-30deaec-68b49f6.json` and its `.sig`.
