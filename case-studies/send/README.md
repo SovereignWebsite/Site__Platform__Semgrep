@@ -2354,3 +2354,7 @@ Range `933c0060..bac32534` on `send-522-pairs` (replaces `29a872f1`). Read by ha
 ### Round 176, #522 rebased on v0.2.19 (26 Dec 21:42 UTC)
 
 Range `8f08dad6..1dd38a3c` on `send-522-pairs`. `9692c564` is round 175's frozen-set fix (`29269b03`), cherry-picked: its changes to `tools/` and `tests/` match line for line. In `1dd38a3c`, `pair.mjs`, `pair-hold.mjs`, `pair-card.mjs`, `live.mjs`, `secret.mjs`, `carry.mjs`, `message-card.mjs` and `open.js` are the same blobs as in `bac32534` (round 174). No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-rebased-range-8f08dad-1dd38a3.json` and its `.sig`. Round 174's Low (`/open/` opening a plain pair secret) stands until it is fixed.
+
+### Round 177, #522: a text secret from a pair is opened only on /secret/ (26 Dec 22:00 UTC)
+
+Range `1dd38a3c..f24d530d` on `send-522-pairs`. **Round 174's Low is closed.** For inner `''`, `open.js` `pairHere()` no longer calls `open()`. It leaves the joined sealed text in the tab note (noun `picture`, plus the mark) and goes to `/secret/`. `pass-on.mjs` carries the mark only if it is four letters of the pair alphabet. `secret.mjs` sets `pairMark` from the note, so `checked()` runs after opening, on the page that talks to nobody. File and access keys in two pictures are opened on `/open/` as before. The Info is closed too: `plainTemplate()` is removed. A test sends both halves to `/open/` and they land on `/secret/` and open there. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-open-range-1dd38a3-f24d530.json` and its `.sig`.
