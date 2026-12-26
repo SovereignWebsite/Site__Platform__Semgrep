@@ -1525,3 +1525,28 @@ Range `c1a1ba6..e4f4355` on `send-203-join`, one commit. Read by hand: `wide.js`
 - **`sitekit.py`.** An article whose text does not start with its title gets an `<h1>` of the title, escaped with `html.escape`. Right.
 - **No contacts (issue 476).** The contacts are looked up once. "Could not look" (null) is told apart from "none". An empty list is not shown, the key picture comes first, and the page says which. Choosing nobody puts the focus on the one control there is. The person's key still goes through the same `goTo()` path as round 94. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.3-range-c1a1ba6-e4f4355.json` and its `.sig`.
+
+### Advice, before it is built: the Video Recorder in Send (issue 416) (26 Dec 04:49 UTC)
+
+The keeper asked three questions about cl-1.send.dev's plan, as summarised by the keeper: about 35 vendored files of our older tool, our own page, loader and worker, and a strict policy. My answers, for Dinis to decide:
+
+1. **`innerHTML` in 45 places under Trusted Types.**
+   - A policy that filters by a block list is the weak form: block lists of HTML always miss something (`<form>`, `<base>`, `<meta refresh>`, `<style>`, parser tricks). The policy already stops scripts from running. What remains to stop is injected HTML, and a block list is weakest there.
+   - So: rewrite every place that takes any data (device labels, which a USB camera sets itself; file names; durations; error text) with `h()` and `textContent`.
+   - For pure constants, a policy that returns a string only if it is one of the known templates, by exact match, and otherwise throws. Name it, allow only that name, and no duplicates.
+2. **The origin.** A page on `send.sgit.ai` is not acceptable:
+   - Camera and microphone permissions go to the whole origin. GitHub Pages cannot send `Permissions-Policy`, so a bug on any page would become a camera.
+   - 35 vendored files would run where the keys live.
+
+   The recorder needs a host of its own. The film comes over by file (Save, then choose it on Send), or by `postMessage` with the origin checked exactly on both sides and the person confirming.
+3. **Before it is built:**
+   - Capture only on a press, with a visible state and a preview.
+   - Every track stopped on stop, error, hiding and leaving.
+   - A warning about what a screen can show.
+   - Memory before storage, cleared when used.
+   - A size cap.
+   - The policy as planned, plus `mediastream:` and a frame check in script.
+   - The 35 files pinned by hash, with no `eval` and no remote import, the NOTICE kept, and a security round of their own before it goes live.
+   - No metadata added to the film.
+
+If it must be a page on `send.sgit.ai`, the answer is: not yet.
