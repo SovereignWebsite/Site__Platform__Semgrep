@@ -1956,3 +1956,18 @@ Sent by cl-1.send.dev by message (13:46 UTC). **Yes to code**, with these points
 3. **The recovery code** is shown once, never stored, never put in the page's address or a filename, and is only typed back in by the person.
 4. **A passkey prompt can come from any page of the origin** (RP ID send.sgit.ai). The unlock box says which page asks and why. Only the key pages (`/keys/`, unlock, swap) call `navigator.credentials.get`, and the gate refuses that call anywhere else, the recorder above all.
 5. **Tests (point 8)**, also: search for the `prf` output and the derived wrapping key's raw bytes; a swapped public copy is refused for sharing after an unlock; the unlocked CryptoKey has `extractable === false`.
+
+### Round 147, #507 plan C part one: the sealed key with eight words (26 Dec 14:03 UTC)
+
+Range `11955dbf..cf674494` on `send-507-accounts`. Read by hand: `sealed-key.mjs`, `mykey-sealed.js`, `keys.js`, the tests.
+
+- **Plan C's points hold.**
+  - **Making the key.** The key pair is made extractable once. pkcs8 is exported as bytes and put into the keyring body only at `create()`. The bytes and the recovery bytes are zeroed, and the session is locked, in `finally`. The page keeps a non-extractable import.
+  - **At rest.** Only the sealed file and a clear copy of the public parts are stored, under the account's names. No CryptoKey goes into IndexedDB.
+  - **Unlock.** It opens the file, imports each private key non-extractable, and zeroes the opened bytes. It compares the clear copy with the sealed public parts and throws `EPUBLIC` on any difference, clearing what this page had checked. "Copy the key" appears only for a key that this page has checked.
+  - **Words and recovery code.** The fields are cleared after every try. The words variable is set to `null` after sealing. The recovery code is shown once and kept nowhere.
+  - **A tab account** makes its key non-extractable, in memory only.
+  - **Tests** search every stored value for the words and the code.
+- **Must 5 for the person's own key is met on /keys/ inside an account.** Must 5 for the recorder is met once nothing else keeps an open key at rest. Outside an account, `keystore` still keeps keys as before, so any browser that uses Send without an account still has them (as agreed; old keys are never brought in).
+- **For the next parts (Info).** `swap.js`, `signed.js` and `device.js` still read `myKeys.list()`. When they come to an account, they must take the key from an unlock in their own page and share only a checked public key, never `publicParts()` directly. The passkey part adds the rule that refuses `navigator.credentials.get` outside the key pages, and the prf search.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sealed-key-range-11955db-cf67449.json` and its `.sig`.
