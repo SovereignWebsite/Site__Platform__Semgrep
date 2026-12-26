@@ -1639,3 +1639,11 @@ Range `c680d2a..e9bfa19` on `send-205-join`, one commit by account B. Round 120'
 - **Asked, not shown.** The access key and the passphrase are asked for with `getpass` (Python) or a muted readline (Node), on a terminal only, with the passphrase asked twice. Without a terminal they come from the environment. Both are asked before anything is made. The page says not to type them in a command. Right.
 - **`ourCode()`.** The program holds the SHA-256 of the release's `manifest.json` (`cd619b9e…`). I checked that it is the hash of `releases/v0.1.3/manifest.json` in the API repository. Every `send/` and `vendor/` script in the manifest is checked against its hash, whether kept from before or freshly fetched from `api.send.sgit.ai/v0.1.3/`, and nothing is imported until all of them pass. A file that does not match stops the program, and nothing is run or sent. I read the release's imports: every one is relative, inside `send/` and `vendor/` (the one `https:` address is in a comment), so the whole graph is checked. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.5-range-c680d2a-e9bfa19.json` and its `.sig`.
+
+### Round 123, the Video Recorder after Stop on a phone (issue 480) (26 Dec 08:52 UTC)
+
+Range `3ceea6f..a21c6f2` on `send-416-copy`, two commits: `e9de33b` in `taken/video-recorder/ours/`, and the page test already read in v0.2.4. Not served, not joined.
+
+- UI only. After Stop on a phone the controls fold up and Save comes first. The way back is a button built with `h()` and text, and the rest is CSS. No markup, no change to the policy.
+- `beforeunload` asks before the page is left while it records, is paused, or still holds a recording that has not been saved (a `Set`, cleared on Save). If the person leaves anyway, `pagehide` still stops every track. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-after-stop-range-3ceea6f-a21c6f2.json` and its `.sig`.
