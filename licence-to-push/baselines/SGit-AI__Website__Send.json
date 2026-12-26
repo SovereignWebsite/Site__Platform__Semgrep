@@ -2855,6 +2855,33 @@
    "reason": "a test of places.mjs writing a made-up sealed file to two pretend places; no key order is relied on and nothing is signed or hashed (read 26 Dec, S-09, round 135, #508 places fixes)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b0cbb4f09df345be",
+   "rule": "javascript-confirm",
+   "where": "website/assets/app/login.js:76",
+   "verdict": "false positive",
+   "reason": "confirm() is the one question before removing the account of this browser; its text is our own (read 26 Dec, S-09, round 139, #507 /login/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "a9ad9f35346c2238",
+   "rule": "javascript-confirm",
+   "where": "www/assets/app/login.js:76",
+   "verdict": "false positive",
+   "reason": "confirm() is the one question before removing the account of this browser; its text is our own (read 26 Dec, S-09, round 139, #507 /login/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "93707f04f5f183a9",
+   "rule": "missing-integrity",
+   "where": "www/login/index.html:12",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> points at the licence text and loads nothing, so integrity does not apply (known rule tuning) (read 26 Dec, S-09, round 139, #507 /login/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

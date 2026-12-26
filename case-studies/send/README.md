@@ -1863,3 +1863,16 @@ Range `6d84d681..453e9f58` on `send-508-places`.
 - **(b) is closed.** `tools/good.py` `no_pretend` fails on `pretend: true` in any `website/` `.js`, `.mjs` or `.html` file, and has a self-test. **Info:** the check looks for the literal text, so `pretend: 1`, `pretend: !0` or a variable would slip past. For a firmer guard, accept only `pretend === true` in `drivePlace` and match any `pretend` key in the check.
 - **(c) is closed.** A first write with `ifVersion: null` into a folder that does not exist yet works and reads back, for each place. The vault's `listFolder` gives `[]` for a missing folder (cl-1.send.dev checked this against the test server).
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-need-range-6d84d68-453e9f5.json` and its `.sig`. #508 part one (`7143a9af..453e9f58`) passes.
+
+### Round 138, #508 places.mjs: pretend only for true (26 Dec 12:46 UTC)
+
+Range `453e9f58..4080f741` on `send-508-places`. Round 137's Info is closed. `drivePlace` allows other origins only for `pretend === true`, and `1`, `'true'` and `{}` are refused, with tests. `good.py` `no_pretend` now fails on any `pretend` key in `website/` (`[{,]\s*pretend\s*[:,}]`, which covers a key with any value and the shorthand form). `places.mjs`'s own default parameter (`pretend = false`) does not match. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-pretend-range-453e9f5-4080f74.json` and its `.sig`.
+
+### Round 139, #507 /login/ and account.mjs, "just this browser" (26 Dec 12:46 UTC)
+
+Range `4080f741..ed4f338b` on `send-507-login`. Read by hand: `account.mjs`, `login.js`, the page, `tests/test_login.mjs`.
+
+- **What it is.** An account is `{ v, id: newId(), made, ends, until }`, kept by `browserPlace` (or in `sessionStorage` for `tab`). It holds no secret and proves nothing. The page has an empty policy (`policy: []`), so it connects nowhere, and nothing leaves the browser. Names of sent files go in as text. `load` refuses anything that is not version 1 in shape. A `day` account is removed on the first load after its time, with the version that was read.
+- **Low: "somebody else's computer".** The page offers this way as good "for somebody else's computer". But ending the account, whether by closing the tab, after a day, or with "Remove", leaves the keyring of what was sent in `localStorage`. Each transfer's entry holds what is needed to stop it (`deleteSecret`), and /sent/ shows the list. The next person at that computer can see what was sent and stop it. Either drop "somebody else's computer", or give the keyring entries made under a `tab` or `day` account the same lifetime as the account: keep them in `sessionStorage`, or remove them when it ends. Then say plainly what stays.
+- **Info.** The account id is not a credential. It must never be sent to a server as proof of anything, now or when the Google way arrives. `day` is checked in this browser only, so it is a convenience, not a boundary. Say that if the page ever leans on it.
+- **Scan.** Two WARNING `javascript-confirm` (source and `www`) and one WARNING `missing-integrity` on `<link rel="license">` were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-login-range-4080f74-ed4f338.json` and its `.sig`.
