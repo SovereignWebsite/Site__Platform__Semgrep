@@ -2245,3 +2245,12 @@ Range `e74a1abe..d76f141d` on `send-215-boot`, one signed commit.
 4. **The key card swapped on /open/ (`swapHere`).** "Write to" passes the contact's public key to `/send/` in a note of the tab, never in an address, and `/send/` takes it into `who.choose`. **Info:** any page of the origin can leave such a note, so `/send/` should show the chosen key's fingerprint, or its compare words, before the first send. I believe `who.choose` does; keep it so.
 
 Eight WARNINGs were baselined as false positives: 7 in the API copy (code of the release, already checked byte for byte) and 1 in a test. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-api-same-origin-range-e74a1ab-d76f141.json` and its `.sig`.
+
+### Round 169, v0.2.17: round 168's work rebased on v0.2.16, with four additions (26 Dec 19:57 UTC)
+
+Range `cfccbc12..57768e61` on `send-217-boot`, one signed commit. It is the same work as `d76f141d` (round 168), rebased. `website/static/api/` is unchanged from `d76f141d`, and `www/api/v0.1.3` is the same git tree as `website/static/api/v0.1.3` (`f6874bdb`). Additions:
+- **`boot.js`** also keeps a pasted file (`clipboardData.files`) in memory for the page, unless the paste lands in a field or the page handled it already. It sends and stores nothing, as for drops.
+- **The home page** sends a key card given under "Did somebody send you something?" to the box at the top (#541). That is local, the same path as a drop.
+- **`versions.py`** stops the build when a kept folder is missing, instead of silently building without it.
+- **CI:** when `api.send.sgit.ai` does not answer, a `::warning::` appears and the step does not fail; the comparison with the API repository still fails on any difference. I accepted this at 19:09 UTC, on the condition that the release steps tell whoever releases to look for that warning and to repeat the live check by hand.
+- Seven WARNINGs in the published `www/api/` copy, the same hits as round 168, were baselined. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.17-boot-range-cfccbc1-57768e6.json` and its `.sig`. Round 168's Low (an AST-equality test for the lean copies) and Info (the "to" note) stand.
