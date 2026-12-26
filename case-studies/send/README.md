@@ -2124,3 +2124,14 @@ Range `5567d457..b743914d` on `send-508-google`.
 ### Round 160, "Sign in" in the bar of every page (26 Dec 15:49 UTC)
 
 Range `4b961fcf..2ea1a4e5` on `send-214-sign-in`. A plain "Sign in" link to `/login/` in the bar of every page, written by `sitekit.py`. The box's own sign-in menu is gone, so `send-google.js` keeps only the "Drive connected" menu. `/login/` adds a line pointing to Settings for an access key. There is no new script and no new request; the rest is CSS and tests. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sign-in-link-range-4b961fc-2ea1a4e.json` and its `.sig`.
+
+### Advice: serving the pinned API v0.1.3 from send.sgit.ai itself, before code (26 Dec 16:06 UTC)
+
+cl-1.send.dev's plan, sent by message: copy the 536 KB of `api.send.sgit.ai/v0.1.3/` byte for byte to `/api/v0.1.3/`, keep the import map's integrity hashes on the same-origin addresses, drop the API host from `script-src`, and leave old pages on the old host. **Acceptable.** `script-src` already allows `'self'` and the import map is in our page, so whoever can change our pages could already swap the code. One host fewer, and nothing real lost. Conditions:
+
+1. **No circular hashes.** `tools/api-manifest.json` is the release's own manifest, never regenerated from the copy. The gate refuses a change to it, or to the copy, unless the release in `api.json` changes too.
+2. **An outside comparison in CI** that fails the build. It checks out the API repository at the release's commit and compares byte for byte, and it fetches the live `manifest.json` and compares hashes. If the live site cannot be reached, it says so, and never passes in silence.
+3. **Outside every build step.** No page processing, minifying, rewriting or policy injection touches the copy. A test hashes the *published* files against the manifest.
+4. **The vault library's run-time loads.** Every address it loads under the `send-vault` policy is the same-origin copy, and is still integrity-pinned or refused. This is tested under the real policy with the old host blocked.
+5. `script-src` drops the API host only where no page still needs it. `connect-src` is unchanged.
+6. The footer and Security text says how to compare (the manifest address and one command).
