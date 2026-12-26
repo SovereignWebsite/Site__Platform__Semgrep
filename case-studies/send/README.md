@@ -1695,3 +1695,11 @@ Range `a21c6f2..76b8140` on `send-416-copy`, one commit, in `taken/video-recorde
 
 - UI only. Closing a clip that is not saved opens a `<dialog>` built with `h()` and text. The clip's name goes in by `textContent`. "Keep clip" comes first and has the focus, and Escape keeps the clip too. Once the last clip is closed, Recording opens at Start. No markup through the policy, and no change to it. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-discard-range-a21c6f2-76b8140.json` and its `.sig`.
+
+### Advice, the joined plan: yes to code (issue 486) (26 Dec 11:08 UTC)
+
+The joined plan (`send-486-plan`, `dab2a52`, `review/issue-486-plan.md`) replaces the earlier parts and answers all 13 points, each where its table says. The design settled on: symmetric locks, an authenticated outer part, a canonical AAD, the PRF input named with user verification, eight words, a new data key at every removal, one page that unlocks, and a merge with a capped logical clock. **Yes: code may begin.** Three things to carry into the code, without changing the format:
+
+1. **The Drive folder.** `appDataFolder` is reached with the `drive.appdata` scope, not `drive.file`. Either ask for both, and change the wide-scope check of round 84 to allow exactly those two, with a test. Or keep the file where `drive.file` reaches.
+2. **Synced passkeys.** A passkey in iCloud Keychain or Google Password Manager is the same on every device of that account. So ways are named by passkey, not by device, and removing a lost device also means removing it from that account.
+3. **Secrets handed to other pages** go only through the encrypted hand-off, on a press, never as plain text in `sessionStorage`.
