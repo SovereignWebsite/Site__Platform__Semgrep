@@ -1905,3 +1905,7 @@ Both plans were sent by cl-1.send.dev by message (12:58 UTC) and read from that 
 - `frame-ancestors` has no effect in a `<meta>` policy. Browsers ignore it there. Send it as a header if the host can; if not, drop it from the meta and leave framing as a should. Do not count it as done.
 - Narrow `worker-src` to the ticker's own path (`/tools/video-recorder/…`), not `'self'`, which would allow any worker on the origin.
 - The rest matches the round 130 musts: the hashes both ways, no other host, the import walk, no service worker anywhere, and the recorder's 17 tests under the real policy. Going live still waits for must 5 (above) and must 6 ("Send it" reviewed).
+
+### Round 141, v0.2.11: words only (26 Dec 13:10 UTC)
+
+Range `89e5fa43..153c3b28` on `send-211-join`. No script changed: only `/about/privacy/`, the debrief, the version files and the built copies. The privacy page now says more about what is kept. The per-visit random number stays with the notes in the vault. Notes are taken out after 400 days, and daily totals are kept. The vault's history still holds older notes. Notes with the same random number belong to one browser. That matches what the counting code sends, as read in earlier rounds; the 400 days is the owner's commitment, not something I can check in code. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.11-range-89e5fa4-153c3b2.json` and its `.sig`.
