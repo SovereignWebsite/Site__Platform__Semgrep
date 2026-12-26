@@ -2107,3 +2107,20 @@ Range `c53d7e32..af361f78` on `send-214-join`. The address pattern in `given.mjs
 - **Can a stranger's HTML do something new with this?** No. At most it makes the page load a public picture from our own `/assets/`, which is the same origin, the same policy, and sends nothing to anyone. Every other address is dropped before anything is asked, as before (tested with four).
 - **Info.** `takeInside` chooses `take()` (open the picture) over `given()` (put it in the box to send) when *any* address in the HTML is ours. But the file taken is the first that loads, which can be a stranger's `data:` picture. That gives no new power, because dropping on the picture box does the same. Still, decide by the address of the file actually taken, so that the rule says what it means.
 - **Scan.** Two WARNING `html-in-template-string` in the test that builds stranger HTML were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-ofours-range-c53d7e3-af361f7.json` and its `.sig`. v0.2.14 (`e39f3e84..af361f78`) passes for going live.
+
+### Round 159, plan D: restore only into an empty account, and removals that travel (26 Dec 15:49 UTC)
+
+Range `5567d457..b743914d` on `send-508-google`.
+
+- **Round 155's Low is closed.** `restore()` refuses with `ENOTEMPTY`, and changes nothing, when the account already has its own `FILE` or any sent entry. A merge into a full account is left to `save()`, which already merges.
+- **Round 155's Info is closed for the sent list.**
+  - An entry that was live in this device's last copy but is gone from its list gets a deletion mark.
+  - Only entries that changed here get a new time, so an unchanged entry on a stale device no longer wins over a removal on the other. cl-1.send.dev found this while fixing.
+  - After the read-back, `keepSent` brings the other device's new entries into this list and drops those it removed, keeping anything added or removed here while the save ran.
+  - Tests fail on `5567d457` and pass now.
+- Contacts still come from the caller, so their removals do not travel yet; that comes with the page. Noted, not a finding until the page exists.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-drive-removals-range-5567d45-b743914.json` and its `.sig`.
+
+### Round 160, "Sign in" in the bar of every page (26 Dec 15:49 UTC)
+
+Range `4b961fcf..2ea1a4e5` on `send-214-sign-in`. A plain "Sign in" link to `/login/` in the bar of every page, written by `sitekit.py`. The box's own sign-in menu is gone, so `send-google.js` keeps only the "Drive connected" menu. `/login/` adds a line pointing to Settings for an access key. There is no new script and no new request; the rest is CSS and tests. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sign-in-link-range-4b961fc-2ea1a4e.json` and its `.sig`.
