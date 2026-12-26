@@ -2209,3 +2209,20 @@ Range `1d3bb0c8..efbccd5c` on `send-216-paste`, one commit on dev. A paste or dr
 ### Round 166, v0.2.16: words on /learn/problems/ (26 Dec 18:32 UTC)
 
 Range `efbccd5c..c1dc6c7a` on `send-216-paste`: words on `/learn/problems/` and two tests, with no code changed. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.16-words-range-efbccd5-c1dc6c7.json` and its `.sig`. v0.2.16 (`1d3bb0c8..c1dc6c7a`) passes for going live if GitHub's run is green.
+
+### Round 167, CI on ten machines, and a measuring workflow (26 Dec 18:57 UTC)
+
+**send-534-machines `1d3bb0c8..a65fff01`** (cl-1.send.dev-ops). `ci.yml`, `tests/run.mjs`, `tests/parts.json` and `tests/browser.mjs`: ten machines and one list, in place of a hundred jobs.
+- **The workflow.**
+  - Triggers are `push` (not dev), `pull_request` (not `pull_request_target`), `workflow_dispatch` and `workflow_call`.
+  - `permissions: contents: read`. The actions are pinned by commit, as before, and no new action, permission or secret is added.
+  - The `${{ }}` values go only into `env:` and `with:`, never into a `run:` script. `go_on` is a boolean.
+- **The runner (`run.mjs`).** It starts `node --test tests/test_<file>.mjs` with `spawn`, without a shell. File names come from `parts.json`, and `complete()` checks every one against the test files before anything runs. Hung parts are killed by process group.
+- **pip words.** `parts.json`'s `pip` words reach pip unquoted. As the commit says, whoever can change that file can change `ci.yml` too. Accepted.
+- **The kept release** moves from `6a6b7acd9e` to `e538a8e4c4`, so the old folder's 28k lines go. That is the release step working as agreed.
+- One WARNING `detect-non-literal-regexp` (a regex built from the fixed words "pass" and "fail") was baselined. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-ci-machines-range-1d3bb0c-a65fff0.json` and its `.sig`.
+
+**Site__Agent__Conductor `…/send.dev-ops/work/measure-setup.yml`**, a workflow to measure setup time, on a branch of its own and never joined. It runs on `push` to `send-534-measure` only, with `contents: read`.
+- `actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830` and `actions/cache/restore@` at the same commit: `git ls-remote https://github.com/actions/cache` gives exactly that commit for `refs/tags/v4.3.0`. Verified.
+- `mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e010…837a`: the registry's `Docker-Content-Digest` for `v1.56.1-noble` is that digest. Verified at 18:53 UTC.
+- **For later, if a cache reaches the real CI.** A cache written by one branch can be read by others, and any push can write the default branch's cache. Check the restored browser against a known hash before using it, or prefer the image by digest, which cannot be overwritten.

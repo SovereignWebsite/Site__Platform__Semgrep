@@ -3674,6 +3674,15 @@
    "reason": "a test builds stranger HTML to paste or drop, and checks that the page shows, keeps and fetches none of it (read 26 Dec, S-09, round 165, v0.2.16)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "e90e11154b6c06a1",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/run.mjs:67",
+   "verdict": "false positive",
+   "reason": "the test runner builds a regex from the fixed words \"pass\" and \"fail\" of its own call sites, to count TAP lines; no outside input (read 26 Dec, S-09, round 167, send-534-machines)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
