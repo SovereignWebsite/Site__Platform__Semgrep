@@ -1630,3 +1630,12 @@ Range `9723a61..3ceea6f` on `send-416-copy`, one commit, in `taken/video-recorde
 - **Round 119's first Info is closed.** A test now fetches every original of theirs that we patch (5 files) or replace or leave out (9 files), as listed in `patches.json` and `tool.json`. Each one gives 404 on the served tree, and so do `make.py`, the notes, `page.html`, `SOURCE.json`, the licence and `tool.json`. Our patched versions give 200. `serve.mjs` no longer serves `page.html`. Right.
 - **The layout for phones.** A patch of `ui-shell.js` stacks the two panels on a narrow screen and turns them back after a rotation. The rest is CSS. The tests show Start whole, in view and reachable at 320, 390, 820 and 1280 px, turned too. Pause, Stop and the time stay in view while recording, and Stop can be reached by keyboard. The change is layout only: no markup, no data, nothing the policy sees. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-phone-range-9723a61-3ceea6f.json` and its `.sig`.
+
+### Round 122, v0.2.5: the REST programs ask, and check our code (26 Dec 08:28 UTC)
+
+Range `c680d2a..e9bfa19` on `send-205-join`, one commit by account B. Round 120's three Infos are closed.
+
+- **New private files.** Both programs remove the old `.private.json` and make it new, exclusively, with 0600 (`O_EXCL`, `flag: 'wx'`). A file or link already in the way makes it fail instead of writing through it. Right.
+- **Asked, not shown.** The access key and the passphrase are asked for with `getpass` (Python) or a muted readline (Node), on a terminal only, with the passphrase asked twice. Without a terminal they come from the environment. Both are asked before anything is made. The page says not to type them in a command. Right.
+- **`ourCode()`.** The program holds the SHA-256 of the release's `manifest.json` (`cd619b9e…`). I checked that it is the hash of `releases/v0.1.3/manifest.json` in the API repository. Every `send/` and `vendor/` script in the manifest is checked against its hash, whether kept from before or freshly fetched from `api.send.sgit.ai/v0.1.3/`, and nothing is imported until all of them pass. A file that does not match stops the program, and nothing is run or sent. I read the release's imports: every one is relative, inside `send/` and `vendor/` (the one `https:` address is in a comment), so the whole graph is checked. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.5-range-c680d2a-e9bfa19.json` and its `.sig`.
