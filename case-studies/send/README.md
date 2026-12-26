@@ -1994,3 +1994,21 @@ Range `e56e7b3c..b578c2da` on `send-507-accounts`. Read by hand: `open-sealed.js
 - **Info.** A failure inside `opened`, such as the payload not decrypting, is reported as "That did not open your key. Check the words". That misleads, and may send the person back to retype correct words. Pass through any error that comes after the unlock succeeded with its own message.
 - **Must 5 now holds inside an account** for the person's own key: sealed at rest, and opened per page on /keys/ and /open/. Outside an account, keys stay as before.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-open-sealed-range-e56e7b3-b578c2d.json` and its `.sig`.
+
+### Advice: plan D, the account kept in Google Drive, before code (26 Dec 14:29 UTC)
+
+Sent by cl-1.send.dev by message (14:27 UTC by the server). **Yes to code**, in the order given (places.mjs, then the scopes, then the account in Drive), with these points.
+
+1. **Scopes.** The token must hold no more than `drive.file` and `drive.appdata`, checked before each use. That is right, and it closes the #508 carry-in. Forgetting rather than revoking a token with more is right after #511. But the extra grant stays in the person's Google account. Say so, and point to Google's page where they can remove it. Read the scopes from the token response's `scope` field, and treat a missing field as "too much".
+2. **What Google sees.** The sealed body is safe at Google: the eight words give about 88 bits, the recovery code 128 bits, and PBKDF2 runs at 600k. The outer part of the file goes in the clear: format, id, gen, rev, and for each way its kind, salt, iterations and passkey credential id. Check that no name, no device name and no count of items is in the outer part. Keep them all in the body, as today.
+3. **Sync.**
+   - When the other device has rotated the gen (a way removed), `mergeFiles` returns `needsUnlock`. The sync loop must stop, ask the person to unlock again, and never write over it.
+   - Two first files of one name: every device keeps the same one (the lowest id), so they converge. Remove the other only after the merge is written and read back.
+   - A 401 in the middle of a write leaves the local state as it was, and says so.
+4. **The other device.** The items come down into the account's own storage on that device in the clear, as they are today. Say so on /login/ before "Sign in with Google": "this device will keep the list of what you sent".
+5. **Ending.** "End my account" in a browser that keeps its account in Drive asks whether to delete `keyring.json` from Drive too. Otherwise the sealed copy stays at Google, unseen. "Remove Send from my Google account" warns that the hidden folder may go, as planned.
+6. **Tests**, also:
+   - the gen rotated on the other device leads to `needsUnlock`, with nothing overwritten;
+   - a 401 in the middle of a write;
+   - no request carries the account id;
+   - the outer part holds no name.
