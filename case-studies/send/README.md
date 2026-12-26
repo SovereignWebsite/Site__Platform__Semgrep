@@ -2362,3 +2362,7 @@ Range `1dd38a3c..f24d530d` on `send-522-pairs`. **Round 174's Low is closed.** F
 ### Round 178, #522: the look and the words of the pair (26 Dec 22:30 UTC)
 
 Range `f24d530d..91649987` on `send-522-pairs`. The look and the words only: the key half takes another mood of the same drawing (`keyMood`), `engine.mjs` `draw()` can take the card's own `says` lines in place of the drawing's (text drawn on the canvas), `cardWords` passes `how` and `says` through, and `/open/` shows one button for the other picture, built with `h()` and with no markup from data. `pair.mjs`, the split, the rejoin, the mark checks and the flow to `/secret/` are untouched. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-look-range-f24d530-9164998.json` and its `.sig`.
+
+### Round 179, #522: the look of the pair, final range (26 Dec 22:41 UTC)
+
+Range `f24d530d..191104c4` on `send-522-pairs`, which replaces `91649987` (round 178). On top of round 178 there is one CSS colour (`--sg-bg-surface`) and a test that finds the way back from the two pictures. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-look2-range-f24d530-191104c.json` and its `.sig`.
