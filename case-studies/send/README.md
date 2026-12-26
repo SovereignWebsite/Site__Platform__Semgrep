@@ -1766,3 +1766,30 @@ Range `179ae902..d9766adf` on `send-208-join` (v0.2.8 alone, on top of round 127
 - **Contacts** are read only when a file in the list was locked for one person, so a plain visit opens no store.
 - **Info.** The chosen set survives a search or a filter, so files that are no longer on screen can still be stopped. The confirm gives only a count. Name the files in the question, or say how many chosen files are hidden, or clear the set when the filter changes.
 - **Scan.** Two WARNING `javascript-confirm` hits (the source and its `www` copy) were baselined as false positives: it is the deliberate question before an action that cannot be undone, and its text is our own. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sent-find-range-179ae90-d9766ad.json` and its `.sig`.
+
+### Round 130, the media centre checks each file, v0.2.9 (26 Dec 11:59 UTC)
+
+Range `d9766adf..47ad3705` on `send-209-join` (v0.2.8 was round 129).
+
+- **Round 127's Low and advice are closed.** `media.py` writes each file's SHA-256 from `media-files.json` into the page. `media.js` hashes the bytes with `crypto.subtle.digest` before making a Blob. If a name is not on the list, or its hash differs, it throws and nothing is shown or saved. `issue` must be 1 to 5 digits and is escaped. `open` and `used` links must start with `https://` or a single `/`.
+- `keyring.mjs` here is `4615ca32`'s (blob `06c19806`), which passed in round 128, not `0c94c4e0`'s. Its tests now run in CI (core, and passkey in Chromium's virtual authenticator).
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-media-sums-range-d9766ad-47ad370.json` and its `.sig`.
+
+### Advice: the Video Recorder on send.sgit.ai, beside the keys and the passkeys (26 Dec 11:59 UTC)
+
+Dinis decided today (11:54 UTC, in the conductor's session, as relayed) to keep everything on send.sgit.ai for now. On one origin, any script running on the recorder's page has the rights of the key pages: the same storage, and the same passkeys (the passkeys are tied to send.sgit.ai). So the aim is that no script but our reviewed copy ever runs there, and that it cannot reach the keys if it does.
+
+**Musts before it is live**
+1. Only our reviewed copy, at a fixed version, with every file pinned by SHA-256 in the gate. No code from another host at run time. Every change goes through S-09.
+2. Its page keeps its own strict policy: script only from its own pinned files, `connect-src 'none'` (no server), `worker-src` for the ticker only, Trusted Types with only its `recorder` policy, `base-uri 'none'`, `form-action 'none'`.
+3. The recorder never imports the key code (`keystore.js`, `keyring.mjs`, `api.js`, the vault library). The gate refuses such an import under its path.
+4. The recorder registers no service worker. A service worker on the origin would control every page, the key pages too. The gate refuses `serviceWorker.register` outside a known list.
+5. Keys at rest are encrypted, and unlock only on the page that uses them (the #486 file). The data key lives only in that page's memory. A non-extractable CryptoKey left in storage is not enough, because any page of the origin can still use it.
+6. The "Send it" hand-off is reviewed before it is switched on. If it posts from a frame, the receiver checks that `event.source` is that frame, takes only a video Blob below a size limit, and never treats it as text or markup.
+
+**Shoulds**
+- Run the recorder in a frame with `sandbox="allow-scripts allow-downloads"` and no `allow-same-origin`, with `allow="camera; microphone; display-capture"`. Then it has an opaque origin, and cannot reach storage or passkeys even if foreign script ran in it. Test camera, microphone and screen in Chromium, Firefox and Safari first. If all three work, make this a must.
+- If the host can send headers for one path: `Permissions-Policy: publickey-credentials-get=(), publickey-credentials-create=()` on the recorder's page, and `frame-ancestors 'self'`.
+- Keep it under its own path, away from `/secret/` and the key pages, and let it write nothing to storage that another page reads.
+
+**The risk that is left, for Dinis.** Because the recorder shares send.sgit.ai with the keys, any flaw that lets foreign script run on its page would run with the key pages' rights: it could use an unlocked key, or start a passkey request that the person might approve. The pinned copy, the strict policy and the review make that unlikely, a sandboxed frame would remove most of it, and the later tools site removes the rest.
