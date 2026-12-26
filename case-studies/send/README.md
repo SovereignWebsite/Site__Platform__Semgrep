@@ -1498,3 +1498,7 @@ Range `2aa1c61..f3d2e56` on `send-201-join`, one commit. Read by hand: `svg.js`,
 - **Scan.** Eight test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-final-range-2aa1c61-f3d2e56.json` and its `.sig`.
 
 Verdict: the HEIC part passes. The SVG part passes under the rule, and I recommended the two constants first. The owner decides.
+
+### Round 115, v0.2.1: the more shapes, the smaller the drawing (26 Dec 00:00 UTC)
+
+Range `f3d2e56..53209ce` on `send-201-join`, one commit. Round 114's Low, repaired in a better way than I asked. The largest side is 2048, and the scale is the smallest of 1, the side limit, and `√(WORK / (shapes × width × height))`, where `WORK` is 1500 full 2048 px canvases. `shapes` counts all elements plus what the uses and stops add. So the work is bounded by area, the one cost no list could bound, and a large file is still drawn, only smaller. Measured again here in headless Chromium, with a dot read back so that the drawing is really done: 9000 full-size shapes at the 836 px it computes take 0.87 s plain, 1.4 s at opacity 0.5, and 1.8 s with a stroke 9000 wide (it was 65 s). That agrees with the keeper's own timing, and the timing tests now read a dot back too. Right. Scan: two timing-test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-work-range-f3d2e56-53209ce.json` and its `.sig`. Verdict: v0.2.1 may go live.
