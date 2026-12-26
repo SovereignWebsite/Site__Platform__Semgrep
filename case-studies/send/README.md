@@ -2135,3 +2135,24 @@ cl-1.send.dev's plan, sent by message: copy the 536 KB of `api.send.sgit.ai/v0.1
 4. **The vault library's run-time loads.** Every address it loads under the `send-vault` policy is the same-origin copy, and is still integrity-pinned or refused. This is tested under the real policy with the old host blocked.
 5. `script-src` drops the API host only where no page still needs it. `connect-src` is unchanged.
 6. The footer and Security text says how to compare (the manifest address and one command).
+
+### Round 161, the last part of v0.2.14: a folder of code for each build (26 Dec 16:42 UTC)
+
+Range `af361f78..ea6ef21a` on `send-214-join`. Most of the lines are copies. I read the sources (`website/`, `tools/`, `tests/`, `.github/`), with `tools/versions.py` and `tools/sitekit.py` first.
+
+- **Each build gets its own addresses (`versions.py`).**
+  - Every `.js`, `.mjs` and `.css` under `assets/` is copied to `r/<id>/assets/`, where `<id>` is 10 hex characters of the hash of all the code.
+  - Code addresses in pages and in the copies are rewritten; inline scripts are left alone, because the policy holds their hash.
+  - Each page's import map now maps `/assets/` to its build's folder, and still carries the API's integrity hashes. The map's own hash is in the page's policy.
+  - Pictures, fonts and data stay at `/assets/`, so `ofOurs()` (round 158) is unchanged. `script-src` is still `'self'` plus hashes.
+  - **No new path for code from outside.** The copies are made by the build from our own files. A browser can no longer mix two versions, which was the v0.2.13 failure.
+- **Info: old code stays served.** The release before is kept (`release.json` `keep`), and the v0.2.13 code stays frozen at `/assets/` for pages that are still open. All of it has passed review. But a future security fix must also deal with the kept folders and the frozen code: removing them, or replacing them with a page that reloads. Write that down in `versions.py` or the release steps, so that a fixed weakness does not stay reachable at its old address.
+- **The other parts.**
+  - `/tools/cards/` makes a card whose key is inside the picture (type `open`), with the same sealing as `/secret/`.
+  - The Drive menu now links to `/sent/` instead of a Drive search.
+  - `lost.mjs` and `swoosh.mjs` are decoration on the 404 page. They read nothing from the address, so although `404.html` has no policy of its own, it reflects nothing.
+  - The Sign in link, the GitHub link and the tools menu are markup made by `sitekit.py`.
+  - CI: `fail-fast: true`, the `/secret/` parts run again, and a `versions` test.
+- **Scan.** The gate first said **fail**: 38 new hits. 34 are the build's copies, under `www/r/acf5165cf8/assets/`, of code whose hits were triaged before. I matched each one by rule and path, and they include the known `detected-google-api-key` (the public client id in `google-config.js`) and the `google-redirect-token-left-in-url` rule fault. The other 4 are 3 regexes in tests and one `<link rel="license">`. All were baselined. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.14-last-range-af361f7-ea6ef21.json` and its `.sig`.
+- **A tuning item for me.** Every build adds a new `r/<id>/` path, so the same triaged hits come back as new at each release. The gate should fingerprint `www/r/<id>/assets/<p>` as `assets/<p>`.
+- **For going live: v0.2.14 (`e39f3e84..ea6ef21a`) passes**, on condition that GitHub's run is green.
