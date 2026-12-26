@@ -2882,6 +2882,24 @@
    "reason": "<link rel=\"license\"> points at the licence text and loads nothing, so integrity does not apply (known rule tuning) (read 26 Dec, S-09, round 139, #507 /login/)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "97c3983c12859380",
+   "rule": "javascript-confirm",
+   "where": "website/assets/app/drive-menu.js:14",
+   "verdict": "false positive",
+   "reason": "confirm() is the one question before revoking Send at Google, which ends it on every device; its text is our own (read 26 Dec, S-09, round 143, #511 sign-out)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d791ee5fdca12682",
+   "rule": "javascript-confirm",
+   "where": "www/assets/app/drive-menu.js:14",
+   "verdict": "false positive",
+   "reason": "confirm() is the one question before revoking Send at Google, which ends it on every device; its text is our own (read 26 Dec, S-09, round 143, #511 sign-out)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

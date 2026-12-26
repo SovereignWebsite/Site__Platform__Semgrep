@@ -1926,3 +1926,11 @@ Range `4b17df52..7198ce9d` on `send-507-accounts` (`4b17df52` is round 140's `58
   - Browsers copy `sessionStorage` when a tab is duplicated, so a tab account then lives in two tabs and ends only when both close. Say so, or mark the copy (a per-tab id in memory against the stored one) and refuse it.
   - A passed day account's data stays on disk until the next visit to any page of Send. That visit sweeps it before anything is read, which is the right order. The page could say "removed at your next visit after the day".
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-accounts-range-4b17df5-7198ce9.json` and its `.sig`.
+
+### Round 143, #511: signing out no longer revokes at Google (26 Dec 13:42 UTC)
+
+Range `753afdbc..30dc843a` on `send-511-signout`, which may go live by itself.
+
+- `signOut()` now only forgets the token, its end time and the profile in the page. "Use another account" no longer revokes the first one. Revoking moves to `removeSend()`, behind a new "Remove Send from my Google account" button that first asks with a `confirm()` saying it ends on every device. It reports truthfully when Google did not confirm. `keep()` still revokes a token with too much or no permission. Unchanged and right.
+- **What this trades.** After "Disconnect", the access token is gone from the page, but Google still accepts it until it expires (about an hour). Nothing on the page holds it, so this matters only if the token had already leaked. The old text said so ("ends by itself within the hour"). The new text says only "Disconnected here". **Info:** add that the sign-in ends at Google by itself within the hour. On a shared computer, say that being signed in to Google in this browser is Google's own matter: sign out of Google too.
+- **Scan.** Two WARNING `javascript-confirm` (source and `www`) were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-signout-range-753afdb-30dc843.json` and its `.sig`. It can go live by itself, as far as security goes.
