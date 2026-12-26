@@ -3818,6 +3818,42 @@
    "reason": "the published copy (www/api/) of the API release v0.1.3, the same tree as website/static/api/, byte for byte with the release (manifest cd619b9e); its hits were triaged in round 168 (read 26 Dec, S-09, round 169)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b8bdc36c620fd9a7",
+   "rule": "detect-non-literal-regexp",
+   "where": "tools/feedback.mjs:31",
+   "verdict": "false positive",
+   "reason": "the reader's tool builds a PEM pattern from fixed labels of its own call sites; no outside input (read 26 Dec, S-09, round 170, #228 feedback)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "87f92f2e5f69a3fd",
+   "rule": "insecure-object-assign",
+   "where": "website/assets/feedback/envelope.mjs:71",
+   "verdict": "false positive",
+   "reason": "Object.assign onto a fresh EnvelopeError with two fields of its own (signer, card); no object from outside is merged (read 26 Dec, S-09, round 170, #228 feedback)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "a48056bee2def23c",
+   "rule": "insecure-object-assign",
+   "where": "www/assets/feedback/envelope.mjs:71",
+   "verdict": "false positive",
+   "reason": "Object.assign onto a fresh EnvelopeError with two fields of its own (signer, card); no object from outside is merged (read 26 Dec, S-09, round 170, #228 feedback)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "877c2384e9ac8a1c",
+   "rule": "insecure-object-assign",
+   "where": "www/r/67fb8ea849/assets/feedback/envelope.mjs:54",
+   "verdict": "false positive",
+   "reason": "Object.assign onto a fresh EnvelopeError with two fields of its own (signer, card); no object from outside is merged (read 26 Dec, S-09, round 170, #228 feedback)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

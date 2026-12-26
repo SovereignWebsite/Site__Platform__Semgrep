@@ -2269,3 +2269,27 @@ A trial, read from Site__Agent__Conductor dev `7ae3611`, `…/send.crm/letters/s
 - **Verdict.** Yes to the format with changes 1 to 3. Nothing in it lets a picture reach markup or the network: it yields cells, then patches, then a drawing of numbers.
 
 Update (19:59 UTC): Site__Agent__Conductor dev `d6571462` meets change 1. `readArea` re-encodes with `writeArea` and compares every byte, and `writeArea` refuses an area that needs more than `MOST` bytes, with words for a person. Changes 2 and 3 stand for the real build.
+
+### Round 170, #228: feedback from any page, v0.2.18 (26 Dec 20:09 UTC)
+
+Range `57768e61..df07f9d4` on `send-228-feedback`. Read by hand: `feedback/envelope.mjs`, `setup.mjs`, `page.mjs`, `button.mjs`, `nav.js`, `secret.mjs`, `check.py`, `tools/feedback.mjs`.
+
+- **The envelope is sound.**
+  - **The signature.** ECDSA P-256 with SHA-256 over a domain string, the 9-byte head (the version and the reader's fingerprint), and the canonical record.
+  - **The encryption.** A fresh AES-GCM key, wrapped with RSA-OAEP for the reader through `send.crypto`, with the domain and the head as associated data.
+  - **`open()`** checks the head first, then decrypts. It verifies the signature with a *pinned* key only (a card that comes with a message is handed back, never trusted), checks before parsing, and refuses a record that is not canonical or falls outside +2 days to -30 days. Ids make repeats count once.
+- **Setup and the page.**
+  - `setup.mjs` accepts one lane host, checks both fingerprints against the keys themselves, and requires RSA 4096.
+  - `/feedback/` asks before keeping anything, and shows the reader's fingerprint to compare. Its policy allows `connect-src` only to the two lane addresses, which `check.py` allows on this page alone.
+  - The `?on=` path is checked against a strict pattern and shown as text.
+  - The button only links. `/secret/` hands a setup picture over in a tab note.
+  - The tool never prints a token, a read key or a server answer as it came.
+- **Low, setup.mjs `der()`: a cubic regex on text from a stranger.** `/^-----BEGIN PUBLIC KEY-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END PUBLIC KEY-----\s*$/` has three overlapping whitespace quantifiers. Measured in node: 1,000 spaces take 0.3 s, 2,000 take 2.4 s, and 4,000 take 24 s. The setup text may be 6,000 characters, so the tab would hang for minutes.
+  - **How it is reached.** Anybody can make a secret picture with the `feedback` template. `/secret/` hands it to `/feedback/`, which runs `read()` at once, before asking anything.
+  - **What it costs.** The victim's own tab, not their data.
+  - **Fix.** Use `/^-----BEGIN PUBLIC KEY-----([A-Za-z0-9+/=\s]+)-----END PUBLIC KEY-----\s*$/` and strip the whitespace afterwards (measured: 0 ms at 6,000). Also cap each PEM at about 1,000 characters (an RSA-4096 SPKI is about 740 in base64).
+- **Info.**
+  - The device's signing key sits in the account's IndexedDB as a non-extractable CryptoKey, so any page of the origin could sign feedback as this device. For feedback that is an acceptable exception to "no key at rest in an account" (must 5 is about the person's own key), but say so in the code.
+  - The lane's append token is kept in the clear in the account's storage. It can only write to the lane, and unknown signers are kept apart, so the worst is spam.
+  - The setup picture is a passphrase picture. Once #522 lands, make it a pair, or for one person.
+- **Scan.** Two false positives were baselined (a regex from fixed labels in the tool, and an `Object.assign` onto a fresh error). The three `regex-overlapping-space-quantifiers` hits (source, `www`, build copy) are **true positives and stay open** until the fix. The verdict is pass, because they are WARNINGs. Attestation: `SGit-AI__Website__Send-feedback-range-57768e6-df07f9d.json` and its `.sig`. **For going live:** the Low should be fixed first. It is one line.
