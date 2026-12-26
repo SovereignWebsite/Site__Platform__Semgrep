@@ -2205,3 +2205,7 @@ Range `1d3bb0c8..efbccd5c` on `send-216-paste`, one commit on dev. A paste or dr
 - **On /open/**, a pasted link of ours (`location.origin + '/open/#…'`) outside a field goes into the box and is submitted, the same as typing it. The secret stays after the `#`, which is never sent.
 - The rest is wording (`picture.js`, two pages, the problem texts) and shorter comments.
 - Two WARNING `html-in-template-string` in tests that build stranger HTML were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.16-paste-range-1d3bb0c-efbccd5.json` and its `.sig`. **For going live: pass**, if GitHub's run is green. "Get it from media.licdn.com" is not in this range; it comes as a question.
+
+### Round 166, v0.2.16: words on /learn/problems/ (26 Dec 18:32 UTC)
+
+Range `efbccd5c..c1dc6c7a` on `send-216-paste`: words on `/learn/problems/` and two tests, with no code changed. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.16-words-range-efbccd5-c1dc6c7.json` and its `.sig`. v0.2.16 (`1d3bb0c8..c1dc6c7a`) passes for going live if GitHub's run is green.
