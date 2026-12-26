@@ -1801,3 +1801,28 @@ Range `47ad3705..e204f63e` on `send-209-join`.
 - **Round 129's Info is closed.** The question before stopping several files now lists them by name: up to 12, or 11 followed by "and N more". `confirm()` shows plain text, so a file's name cannot change what the question looks like beyond its own line. Files chosen but hidden by a search are now named in the question.
 - **Scan.** The two `javascript-confirm` hits moved with the edit and were baselined again as false positives, with the same reason as round 129. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sent-named-range-47ad370-e204f63.json` and its `.sig`.
 - With round 130, v0.2.9 (`d9766adf..e204f63e`) passes as a whole.
+
+### Round 132, v0.2.10 (26 Dec 12:14 UTC)
+
+Range `47ad3705..7143a9af` on `send-210-join`. `47ad3705..e204f63e` was rounds 130 and 131. What is new: `media.css` names two colours (`--m-dark`, `--m-paper`), and one debrief article, `/admin/debriefs/what-works-with-github-issues`, which has no script of its own. One WARNING `missing-integrity` on the article's `<link rel="license">` was baselined as a false positive: that link loads nothing (known rule tuning). After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.10-range-47ad370-7143a9a.json` and its `.sig`. For going live: pass.
+
+A fact for round 130's recorder advice, from the conductor's test in Chromium 158 (as relayed, 12:15Z by its clock). A frame with `sandbox="allow-scripts allow-downloads"` and `allow="camera *; microphone *; display-capture *"` refuses storage, IndexedDB and passkeys, but also `getUserMedia` and `getDisplayMedia` ("SecurityError: Invalid security origin"). So the sandboxed frame is closed in Chromium. The recorder waits for must 5, keys encrypted at rest.
+
+### Round 133, #508 part one: places.mjs, one module for three places (26 Dec 12:14 UTC)
+
+Range `e204f63e..dcd2d04d` on `send-508-places`. No page uses it yet. Read by hand: `website/assets/app/places.mjs`, `tests/pretend-drive.mjs`, `tests/test_places.mjs`.
+
+Good: names are checked (ASCII word characters, `.` and `-`, no `.` or `..` parts, at most 200). Drive queries escape `\` and `'`. The token is asked for on each call, sent with `credentials: 'omit'`, and never kept. The browser place checks the version and writes in one IndexedDB transaction. The vault place refuses on `ECONFLICT`.
+
+**Can a caller put something private there by mistake? Yes, today nothing stops it.** `write()` takes any bytes, and `many()` writes them to every place that can write, including a vault (`share: true`) and Drive files the person sees. **Low (design), before a page uses it:** places that leave this browser (`everyDevice` or `share`) should accept only bytes that start with the keyring's sealed format. Anything else needs an explicit `{ plain: true }`, which the page passes only for what is public on purpose. The gate can also refuse `{ plain: true }` outside a known list of callers.
+
+**What each place does with a stale write**
+- **Browser:** refused, atomically. Good.
+- **Drive:** the version is read just before the write, so a short window is left (documented as `check-first`), because Drive cannot refuse a write over a newer version. Two devices creating the same name at once make two files. `find()` always picks the lowest id, so the other device's write goes unseen, with no error. **Info:** when `find()` sees more than one file, return them all, so the keyring merge can take both, or warn.
+- **Vault:** **Low.** `read()` returns `null` on any error, not only when the file is missing. `write(n, b, { ifVersion: null })` (must not exist yet) after a failed read therefore overwrites a file that exists, and `many().read` falls back to the next place without saying so. Return `null` only for not found, and throw for everything else. The version is the whole vault's head, which refuses too often but is safe. It reads `vault._refManager`, a private part of the API, which may change under it (Info).
+- **`many()`:** **Low.** `write` and `remove` pass no `ifVersion`, so every place gets a blind write, and a stale device overwrites newer copies on Drive and in the vault. Take one version for each place, and make a write without `ifVersion` an explicit choice (for example `ifVersion: '*'`), not the default.
+- Info: make the multipart boundary with `crypto.randomUUID()`, not `Math.random()`. Pages should pass only the fixed googleapis endpoints for `api` and `upload`, because the token goes wherever these point.
+
+**Scan.** One WARNING `unsafe-dynamic-method` in the Playwright test and two WARNING `detect-redos` on `NAME` (source and `www` copy) were baselined as false positives. The classes exclude `/` and each repeat starts with `/`, so the regex is linear. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-range-e204f63-dcd2d04.json` and its `.sig`.
+
+Carry-in from cl-1.send.dev for #508 point 4: `google-return.js` should allow exactly `drive.file` and `drive.appdata`. I will check it when that range comes.

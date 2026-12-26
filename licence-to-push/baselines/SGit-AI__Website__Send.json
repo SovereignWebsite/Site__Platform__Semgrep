@@ -2810,6 +2810,42 @@
    "reason": "confirm() is the deliberate one question before stopping the chosen files, which cannot be undone; its text is our own, now with the files named as plain text (read 26 Dec, S-09, round 131, v0.2.9 /sent/)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "899bfe42c78d6a9e",
+   "rule": "missing-integrity",
+   "where": "www/admin/debriefs/what-works-with-github-issues.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> points at the licence text and loads nothing, so integrity does not apply (known rule tuning) (read 26 Dec, S-09, round 132, v0.2.10 debrief)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d2559d26ff87c5a4",
+   "rule": "unsafe-dynamic-method",
+   "where": "tests/test_places.mjs:47",
+   "verdict": "false positive",
+   "reason": "a test harness in Playwright calls one of the five methods by a name the test itself passes; no outside input (read 26 Dec, S-09, round 133, #508 places)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d3af099741bd90ba",
+   "rule": "detect-redos",
+   "where": "website/assets/app/places.mjs:26",
+   "verdict": "false positive",
+   "reason": "NAME = /^[\\w.-]+(\\/[\\w.-]+)*$/: the classes exclude \"/\", and each repeat starts with a \"/\", so a string matches in one way only and the regex is linear (read 26 Dec, S-09, round 133, #508 places)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "ff41908087ddb44c",
+   "rule": "detect-redos",
+   "where": "www/assets/app/places.mjs:26",
+   "verdict": "false positive",
+   "reason": "NAME = /^[\\w.-]+(\\/[\\w.-]+)*$/: the classes exclude \"/\", and each repeat starts with a \"/\", so a string matches in one way only and the regex is linear (read 26 Dec, S-09, round 133, #508 places)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
