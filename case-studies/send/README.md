@@ -1703,3 +1703,22 @@ The joined plan (`send-486-plan`, `dab2a52`, `review/issue-486-plan.md`) replace
 1. **The Drive folder.** `appDataFolder` is reached with the `drive.appdata` scope, not `drive.file`. Either ask for both, and change the wide-scope check of round 84 to allow exactly those two, with a test. Or keep the file where `drive.file` reaches.
 2. **Synced passkeys.** A passkey in iCloud Keychain or Google Password Manager is the same on every device of that account. So ways are named by passkey, not by device, and removing a lost device also means removing it from that account.
 3. **Secrets handed to other pages** go only through the encrypted hand-off, on a press, never as plain text in `sessionStorage`.
+
+### Round 125, the keyring module: one encrypted file for each person, first part (issue 486) (26 Dec 11:30 UTC)
+
+Range `5d5bf8e..437904b` on `send-486-keyring`, two commits by cl-1.send.dev: `keyring.mjs`, which no page uses yet and which has no storage and no network, and its tests. Read by hand against the joined plan. The tests were not run here; CI ran them, as reported.
+
+- **Matches the plan:**
+  - The AAD of a lock and of the body is canonical and complete.
+  - The readable part is compared with its copy inside, and any difference refuses the file.
+  - The PRF input is named. The keys of a passkey, the words and the recovery code are derived as agreed, with the rounds bound by the AAD and checked.
+  - The eight words are drawn without bias.
+  - The data key is never extractable, and its raw bytes are wiped after use.
+  - A removal makes a new key and checks every secret it was given. Removed ways never come back, and there are never fewer than two ways.
+  - The merge ends the same in every order.
+  - An older file and an unknown version are refused.
+
+  Right.
+- **Low: the clock's cap holds only in the merge.** `open()` takes the highest `hlc` in the file without the cap, and so does `lastSeen`. A file that holds one value far in the future therefore pushes this device's clock up, and its later writes are refused by the other devices and lost: the damage point 13 was meant to stop. Fix: the same cap in `open()` and in `highest()`, with a test.
+- **Info.** Only the first words way is tried, so allow one, or try each. And the module accepts any eight words, so the page must pass only words it made.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-keyring-range-5d5bf8e-437904b.json` and its `.sig`.
