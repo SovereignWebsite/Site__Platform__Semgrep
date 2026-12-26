@@ -1622,3 +1622,11 @@ Range `e4f4355..c680d2a` on `send-204-join`, one commit by account B. Read by ha
   - The JavaScript program imports the API from an unpinned clone; pin a tag or commit and check the hashes.
 - **The server.** `openapi.json` names only the public hosts, the transfer and health paths, and the two headers. Nothing internal.
 - **Scan.** Three test warnings and a `<link rel="license">`, which loads nothing, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.4-range-e4f4355-c680d2a.json` and its `.sig`.
+
+### Round 121, the Video Recorder: the layout for phones, and the originals not served (issue 478) (26 Dec 06:31 UTC)
+
+Range `9723a61..3ceea6f` on `send-416-copy`, one commit, in `taken/video-recorder/ours/` and its test. Not served, not joined.
+
+- **Round 119's first Info is closed.** A test now fetches every original of theirs that we patch (5 files) or replace or leave out (9 files), as listed in `patches.json` and `tool.json`. Each one gives 404 on the served tree, and so do `make.py`, the notes, `page.html`, `SOURCE.json`, the licence and `tool.json`. Our patched versions give 200. `serve.mjs` no longer serves `page.html`. Right.
+- **The layout for phones.** A patch of `ui-shell.js` stacks the two panels on a narrow screen and turns them back after a rotation. The rest is CSS. The tests show Start whole, in view and reachable at 320, 390, 820 and 1280 px, turned too. Pause, Stop and the time stay in view while recording, and Stop can be reached by keyboard. The change is layout only: no markup, no data, nothing the policy sees. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-phone-range-9723a61-3ceea6f.json` and its `.sig`.
