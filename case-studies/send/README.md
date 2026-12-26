@@ -1748,3 +1748,21 @@ Range `5d5bf8ee..179ae902` on `send-207-join`, read by hand: `website/assets/app
 - `svg.js` adds our own `markdown.css` from its own directory (style-src 'self'). The public read key in the page is by design.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-media-range-5d5bf8e-179ae90.json` and its `.sig`.
 - **For going live:** pass. Low and Info never stop a release; the owner decides.
+
+### Round 128, the keyring: two sets of words after a merge (26 Dec 11:53 UTC)
+
+Range `0c94c4e0..4615ca32` on `send-486-keyring`.
+
+- **Round 126's Info is closed.** When the merged body holds two words ways, `mergeFiles` sorts them by `createdAt` and then by id, and keeps the later one. Both devices sort the same way, so they keep the same set. The earlier set's id goes into `removedWays`, so a later merge cannot bring it back. The outer ways are filtered by the same list, and the merge warns `words-dropped`. A new test covers two devices each adding words at the same generation, and a merge back the other way.
+- **Known, and accepted.** No generation rotation here, so the dropped words still open copies of the file made before the merge. The person typed both sets of words, so this does not let anyone new in. Advice: on `words-dropped`, tell the person which words still open the file, and offer "change the key" (`changeKey`) if they want the old copies shut.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-keyring-words-range-0c94c4e-4615ca3.json` and its `.sig`.
+
+### Round 129, /sent/: find, filter and stop several, v0.2.8 (26 Dec 11:53 UTC)
+
+Range `179ae902..d9766adf` on `send-208-join` (v0.2.8 alone, on top of round 127).
+
+- `sent-list.mjs` is pure: it takes the entries and returns rows. Searching folds case and accents. Names, people and states reach the page only as text through `h()`. The pick-box selector uses `CSS.escape`.
+- **Stop several.** `stopChosen` checks again that each file can be stopped, asks once, disables the controls, and stops the files one at a time with each file's own delete secret. A file is marked stopped only when the server said yes; a failed one stays chosen.
+- **Contacts** are read only when a file in the list was locked for one person, so a plain visit opens no store.
+- **Info.** The chosen set survives a search or a filter, so files that are no longer on screen can still be stopped. The confirm gives only a count. Name the files in the question, or say how many chosen files are hidden, or clear the set when the filter changes.
+- **Scan.** Two WARNING `javascript-confirm` hits (the source and its `www` copy) were baselined as false positives: it is the deliberate question before an action that cannot be undone, and its text is our own. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sent-find-range-179ae90-d9766ad.json` and its `.sig`.
