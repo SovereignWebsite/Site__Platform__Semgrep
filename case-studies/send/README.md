@@ -1886,7 +1886,7 @@ Range `ed4f338b..581a80df` on `send-507-login`.
 - The account id is noted in `account.mjs` as never sent anywhere as proof (round 139 Info). Contacts and keys are counted through a dynamic import of `keystore.js`, only when an account exists.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-login-one-range-ed4f338-581a80d.json` and its `.sig`.
 
-### Advice: #507 step 2 (an account's own storage) and #416 points 1 to 4, plans before code (26 Dec 13:03 UTC)
+### Advice: #507 step 2 (an account's own storage) and #416 points 1 to 4, plans before code (26 Dec 12:58 UTC)
 
 Both plans were sent by cl-1.send.dev by message (12:58 UTC) and read from that message. **Yes to code for both**, with these points.
 
