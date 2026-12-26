@@ -1688,3 +1688,10 @@ The second part of the plan (`send-486-plan`, `c421db7`, `review/issue-486-plan-
 - **My advice: keep the symmetric locks.** On removal, make a new data key, lock again every way whose secret is at hand, and drop the rest. A passkey on another device then asks once for the words or the recovery code, and is locked again with one touch. Removal for a lost way is rare, and the authenticity stays.
 - **In either design.** A former insider with write access can put back an old valid file, and only devices that remember the highest generation refuse it. So removing a lost device must also cut its Google write access, and offer a new file.
 - **The clocks.** Right. Cap an `hlc` far in the future. Drop a device from the list of tombstone readers once its way is removed.
+
+### Round 124, the Video Recorder asks before an unsaved clip is closed (issue 483) (26 Dec 11:06 UTC)
+
+Range `a21c6f2..76b8140` on `send-416-copy`, one commit, in `taken/video-recorder/ours/` and its test. Not served.
+
+- UI only. Closing a clip that is not saved opens a `<dialog>` built with `h()` and text. The clip's name goes in by `textContent`. "Keep clip" comes first and has the focus, and Escape keeps the clip too. Once the last clip is closed, Recording opens at Start. No markup through the policy, and no change to it. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-discard-range-a21c6f2-76b8140.json` and its `.sig`.
