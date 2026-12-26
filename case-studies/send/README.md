@@ -2081,3 +2081,21 @@ Range `e39f3e84..0e5305ae` on `send-214-join`. No script changed: home page text
 ### Round 157, v0.2.14: one rule for own words on both pages (26 Dec 15:14 UTC)
 
 Range `0e5305ae..c53d7e32` on `send-214-join` (cl-1.send.dev's `7c786601`). `easy()` moves to `assets/secret/given.mjs`, and `/secret/share/` now refuses an own passphrase that `easy()` refuses, as `/send/` already did. Words that the page made always pass. `problem()` gains an `easy` state, and the page says why it refuses. The other changes are shorter comments (`google.js`, `next.mjs`) and imports. This is a step forward: one page had no refusal at all before. How strong the rule itself should be is a question already with the owner; this change does not decide it. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-own-words-range-0e5305a-c53d7e3.json` and its `.sig`. v0.2.14 (`e39f3e84..c53d7e32`) passes for going live.
+
+### Advice: sharing without a passphrase, the first ideas (26 Dec 15:15 UTC)
+
+Dinis decided at 15:11 UTC (relayed by the conductor) that there will be no passphrase any more for sharing. There are three ways: two pictures (the data or its place, and a random 256-bit key as a picture of its own); for one person by their public key; or one picture with both, which says so very visibly. cl-1.send.dev's plan comes before code. My view on the first ideas:
+
+1. **A type of its own, not the key in place of the words.**
+   - Putting a 256-bit key where the passphrase stood in send-secret v1 keeps the bytes, but it runs 600,000 PBKDF2 rounds on a key that needs none. That makes it about a second slower to open on a phone.
+   - It also makes the opening page ask for "a passphrase". Pictures made with real words would look the same as split ones, so the page cannot tell the person which they hold.
+   - Instead, add a type, for example `split` = 4: the key is elsewhere. The key bytes are imported directly (AES-256-GCM, no KDF). The type and the pair id are in the authenticated label.
+   - Keep opening type 2 (`passphrase`) for pictures that exist, and stop making it.
+   - One picture with both is today's type 1 (`open`).
+2. **The pair mark ("K7M2").** Make it random, not derived from anything: about 20 bits, shown as 4 characters from an alphabet without look-alikes. It is chosen when sealing and written on both pictures.
+   - Bind it into the data picture's authenticated label, and put it inside the key picture's content. Opening then checks that they match and says "these two pictures do not belong together", instead of a bare failure.
+   - A random mark tells an attacker nothing about the key or the content. Never make it from a hash of the key, the content, the time, the sender or a name.
+   - It does link the two pictures for anyone who sees both. That is its purpose, and the page should say to send them by different ways.
+3. **The key picture holds the 256-bit key and the pair mark, and nothing else**: no name, no hint of what it opens, no end date (the data side carries that). Alone it opens nothing.
+4. **One picture with both** carries the warning on the picture itself, not only on the page. It travels without the page.
+5. **One's own key** (backup, account): keep 66 bits or more. Today's eight of 320 is fine, as in the review.
