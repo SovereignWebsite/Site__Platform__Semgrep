@@ -2344,3 +2344,9 @@ Range `933c0060..bac32534` on `send-522-pairs` (replaces `29a872f1`). Read by ha
   - File keys (inner `file.`) and access keys are opened on `/open/` as they always were, so they are fine.
 - **Info.** `plainTemplate()` in `pair-hold.mjs` is not used yet. When it is, apply it only to a secret that came from a pair: a normal template such as `wifi-home` would otherwise lose its last word.
 - No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-range-933c006-bac3253.json` and its `.sig`.
+
+### Round 175, area.mjs moved into marks.mjs, and the frozen /assets/ set cleaned (26 Dec 21:30 UTC)
+
+**send-219-letters `e195e28b..8f08dad6`.** `area.mjs` is gone, and its code now stands at the foot of `drawn/marks.mjs`. I compared the removed lines with the added ones: the same code, line for line, with only two comment lines reworded. `engine.mjs` imports from `marks.mjs`. Round 173's findings hold as they were. Pass. Attestation: `SGit-AI__Website__Send-letters-marks-range-e195e28-8f08dad.json` and its `.sig`.
+
+**send-228-feedback `933c0060..29269b03`**, a sounder fix for round 172's leftover. The cause was in `tools/versions.py`: every new code file joined the frozen `/assets/` set with its first version and stayed there (this happened to `boot.js` and the four feedback modules). Now any code file at `/assets/` that was not there at the freeze is removed after the build, and empty folders go too. I checked the list of code files under `www/assets/`: it is the same set as at `1a9329a3` (v0.2.13), 169 `.js`/`.mjs`. `test_versions` checks that such files are gone from `/assets/` and present in the page's own folder. This also answers round 161's point: a fixed weakness in new code can no longer stay at an old address. Pass. Attestation: `SGit-AI__Website__Send-frozen-clean-range-933c006-29269b0.json` and its `.sig`.
