@@ -1502,3 +1502,17 @@ Verdict: the HEIC part passes. The SVG part passes under the rule, and I recomme
 ### Round 115, v0.2.1: the more shapes, the smaller the drawing (26 Dec 00:00 UTC)
 
 Range `f3d2e56..53209ce` on `send-201-join`, one commit. Round 114's Low, repaired in a better way than I asked. The largest side is 2048, and the scale is the smallest of 1, the side limit, and `√(WORK / (shapes × width × height))`, where `WORK` is 1500 full 2048 px canvases. `shapes` counts all elements plus what the uses and stops add. So the work is bounded by area, the one cost no list could bound, and a large file is still drawn, only smaller. Measured again here in headless Chromium, with a dot read back so that the drawing is really done: 9000 full-size shapes at the 836 px it computes take 0.87 s plain, 1.4 s at opacity 0.5, and 1.8 s with a stroke 9000 wide (it was 65 s). That agrees with the keeper's own timing, and the timing tests now read a dot back too. Right. Scan: two timing-test warnings on made-up SVG texts, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.1-work-range-f3d2e56-53209ce.json` and its `.sig`. Verdict: v0.2.1 may go live.
+
+### Round 116, v0.2.2: when Google says no or not now, and the ways side by side (issues 473, 474) (26 Dec 00:48 UTC)
+
+Range `53209ce..c1a1ba6` on `send-202-join`, one commit by account B. Read by hand: `google-help.js`, `google.js`, `send-google.js`, `open-google.js`, `send.js`, `tools/common.mjs`, `hand-on.mjs`, the tests.
+
+- **Trying again (issue 473).** Only after a 500, 502, 503 or 504, and twice at most, after 1 s and then 3 s. Never after a 4xx. `google-help.js` is loaded only at the first bad answer.
+  - **No token or file id in a sentence.** A refusal names only the status, and the reason only when it is letters alone, at most 60. The token stays in the `Authorization` header of the retried request, as before. The download still carries only the site's public API key.
+  - **No second file.** Only the start of a resumable upload is retried. A start that arrived twice makes a second session, not a file: a file comes only with its bytes.
+  - **No second share.** Before trying again, `done()` asks whether an "anyone" permission is already there, and if so takes that as the answer.
+  - **Cancel while it waits.** An abort ends the pause. The one request after it goes with the aborted signal, so `fetch` refuses it and the page says "stopped". The share and the opening carry no signal, as before.
+
+  Right.
+- **The ways side by side (issue 474).** UI only. "Through your Google Drive" is hidden inside another app and checked again with `canSend()` on press. "Through our server" is shown only when an access key is in the keyring, read by its kind and endpoint, never its token. Both go on by the same `put()` as round 94. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.2-range-53209ce-c1a1ba6.json` and its `.sig`.
