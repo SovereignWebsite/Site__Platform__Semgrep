@@ -3656,6 +3656,24 @@
    "reason": "test helper: an empty 404 page with the build's import map, served only to the test browser; no outside input (read 26 Dec, S-09, round 164, v0.2.15)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "e74282fcd93f5496",
+   "rule": "html-in-template-string",
+   "where": "tests/test_paste.mjs:51",
+   "verdict": "false positive",
+   "reason": "a test builds stranger HTML to paste or drop, and checks that the page shows, keeps and fetches none of it (read 26 Dec, S-09, round 165, v0.2.16)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "f5efe37de06e1f1d",
+   "rule": "html-in-template-string",
+   "where": "tests/test_pictures.mjs:246",
+   "verdict": "false positive",
+   "reason": "a test builds stranger HTML to paste or drop, and checks that the page shows, keeps and fetches none of it (read 26 Dec, S-09, round 165, v0.2.16)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

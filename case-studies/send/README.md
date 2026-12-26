@@ -2197,3 +2197,11 @@ The plan: send-secret v1 is unchanged. Way 3 (one picture) is today's `open` typ
 2. **Old pages.** Test that today's and older `/secret/` and `/open/` refuse both a `part.` picture and a `key.` picture with a plain "this is half of a pair", never a confusing failure. The key picture alone must never open anything.
 3. **The mark in the template name.** Strip the suffix before looking up the template, and keep the whole name within the 32-character limit. The mark's alphabet must fit `[a-z0-9]`.
 4. **The words on the page.** Say to send the two pictures by two different ways. The one-picture way carries its alarm on the picture itself, as planned.
+
+### Round 165, v0.2.16: a pasted address of a picture is answered (26 Dec 18:27 UTC)
+
+Range `1d3bb0c8..efbccd5c` on `send-216-paste`, one commit on dev. A paste or drop that held only the address of a picture on another site used to get no answer. Now `given.mjs` `onlyAddress()` recognises it, and the page says one fixed sentence of ours (`ADDRESS_SAYS`: take a screenshot, or save it).
+- **The tests on the stranger's text** are `/<img\b/i`, `/\bs\.[\w-]{20}/` and `/^https?:\/\/\S+$/i`. They have no nested quantifiers, so they run in linear time. Nothing of the HTML is shown, kept or fetched, and no other host is asked (tested). `clip.js` and `secret.mjs` read `text/html` and `text/uri-list` only to test them.
+- **On /open/**, a pasted link of ours (`location.origin + '/open/#…'`) outside a field goes into the box and is submitted, the same as typing it. The secret stays after the `#`, which is never sent.
+- The rest is wording (`picture.js`, two pages, the problem texts) and shorter comments.
+- Two WARNING `html-in-template-string` in tests that build stranger HTML were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.16-paste-range-1d3bb0c-efbccd5.json` and its `.sig`. **For going live: pass**, if GitHub's run is green. "Get it from media.licdn.com" is not in this range; it comes as a question.
