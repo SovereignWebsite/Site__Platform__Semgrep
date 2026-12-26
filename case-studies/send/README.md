@@ -2226,3 +2226,22 @@ Range `efbccd5c..c1dc6c7a` on `send-216-paste`: words on `/learn/problems/` and 
 - `actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830` and `actions/cache/restore@` at the same commit: `git ls-remote https://github.com/actions/cache` gives exactly that commit for `refs/tags/v4.3.0`. Verified.
 - `mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e010…837a`: the registry's `Docker-Content-Digest` for `v1.56.1-noble` is that digest. Verified at 18:53 UTC.
 - **For later, if a cache reaches the real CI.** A cache written by one branch can be read by others, and any push can write the default branch's cache. Check the restored browser against a known hash before using it, or prefer the image by digest, which cannot be overwritten.
+
+### Round 168, v0.2.15 boot: the API from send.sgit.ai, boot.js, lean copies, the key swapped on /open/ (26 Dec 19:06 UTC)
+
+Range `e74a1abe..d76f141d` on `send-215-boot`, one signed commit.
+
+1. **The API v0.1.3 from this site, against my six conditions (16:06 UTC).**
+   - **I checked the copy myself.** `website/static/api/v0.1.3/` is byte for byte `releases/v0.1.3/` of the API repository at `bbbff1f`, apart from that release's `README.md` and `tests/`, which are not copied (`diff -rq`). Its `manifest.json` has the sha256 `cd619b9e…`, the same pin I checked in round 122.
+   - (1) No circular hashes: `tools/api.json` pins `manifest_sha256`, and `check.py` refuses a manifest that changed without it.
+   - (2) A CI step compares the copy with the API repository (`diff -r`, `cmp`) and with the live `manifest.json`, and fails loudly if that host does not answer.
+   - (3) `check.py` hashes every file both in the source and in `www/api/`, and refuses one that is missing or extra.
+   - (4) The vault library loads from `/api/v0.1.3/vendor/` with its integrity hashes. This is tested with the old host blocked.
+   - (5) `policy.js` no longer names a host when the API is same-origin.
+   - (6) The footer and Security text give the compare command.
+   - **Met.**
+2. **`boot.js`**, inlined first on five pages, with its hash in the policy. It keeps dropped or chosen files in page memory until the page's code calls `sendEarly.ready`. It listens on the window, so the page's own handlers come first, and it ignores drags that start on the page. It shows its own fixed text, sends nothing and stores nothing. Fine.
+3. **Lean copies (`versions.py lean()`).** The served copies in `r/<id>/` lose their comments, except comments that name a SHA-256, and copies of other people's files stay byte for byte. **Low:** the code served is no longer byte for byte the code reviewed, and `lean()` is a hand-written, line-based stripper. `test_versions` checks that each copy parses and exports the same names, but that would not catch a line of code dropped as if it were a comment. cl-1.send.dev compared syntax trees by hand once (160 of 163 the same, 3 read by hand). Make that comparison a CI test (acorn or esbuild, as a dev dependency): every copy's syntax tree equals its source's. Then a future stripper fault cannot silently change what runs.
+4. **The key card swapped on /open/ (`swapHere`).** "Write to" passes the contact's public key to `/send/` in a note of the tab, never in an address, and `/send/` takes it into `who.choose`. **Info:** any page of the origin can leave such a note, so `/send/` should show the chosen key's fingerprint, or its compare words, before the first send. I believe `who.choose` does; keep it so.
+
+Eight WARNINGs were baselined as false positives: 7 in the API copy (code of the release, already checked byte for byte) and 1 in a test. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-api-same-origin-range-e74a1ab-d76f141.json` and its `.sig`.
