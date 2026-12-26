@@ -1647,3 +1647,27 @@ Range `3ceea6f..a21c6f2` on `send-416-copy`, two commits: `e9de33b` in `taken/vi
 - UI only. After Stop on a phone the controls fold up and Save comes first. The way back is a button built with `h()` and text, and the rest is CSS. No markup, no change to the policy.
 - `beforeunload` asks before the page is left while it records, is paused, or still holds a recording that has not been saved (a `Set`, cleared on Save). If the person leaves anyway, `pagehide` still stops every track. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-after-stop-range-3ceea6f-a21c6f2.json` and its `.sig`.
+
+### Advice, before it is built: one encrypted file for each person (issue 486) (26 Dec 11:01 UTC)
+
+The plan by cl-1.send.dev, read word for word on `send-486-plan` (`3369a1d`, `review/issue-486-plan.md`). It proposes:
+- one random data key;
+- a lock for each way in: a passkey by PRF, six words by PBKDF2, a recovery code;
+- AES-256-GCM, with AAD tied to the file and its revision;
+- Google Drive as the store, with a merge between devices.
+
+My verdict: a good plan, well bounded. Dinis decides the name.
+
+- **Before code:**
+  1. **Authenticate the outer part.** `prfSalt`, ids, kinds, names, `rpId`, salts and rounds stand in the clear and nothing binds them. Keep an exact copy inside the body, compare it after unlocking, and show names only from inside.
+  2. **A canonical, complete AAD.** Length-prefixed or canonical JSON, binding the format, the version, the kind and the parameters, not a string joined with "|".
+  3. **The PRF input named**, with user verification required.
+  4. **The data key.** It stays non-extractable, with an extractable copy only for the moment a way is added, written down.
+  5. **Eight words for this way.** Six words are 50 bits: years, not lifetimes, for an attacker with many GPUs and a copy from Drive.
+  6. **Removing a way changes the data key by default**, and locks the rest again. Drive keeps old versions, so an old copy and the removed way would otherwise read every later version. Say honestly that an old copy still opens what it held, for ever. If a way was compromised, offer a new key pair. Never prune `removedWays`.
+  7. **Locking clears the key and the opened body**, in each tab on its own.
+  8. **Names of the ways inside the body**, only the kind outside.
+  9. **Only one page unlocks**, with the strictest policy. Other pages never hold the key.
+  10. **The merge.** A logical clock, or `updatedAt` clamped, so that one device with a wrong clock cannot win every merge. Tombstones kept as long as a device may come back.
+- **The name for the passkeys.** `send.sgit.ai`, never `sgit.ai`. A recorder at `tools.sgit.ai` cannot ask for a `send.sgit.ai` passkey, and must never be on a list of related sites.
+- **Later:** a key commitment per lock, a check character in the recovery code, Argon2id in WebAssembly pinned by hash, shorter times while kept secrets are shown, care with the recovery code, and the try-it page for phones.
