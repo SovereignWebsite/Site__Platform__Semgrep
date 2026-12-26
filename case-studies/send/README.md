@@ -1854,3 +1854,12 @@ Range `5bca9ee6..6d84d681` on `send-508-places` (the whole of #508 part one is `
 ### Round 136, v0.2.10: media.js loads the API only after a press (26 Dec 12:31 UTC)
 
 Range `7143a9af..89e5fa43` on `send-210-join`, after round 132. `media.js` now imports `./api.js` with a dynamic `import()` inside `open()`, so only after a press. It is the same file from the same origin, covered by `script-src 'self'`. The SHA-256 check from round 130 runs as before. The debrief changes two words. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.10-late-range-7143a9a-89e5fa4.json` and its `.sig`. v0.2.10 (`47ad3705..89e5fa43`) passes for going live.
+
+### Round 137, #508 places.mjs: round 135's Infos repaired (26 Dec 12:33 UTC)
+
+Range `6d84d681..453e9f58` on `send-508-places`.
+
+- **(a) is closed.** Every single-place `write` and `remove` calls `need(ifVersion)` first. Leaving it out is a `TypeError`; `'*'` means blind and `null` means must not exist. This is tested for all three places.
+- **(b) is closed.** `tools/good.py` `no_pretend` fails on `pretend: true` in any `website/` `.js`, `.mjs` or `.html` file, and has a self-test. **Info:** the check looks for the literal text, so `pretend: 1`, `pretend: !0` or a variable would slip past. For a firmer guard, accept only `pretend === true` in `drivePlace` and match any `pretend` key in the check.
+- **(c) is closed.** A first write with `ifVersion: null` into a folder that does not exist yet works and reads back, for each place. The vault's `listFolder` gives `[]` for a missing folder (cl-1.send.dev checked this against the test server).
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-need-range-6d84d68-453e9f5.json` and its `.sig`. #508 part one (`7143a9af..453e9f58`) passes.
