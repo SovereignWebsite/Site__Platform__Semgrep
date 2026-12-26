@@ -2043,3 +2043,16 @@ Range `a2bc0b27..bdefd9ae` on `send-507-accounts`.
   - Drive may merge or drop revisions that follow quickly, so `raced` can say true when nothing raced. That is safe: it only leads to an extra merge. Say so in the code.
   - Once the id is kept, a twin made later by another device stays unseen until a search. Run `twins()` again whenever `raced` is true, and when the page opens.
 - **Scan.** Two WARNING `no-stringify-keys` (source and `www`) on JSON for the Drive API were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-revisions-range-a2bc0b2-bdefd9a.json` and its `.sig`.
+
+### Round 154, plan D part two: Send's two Google permissions, and forgetting instead of revoking (26 Dec 14:53 UTC)
+
+Range `4220fbc5..5029a841` on `send-508-google`. It replays round 151 and round 153 onto v0.2.13 as `6c3c138c` and `4220fbc5`. Against `a2bc0b27` and `bdefd9ae` they differ only by v0.2.13's own lines (the sign-out words, one line of `login.js`, the version).
+
+- **The scopes.**
+  - `google.js`: `OURS = [drive.file, drive.appdata]`. `keep()` refuses a token whose `scope` field is missing or names anything else, and forgets it without revoking. `signIn({ scope })` asks for one permission at a time. `tokenFor(scope)` gives the token only while it holds that permission. The old "narrow" revoke is gone: an empty scope now counts as too much.
+  - `google-return.js`: no fetch at all any more. A wider answer, one with no scope, or one that no page claims is forgotten, and never handed on with the token. The page says where in the Google account to remove it.
+  - `/google/` now has an empty policy, so it connects nowhere.
+  - Only `removeSend()` revokes. This closes the #508 carry-in (exactly `drive.file` and `drive.appdata`) and plan D point 1.
+- **What it trades.** A token wider than ours, from a stranger's link or a changed consent screen, is no longer ended at Google. It stays valid for up to an hour and is never used, and the grant stays in the account until the person removes it. That is the right side of #511, and the page says what to do.
+- **Info.** `google.js` holds one token at a time, so signing in for `drive.appdata` replaces a `drive.file` token. That is a nuisance, not a risk. Two tokens by scope are fine, provided each stays in memory only and `tokenFor` is the only way to them.
+- **Scan.** The gate first said **fail**, on two ERROR `google-redirect-token-left-in-url` (source and `www`, line 22). They are false positives of my own rule: `history.replaceState(null, '', location.pathname)` at line 12 takes the token out of the address before line 22 reads it from the saved hash. This is the known tuning item, and it is still to be fixed in the rule. One WARNING `google-broad-scope` in a test that offers the whole-Drive scope, to check that it is refused, was also baselined. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-google-scopes-range-4220fbc-5029a84.json` and its `.sig`.

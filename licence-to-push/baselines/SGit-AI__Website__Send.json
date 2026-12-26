@@ -2918,6 +2918,33 @@
    "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 153, #508 places revisions)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "a133ddf424da06cd",
+   "rule": "google-broad-scope",
+   "where": "tests/test_google.mjs:248",
+   "verdict": "false positive",
+   "reason": "a test that offers the whole-Drive scope to check that the page refuses and forgets it; never asked for by the site (read 26 Dec, S-09, round 154, plan D part two)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b181204b11f7f71e",
+   "rule": "google-redirect-token-left-in-url",
+   "where": "website/assets/app/google-return.js:22",
+   "verdict": "false positive",
+   "reason": "history.replaceState(null, \"\", location.pathname) at line 12 takes the token out of the address before line 22 reads it from the saved hash; the rule misses the earlier replaceState (known rule tuning) (read 26 Dec, S-09, round 154, plan D part two)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "09912da6f1080982",
+   "rule": "google-redirect-token-left-in-url",
+   "where": "www/assets/app/google-return.js:22",
+   "verdict": "false positive",
+   "reason": "history.replaceState(null, \"\", location.pathname) at line 12 takes the token out of the address before line 22 reads it from the saved hash; the rule misses the earlier replaceState (known rule tuning) (read 26 Dec, S-09, round 154, plan D part two)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
