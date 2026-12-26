@@ -2326,3 +2326,21 @@ What the band gives is geometry only: cells, then patches, then a drawing of num
 **Round 172's leftover is closed too.** `www/assets/feedback/setup.mjs`, the frozen copy, now holds the fixed `der()` (`PEM_MAX`, the one greedy group). The old pattern is gone from every served file, and the scanner hit is gone with it.
 
 No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-letters-range-933c006-e195e28.json` and its `.sig`. **For going live: pass**, if GitHub's run is green.
+
+### Round 174, #522 step one: a secret in two pictures (26 Dec 21:22 UTC)
+
+Range `933c0060..bac32534` on `send-522-pairs` (replaces `29a872f1`). Read by hand: `secret/pair.mjs`, `pair-hold.mjs`, `live.mjs` `makePair()`, `secret.mjs`, `open.js` `pairHere()`, and `test_pair`.
+
+- **The format meets points (a) to (d) of the #522 plan.**
+  - `split()` takes the 32 key bytes out of today's `open` kind (`0x11`). The data picture is `part.` + mark + inner + the rest; the key picture is `key.` + mark + the 32 bytes.
+  - The mark is four letters from a 31-letter alphabet without look-alikes, drawn with rejection sampling (`< 248`). It is random, never derived from anything.
+  - `which()` checks the mark's alphabet, and that the key picture is exactly 32 bytes after its head.
+  - `rejoin()` checks the same mark, the `open` kind and the minimum lengths before putting the key back.
+  - `checked()` compares the mark inside the template after opening. `template()` keeps the name within 32 characters of `[a-z0-9-]`.
+  - `pair-hold.mjs` keeps a waiting half in page memory only, and refuses a half of another pair while one waits.
+  - Point (b): `test_pair` shows that the kept release reads both halves as an ordinary secret, and the API's `open()` refuses them.
+- **Low, `/open/` opens the secret itself.** For a pair whose inner is a plain secret (`''`), `pairHere()` calls `send.secret.open(sealed)` on `/open/` to check the mark, and only then hands the text on to `/secret/`. `/open/` is the page that can talk to the network. Until now, a text secret was decrypted only on `/secret/`, which talks to nobody, and that is the rule the site states. The plaintext is thrown away, but it has existed in a page with `connect-src`.
+  - **Fix:** for inner `''`, do not open on `/open/`. Hand the joined sealed bytes and the mark to `/secret/` in the tab note, and let `/secret/` check the mark after it opens, as it already does with `pairMark`.
+  - File keys (inner `file.`) and access keys are opened on `/open/` as they always were, so they are fine.
+- **Info.** `plainTemplate()` in `pair-hold.mjs` is not used yet. When it is, apply it only to a secret that came from a pair: a normal template such as `wifi-home` would otherwise lose its last word.
+- No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-range-933c006-bac3253.json` and its `.sig`.
