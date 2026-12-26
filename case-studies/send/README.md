@@ -1671,3 +1671,20 @@ My verdict: a good plan, well bounded. Dinis decides the name.
   10. **The merge.** A logical clock, or `updatedAt` clamped, so that one device with a wrong clock cannot win every merge. Tombstones kept as long as a device may come back.
 - **The name for the passkeys.** `send.sgit.ai`, never `sgit.ai`. A recorder at `tools.sgit.ai` cannot ask for a `send.sgit.ai` passkey, and must never be on a list of related sites.
 - **Later:** a key commitment per lock, a check character in the recovery code, Argon2id in WebAssembly pinned by hash, shorter times while kept secrets are shown, care with the recovery code, and the try-it page for phones.
+
+### Advice, part two: public-key locks and clocks (issue 486) (26 Dec 11:03 UTC)
+
+The second part of the plan (`send-486-plan`, `c421db7`, `review/issue-486-plan-2.md`) replaces the symmetric locks with locks to a public key for each way (X25519). That way a removal can change the data key without asking for each way again. It also replaces "the later time wins" with a hybrid logical clock. The keeper asked for my own view of two doubts.
+
+- **(a) Public keys outside the encryption: the doubt is right.** Whoever can write the file swaps a way's public key for their own, and the next honest key change locks the new data key to them. A device must take public keys only from authenticated data.
+- **(b) A false file that opens with the real passkey: the doubt is right.** With symmetric locks, only a holder of a way's secret can make a lock, so authenticity comes for free. With public-key locks, anyone can make a whole file, with other contacts, another access key or another server, that the real passkey opens.
+
+  If public-key locks stay, they need:
+  - a signing key for the file, endorsed by each way's own secret;
+  - every write signed;
+  - a new signing key on removal, handed over from the old one, with a warning on a fork.
+
+  Even then, a former insider with write access can fool a way that has not yet endorsed the new key.
+- **My advice: keep the symmetric locks.** On removal, make a new data key, lock again every way whose secret is at hand, and drop the rest. A passkey on another device then asks once for the words or the recovery code, and is locked again with one touch. Removal for a lost way is rare, and the authenticity stays.
+- **In either design.** A former insider with write access can put back an old valid file, and only devices that remember the highest generation refuse it. So removing a lost device must also cut its Google write access, and offer a new file.
+- **The clocks.** Right. Cap an `hlc` far in the future. Drop a device from the list of tombstone readers once its way is removed.
