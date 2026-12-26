@@ -1850,3 +1850,7 @@ Range `5bca9ee6..6d84d681` on `send-508-places` (the whole of #508 part one is `
   - `pretend: true` lets the token go to any origin. Let the gate refuse `pretend` outside `tests/`.
   - If `listFolder` throws for a folder that does not exist yet, the first write with `ifVersion: null` into a new folder would fail. That fails safe, but check that it works.
 - **Scan.** One WARNING `no-stringify-keys` in the test was baselined as a false positive. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-fixes-range-5bca9ee-6d84d68.json` and its `.sig`.
+
+### Round 136, v0.2.10: media.js loads the API only after a press (26 Dec 12:31 UTC)
+
+Range `7143a9af..89e5fa43` on `send-210-join`, after round 132. `media.js` now imports `./api.js` with a dynamic `import()` inside `open()`, so only after a press. It is the same file from the same origin, covered by `script-src 'self'`. The SHA-256 check from round 130 runs as before. The debrief changes two words. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.10-late-range-7143a9a-89e5fa4.json` and its `.sig`. v0.2.10 (`47ad3705..89e5fa43`) passes for going live.
