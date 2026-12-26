@@ -1836,3 +1836,17 @@ Range `7143a9af..5bca9ee6` on `send-508-places`, rebased on `send-210-join`. Thi
 - **`browserPlace.lasting()` and `persist()`** report and ask for persistent storage. They only report, and decide nothing.
 - **Round 133's three Lows still stand.** Nothing stops plaintext bytes going to places that leave this browser. `vaultPlace.read` returns `null` on any error, so a `write` with `ifVersion: null` can overwrite a file that exists. `many()` still writes and removes with no `ifVersion`. The Infos stand too.
 - **Scan.** No new hits (round 133's baselined false positives still match), no errors, pass. Attestation: `SGit-AI__Website__Send-places-range-7143a9a-5bca9ee.json` and its `.sig`.
+
+### Round 135, #508 places.mjs: round 133's points repaired (26 Dec 12:24 UTC)
+
+Range `5bca9ee6..6d84d681` on `send-508-places` (the whole of #508 part one is `7143a9af..6d84d681`, rounds 134 and 135).
+
+- **Low 1 is closed.** `drivePlace` and `vaultPlace` write only bytes that `isSealed()` accepts: UTF-8 JSON with `format: 'send.sgit.ai/keyring'` and a non-empty `body.iv` and `body.ct`, at most 64 MiB. Anything else is refused with `EPLAIN`, unless the page passes `{ plain: true }`. This is a check of shape, not of secrecy. It catches mistakes, which is what was asked.
+- **Low 2 is closed.** `vaultPlace.read` returns `null` only when `listFolder` does not list the name. Every other fault is thrown, and a listed file that cannot be read throws `EVAULT`.
+- **Low 3 is closed.** `many().write` and `many().remove` take one version for each place (`null`: must not be there), or `'*'`. Anything else is a `TypeError`. `list` gives the version in each place.
+- **The Infos are closed.** Drive's `find` throws `ETWO` with both versions. `vaultPlace` fails at once with `EAPI` if the private `lastRawRef` is gone. The boundary comes from `crypto.randomUUID()`. `drivePlace` sends the token only to `https://www.googleapis.com`, checked when the place is made and on every call.
+- **Info, new.**
+  - A single place still writes blind when `ifVersion` is left out, as its comment says. Only `many()` insists. Make a blind single write ask for `'*'` too, so the two agree.
+  - `pretend: true` lets the token go to any origin. Let the gate refuse `pretend` outside `tests/`.
+  - If `listFolder` throws for a folder that does not exist yet, the first write with `ifVersion: null` into a new folder would fail. That fails safe, but check that it works.
+- **Scan.** One WARNING `no-stringify-keys` in the test was baselined as a false positive. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-fixes-range-5bca9ee-6d84d68.json` and its `.sig`.

@@ -2846,6 +2846,15 @@
    "reason": "NAME = /^[\\w.-]+(\\/[\\w.-]+)*$/: the classes exclude \"/\", and each repeat starts with a \"/\", so a string matches in one way only and the regex is linear (read 26 Dec, S-09, round 133, #508 places)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "ab943026a079bdea",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_places.mjs:120",
+   "verdict": "false positive",
+   "reason": "a test of places.mjs writing a made-up sealed file to two pretend places; no key order is relied on and nothing is signed or hashed (read 26 Dec, S-09, round 135, #508 places fixes)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
