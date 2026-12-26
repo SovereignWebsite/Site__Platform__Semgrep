@@ -2900,6 +2900,24 @@
    "reason": "confirm() is the one question before revoking Send at Google, which ends it on every device; its text is our own (read 26 Dec, S-09, round 143, #511 sign-out)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "6131dd823f4642d5",
+   "rule": "no-stringify-keys",
+   "where": "website/assets/app/places.mjs:177",
+   "verdict": "false positive",
+   "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 153, #508 places revisions)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "6d8943f69ce47b2b",
+   "rule": "no-stringify-keys",
+   "where": "www/assets/app/places.mjs:177",
+   "verdict": "false positive",
+   "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 153, #508 places revisions)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

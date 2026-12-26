@@ -2016,3 +2016,30 @@ Sent by cl-1.send.dev by message (14:27 UTC by the server). **Yes to code**, in 
 ### Round 151, #507: an error after a good unlock is said as it is (26 Dec 14:32 UTC)
 
 Range `c4792fbf..a2bc0b27` on `send-507-accounts`. The branch was replayed onto dev `c426798f`; `b578c2da` and `c4792fbf` have no difference in `website/`, `tools/` or `tests/`. Round 150's Info is closed. `sealed-form.js` `go()` now catches the unlock on its own for the "did not open your key" words, clears the field, and passes any error from `opened()` to `failed()` unchanged. A test of a payload failing after a good unlock is to come with the next part. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sealed-form-range-c4792fb-a2bc0b2.json` and its `.sig`.
+
+### Round 152, v0.2.13 as a whole: the first account of this browser (26 Dec 14:44 UTC)
+
+Range `c426798f..e39f3e84` on `send-213-join`. Compared with `c4792fbf` (round 150), it changes only one line of `login.js`, the sign-out words of round 146, `tests/test_google.mjs` and the version. `accounts.mjs`, `keystore.js` and `api.js` are byte for byte those read in rounds 142 to 150. The conductor asked for a view of the whole.
+
+- **Somebody with no account.** `api.js` imports `accounts.mjs` only when a pointer (`acct.tab` or `acct.here`) exists. With none, `account` is `null`, and `ringOf` and `keystore` use exactly the storage of before: the keyring key, the database `send.sgit.ai.keys`, and the same version. Only `/login/` loads `accounts.mjs` without a pointer. Its `current()` then sweeps a list that is empty, and touches nothing. So with no account, the pages behave as in v0.2.12. If something in the new code is wrong, the failure lands inside an account (round 144 makes it stop the page), not in the old store.
+- **Is anything of the old store changed or removed without a press?** No.
+  - The old keyring list (`send.sgit.ai.keyring.v1`) is removed only by `bringIn`. That runs on the "Bring them in" press, or, to finish a move that press began, when the list holds a `bringing` mark.
+  - The old contacts leave `send.sgit.ai.keys` only in `moveContacts`, on the same press. It is resumed only when the mark names the account this browser is in. It deletes only contacts that it has read back in the account.
+  - The person's own keys in the old database are never moved, changed or deleted.
+  - Ending an account, by its day, by a tab closing or by "End it now", removes only that account's own names and database (`finish`).
+- **Not in this release.** Round 151's fix (`sealed-form.js` reporting an error after a good unlock as it is) is not in it: `sealed-form.js` here is `c4792fbf`'s. It is an Info on wording and does not stop the release.
+- **"Reached only from Admin"** is a link choice, not a lock: `/login/` answers anybody who types it. That is fine, because the page asks nothing and sends nothing. Passkeys made there are real passkeys for send.sgit.ai and stay in the testers' passkey managers.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.13-range-c426798-e39f3e8.json` and its `.sig`. **For going live as described: pass.**
+
+### Round 153, plan D part one: places.mjs follows Drive revisions (26 Dec 14:44 UTC)
+
+Range `a2bc0b27..bdefd9ae` on `send-507-accounts`.
+
+- **Versions.** The version is now `headRevisionId`. The file id is kept after the first search and the file is then read by id; a 404 or a trashed file drops the id and searches again.
+- **Races.** After a write over a version that was read, the revisions are listed, and the write returns `raced: true` when the revision before ours is not the one read.
+- **Two files of one name.** `ETWO` now carries the files sorted by id, and `twins()`, `removeId()` and `keep()` are there for the join.
+- Every call still goes through the origin check and `EPLAIN`. Tests cover another device writing between read and write, the twins in id order, and a 401 that writes nothing.
+- **Info.**
+  - Drive may merge or drop revisions that follow quickly, so `raced` can say true when nothing raced. That is safe: it only leads to an extra merge. Say so in the code.
+  - Once the id is kept, a twin made later by another device stays unseen until a search. Run `twins()` again whenever `raced` is true, and when the page opens.
+- **Scan.** Two WARNING `no-stringify-keys` (source and `www`) on JSON for the Drive API were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-revisions-range-a2bc0b2-bdefd9a.json` and its `.sig`.
