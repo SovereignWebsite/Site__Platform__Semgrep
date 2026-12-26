@@ -2693,6 +2693,51 @@
       "reason": "Test code: template strings build made-up SVG texts for the timing tests of svg.js; nothing reaches a page (read 25 Dec, S-09, round 115, v0.2.1).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-25"
+    },
+    {
+      "fingerprint": "6478857c7e480692",
+      "rule": "dom-html-from-value",
+      "where": "taken/video-recorder/ours/markup.js",
+      "verdict": "false positive",
+      "reason": "The one sanctioned markup sink of the recorder: template.innerHTML takes only what the Trusted Types policy 'recorder' gives out, and that policy throws unless the string is exactly one of the known constants of known.js; a template is inert (read 26 Dec, S-09, round 119, the recorder).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "38d8179634a8764d",
+      "rule": "insecure-document-method",
+      "where": "taken/video-recorder/ours/markup.js",
+      "verdict": "false positive",
+      "reason": "The one sanctioned markup sink of the recorder: template.innerHTML takes only what the Trusted Types policy 'recorder' gives out, and that policy throws unless the string is exactly one of the known constants of known.js; a template is inert (read 26 Dec, S-09, round 119, the recorder).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "0a0f3473a9d557db",
+      "rule": "insecure-innerhtml",
+      "where": "taken/video-recorder/ours/markup.js",
+      "verdict": "false positive",
+      "reason": "The one sanctioned markup sink of the recorder: template.innerHTML takes only what the Trusted Types policy 'recorder' gives out, and that policy throws unless the string is exactly one of the known constants of known.js; a template is inert (read 26 Dec, S-09, round 119, the recorder).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "40a3340bdee32b96",
+      "rule": "html-in-template-string",
+      "where": "taken/video-recorder/ours/patched/en-gb/video-recorder/ui/ui-controls.js",
+      "verdict": "false positive",
+      "reason": "A constant template (four variants by two booleans) handed to fragment(), which lets it through only if it is exactly one of the known strings (read 26 Dec, S-09, round 119, the recorder).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "47194b457b862bf2",
+      "rule": "html-in-template-string",
+      "where": "taken/test_taken.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a made-up recording name with markup in it, to prove it stays words (read 26 Dec, S-09, round 119, the recorder).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
     }
   ]
 }

@@ -1567,3 +1567,34 @@ Range `e4f4355..5060aad` on `send-416-copy`, two commits: 41 files taken byte fo
   8. **Kept as planned:** the hashes and the test, the NOTICE, no `eval`, and the import map as the only resolver.
 
 Next: the range with our own page, loader, stand-ins and import map, once the recorder's own origin is decided.
+
+### Round 119, the Video Recorder as a whole, with our files (issue 416) (26 Dec 05:40 UTC)
+
+Range `5060aad..9723a61` on `send-416-copy`, two commits, all in `taken/video-recorder/`. Not served, not joined, and its address still waits for Dinis. Read by hand: `CHANGES.md`, `make.py`, `patches.json`, `known.js`, `markup.js`, `index.html` (the policy and the import map), `recorder-api.js`, `ui-recording-tab.js`, `sg-component.js`, `ticker-worker.js`, the patched files, the tests.
+
+- **Round 118's eight points are closed:**
+  1. A worker file of ours.
+  2. No token, upload, clipboard or hand-off, and nothing served names another site.
+  3. Component templates from `known.js`, never fetched.
+  4. Constructed stylesheets, and inline styles set from constants.
+  5. `pagehide` stops every track and recorder.
+  6. No control API on `window`.
+  7. One download with a clean name, and no folder.
+  8. The hashes and the test kept.
+- **The policy.** `default-src 'none'`, script `'self'` plus the import map's hash, style `'self'`, worker `'self'`, media `blob:`, no `connect-src`, Trusted Types with the one policy `recorder`. Right.
+- **`markup.js`.** `createHTML` lets through only the exact 9 known strings, and throws otherwise. Style attributes are taken out and set back from constants. Dinis's choice: `createScriptURL` lets through exactly one address, the ticker's worker, same origin, with no imports of its own. That is the narrowest a Trusted Types worker can be. Right.
+- **Proved by the tests in Chromium with its made-up camera:**
+  - a name with markup stays words;
+  - Save gives a clean file;
+  - no track is left live;
+  - no request leaves the site and the policy is never broken;
+  - `pagehide` stops it all;
+  - a worker made from a string is refused;
+  - it does not run in a frame.
+- **Info, for when it gets its address.**
+  - Serve none of the originals of patched files, and test for 404s.
+  - `frame-ancestors` and `Permissions-Policy` as headers, where the host allows.
+  - Check the film's container fields once.
+  - Try the screen modes and an iPhone by hand.
+  - I read "Send it" when it comes.
+- **Scan.** The one sanctioned sink (`markup.js` line 18), the constant controls template and a test name, baselined as false positives with that reason. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-ours-range-5060aad-9723a61.json` and its `.sig`.
