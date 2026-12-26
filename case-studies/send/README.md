@@ -1826,3 +1826,13 @@ Good: names are checked (ASCII word characters, `.` and `-`, no `.` or `..` part
 **Scan.** One WARNING `unsafe-dynamic-method` in the Playwright test and two WARNING `detect-redos` on `NAME` (source and `www` copy) were baselined as false positives. The classes exclude `/` and each repeat starts with `/`, so the regex is linear. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-places-range-e204f63-dcd2d04.json` and its `.sig`.
 
 Carry-in from cl-1.send.dev for #508 point 4: `google-return.js` should allow exactly `drive.file` and `drive.appdata`. I will check it when that range comes.
+
+### Round 134, #508 places.mjs rebased: names say nothing private (26 Dec 12:19 UTC)
+
+Range `7143a9af..5bca9ee6` on `send-508-places`, rebased on `send-210-join`. This replaces round 133's range `e204f63e..dcd2d04d`. Read as a diff against `dcd2d04d`'s `places.mjs`.
+
+- **Names.** A name is now a short word (with an optional `.json`), or a word and a random id from `newId()` (16 random bytes, base64url). File names and people's names are refused, because Google and the server see names. The regex is anchored and bounded, so it is linear.
+- **`many()`.** It now reports each place, read-only ones too, and gives `kept: true` only when every place took the write. A page can no longer say "kept" when only one place did.
+- **`browserPlace.lasting()` and `persist()`** report and ask for persistent storage. They only report, and decide nothing.
+- **Round 133's three Lows still stand.** Nothing stops plaintext bytes going to places that leave this browser. `vaultPlace.read` returns `null` on any error, so a `write` with `ifVersion: null` can overwrite a file that exists. `many()` still writes and removes with no `ifVersion`. The Infos stand too.
+- **Scan.** No new hits (round 133's baselined false positives still match), no errors, pass. Attestation: `SGit-AI__Website__Send-places-range-7143a9a-5bca9ee.json` and its `.sig`.
