@@ -2073,3 +2073,7 @@ Range `5029a841..5567d457` on `send-508-google`: `16823f57`, which was sent, and
   - Removals do not travel. An entry stopped or removed on one device is never marked deleted in the sealed body (`save` only `put`s), so the next merge brings it back on the other device. Put a deletion mark when an entry leaves the list.
   - `restore()` builds `PUBLIC` from the sealed body, so a swapped clear copy cannot come in through Drive. Good.
 - **Scan.** Two WARNING `no-stringify-keys` (source and `www`) on JSON for the Drive API were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-account-drive-range-5029a84-5567d45.json` and its `.sig`.
+
+### Round 156, v0.2.14: words, a link and the bar (26 Dec 15:09 UTC)
+
+Range `e39f3e84..0e5305ae` on `send-214-join`. No script changed: home page text, the Prices page with a link to `https://sgraph.ai/en-gb/pricing/` (a plain link: the page sends nothing there), one state in `media.json`, and "Tools" as an entry of the bar in `site.json`. The price on the page is the owner's statement; I do not check it. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.14-range-e39f3e8-0e5305a.json` and its `.sig`. For going live: pass.
