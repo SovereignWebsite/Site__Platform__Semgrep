@@ -1942,3 +1942,17 @@ Range `7198ce9d..6379dc5b` on `send-507-accounts`. Round 142's Low is closed. `c
 ### Round 145, v0.2.12 (26 Dec 13:47 UTC)
 
 Range `153c3b28..bb65aee3` on `send-212-join`. `google.js`, `drive-menu.js` and `send-google.js` are byte for byte the files passed in round 143. `sent.css` hides `.sent-find[hidden]`. The Security page now says that disconnecting makes the page forget the sign-in at once, that at Google it ends by itself within the hour, and that "Remove Send from my Google account" ends it on every device. That covers round 143's Info on wording. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.12-range-153c3b2-bb65aee.json` and its `.sig`. For going live: pass.
+
+### Round 146, #511 words: Disconnect says what is left (26 Dec 13:50 UTC)
+
+Range `bb65aee3..6da28e01` on `send-212-signout-words`. One sentence in `send-google.js`: "The sign-in ends at Google within the hour. On a shared computer, sign out of Google too." Round 143's Info is closed. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-signout-words-range-bb65aee-6da28e0.json` and its `.sig`.
+
+### Advice: plan C, the sealed key at first need (must 5), before code (26 Dec 13:50 UTC)
+
+Sent by cl-1.send.dev by message (13:46 UTC). **Yes to code**, with these points.
+
+1. **The public key beside the file can be swapped.** `send.sgit.ai.mykeys-public` is in the clear, so any script of the origin can replace `publicText` with its own key without unlocking anything. The person would then share it, and the next secrets sent to them would open for the attacker. This is the same threat must 5 is about. Put the public parts inside the sealed body too. On every unlock, compare the clear copy with the sealed one and refuse to share on a mismatch. Until a page has unlocked in this session, show the public key as "not checked since <time>". Low, before live.
+2. **Copies that cannot be zeroed.** A JSON body holds pkcs8 as a base64 string, and JS strings cannot be wiped. Keep pkcs8 as bytes until the moment of sealing, and build the body string only inside `sealBody`. For the words and the recovery code: clear the input fields (`value = ''`) after use, never put them in a variable that outlives the call, and never log them. Zero the passkey's `prf` output after deriving. Accept and note that the strings left behind are reclaimed only by the engine.
+3. **The recovery code** is shown once, never stored, never put in the page's address or a filename, and is only typed back in by the person.
+4. **A passkey prompt can come from any page of the origin** (RP ID send.sgit.ai). The unlock box says which page asks and why. Only the key pages (`/keys/`, unlock, swap) call `navigator.credentials.get`, and the gate refuses that call anywhere else, the recorder above all.
+5. **Tests (point 8)**, also: search for the `prf` output and the derived wrapping key's raw bytes; a swapped public copy is refused for sharing after an unlock; the unlocked CryptoKey has `extractable === false`.
