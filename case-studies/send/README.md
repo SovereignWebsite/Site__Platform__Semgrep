@@ -2293,3 +2293,13 @@ Range `57768e61..df07f9d4` on `send-228-feedback`. Read by hand: `feedback/envel
   - The lane's append token is kept in the clear in the account's storage. It can only write to the lane, and unknown signers are kept apart, so the worst is spam.
   - The setup picture is a passphrase picture. Once #522 lands, make it a pair, or for one person.
 - **Scan.** Two false positives were baselined (a regex from fixed labels in the tool, and an `Object.assign` onto a fresh error). The three `regex-overlapping-space-quantifiers` hits (source, `www`, build copy) are **true positives and stay open** until the fix. The verdict is pass, because they are WARNINGs. Attestation: `SGit-AI__Website__Send-feedback-range-57768e6-df07f9d.json` and its `.sig`. **For going live:** the Low should be fixed first. It is one line.
+
+### Round 171, v0.2.17: slow is not broken, and the AST test for lean copies (26 Dec 21:05 UTC)
+
+**send-217-boot `57768e61..2b4f34f6`.**
+- `boot.js` now shows "slow to load" after 10 seconds and keeps the file. "Did not load well" appears only for a script or link error, or a rejection that is a module failure (`SyntaxError`, or a failed dynamic import). When the code arrives, the message goes and the files are handed over. `api.js`'s message names no host. Fine.
+- **Round 168's Low is closed.** `test_versions` parses every lean copy and its readable source with acorn, and requires the same syntax tree (positions and `raw` left out, values compared). A line of code taken for a comment would now fail the build.
+- The vendored `tests/vendor/acorn/8.19.2/acorn.mjs` has the SHA-256 `7ae995d3…`. I checked that against `npm pack acorn@8.19.2` `package/dist/acorn.mjs`: the same. It is used in tests only, never served. Two WARNINGs inside acorn were baselined.
+- After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-boot-slow-range-57768e6-2b4f34f.json` and its `.sig`.
+
+**send-228-feedback `2b4f34f6..353c42ed`** (round 170, rebased). `website/assets/feedback/`, `tools/feedback.mjs`, `check.py`, the page and `nav.js` have no difference from `df07f9d4`. One wording change in `admin.json`. The three `regex-overlapping-space-quantifiers` hits (round 170's Low) stay open as true positives until their fix lands. Pass, with the Low still owed before live. Attestation: `SGit-AI__Website__Send-feedback-rebased-range-2b4f34f-353c42e.json` and its `.sig`.

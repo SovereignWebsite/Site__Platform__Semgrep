@@ -3854,6 +3854,24 @@
    "reason": "Object.assign onto a fresh EnvelopeError with two fields of its own (signer, card); no object from outside is merged (read 26 Dec, S-09, round 170, #228 feedback)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d380b0231a92ae17",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/vendor/acorn/8.19.2/acorn.mjs:291",
+   "verdict": "false positive",
+   "reason": "acorn 8.19.2 dist/acorn.mjs, vendored for tests only, byte for byte the npm package (sha256 7ae995d3, checked against npm pack); the parser's own internals, never served (read 26 Dec, S-09, round 171)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b7433b43accb2f34",
+   "rule": "prototype-pollution-assignment",
+   "where": "tests/vendor/acorn/8.19.2/acorn.mjs:2743",
+   "verdict": "false positive",
+   "reason": "acorn 8.19.2 dist/acorn.mjs, vendored for tests only, byte for byte the npm package (sha256 7ae995d3, checked against npm pack); the parser's own internals, never served (read 26 Dec, S-09, round 171)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
