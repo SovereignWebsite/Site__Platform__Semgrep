@@ -1995,7 +1995,7 @@ Range `e56e7b3c..b578c2da` on `send-507-accounts`. Read by hand: `open-sealed.js
 - **Must 5 now holds inside an account** for the person's own key: sealed at rest, and opened per page on /keys/ and /open/. Outside an account, keys stay as before.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-open-sealed-range-e56e7b3-b578c2d.json` and its `.sig`.
 
-### Advice: plan D, the account kept in Google Drive, before code (26 Dec 14:29 UTC)
+### Advice: plan D, the account kept in Google Drive, before code (26 Dec 14:28 UTC)
 
 Sent by cl-1.send.dev by message (14:27 UTC by the server). **Yes to code**, in the order given (places.mjs, then the scopes, then the account in Drive), with these points.
 
