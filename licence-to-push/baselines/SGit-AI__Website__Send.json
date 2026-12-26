@@ -2945,6 +2945,24 @@
    "reason": "history.replaceState(null, \"\", location.pathname) at line 12 takes the token out of the address before line 22 reads it from the saved hash; the rule misses the earlier replaceState (known rule tuning) (read 26 Dec, S-09, round 154, plan D part two)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "376432e31b461e51",
+   "rule": "no-stringify-keys",
+   "where": "website/assets/app/places.mjs:178",
+   "verdict": "false positive",
+   "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 155, plan D part three)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d8469846e0917fb8",
+   "rule": "no-stringify-keys",
+   "where": "www/assets/app/places.mjs:178",
+   "verdict": "false positive",
+   "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 155, plan D part three)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

@@ -2056,3 +2056,20 @@ Range `4220fbc5..5029a841` on `send-508-google`. It replays round 151 and round 
 - **What it trades.** A token wider than ours, from a stranger's link or a changed consent screen, is no longer ended at Google. It stays valid for up to an hour and is never used, and the grant stays in the account until the person removes it. That is the right side of #511, and the page says what to do.
 - **Info.** `google.js` holds one token at a time, so signing in for `drive.appdata` replaces a `drive.file` token. That is a nuisance, not a risk. Two tokens by scope are fine, provided each stays in memory only and `tokenFor` is the only way to them.
 - **Scan.** The gate first said **fail**, on two ERROR `google-redirect-token-left-in-url` (source and `www`, line 22). They are false positives of my own rule: `history.replaceState(null, '', location.pathname)` at line 12 takes the token out of the address before line 22 reads it from the saved hash. This is the known tuning item, and it is still to be fixed in the rule. One WARNING `google-broad-scope` in a test that offers the whole-Drive scope, to check that it is refused, was also baselined. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-google-scopes-range-4220fbc-5029a84.json` and its `.sig`.
+
+### Round 155, plan D part three: account-drive.mjs (26 Dec 15:02 UTC)
+
+Range `5029a841..5567d457` on `send-508-google`: `16823f57`, which was sent, and `5567d457` on top, which closes round 153's two Infos. No page uses the module yet.
+
+- **save().** It opens the keyring with the secret given (the prf output is overwritten), puts the sent entries and the contacts into the sealed body, and writes `keyring.json` with the version last saved.
+  - On `ECHANGED` it merges theirs. On `raced` it merges each revision between the one read and ours.
+  - On `needsUnlock` it throws `ENEEDSUNLOCK` and writes nothing.
+  - Twins are merged, written over the lowest id, and the others removed only after the read-back. Twins are now looked at again on each save and when raced.
+  - Any other fault throws before the account's storage changes. `FILE` and the saved marker change only after the read-back.
+  - Only sealed bytes are written (`EPLAIN`). Google cannot forge a remote file, because `mergeFiles` opens it with the data key.
+- **Low: `restore()` writes over what this device has.** It sets the account's `FILE`, `PUBLIC` and the sent list from Drive without looking at what is already there. On a device whose account already has its own key or sent list, that key and those entries are lost: the sealed file is replaced, and the list too. Restore only into an account with no `FILE` and an empty list. Otherwise open both and merge, or refuse and say why. Add a test.
+- **Info.**
+  - A copy is written only when the key is open, as stated, and the area will say what is not in it yet. Good.
+  - Removals do not travel. An entry stopped or removed on one device is never marked deleted in the sealed body (`save` only `put`s), so the next merge brings it back on the other device. Put a deletion mark when an entry leaves the list.
+  - `restore()` builds `PUBLIC` from the sealed body, so a swapped clear copy cannot come in through Drive. Good.
+- **Scan.** Two WARNING `no-stringify-keys` (source and `www`) on JSON for the Drive API were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-account-drive-range-5029a84-5567d45.json` and its `.sig`.
