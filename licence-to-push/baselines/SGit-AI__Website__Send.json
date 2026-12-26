@@ -3323,6 +3323,312 @@
    "reason": "<link rel=\"license\"> points at the licence text and loads nothing (known rule tuning) (read 26 Dec, S-09, round 161, v0.2.14 versioned build)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "c06f475b1c6d01f2",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/badge-shelf.js:30",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/badge-shelf.js (tools/versions.py), under any build id; its hit was triaged before: A deliberate confirm before removing the badges from this browser (read 23 Dec, S-09, v0.1.24). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "64649b30f054d5a8",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/contacts.js:24",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/contacts.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "c2d665295caa4eaa",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/contacts.js:209",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/contacts.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "3d311d26d5d90385",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/contacts.js:214",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/contacts.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before replacing or removing a contact; usability, not security (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "5f494376f85737e2",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/drive-menu.js:12",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/drive-menu.js (tools/versions.py), under any build id; its hit was triaged before: confirm() is the one question before revoking Send at Google, which ends it on every device; its text is our own (read 26 Dec, S-09, round 143, #511 sign-out) (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "81e0ec212e317b76",
+   "rule": "detected-google-api-key",
+   "where": "www/r/<build>/assets/app/google-config.js:11",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/google-config.js (tools/versions.py), under any build id; its hit was triaged before: The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-7 (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "26cd62f604abbe67",
+   "rule": "detected-google-cloud-api-key",
+   "where": "www/r/<build>/assets/app/google-config.js:11",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/google-config.js (tools/versions.py), under any build id; its hit was triaged before: The browser API key of send.sgit.ai, public by design: restricted at Google to pages of send.sgit.ai and to the Drive API, tested on 23 Dec (Issues__Send send-7 (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "9ca680023fcb8dfa",
+   "rule": "google-redirect-token-left-in-url",
+   "where": "www/r/<build>/assets/app/google-return.js:20",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/google-return.js (tools/versions.py), under any build id; its hit was triaged before: google-return.js clears the address with history.replaceState on line 6, before the token is used on line 16; the rule misses the earlier call (read 23 Dec, S-0 (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "7409d61741e90c13",
+   "rule": "google-token-reaches-unsafe-sink",
+   "where": "www/r/<build>/assets/app/google-return.js:24",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/google-return.js (tools/versions.py), under any build id; its hit was triaged before: The token goes only to Google's own revoke endpoint (https://oauth2.googleapis.com/revoke), the one host in this page's connect-src: that is the point of the fi (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "fa56cc1af201750a",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/hand-over.js:81",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/hand-over.js (tools/versions.py), under any build id; its hit was triaged before: A lookup on a fixed object of three ways (copy, share, save), chosen by the page's own buttons (read 24 Dec, S-09, round 43, v0.1.46 #418). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b74b6e337c4b0350",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/keys.js:46",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/keys.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before deleting a key; a usability choice, not a security issue (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b41bb3ee56056d36",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/keys.js:76",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/keys.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before deleting a key; a usability choice, not a security issue (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "367c5597361bc08d",
+   "rule": "detect-redos",
+   "where": "www/r/<build>/assets/app/markdown.js:35",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/markdown.js (tools/versions.py), under any build id; its hit was triaged before: Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link word (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "2919dbd8dc240fbf",
+   "rule": "detect-redos",
+   "where": "www/r/<build>/assets/app/markdown.js:38",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/markdown.js (tools/versions.py), under any build id; its hit was triaged before: Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link word (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "d65afee0999a5d16",
+   "rule": "detect-redos",
+   "where": "www/r/<build>/assets/app/markdown.js:114",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/markdown.js (tools/versions.py), under any build id; its hit was triaged before: Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link word (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "517b076af7495b10",
+   "rule": "detect-redos",
+   "where": "www/r/<build>/assets/app/markdown.js:120",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/markdown.js (tools/versions.py), under any build id; its hit was triaged before: Measured, not assumed: looksLikeAddress (line 32) stays linear in V8 on made-up inputs up to 96 000 characters (0 to 1 ms); its input is also bounded (link word (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "3b82ff935d250a1e",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/mykey.js:76",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/mykey.js (tools/versions.py), under any build id; its hit was triaged before: A plain confirm() before deleting a key; a usability choice, not a security issue (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "0b07a212c8b3d42c",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/paper.js:15",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/paper.js (tools/versions.py), under any build id; its hit was triaged before: Draws a test picture on a canvas and reads it back to check it; the method name is fixed by the page (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "cf89ce6fc7d6d088",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/paper.js:17",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/paper.js (tools/versions.py), under any build id; its hit was triaged before: Draws a test picture on a canvas and reads it back to check it; the method name is fixed by the page (read 23 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "204b6e225fc16ac7",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/send.js:350",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/send.js (tools/versions.py), under any build id; its hit was triaged before: A lookup on a fixed object of three ways (copy, share, save), chosen by the page's own buttons (read 24 Dec, S-09, round 40, the release on send-46-join). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "81144b8980708765",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/sent.js:91",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/sent.js (tools/versions.py), under any build id; its hit was triaged before: A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itse (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "f84dc8c49661ac89",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/sent.js:96",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/sent.js (tools/versions.py), under any build id; its hit was triaged before: A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itse (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "120280a78c5c7451",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/sent.js:125",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/sent.js (tools/versions.py), under any build id; its hit was triaged before: A deliberate native confirm() before a destructive action (forget a file here, or stop it for everybody); its text is plain, with the file name the browser itse (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "8113542b645cb1cb",
+   "rule": "no-replaceall",
+   "where": "www/r/<build>/assets/app/zip-look.js:103",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/app/zip-look.js (tools/versions.py), under any build id; its hit was triaged before: ReplaceAll on a folder path for display, put in by textContent (h); every browser the site supports has replaceAll; correctness rule, not security (read 24 Dec, (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "2abb33d508147bfc",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/designs/popup.js:98",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/designs/popup.js (tools/versions.py), under any build id; its hit was triaged before: The name comes from a CustomEvent that only our own design page, framed by frame-src and same-origin, dispatches; a name outside the five is at most Object.prot (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "3be64c9038434cc7",
+   "rule": "no-stringify-keys",
+   "where": "www/r/<build>/assets/obs/sg-obs.js:111",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/obs/sg-obs.js (tools/versions.py), under any build id; its hit was triaged before: sg-obs v1.4.0 (b7c3053e, attested in f26c018): the line triaged in v1.2.0; the JSON is sent, never signed or hashed. (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "3be64c9038434cc7",
+   "rule": "no-stringify-keys",
+   "where": "www/r/<build>/assets/obs/sg-obs.js:111",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/obs/sg-obs.js (tools/versions.py), under any build id; its hit was triaged before: sg-obs v1.4.0 (b7c3053e, attested in f26c018): the line triaged in v1.2.0; the JSON is sent, never signed or hashed. (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "20b9916af1f6e4d7",
+   "rule": "html-in-template-string",
+   "where": "www/r/<build>/assets/secret/drag.mjs:19",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/secret/drag.mjs (tools/versions.py), under any build id; its hit was triaged before: The drag puts <img src=\"data:image/png;base64,...\"> of our own card in the drag data: the type is our own image/png and the rest is base64, so no markup can get (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "0f6c92247c40188e",
+   "rule": "prototype-pollution-assignment",
+   "where": "www/r/<build>/assets/secret/drawn/engine.mjs:210",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/secret/drawn/engine.mjs (tools/versions.py), under any build id; its hit was triaged before: The index is a colour class from nearest(), always 0 to 3, and j is 0 to 3 over an array; no key from outside can reach it (read 23 Dec, S-09, v0.1.29). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "4805d9ede9bb72f8",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/r/<build>/assets/secret/photo-read.mjs:196",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/secret/photo-read.mjs (tools/versions.py), under any build id; its hit was triaged before: fromXmp() builds its RegExp only from seven fixed names in this file (dc:creator, dc:title and the like); the stranger's XMP is the text searched, never the pat (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "4805d9ede9bb72f8",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/r/<build>/assets/secret/photo-read.mjs:196",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/secret/photo-read.mjs (tools/versions.py), under any build id; its hit was triaged before: fromXmp() builds its RegExp only from seven fixed names in this file (dc:creator, dc:title and the like); the stranger's XMP is the text searched, never the pat (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "cd2b54dbdc4720dd",
+   "rule": "google-broad-scope",
+   "where": "www/r/<build>/assets/secret/templates.mjs:14",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/secret/templates.mjs (tools/versions.py), under any build id; its hit was triaged before: Help text naming mail.google.com in a secret template; no OAuth scope is requested (read 22 Dec, S-09). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "3ac48d511ff2ca8f",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/tools/key-pair.mjs:72",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/tools/key-pair.mjs (tools/versions.py), under any build id; its hit was triaged before: A deliberate guard: asks before an unsaved private key is thrown away for a new one (read 23 Dec, S-09, v0.1.21). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "481b54da3e93d6f8",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/r/<build>/assets/tools/read.mjs:76",
+   "verdict": "false positive",
+   "reason": "the build's own copy of assets/tools/read.mjs (tools/versions.py), under any build id; its hit was triaged before: block(name) is only ever called with the four literal PEM labels in this file; nothing from the user reaches the pattern (read 23 Dec, S-09, v0.1.21). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

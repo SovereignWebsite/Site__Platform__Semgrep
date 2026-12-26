@@ -50,7 +50,8 @@ tuning = json.load(open(f"{here}/ruleset.json")).get("tuning", [])
 supp = {s["fingerprint"]: s for s in base["suppressions"]}
 def fpr(r):
     line = open(f"{wt}/{r['path']}", errors="replace").read().split("\n")[r["start"]["line"] - 1].strip()
-    return hashlib.sha256(f"{r['check_id'].split('.')[-1]}|{r['path']}|{line}".encode()).hexdigest()[:16]
+    path = re.sub(r"^www/r/[0-9a-f]{10}/", "www/r/<build>/", r["path"])          # a build's own folder of code (Send's tools/versions.py): the same copy under every build id
+    return hashlib.sha256(f"{r['check_id'].split('.')[-1]}|{path}|{line}".encode()).hexdigest()[:16]
 findings, suppressed, tuned = [], [], 0
 # A partial parse is a coverage gap, not a failed scan: it is listed, and the lines must be read by hand.
 partial = [e for e in res["errors"] if (isinstance(e.get("type"), list) and e["type"] and e["type"][0] == "PartialParsing") or e.get("type") == "PartialParsing"]
