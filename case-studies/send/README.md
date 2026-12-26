@@ -1793,3 +1793,11 @@ Dinis decided today (11:54 UTC, in the conductor's session, as relayed) to keep 
 - Keep it under its own path, away from `/secret/` and the key pages, and let it write nothing to storage that another page reads.
 
 **The risk that is left, for Dinis.** Because the recorder shares send.sgit.ai with the keys, any flaw that lets foreign script run on its page would run with the key pages' rights: it could use an unlocked key, or start a passkey request that the person might approve. The pinned copy, the strict policy and the review make that unlikely, a sandboxed frame would remove most of it, and the later tools site removes the rest.
+
+### Round 131, /sent/ names the files before stopping them, v0.2.9 (26 Dec 12:05 UTC)
+
+Range `47ad3705..e204f63e` on `send-209-join`.
+
+- **Round 129's Info is closed.** The question before stopping several files now lists them by name: up to 12, or 11 followed by "and N more". `confirm()` shows plain text, so a file's name cannot change what the question looks like beyond its own line. Files chosen but hidden by a search are now named in the question.
+- **Scan.** The two `javascript-confirm` hits moved with the edit and were baselined again as false positives, with the same reason as round 129. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sent-named-range-47ad370-e204f63.json` and its `.sig`.
+- With round 130, v0.2.9 (`d9766adf..e204f63e`) passes as a whole.

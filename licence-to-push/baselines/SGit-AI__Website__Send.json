@@ -2792,6 +2792,24 @@
    "reason": "confirm() is the deliberate one question before stopping the chosen files, which cannot be undone; its text is our own, with only a count in it (read 26 Dec, S-09, round 129, v0.2.8 /sent/ stop several)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "20039d0f927aa8f2",
+   "rule": "javascript-confirm",
+   "where": "website/assets/app/sent.js:124",
+   "verdict": "false positive",
+   "reason": "confirm() is the deliberate one question before stopping the chosen files, which cannot be undone; its text is our own, now with the files named as plain text (read 26 Dec, S-09, round 131, v0.2.9 /sent/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "5efbbe369d199ed9",
+   "rule": "javascript-confirm",
+   "where": "www/assets/app/sent.js:124",
+   "verdict": "false positive",
+   "reason": "confirm() is the deliberate one question before stopping the chosen files, which cannot be undone; its text is our own, now with the files named as plain text (read 26 Dec, S-09, round 131, v0.2.9 /sent/)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
