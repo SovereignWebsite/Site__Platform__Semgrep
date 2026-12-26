@@ -2963,6 +2963,24 @@
    "reason": "JSON for the Drive API (file metadata, a query); nothing is hashed, signed or compared by its key order (read 26 Dec, S-09, round 155, plan D part three)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "685a2f7f365012fe",
+   "rule": "html-in-template-string",
+   "where": "tests/test_secret.mjs:983",
+   "verdict": "false positive",
+   "reason": "a test builds stranger HTML as a string to drop on the page and check that only our /assets/ addresses pass; it is never put into a page (read 26 Dec, S-09, round 158, v0.2.14 ofOurs)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b49186095d1db30b",
+   "rule": "html-in-template-string",
+   "where": "tests/test_secret.mjs:987",
+   "verdict": "false positive",
+   "reason": "a test builds stranger HTML as a string to drop on the page and check that only our /assets/ addresses pass; it is never put into a page (read 26 Dec, S-09, round 158, v0.2.14 ofOurs)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

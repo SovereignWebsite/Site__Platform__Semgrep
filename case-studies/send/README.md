@@ -2099,3 +2099,11 @@ Dinis decided at 15:11 UTC (relayed by the conductor) that there will be no pass
 3. **The key picture holds the 256-bit key and the pair mark, and nothing else**: no name, no hint of what it opens, no end date (the data side carries that). Alone it opens nothing.
 4. **One picture with both** carries the warning on the picture itself, not only on the page. It travels without the page.
 5. **One's own key** (backup, account): keep 66 bits or more. Today's eight of 320 is fine, as in the review.
+
+### Round 158, v0.2.14: our own picture dragged from another window (26 Dec 15:40 UTC)
+
+Range `c53d7e32..af361f78` on `send-214-join`. The address pattern in `given.mjs` now also takes `https://` addresses (and `http://1…` for the tests' local origin). Only those that `ofOurs()` accepts are kept: they start with `location.origin + '/assets/'`, contain no `..`, and end in `.webp`, `.png` or `.jpg`. The character class `[\w:/.-]` already shuts out `?`, `#` and `%`, so there is no query and no encoded `..`. Such a picture is loaded as an `<img>` under `img-src 'self'` and drawn on a canvas.
+
+- **Can a stranger's HTML do something new with this?** No. At most it makes the page load a public picture from our own `/assets/`, which is the same origin, the same policy, and sends nothing to anyone. Every other address is dropped before anything is asked, as before (tested with four).
+- **Info.** `takeInside` chooses `take()` (open the picture) over `given()` (put it in the box to send) when *any* address in the HTML is ours. But the file taken is the first that loads, which can be a stranger's `data:` picture. That gives no new power, because dropping on the picture box does the same. Still, decide by the address of the file actually taken, so that the rule says what it means.
+- **Scan.** Two WARNING `html-in-template-string` in the test that builds stranger HTML were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-ofours-range-c53d7e3-af361f7.json` and its `.sig`. v0.2.14 (`e39f3e84..af361f78`) passes for going live.
