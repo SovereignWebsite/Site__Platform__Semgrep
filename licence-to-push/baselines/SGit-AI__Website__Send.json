@@ -3638,6 +3638,24 @@
    "reason": "a build tool that draws the link-preview picture in Playwright from our own files and fixed words; it runs on a developer machine, never in a visitor's page (read 26 Dec, S-09, round 163, v0.2.15 previews)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b6e18e22f53b6b53",
+   "rule": "html-in-template-string",
+   "where": "tests/code.mjs:12",
+   "verdict": "false positive",
+   "reason": "test helper: an empty 404 page with the build's import map, served only to the test browser; no outside input (read 26 Dec, S-09, round 164, v0.2.15)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "e11325a101d96aea",
+   "rule": "unknown-value-with-script-tag",
+   "where": "tests/code.mjs:12",
+   "verdict": "false positive",
+   "reason": "test helper: an empty 404 page with the build's import map, served only to the test browser; no outside input (read 26 Dec, S-09, round 164, v0.2.15)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }

@@ -2172,3 +2172,28 @@ Range `1a9329a3..692b40f7` on `send-215-preview`, one commit on dev.
 - The rest is titles, descriptions, two sentences, a CI line, the new pictures, and the built copy. The kept release `r/6a6b7acd9e` stays.
 - A chat that unfurls a link to `/open/` fetches only the static page. What somebody was sent never travels in the part of the address that the chat's server sees (unchanged by this commit).
 - One WARNING `html-in-template-string` in `preview.mjs` was baselined as a false positive: a build tool, never a visitor's page. The build copies under the new id raised nothing new, which confirms round 162's gate fix. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.15-previews-range-1a9329a-692b40f.json` and its `.sig`. **For going live: pass.**
+
+### Round 164, v0.2.15 complete: one address for pictures, and trying a card in a new tab (26 Dec 17:47 UTC)
+
+Range `692b40f7..c6f25d14` on `send-215-preview` (two commits after round 163).
+- **One address.** New pictures, cards, messages and QR codes say `send.sgit.ai/open/`, also for a secret that is not for one person. `/secret/` goes on working for older pictures. `/open/` hands such a secret to `/secret/` as before, through a note in the tab and never in an address, so it is still read on the page that talks to nobody.
+- **The card creator.**
+  - "Open it as your friend will" leaves the sealed card as the tab's note (`pass-on.mjs`) and opens `/secret/` with `window.open`. That is the same origin, so the new tab gets its own copy of the session storage. The card creator then takes its own note away at once. If the new tab is refused, it opens in the same tab. Nothing goes in an address.
+  - Copy now gives up after 4 seconds, and says why. A press on the picture shares it on a phone.
+- **Tests.** `/404.html` is answered with an empty page carrying the import map, so that tests import this build's code and not the frozen copy. Three WARNINGs in that test helper (`html-in-template-string`, `unknown-value-with-script-tag`) were baselined as false positives.
+- No new hits otherwise, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.15-open-range-692b40f-c6f25d1.json` and its `.sig`. **v0.2.15 (`1a9329a3..c6f25d14`) passes for going live**, if GitHub's run is green.
+
+### Advice: #522, sharing without a passphrase, cl-1.send.dev's plan (26 Dec 17:47 UTC)
+
+The plan: send-secret v1 is unchanged. Way 3 (one picture) is today's `open` type, and way 2 is `person`. Way 1 is a pair of pictures.
+- The data picture is `part.` + a random 4-character mark + the `open`-type bytes with the 32 key bytes taken out.
+- The key picture is `key.` + the mark + the 32 bytes.
+- Opening puts the bytes back and calls `send.secret.open`, so there is no KDF.
+- The mark is random, and is also bound inside the encryption, as a `-<mark>` suffix on the sealed template name.
+- The halves wait in page memory only.
+
+**Yes to code.** It meets my 15:15 UTC advice without a new type: the key needs no KDF, the mark is random, and the key picture holds nothing else. Points:
+1. **Reassembly is strict.** Check the version and the `open` type, and the exact lengths, before putting the key back. Refuse any other type, so a data picture can never turn into something that runs the passphrase path.
+2. **Old pages.** Test that today's and older `/secret/` and `/open/` refuse both a `part.` picture and a `key.` picture with a plain "this is half of a pair", never a confusing failure. The key picture alone must never open anything.
+3. **The mark in the template name.** Strip the suffix before looking up the template, and keep the whole name within the 32-character limit. The mark's alphabet must fit `[a-z0-9]`.
+4. **The words on the page.** Say to send the two pictures by two different ways. The one-picture way carries its alarm on the picture itself, as planned.
