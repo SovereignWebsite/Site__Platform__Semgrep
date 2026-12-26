@@ -1,0 +1,2999 @@
+{
+  "schema": "semgrep.attestation/1",
+  "repository": "SGit-AI/SGit-AI__Website__Send",
+  "commit": "581a80dff5d8b876e1c55a9c98ffc4ea65f82654",
+  "tree": "9ec1c4c11334f989fd7f6602faf960575211e7f7",
+  "scanned_at": "2026-12-26T12:57:00Z",
+  "engine": "semgrep 1.189.0 (open source, metrics off, no login, rule timeout 120s)",
+  "ruleset": {
+    "file_sha256": "68880442d19994f699a3fbd5cf791f701ec0e2c2f3d2446e0824e5abffba7b6e",
+    "own_rules_sha256": {
+      "rules/agent-hygiene.yml": "a87cdc2dda6335d9cd3708c3d88aec9de40cb5ca6f71c925733544c1f2f09d3c",
+      "rules/google-oauth.yml": "543f7f7509d391ed7dc9161718a175203dc8d81b5772706c6e89f167b1d4e287",
+      "rules/webcrypto.yml": "e46306dd6a6b1847338222cff72817cab38c2b04f7df50fa2dac4106c248e1d3",
+      "rules/regex-redos.yml": "d7337bee97762182b25d34d881faefccaa9bd03ce39744632598502cd7ffd9c3"
+    },
+    "semgrep_rules_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "baseline": "SGit-AI__Website__Send.json",
+    "baseline_sha256": "4b504eba7fd3b201d95e30a6ca9c410ad37560a929109ba39f4b4960691b0986",
+    "shared_baselines": {
+      "_iac-seed.json": "b4eb92a30a7f1799e466acc02241dbd71a572c78392ba66ae385376948331c09"
+    }
+  },
+  "counts": {
+    "rules_run": null,
+    "results": 731,
+    "dropped_by_tuning": 113,
+    "suppressed_by_baseline": 283,
+    "open": 335,
+    "errors": 0,
+    "partial_parsing": 54
+  },
+  "coverage_gaps": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "line": 229,
+      "message": "Syntax error at line .github/workflows/ci.yml:229:"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "line": 229,
+      "message": "Syntax error at line .github/workflows/ci.yml:229:"
+    },
+    {
+      "path": "website/assets/designs/6.js",
+      "line": 60,
+      "message": "Syntax error at line website/assets/designs/6.js:60:"
+    },
+    {
+      "path": "website/assets/designs/8.js",
+      "line": 33,
+      "message": "Syntax error at line website/assets/designs/8.js:33:"
+    },
+    {
+      "path": "website/pages/about/privacy/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/about/privacy/index.html:1:"
+    },
+    {
+      "path": "website/pages/admin/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/admin/index.html:1:"
+    },
+    {
+      "path": "website/pages/admin/join/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/admin/join/index.html:1:"
+    },
+    {
+      "path": "website/pages/admin/media/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/admin/media/index.html:1:"
+    },
+    {
+      "path": "website/pages/admin/requests/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/admin/requests/index.html:1:"
+    },
+    {
+      "path": "website/pages/contacts/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/contacts/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/10/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/10/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/2/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/2/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/3/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/3/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/4/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/4/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/5/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/5/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/6/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/6/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/7/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/7/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/8/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/8/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/9/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/9/index.html:1:"
+    },
+    {
+      "path": "website/pages/designs/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/designs/index.html:1:"
+    },
+    {
+      "path": "website/pages/for/ai-agents/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/for/ai-agents/index.html:1:"
+    },
+    {
+      "path": "website/pages/for/handing-over-logins/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/for/handing-over-logins/index.html:1:"
+    },
+    {
+      "path": "website/pages/for/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/for/index.html:1:"
+    },
+    {
+      "path": "website/pages/google/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/google/index.html:1:"
+    },
+    {
+      "path": "website/pages/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/index.html:1:"
+    },
+    {
+      "path": "website/pages/keys/access-card/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/keys/access-card/index.html:1:"
+    },
+    {
+      "path": "website/pages/keys/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/keys/index.html:1:"
+    },
+    {
+      "path": "website/pages/learn/security/bounty/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/learn/security/bounty/index.html:1:"
+    },
+    {
+      "path": "website/pages/learn/security/found/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/learn/security/found/index.html:1:"
+    },
+    {
+      "path": "website/pages/login/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/login/index.html:1:"
+    },
+    {
+      "path": "website/pages/open/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/open/index.html:1:"
+    },
+    {
+      "path": "website/pages/secret/done/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/secret/done/index.html:1:"
+    },
+    {
+      "path": "website/pages/secret/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/secret/index.html:1:"
+    },
+    {
+      "path": "website/pages/secret/share/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/secret/share/index.html:1:"
+    },
+    {
+      "path": "website/pages/send/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/send/index.html:1:"
+    },
+    {
+      "path": "website/pages/sent/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/sent/index.html:1:"
+    },
+    {
+      "path": "website/pages/settings/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/settings/index.html:1:"
+    },
+    {
+      "path": "website/pages/test-agents/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/test-agents/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/heic-test/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/heic-test/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/key-pair/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/key-pair/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/passphrase/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/passphrase/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/password/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/password/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/photo-data/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/photo-data/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/read-a-key/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/read-a-key/index.html:1:"
+    },
+    {
+      "path": "website/pages/tools/uuid/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/tools/uuid/index.html:1:"
+    },
+    {
+      "path": "website/pages/use-cases/ask-for-a-secret/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/use-cases/ask-for-a-secret/index.html:1:"
+    },
+    {
+      "path": "website/pages/use-cases/between-agents/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/use-cases/between-agents/index.html:1:"
+    },
+    {
+      "path": "website/pages/use-cases/for-one-person/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/use-cases/for-one-person/index.html:1:"
+    },
+    {
+      "path": "website/pages/use-cases/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/use-cases/index.html:1:"
+    },
+    {
+      "path": "website/pages/use-cases/send-a-password/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/use-cases/send-a-password/index.html:1:"
+    },
+    {
+      "path": "website/pages/vaults/index.html",
+      "line": 1,
+      "message": "Syntax error at line website/pages/vaults/index.html:1:"
+    },
+    {
+      "path": "www/assets/designs/6.js",
+      "line": 60,
+      "message": "Syntax error at line www/assets/designs/6.js:60:"
+    },
+    {
+      "path": "www/assets/designs/8.js",
+      "line": 33,
+      "message": "Syntax error at line www/assets/designs/8.js:33:"
+    }
+  ],
+  "scan_errors": [],
+  "open_findings": [
+    {
+      "rule": "gha-curl-pipe-shell",
+      "path": ".github/workflows/deploy-pages.yml",
+      "line": 63,
+      "severity": "ERROR",
+      "fingerprint": "6d1eab6fb5a070e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/pretend-google.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "14c8c8b7ae143e30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/pretend-google.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "14c8c8b7ae143e30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/pretend-google.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "14c8c8b7ae143e30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/pretend-google.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "14c8c8b7ae143e30",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_agents.mjs",
+      "line": 218,
+      "severity": "INFO",
+      "fingerprint": "e26e8f33a2a95b67",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_agents.mjs",
+      "line": 218,
+      "severity": "INFO",
+      "fingerprint": "e26e8f33a2a95b67",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_agents.mjs",
+      "line": 282,
+      "severity": "INFO",
+      "fingerprint": "62a54c089ed08dbd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_agents.mjs",
+      "line": 282,
+      "severity": "INFO",
+      "fingerprint": "62a54c089ed08dbd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_agents.mjs",
+      "line": 282,
+      "severity": "INFO",
+      "fingerprint": "62a54c089ed08dbd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_app.mjs",
+      "line": 42,
+      "severity": "WARNING",
+      "fingerprint": "5e4d0c7906e5edbb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_app.mjs",
+      "line": 42,
+      "severity": "WARNING",
+      "fingerprint": "5e4d0c7906e5edbb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 43,
+      "severity": "WARNING",
+      "fingerprint": "6dd9ec42005abea1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 43,
+      "severity": "WARNING",
+      "fingerprint": "6dd9ec42005abea1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 43,
+      "severity": "WARNING",
+      "fingerprint": "6dd9ec42005abea1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 43,
+      "severity": "WARNING",
+      "fingerprint": "6dd9ec42005abea1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_app.mjs",
+      "line": 43,
+      "severity": "WARNING",
+      "fingerprint": "6cba522aab1d7453",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 44,
+      "severity": "WARNING",
+      "fingerprint": "6a639b8aa17e8b90",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 44,
+      "severity": "WARNING",
+      "fingerprint": "6a639b8aa17e8b90",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_app.mjs",
+      "line": 64,
+      "severity": "WARNING",
+      "fingerprint": "a2b0c727f8d44285",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 65,
+      "severity": "WARNING",
+      "fingerprint": "28aa1562828693b5",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_app.mjs",
+      "line": 67,
+      "severity": "WARNING",
+      "fingerprint": "eb0189e7e202ed26",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "tests/test_badges.mjs",
+      "line": 15,
+      "severity": "INFO",
+      "fingerprint": "a06767739df3d7be",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_badges.mjs",
+      "line": 130,
+      "severity": "INFO",
+      "fingerprint": "1b48bb297a21d2e3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_bounty.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "f7ca61a48da0d6f3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_bounty.mjs",
+      "line": 39,
+      "severity": "INFO",
+      "fingerprint": "f7ca61a48da0d6f3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_bounty.mjs",
+      "line": 86,
+      "severity": "INFO",
+      "fingerprint": "584cf3ed7b3dd775",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_bounty.mjs",
+      "line": 86,
+      "severity": "INFO",
+      "fingerprint": "584cf3ed7b3dd775",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_contacts.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "1ef5d25c64b5a285",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_contacts.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "1ef5d25c64b5a285",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_contacts.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "1ef5d25c64b5a285",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_contacts.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "1ef5d25c64b5a285",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_file.mjs",
+      "line": 126,
+      "severity": "INFO",
+      "fingerprint": "e5185b33947fb5ae",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_file.mjs",
+      "line": 126,
+      "severity": "INFO",
+      "fingerprint": "e5185b33947fb5ae",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_file_picture_page.mjs",
+      "line": 57,
+      "severity": "INFO",
+      "fingerprint": "2465acfa83b1ed29",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_file_picture_page.mjs",
+      "line": 57,
+      "severity": "INFO",
+      "fingerprint": "2465acfa83b1ed29",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_google.mjs",
+      "line": 239,
+      "severity": "INFO",
+      "fingerprint": "968c8c6785486342",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_google.mjs",
+      "line": 239,
+      "severity": "INFO",
+      "fingerprint": "968c8c6785486342",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_key_card.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "a371275d3e8311bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_key_card.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "a371275d3e8311bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_key_card.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "a371275d3e8311bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_keys_picture.mjs",
+      "line": 66,
+      "severity": "INFO",
+      "fingerprint": "7cef480304f11292",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_keys_picture.mjs",
+      "line": 66,
+      "severity": "INFO",
+      "fingerprint": "7cef480304f11292",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "820a91d0997d59ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "820a91d0997d59ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "820a91d0997d59ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 233,
+      "severity": "INFO",
+      "fingerprint": "820a91d0997d59ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 340,
+      "severity": "INFO",
+      "fingerprint": "c3d2e65b758ebb27",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 340,
+      "severity": "INFO",
+      "fingerprint": "c3d2e65b758ebb27",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 340,
+      "severity": "INFO",
+      "fingerprint": "c3d2e65b758ebb27",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_lock.mjs",
+      "line": 340,
+      "severity": "INFO",
+      "fingerprint": "c3d2e65b758ebb27",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 113,
+      "severity": "INFO",
+      "fingerprint": "821a992fbdd47e54",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 159,
+      "severity": "INFO",
+      "fingerprint": "69f377a03d92f106",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 159,
+      "severity": "INFO",
+      "fingerprint": "69f377a03d92f106",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 159,
+      "severity": "INFO",
+      "fingerprint": "69f377a03d92f106",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "85c3d1b9ff6bcccf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "85c3d1b9ff6bcccf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "85c3d1b9ff6bcccf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 187,
+      "severity": "INFO",
+      "fingerprint": "217725a0b9b58a9c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 187,
+      "severity": "INFO",
+      "fingerprint": "217725a0b9b58a9c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_open.mjs",
+      "line": 187,
+      "severity": "INFO",
+      "fingerprint": "217725a0b9b58a9c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 153,
+      "severity": "INFO",
+      "fingerprint": "e66a3c2dc7af25d7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 153,
+      "severity": "INFO",
+      "fingerprint": "e66a3c2dc7af25d7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 153,
+      "severity": "INFO",
+      "fingerprint": "e66a3c2dc7af25d7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "3758885be0eac52e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "3758885be0eac52e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_pictures.mjs",
+      "line": 160,
+      "severity": "INFO",
+      "fingerprint": "3758885be0eac52e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "f9c3522ca5aa0fb7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "f9c3522ca5aa0fb7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "f9c3522ca5aa0fb7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 92,
+      "severity": "INFO",
+      "fingerprint": "4342759894eaa3c8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 92,
+      "severity": "INFO",
+      "fingerprint": "4342759894eaa3c8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 92,
+      "severity": "INFO",
+      "fingerprint": "4342759894eaa3c8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "1da8e4fd47fda536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "1da8e4fd47fda536",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 142,
+      "severity": "INFO",
+      "fingerprint": "f388b15c3b0d46f6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 142,
+      "severity": "INFO",
+      "fingerprint": "f388b15c3b0d46f6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_problems.mjs",
+      "line": 142,
+      "severity": "INFO",
+      "fingerprint": "f388b15c3b0d46f6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "ead68f9900c5bb43",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 27,
+      "severity": "INFO",
+      "fingerprint": "ead68f9900c5bb43",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 132,
+      "severity": "INFO",
+      "fingerprint": "b0f25a4af1ea971b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 132,
+      "severity": "INFO",
+      "fingerprint": "b0f25a4af1ea971b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "5d9fd50d80bae655",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 135,
+      "severity": "INFO",
+      "fingerprint": "5d9fd50d80bae655",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 136,
+      "severity": "INFO",
+      "fingerprint": "79165d65b6bdcc4a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 136,
+      "severity": "INFO",
+      "fingerprint": "79165d65b6bdcc4a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "79165d65b6bdcc4a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "79165d65b6bdcc4a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "b9dbfe3a7ccab75f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "b9dbfe3a7ccab75f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "b9dbfe3a7ccab75f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_rest.mjs",
+      "line": 140,
+      "severity": "INFO",
+      "fingerprint": "b9dbfe3a7ccab75f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 248,
+      "severity": "INFO",
+      "fingerprint": "fc43aabcfb1e723d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 248,
+      "severity": "INFO",
+      "fingerprint": "fc43aabcfb1e723d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_secret.mjs",
+      "line": 957,
+      "severity": "INFO",
+      "fingerprint": "1d032d6f0e83ce17",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_storyboards.mjs",
+      "line": 54,
+      "severity": "WARNING",
+      "fingerprint": "41390958976e2dda",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 55,
+      "severity": "WARNING",
+      "fingerprint": "cdbddd4ff8aa3af2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 55,
+      "severity": "WARNING",
+      "fingerprint": "cdbddd4ff8aa3af2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_storyboards.mjs",
+      "line": 55,
+      "severity": "WARNING",
+      "fingerprint": "029f36f9288498d3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 56,
+      "severity": "WARNING",
+      "fingerprint": "9864f5a05a34a065",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 57,
+      "severity": "WARNING",
+      "fingerprint": "fecd32b3ef53f2bc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "path-join-resolve-traversal",
+      "path": "tests/test_storyboards.mjs",
+      "line": 69,
+      "severity": "WARNING",
+      "fingerprint": "aeebe40c537d8449",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 70,
+      "severity": "WARNING",
+      "fingerprint": "e59a09656b5fbb4e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 70,
+      "severity": "WARNING",
+      "fingerprint": "e59a09656b5fbb4e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "detect-non-literal-fs-filename",
+      "path": "tests/test_storyboards.mjs",
+      "line": 71,
+      "severity": "WARNING",
+      "fingerprint": "394ded42abf15d21",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_swap.mjs",
+      "line": 65,
+      "severity": "INFO",
+      "fingerprint": "286156175d5cca5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_swap.mjs",
+      "line": 65,
+      "severity": "INFO",
+      "fingerprint": "286156175d5cca5b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "fbfc782f0e96408b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "fbfc782f0e96408b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "fbfc782f0e96408b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 137,
+      "severity": "INFO",
+      "fingerprint": "fbfc782f0e96408b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 337,
+      "severity": "INFO",
+      "fingerprint": "79234c0e6651c53a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 337,
+      "severity": "INFO",
+      "fingerprint": "79234c0e6651c53a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 459,
+      "severity": "INFO",
+      "fingerprint": "35656ab4dbe5c57b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 459,
+      "severity": "INFO",
+      "fingerprint": "35656ab4dbe5c57b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 464,
+      "severity": "INFO",
+      "fingerprint": "6dca3a26415f6713",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 484,
+      "severity": "INFO",
+      "fingerprint": "7487eb8e4ff2ff83",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 484,
+      "severity": "INFO",
+      "fingerprint": "7487eb8e4ff2ff83",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 484,
+      "severity": "INFO",
+      "fingerprint": "7487eb8e4ff2ff83",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 484,
+      "severity": "INFO",
+      "fingerprint": "7487eb8e4ff2ff83",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 492,
+      "severity": "INFO",
+      "fingerprint": "0063b6a086f37666",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 492,
+      "severity": "INFO",
+      "fingerprint": "0063b6a086f37666",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 492,
+      "severity": "INFO",
+      "fingerprint": "0063b6a086f37666",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 492,
+      "severity": "INFO",
+      "fingerprint": "0063b6a086f37666",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 505,
+      "severity": "INFO",
+      "fingerprint": "e0d0516e8cf62aa0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 505,
+      "severity": "INFO",
+      "fingerprint": "e0d0516e8cf62aa0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 505,
+      "severity": "INFO",
+      "fingerprint": "e0d0516e8cf62aa0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 505,
+      "severity": "INFO",
+      "fingerprint": "e0d0516e8cf62aa0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 507,
+      "severity": "INFO",
+      "fingerprint": "4740386895593653",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 507,
+      "severity": "INFO",
+      "fingerprint": "4740386895593653",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 512,
+      "severity": "INFO",
+      "fingerprint": "52671aaa35fd88ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 512,
+      "severity": "INFO",
+      "fingerprint": "52671aaa35fd88ce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 518,
+      "severity": "INFO",
+      "fingerprint": "9bfd34911c6fc535",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 518,
+      "severity": "INFO",
+      "fingerprint": "9bfd34911c6fc535",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 518,
+      "severity": "INFO",
+      "fingerprint": "9bfd34911c6fc535",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 518,
+      "severity": "INFO",
+      "fingerprint": "9bfd34911c6fc535",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 536,
+      "severity": "INFO",
+      "fingerprint": "03c27176d34a569d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 536,
+      "severity": "INFO",
+      "fingerprint": "03c27176d34a569d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 536,
+      "severity": "INFO",
+      "fingerprint": "03c27176d34a569d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 536,
+      "severity": "INFO",
+      "fingerprint": "03c27176d34a569d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tests/test_viewers.mjs",
+      "line": 536,
+      "severity": "INFO",
+      "fingerprint": "03c27176d34a569d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "tools/agents.mjs",
+      "line": 45,
+      "severity": "INFO",
+      "fingerprint": "44c54f3a6ffe2bfd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/groups/pages.mjs",
+      "line": 64,
+      "severity": "INFO",
+      "fingerprint": "4eace93192c833a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/groups/pages.mjs",
+      "line": 64,
+      "severity": "INFO",
+      "fingerprint": "4eace93192c833a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/groups/pages.mjs",
+      "line": 64,
+      "severity": "INFO",
+      "fingerprint": "4eace93192c833a6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/icons.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "31183c63b09f88e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/icons.mjs",
+      "line": 19,
+      "severity": "INFO",
+      "fingerprint": "31183c63b09f88e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "unsafe-formatstring",
+      "path": "tools/icons.mjs",
+      "line": 20,
+      "severity": "INFO",
+      "fingerprint": "881b2407c70800b6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/preview.mjs",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "3e403bc631ae4b0c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/preview.mjs",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "3e403bc631ae4b0c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "tools/sitekit.py",
+      "line": 494,
+      "severity": "INFO",
+      "fingerprint": "041fabf1ac0102fa",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "tools/sitekit.py",
+      "line": 569,
+      "severity": "INFO",
+      "fingerprint": "86aa4d86dda96c12",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "tools/twin.py",
+      "line": 15,
+      "severity": "INFO",
+      "fingerprint": "7afe2f3a549f2014",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/use-cases/pages.mjs",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "13b92492d1496323",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "tools/use-cases/pages.mjs",
+      "line": 80,
+      "severity": "INFO",
+      "fingerprint": "13b92492d1496323",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/access-card.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "53f0f766fd18d411",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/access-card.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "53f0f766fd18d411",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/file-look.js",
+      "line": 72,
+      "severity": "INFO",
+      "fingerprint": "9439803f7aea2332",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "website/assets/app/google-config.js",
+      "line": 11,
+      "severity": "INFO",
+      "fingerprint": "3f9c9b4fe4fcc46c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gcp-api-key",
+      "path": "website/assets/app/google-config.js",
+      "line": 11,
+      "severity": "INFO",
+      "fingerprint": "4e60e7c936359302",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "271d223ca7c34832",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "271d223ca7c34832",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "271d223ca7c34832",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "271d223ca7c34832",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "271d223ca7c34832",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a099d3dbe381e28a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a099d3dbe381e28a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a099d3dbe381e28a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a099d3dbe381e28a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a099d3dbe381e28a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "website/assets/app/home.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "f08c171b69adeeeb",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/keys.js",
+      "line": 54,
+      "severity": "INFO",
+      "fingerprint": "1f4160105d093183",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/keys.js",
+      "line": 54,
+      "severity": "INFO",
+      "fingerprint": "1f4160105d093183",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "81cf5501754edb64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "81cf5501754edb64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "81cf5501754edb64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "81cf5501754edb64",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/picture-file.js",
+      "line": 32,
+      "severity": "INFO",
+      "fingerprint": "5e1a9ae8126f163c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/picture-file.js",
+      "line": 32,
+      "severity": "INFO",
+      "fingerprint": "5e1a9ae8126f163c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/send-look.js",
+      "line": 46,
+      "severity": "INFO",
+      "fingerprint": "b3f76ba15efa18b2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/send-look.js",
+      "line": 46,
+      "severity": "INFO",
+      "fingerprint": "b3f76ba15efa18b2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "website/assets/app/send.js",
+      "line": 259,
+      "severity": "INFO",
+      "fingerprint": "182a8876755e4364",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/send.js",
+      "line": 487,
+      "severity": "INFO",
+      "fingerprint": "ed38e2df1f889981",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/app/send.js",
+      "line": 487,
+      "severity": "INFO",
+      "fingerprint": "ed38e2df1f889981",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "website/assets/for.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "106cc4a092bdc9cc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "2268565c943e5b01",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "2268565c943e5b01",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "2268565c943e5b01",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "2268565c943e5b01",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "f4ca02d4e3f1a4bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "f4ca02d4e3f1a4bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "f4ca02d4e3f1a4bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "f4ca02d4e3f1a4bd",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "405e42f4b22b366a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "405e42f4b22b366a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "405e42f4b22b366a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "405e42f4b22b366a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "405e42f4b22b366a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/heic-test.mjs",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "1e959638ed77251f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/heic-test.mjs",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "1e959638ed77251f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "9fa66a3076a3449b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "9fa66a3076a3449b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "9fa66a3076a3449b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/photo-data.mjs",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "f0ce1db26adb0f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "website/assets/tools/photo-data.mjs",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "f0ce1db26adb0f7d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "website/pages/use-cases/between-agents/index.html",
+      "line": 16,
+      "severity": "INFO",
+      "fingerprint": "378828ccef60b73a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "website/static/404.html",
+      "line": 2,
+      "severity": "INFO",
+      "fingerprint": "0c55d38a405dd87b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/404.html",
+      "line": 2,
+      "severity": "INFO",
+      "fingerprint": "53b49353c52f8239",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/brief/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "776586da6f9b8611",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/corrections/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "bd45fe262dcba22e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "35b4e48e81ccf71e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/needs/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "adbc03e9e4656015",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/participant/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "88808e1840adc359",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/reality/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "199257f7c8d97036",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/about/team/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "b06b4a1e9b153353",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/debriefs/index.html",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "a3d24b3cd33ff917",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/debriefs/several-accounts-one-list.html",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "1e6d070a9a490a99",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/debriefs/what-works-with-github-issues.html",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "af1f0c5d67041935",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/debriefs/who-is-who-on-github.html",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "0153dfd992adb057",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "e3381a0a53b2d3c7",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/join/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "d25121f572de5baf",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/admin/join/index.html",
+      "line": 12,
+      "severity": "WARNING",
+      "fingerprint": "8bcf14c53e1b3385",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/admin/requests/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "7ddece329bcfd42c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/articles/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "f82143fdf033d57a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/access-card.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "4bb044decf00476b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/access-card.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "4bb044decf00476b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/file-look.js",
+      "line": 72,
+      "severity": "INFO",
+      "fingerprint": "0cc41d01bf00b526",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "www/assets/app/google-config.js",
+      "line": 11,
+      "severity": "INFO",
+      "fingerprint": "b0b0e60a276bab1b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "gcp-api-key",
+      "path": "www/assets/app/google-config.js",
+      "line": 11,
+      "severity": "INFO",
+      "fingerprint": "a221d5d71b7a06de",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "de25b971ad91c669",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "de25b971ad91c669",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "de25b971ad91c669",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "de25b971ad91c669",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google-help.js",
+      "line": 18,
+      "severity": "INFO",
+      "fingerprint": "de25b971ad91c669",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a809567b62feb7e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a809567b62feb7e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a809567b62feb7e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a809567b62feb7e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/google.js",
+      "line": 87,
+      "severity": "INFO",
+      "fingerprint": "a809567b62feb7e6",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "www/assets/app/home.js",
+      "line": 69,
+      "severity": "INFO",
+      "fingerprint": "d7c7139d47782fda",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/keys.js",
+      "line": 54,
+      "severity": "INFO",
+      "fingerprint": "bfbb749af9ac3fff",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/keys.js",
+      "line": 54,
+      "severity": "INFO",
+      "fingerprint": "bfbb749af9ac3fff",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "4e9956d7719e9bd2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "4e9956d7719e9bd2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "4e9956d7719e9bd2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/open.js",
+      "line": 216,
+      "severity": "INFO",
+      "fingerprint": "4e9956d7719e9bd2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/picture-file.js",
+      "line": 32,
+      "severity": "INFO",
+      "fingerprint": "9377ea196905fa6e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/picture-file.js",
+      "line": 32,
+      "severity": "INFO",
+      "fingerprint": "9377ea196905fa6e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/send-look.js",
+      "line": 46,
+      "severity": "INFO",
+      "fingerprint": "1715746ffcbf6b5d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/send-look.js",
+      "line": 46,
+      "severity": "INFO",
+      "fingerprint": "1715746ffcbf6b5d",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "www/assets/app/send.js",
+      "line": 259,
+      "severity": "INFO",
+      "fingerprint": "9523b0be525c608e",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/send.js",
+      "line": 487,
+      "severity": "INFO",
+      "fingerprint": "e32f6b390fc1ec9f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/app/send.js",
+      "line": 487,
+      "severity": "INFO",
+      "fingerprint": "e32f6b390fc1ec9f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "js-open-redirect-from-function",
+      "path": "www/assets/for.js",
+      "line": 7,
+      "severity": "INFO",
+      "fingerprint": "a51311437f8e0f6a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "d474f3f350cf1817",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "d474f3f350cf1817",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "d474f3f350cf1817",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/photo-read.mjs",
+      "line": 196,
+      "severity": "INFO",
+      "fingerprint": "d474f3f350cf1817",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "89559f1f8be5896c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "89559f1f8be5896c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "89559f1f8be5896c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/secret/secret.mjs",
+      "line": 50,
+      "severity": "INFO",
+      "fingerprint": "89559f1f8be5896c",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "5c4d2efd2dc5fa3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "5c4d2efd2dc5fa3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "5c4d2efd2dc5fa3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "5c4d2efd2dc5fa3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/hand-on.mjs",
+      "line": 143,
+      "severity": "INFO",
+      "fingerprint": "5c4d2efd2dc5fa3f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/heic-test.mjs",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "1d936b22d86ac39f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/heic-test.mjs",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "1d936b22d86ac39f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "2ef84c20b9148c09",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "2ef84c20b9148c09",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/heic-test.mjs",
+      "line": 21,
+      "severity": "INFO",
+      "fingerprint": "2ef84c20b9148c09",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/photo-data.mjs",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "c30d4542cbc88dd9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-template-string-indicator",
+      "path": "www/assets/tools/photo-data.mjs",
+      "line": 29,
+      "severity": "INFO",
+      "fingerprint": "c30d4542cbc88dd9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/contacts.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "dccc68ee37be80f1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/secret-share.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "2d9cfb3602007819",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/secret.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "4427462512e38ce4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-heic-test.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "e4739c5f6c628855",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-key-pair.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "2db3b6b5f7749ffe",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-passphrase.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "59900f256240b305",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-password.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "daae6c3128a3d6a0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-photo-data.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "90e970516344c13f",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-read-a-key.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "06801b14a020a920",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools-uuid.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "0de34cc11e8b1f29",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/tools.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "742d74919dcb7318",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/use-cases-ask-for-a-secret.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "283dbc261301f1f0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/use-cases-between-agents.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "7d2386aa74e49289",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/use-cases-for-one-person.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "c020a6d6a6b9c6ed",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/count/use-cases-send-a-password.htm",
+      "line": 4,
+      "severity": "INFO",
+      "fingerprint": "4f2c2af386d9e732",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/10/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "dfd00fd0c94384fc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/6/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "7253d2bd1f13025a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/7/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "2237af42bef476b0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/8/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "60acace5d478c6b8",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/9/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "be8d606914381218",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/designs/index.html",
+      "line": 8,
+      "severity": "INFO",
+      "fingerprint": "d0f3649dd05f0dc9",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/google/index.html",
+      "line": 11,
+      "severity": "INFO",
+      "fingerprint": "9997e8d656d30dc0",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/learn/from-sgraph/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "64bc2ab9527ddc80",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/learn/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "86ed23fed5ca8010",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/learn/qr-codes/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "c167bd2491a8b73b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/learn/security/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "d5b8a5147b153ee4",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/learn/vaults-and-keys/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "eca84e26a06d1aee",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "robots-denied",
+      "path": "www/login/index.html",
+      "line": 9,
+      "severity": "INFO",
+      "fingerprint": "2981e8d5157d82dc",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/a-folder-that-remembers/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "1dd9c397911af394",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/all/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "853eede338c94102",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/an-agent-hands-over/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "bb170aaa93824ffe",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "ff71db9bd9861c7a",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/model-sheet/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "65f24e903f665800",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/say-it-aloud/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "609acae7ada46de1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/send-a-file/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "5e8a8c5913e43fb1",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/the-envelope/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "87d90193f7999fb2",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/two-kinds-of-api/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "c670cb3339d340ff",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/what-can-go-wrong/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "94327cf619634a39",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/storyboards/where-the-keys-live/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "8ea872e79ad803ca",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "generic-api-key",
+      "path": "www/use-cases/between-agents/index.html",
+      "line": 180,
+      "severity": "INFO",
+      "fingerprint": "63a58a993b371ed3",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/use/agents/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "3be11d4a4c7bcb0b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/use/embed/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "f67416a29c8c4bce",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/use/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "cefb90d2b34e5f9b",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/use/pricing/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "f976f3681310db61",
+      "new_in_this_change": false
+    },
+    {
+      "rule": "missing-integrity",
+      "path": "www/versions/index.html",
+      "line": 10,
+      "severity": "WARNING",
+      "fingerprint": "135c9048cf2a2d85",
+      "new_in_this_change": false
+    }
+  ],
+  "base": {
+    "commit": "ed4f338b68ebb8699be823d6a9e81b38b749e23c",
+    "new_open": 0
+  },
+  "verdict": "pass",
+  "verdict_rule": "change mode: pass when the change adds no open ERROR finding and the scan has no error; findings already at the base are listed, not counted against it",
+  "signer": "cl-1.security.semgrep@dinis",
+  "change_commits": {
+    "total": 3,
+    "unsigned": 0,
+    "note": "information, not a finding: contributors' commits may be unsigned on their branches (Dinis Cruz, 12 Dec 2026, in cl-1.google.conductor's session); the keeper lands the change as one squash commit signed by the keeper"
+  }
+}

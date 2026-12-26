@@ -1876,3 +1876,12 @@ Range `4080f741..ed4f338b` on `send-507-login`. Read by hand: `account.mjs`, `lo
 - **Low: "somebody else's computer".** The page offers this way as good "for somebody else's computer". But ending the account, whether by closing the tab, after a day, or with "Remove", leaves the keyring of what was sent in `localStorage`. Each transfer's entry holds what is needed to stop it (`deleteSecret`), and /sent/ shows the list. The next person at that computer can see what was sent and stop it. Either drop "somebody else's computer", or give the keyring entries made under a `tab` or `day` account the same lifetime as the account: keep them in `sessionStorage`, or remove them when it ends. Then say plainly what stays.
 - **Info.** The account id is not a credential. It must never be sent to a server as proof of anything, now or when the Google way arrives. `day` is checked in this browser only, so it is a convenience, not a boundary. Say that if the page ever leans on it.
 - **Scan.** Two WARNING `javascript-confirm` (source and `www`) and one WARNING `missing-integrity` on `<link rel="license">` were baselined as false positives. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-login-range-4080f74-ed4f338.json` and its `.sig`.
+
+### Round 140, #507 /login/: one account, until removed (26 Dec 12:57 UTC)
+
+Range `ed4f338b..581a80df` on `send-507-login`.
+
+- **Round 139's Low is closed.** The page now offers one account only, "until you remove it", and no longer claims to suit somebody else's computer. Nothing is removed by itself. "End my account" says what goes (the list of what was sent and its keys, contacts, the person's key), what cannot be brought back, and that files already sent still open until they end. It then removes everything this address keeps, through the existing `device.js` `removeAll()`, and says what is left if anything could not be removed.
+- **"Take it with you"** saves the keyring entries and contacts as plain JSON. A warning beside the button says it is not encrypted and opens and stops what was sent; the person's own key is not exported. **Info:** when the keyring's words exist on the page (#486), offer to seal this file with them.
+- The account id is noted in `account.mjs` as never sent anywhere as proof (round 139 Info). Contacts and keys are counted through a dynamic import of `keystore.js`, only when an account exists.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-login-one-range-ed4f338-581a80d.json` and its `.sig`.
