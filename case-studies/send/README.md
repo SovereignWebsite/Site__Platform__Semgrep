@@ -1550,3 +1550,20 @@ The keeper asked three questions about cl-1.send.dev's plan, as summarised by th
    - No metadata added to the film.
 
 If it must be a page on `send.sgit.ai`, the answer is: not yet.
+
+### Round 118, the Video Recorder copy, before its rewrite (issue 416) (26 Dec 05:06 UTC)
+
+Range `e4f4355..5060aad` on `send-416-copy`, two commits: 41 files taken byte for byte from SGraph-AI__Tools at `a905a5c` into `taken/`, not joined and not served. With them come `SOURCE.json` (a hash for every file and for the licence), `take-over.py`, its test, the NOTICE, and `AUDIT-markup.md`. The three developer panels are to be left out, so I read the rest.
+
+- **The audit is good.** It lists 37 places that write markup, each marked constant or data. Semgrep found the same data places on its own: 16 ERRORs in `sg-component.js` 149 and 222, `ui-recording-tab.js` 50, `ui-shell.js` 618 and the panels. Gate: fail, as expected for a copy before its rewrite. The ERRORs stay open until then. Attestation: `SGit-AI__Website__Send-recorder-copy-range-e4f4355-5060aad.json` and its `.sig`.
+- **What must change before it runs anywhere, beyond the audit:**
+  1. **A worker built from a string.** `sg-capture.js` builds one from a `blob:` address, which the planned `worker-src 'self'` and Trusted Types refuse. It needs a worker file of ours.
+  2. **The old SG/Send token and upload.** A token in `localStorage` (`sgraph-send-token`), a token field, `https://send.sgraph.ai`, static imports of files not in the copy (`save-sg-send.js`, the publisher and editor handoffs), `location.href` in the handoff, and the share address copied to the clipboard. Cut, or mapped to stand-ins that only save. A test should prove that nothing served resolves outside the origin.
+  3. **Fetches that the policy refuses.** Component templates and styles, the tool manifest, and the skills files. The templates should come from our loader, by hash.
+  4. **Styles.** Constructed stylesheets in the shadow roots, and the inline styles moved into the CSS files.
+  5. **Tracks on leaving.** Nothing listens for `pagehide`. It should stop every track and recorder. It should not stop on a hidden tab, because recording another tab is the point.
+  6. **A control API on `window`** (`__tools`, `__tool_registry`): leave it out with the panels.
+  7. **`showDirectoryPicker` in read-write mode** gives the page a whole folder. A download or a single-file picker is better. If the folder stays, it needs a sanitised name of our own, and the download should replace every "/", not only the first.
+  8. **Kept as planned:** the hashes and the test, the NOTICE, no `eval`, and the import map as the only resolver.
+
+Next: the range with our own page, loader, stand-ins and import map, once the recorder's own origin is decided.
