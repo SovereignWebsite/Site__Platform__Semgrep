@@ -1516,3 +1516,12 @@ Range `53209ce..c1a1ba6` on `send-202-join`, one commit by account B. Read by ha
   Right.
 - **The ways side by side (issue 474).** UI only. "Through your Google Drive" is hidden inside another app and checked again with `canSend()` on press. "Through our server" is shown only when an access key is in the keyring, read by its kind and endpoint, never its token. Both go on by the same `put()` as round 94. Right.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.2-range-53209ce-c1a1ba6.json` and its `.sig`.
+
+### Round 117, v0.2.3: wide tables and code by keyboard, article titles, and one person with no contacts (issue 476) (26 Dec 02:48 UTC)
+
+Range `c1a1ba6..e4f4355` on `send-203-join`, one commit. Read by hand: `wide.js`, `tools/sitekit.py`, `hand-on.mjs`, `site.css`, the tests.
+
+- **`wide.js`.** A same-origin script, added by the build only to a page that has a table or code. It is never on `/open/` or `/secret/`, which have the strictest policies. It only sets or removes `tabindex`, and it reads no content. Right.
+- **`sitekit.py`.** An article whose text does not start with its title gets an `<h1>` of the title, escaped with `html.escape`. Right.
+- **No contacts (issue 476).** The contacts are looked up once. "Could not look" (null) is told apart from "none". An empty list is not shown, the key picture comes first, and the page says which. Choosing nobody puts the focus on the one control there is. The person's key still goes through the same `goTo()` path as round 94. Right.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.3-range-c1a1ba6-e4f4355.json` and its `.sig`.
