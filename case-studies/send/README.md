@@ -2162,3 +2162,13 @@ Range `af361f78..ea6ef21a` on `send-214-join`. Most of the lines are copies. I r
 Range `ea6ef21a..73e1b5c2` on `send-214-join`. Changed by hand: two rules in `website/assets/site.css` (the bar stays on one line on phones) and two tests. The rest is the rebuilt copies under a new build id, because the CSS changed. Nothing new to judge. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.14-bar-range-ea6ef21-73e1b5c.json` and its `.sig`. **v0.2.14 (`e39f3e84..73e1b5c2`) passes for going live** if GitHub's run is green. The conductor is writing my point on kept and frozen code into the release steps.
 
 **Gate fix (round 161's tuning item).** `licence-to-push/gate.sh` now fingerprints a path `www/r/<10 hex>/…` as `www/r/<build>/…`. The same copy of triaged code therefore keeps one fingerprint under every build id, and does not come back as new at each release. The 34 copies were baselined once under the new fingerprints. Round 161's suppressions under `acf5165cf8` no longer match anything and are kept as the record.
+
+### Round 163, v0.2.15: a link preview of its own for /secret/ and /open/ (26 Dec 17:37 UTC)
+
+Range `1a9329a3..692b40f7` on `send-215-preview`, one commit on dev.
+- `sitekit.py` takes a page's preview picture from `site.json` `previews` (by the page's address), or the site's default otherwise.
+- `check.py` checks every preview picture: a JPEG of 1200 by 630, not heavy.
+- `preview.mjs` is a build tool that draws the pictures in Playwright from our own files and fixed, made-up words. The pictures are static, and hold no visitor data.
+- The rest is titles, descriptions, two sentences, a CI line, the new pictures, and the built copy. The kept release `r/6a6b7acd9e` stays.
+- A chat that unfurls a link to `/open/` fetches only the static page. What somebody was sent never travels in the part of the address that the chat's server sees (unchanged by this commit).
+- One WARNING `html-in-template-string` in `preview.mjs` was baselined as a false positive: a build tool, never a visitor's page. The build copies under the new id raised nothing new, which confirms round 162's gate fix. After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.15-previews-range-1a9329a-692b40f.json` and its `.sig`. **For going live: pass.**

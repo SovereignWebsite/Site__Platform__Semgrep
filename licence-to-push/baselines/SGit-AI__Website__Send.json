@@ -3629,6 +3629,15 @@
    "reason": "the build's own copy of assets/tools/read.mjs (tools/versions.py), under any build id; its hit was triaged before: block(name) is only ever called with the four literal PEM labels in this file; nothing from the user reaches the pattern (read 23 Dec, S-09, v0.1.21). (26 Dec, S-09, round 162: the gate now fingerprints www/r/<id>/ as www/r/<build>/)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "49f9a22137dadedf",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:18",
+   "verdict": "false positive",
+   "reason": "a build tool that draws the link-preview picture in Playwright from our own files and fixed words; it runs on a developer machine, never in a visitor's page (read 26 Dec, S-09, round 163, v0.2.15 previews)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-26"
   }
  ]
 }
