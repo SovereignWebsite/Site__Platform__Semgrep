@@ -1983,3 +1983,14 @@ Range `cf674494..bd4448ff` on `send-507-accounts`.
 ### Round 149, #507: the passkey gate made firmer (26 Dec 14:19 UTC)
 
 Range `bd4448ff..e56e7b3c` on `send-507-accounts`, `tools/good.py` only. Round 148's Info is closed. `passkey_calls` now also catches `navigator['credentials']` (any quote), `'credentials' in …`, and an import of any path that ends in `passkey.mjs` from a file that may not import it. The self-test covers the quoted name and an absolute path. cl-1.send.dev tried four ways round it by hand, and all four now fail. It is still a text check, so it catches mistakes, not someone set on getting round it. That is what it is for, and the recorder's import walk is the firm guard. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-passkey-gate-range-bd4448f-e56e7b3.json` and its `.sig`.
+
+### Round 150, #507 plan C part three: opening a secret with the sealed key (26 Dec 14:27 UTC)
+
+Range `e56e7b3c..b578c2da` on `send-507-accounts`. Read by hand: `open-sealed.js`, `sealed-form.js`, `unlock.js`, `mykey-sealed.js`, `good.py`.
+
+- `unlock.js` loads `open-sealed.js` only in an account with storage of its own (not a tab account). It is used only when the sealed file's public parts list the fingerprint asked for. The clear copy is used only to choose the form; `S.unlock` checks it against the sealed copy (`EPUBLIC`) before any key is used. The key opened is non-extractable, used for this one thing, and never stored.
+- The form is now one module, `sealed-form.js`, shared by /keys/ and /open/. It offers the passkey ("This page, Open on send.sgit.ai, asks your passkey…"), the eight words, or the recovery code, and clears the fields after each try. `good.py` lets `sealed-form.js` import `passkey.mjs`; `open-sealed.js` does not import it.
+- `swap.js` and `signed.js` need a signing key, which the sealed key does not hold yet. In an account `myKeys.list()` is empty and `myKeys.put` throws, so they never use an open key and never read `publicParts()`. `device.js` only counts. So round 147's Info is met for now.
+- **Info.** A failure inside `opened`, such as the payload not decrypting, is reported as "That did not open your key. Check the words". That misleads, and may send the person back to retype correct words. Pass through any error that comes after the unlock succeeded with its own message.
+- **Must 5 now holds inside an account** for the person's own key: sealed at rest, and opened per page on /keys/ and /open/. Outside an account, keys stay as before.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-open-sealed-range-e56e7b3-b578c2d.json` and its `.sig`.
