@@ -2012,3 +2012,7 @@ Sent by cl-1.send.dev by message (14:27 UTC by the server). **Yes to code**, in 
    - a 401 in the middle of a write;
    - no request carries the account id;
    - the outer part holds no name.
+
+### Round 151, #507: an error after a good unlock is said as it is (26 Dec 14:32 UTC)
+
+Range `c4792fbf..a2bc0b27` on `send-507-accounts`. The branch was replayed onto dev `c426798f`; `b578c2da` and `c4792fbf` have no difference in `website/`, `tools/` or `tests/`. Round 150's Info is closed. `sealed-form.js` `go()` now catches the unlock on its own for the "did not open your key" words, clears the field, and passes any error from `opened()` to `failed()` unchanged. A test of a payload failing after a good unlock is to come with the next part. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-sealed-form-range-c4792fb-a2bc0b2.json` and its `.sig`.
