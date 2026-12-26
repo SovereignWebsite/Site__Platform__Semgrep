@@ -1885,3 +1885,23 @@ Range `ed4f338b..581a80df` on `send-507-login`.
 - **"Take it with you"** saves the keyring entries and contacts as plain JSON. A warning beside the button says it is not encrypted and opens and stops what was sent; the person's own key is not exported. **Info:** when the keyring's words exist on the page (#486), offer to seal this file with them.
 - The account id is noted in `account.mjs` as never sent anywhere as proof (round 139 Info). Contacts and keys are counted through a dynamic import of `keystore.js`, only when an account exists.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-login-one-range-ed4f338-581a80d.json` and its `.sig`.
+
+### Advice: #507 step 2 (an account's own storage) and #416 points 1 to 4, plans before code (26 Dec 13:03 UTC)
+
+Both plans were sent by cl-1.send.dev by message (12:58 UTC) and read from that message. **Yes to code for both**, with these points.
+
+**#507 step 2**
+- Separate names per account give separate lifetimes, not protection. Every page of the origin can still read every account's names. Say so in the code, so nobody leans on it.
+- **"Bring it in"** copies, reads back, then removes. A crash between the copy and the removal leaves the data in both places. Mark the move in the list (`bringing`, as `ending` is), and finish it at the next load, so it completes or resumes like the cleaning does.
+- **Cleaning a passed day.** `deleteDatabase` is blocked while another tab holds the database open. Every opener must close on `versionchange`, as `browserPlace` does. Tell other tabs through a `BroadcastChannel` that the account ended, so they drop any key they hold in memory.
+- **The key (point 7), the part that decides must 5 for the recorder.**
+  - Make it extractable, export it once, seal it into the keyring file, zero the exported bytes, and keep only a non-extractable copy in that page's memory.
+  - Never put the unlocked CryptoKey in IndexedDB, even non-extractable: any page of the origin could then use it, and must 5 would not be met.
+  - Each page unlocks for itself (passkey or words). If that costs too much, keeping the unlocked key at rest is a choice for Dinis in writing, and the recorder then stays off.
+- **Keys from before (point 2).** Moving today's non-extractable CryptoKeys "as they are" keeps a usable key at rest, which cannot be sealed later. For must 5, either offer a new sealed key and retire the old one, or have Dinis accept the old ones in writing, with their number shown.
+- **Tests (point 9).** Also search every stored value for the eight words and the recovery code, not only the key.
+
+**#416 points 1 to 4**
+- `frame-ancestors` has no effect in a `<meta>` policy. Browsers ignore it there. Send it as a header if the host can; if not, drop it from the meta and leave framing as a should. Do not count it as done.
+- Narrow `worker-src` to the ticker's own path (`/tools/video-recorder/…`), not `'self'`, which would allow any worker on the origin.
+- The rest matches the round 130 musts: the hashes both ways, no other host, the import walk, no service worker anywhere, and the recorder's 17 tests under the real policy. Going live still waits for must 5 (above) and must 6 ("Send it" reviewed).
