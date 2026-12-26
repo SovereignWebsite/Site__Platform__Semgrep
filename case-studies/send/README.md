@@ -2303,3 +2303,11 @@ Range `57768e61..df07f9d4` on `send-228-feedback`. Read by hand: `feedback/envel
 - After that: no new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-boot-slow-range-57768e6-2b4f34f.json` and its `.sig`.
 
 **send-228-feedback `2b4f34f6..353c42ed`** (round 170, rebased). `website/assets/feedback/`, `tools/feedback.mjs`, `check.py`, the page and `nav.js` have no difference from `df07f9d4`. One wording change in `admin.json`. The three `regex-overlapping-space-quantifiers` hits (round 170's Low) stay open as true positives until their fix lands. Pass, with the Low still owed before live. Attestation: `SGit-AI__Website__Send-feedback-rebased-range-2b4f34f-353c42e.json` and its `.sig`.
+
+### Round 172, #228: round 170's Low fixed (26 Dec 21:10 UTC)
+
+Range `353c42ed..933c0060` on `send-228-feedback`.
+- **The Low is closed** in the code that pages run (`website/assets/feedback/setup.mjs` and the build copy). `der()` refuses a PEM over 1,200 characters before any pattern runs. The pattern is now `/^-----BEGIN PUBLIC KEY-----([A-Za-z0-9+/=\s]+)-----END PUBLIC KEY-----\s*$/`: one greedy group, and whitespace stripped after the match. Tests refuse 1,100 and 4,000 spaces, 2,000 newlines and 4,000 letters, each in under 200 ms, with the whole text under the 6,000-character cap.
+- Info (a) is now said in `envelope.mjs` above `makeSigner`, and (c) waits for #522.
+- **One leftover (Info).** `www/assets/feedback/setup.mjs`, the unversioned `/assets/` path, still holds the old cubic pattern. That folder is the frozen code for pages from before, and feedback was never live, so no page loads it. But it should not be served at all: remove `www/assets/feedback/` from the frozen set before the release, so the fixed weakness does not stay at an old address (round 161's point). The scanner hit on it stays open until then.
+- No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-feedback-der-range-353c42e-933c006.json` and its `.sig`.
