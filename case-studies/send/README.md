@@ -1725,3 +1725,14 @@ Range `5d5bf8e..437904b` on `send-486-keyring`, two commits by cl-1.send.dev: `k
 - **The key and the opened body.** The raw key bytes are wiped, and the key cannot be exported. **Info:** also zero the two plaintext buffers, the encoded body in `sealBody` and the decrypted one in `openBody`.
 - **Before a page uses it:** the clock cap on open, ways arriving by merge shown, the buffers zeroed, the page's own points (one page, a lock per tab, the timers), and the three carry-ins of the joined plan.
 - **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-keyring-range-5d5bf8e-437904b.json` and its `.sig`.
+
+### Round 126, the keyring: round 125's Low and Infos repaired (26 Dec 11:44 UTC)
+
+Range `437904b8..0c94c4e0` on `send-486-keyring`, two commits, read by hand in `website/assets/secret/keyring.mjs`.
+
+- **The Low is closed.** `capOf(now)` is a year past now. `highest()` drops item and device stamps beyond it. `stamp()` and `mergeFiles()` clamp the session clock to it. `open()` now passes the opened body through `mergeBodies` against an empty body, so an item beyond the cap is refused with a warning at opening, not only at merging. `saneDevices` zeroes a `lastSeen` beyond the cap. A file carrying one stamp at 2^52 now opens, warns, and the next tick starts near now.
+- **Info 1 and Info 2 are closed.** `create` and `addWay` allow one set of words. Both call sites note that the page passes only `makeWords()` output.
+- **Ways by merge.** `mergeFiles` returns `newWays` (id, kind, name, by, taken from the inside body) and a `new-way` warning, so the page can say a way was added on another device.
+- **Buffers.** `sealBody` wipes the encoded body and `openBody` wipes the decrypted bytes, both in `finally`.
+- **Info, new.** The one-words rule holds in `create` and `addWay` but not in `mergeFiles`, which joins the two lists of ways. If two devices each add words at the same generation, the merged file has two words ways, and `findWay` tries only the first. A second recovery way cannot arise this way, because `addWay` refuses one when a recovery way exists and replacing it rotates the generation. The fix: on a second words way, keep one (the later by its body entry, then by id), drop the other and warn, or refuse the merge.
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-keyring-r125-range-437904b-0c94c4e.json` and its `.sig`.
