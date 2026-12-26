@@ -2311,3 +2311,18 @@ Range `353c42ed..933c0060` on `send-228-feedback`.
 - Info (a) is now said in `envelope.mjs` above `makeSigner`, and (c) waits for #522.
 - **One leftover (Info).** `www/assets/feedback/setup.mjs`, the unversioned `/assets/` path, still holds the old cubic pattern. That folder is the frozen code for pages from before, and feedback was never live, so no page loads it. But it should not be served at all: remove `www/assets/feedback/` from the frozen set before the release, so the fixed weakness does not stay at an old address (round 161's point). The scanner hit on it stays open until then.
 - No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-feedback-der-range-353c42e-933c006.json` and its `.sig`.
+
+### Round 173, v0.2.19: cards whose letters are the message open on /open/ (#555) (26 Dec 21:17 UTC)
+
+Range `933c0060..e195e28b` on `send-219-letters`, two commits; the first holds only notes and the version. Read by hand: `drawn/area.mjs` (new), `engine.mjs` (`planOf`, `plan`, `readFrame`) and `kinds/drawn.mjs`.
+
+My three changes from the advice on #555 are met:
+1. **Canonical.** `readArea` decodes with every length checked (at most 330 bytes, 12 leading zeros, every run fitted to the 3,072 cells, a zero run only at the start). It then writes the area again with `writeArea` and compares every byte. Anything else is refused.
+2. **A ceiling and a time budget.** `patchesOf` refuses fewer than 100 cells, and stops at 384 patches (real letters and logos reach 231). Planning and trying both ask `late()` within the 4 seconds of `LIMITS.milliseconds`, and a picture that runs out says "slow" (`ESLOW`), never more work.
+3. **No lasting cache for a stranger's drawing.** `planOf` is not remembered; only our own drawings, and the band's fixed plan, go into `known`.
+
+What the band gives is geometry only: cells, then patches, then a drawing of numbers. Nothing in it can reach markup or the network. A band from a newer format says `ENEWER`.
+
+**Round 172's leftover is closed too.** `www/assets/feedback/setup.mjs`, the frozen copy, now holds the fixed `der()` (`PEM_MAX`, the one greedy group). The old pattern is gone from every served file, and the scanner hit is gone with it.
+
+No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-letters-range-933c006-e195e28.json` and its `.sig`. **For going live: pass**, if GitHub's run is green.
