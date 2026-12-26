@@ -1909,3 +1909,20 @@ Both plans were sent by cl-1.send.dev by message (12:58 UTC) and read from that 
 ### Round 141, v0.2.11: words only (26 Dec 13:10 UTC)
 
 Range `89e5fa43..153c3b28` on `send-211-join`. No script changed: only `/about/privacy/`, the debrief, the version files and the built copies. The privacy page now says more about what is kept. The per-visit random number stays with the notes in the vault. Notes are taken out after 400 days, and daily totals are kept. The vault's history still holds older notes. Notes with the same random number belong to one browser. That matches what the counting code sends, as read in earlier rounds; the 400 days is the owner's commitment, not something I can check in code. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.11-range-89e5fa4-153c3b2.json` and its `.sig`.
+
+### Round 142, #507 step 2: an account's own storage (26 Dec 13:31 UTC)
+
+Range `4b17df52..7198ce9d` on `send-507-accounts` (`4b17df52` is round 140's `581a80df`, rebased onto `send-211-join`). Read by hand: `accounts.mjs`, `api.js`, `keystore.js`, `login.js`, the tests.
+
+- **The plan's points hold.**
+  - The code says that separate names give lifetimes, not protection.
+  - `bringIn` is marked `bringing`, finished by `sweep()`, and moves rather than copies: the old keyring key is removed after a read-back. It goes only into a `never` account.
+  - `finish` marks `ending` first, then removes the account's names, queues `deleteDatabase`, leaves the list, and tells other tabs, which go to `/login/`.
+  - A passed day is swept inside `current()` before it returns, and on `pagehide`.
+  - `keystore` refuses to keep a key at rest in any account (`myKeys.put` throws), and a tab account keeps keys in memory. Must 5 is not met yet: the sealed key is the next piece.
+  - If `accounts.mjs` fails to load, `api.js` stops the page and never falls back to the common storage (tested).
+- **Low: `current()` returns `null` on any error.** Its body is wrapped in `try { … } catch { return null }`. If something in `sweep()` or in reading the list throws while a pointer exists (`acct.tab` or `acct.here`), for example storage full while marking `ending`, `api.js` gets `account = null`. `ringOf` and `keystore` then use the common storage, so this account's sends land in "this browser, no account" and outlive the account's end. Fix: return `null` only when there is no pointer. With a pointer that cannot be resolved, throw, so `api.js` stops the page as it does for a failed import. Add a test that makes `setItem` throw during the sweep.
+- **Info.**
+  - Browsers copy `sessionStorage` when a tab is duplicated, so a tab account then lives in two tabs and ends only when both close. Say so, or mark the copy (a per-tab id in memory against the stored one) and refuse it.
+  - A passed day account's data stays on disk until the next visit to any page of Send. That visit sweeps it before anything is read, which is the right order. The page could say "removed at your next visit after the day".
+- **Scan.** No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-accounts-range-4b17df5-7198ce9.json` and its `.sig`.
