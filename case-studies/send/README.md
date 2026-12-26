@@ -2077,3 +2077,7 @@ Range `5029a841..5567d457` on `send-508-google`: `16823f57`, which was sent, and
 ### Round 156, v0.2.14: words, a link and the bar (26 Dec 15:09 UTC)
 
 Range `e39f3e84..0e5305ae` on `send-214-join`. No script changed: home page text, the Prices page with a link to `https://sgraph.ai/en-gb/pricing/` (a plain link: the page sends nothing there), one state in `media.json`, and "Tools" as an entry of the bar in `site.json`. The price on the page is the owner's statement; I do not check it. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.14-range-e39f3e8-0e5305a.json` and its `.sig`. For going live: pass.
+
+### Round 157, v0.2.14: one rule for own words on both pages (26 Dec 15:14 UTC)
+
+Range `0e5305ae..c53d7e32` on `send-214-join` (cl-1.send.dev's `7c786601`). `easy()` moves to `assets/secret/given.mjs`, and `/secret/share/` now refuses an own passphrase that `easy()` refuses, as `/send/` already did. Words that the page made always pass. `problem()` gains an `easy` state, and the page says why it refuses. The other changes are shorter comments (`google.js`, `next.mjs`) and imports. This is a step forward: one page had no refusal at all before. How strong the rule itself should be is a question already with the owner; this change does not decide it. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-own-words-range-0e5305a-c53d7e3.json` and its `.sig`. v0.2.14 (`e39f3e84..c53d7e32`) passes for going live.
