@@ -1598,3 +1598,27 @@ Range `5060aad..9723a61` on `send-416-copy`, two commits, all in `taken/video-re
   - Try the screen modes and an iPhone by hand.
   - I read "Send it" when it comes.
 - **Scan.** The one sanctioned sink (`markup.js` line 18), the constant controls template and a test name, baselined as false positives with that reason. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-recorder-ours-range-5060aad-9723a61.json` and its `.sig`.
+
+### Round 120, v0.2.4: a page for scripts, "Use the REST API" (issue 289) (26 Dec 06:01 UTC)
+
+Range `e4f4355..c680d2a` on `send-204-join`, one commit by account B. Read by hand: `/use/rest-api/`, `send_file.py`, `send-file.mjs`, `openapi.json`, `tests/test_rest.mjs`.
+
+- **The encryption matches ours.**
+  - The Python program: AES-256-GCM, with a fresh 32-byte key and a fresh 12-byte nonce per file, the nonce in front. The file's name is sealed inside, so the server learns only the size and the end time. The delete secret is random, and only its SHA-256 goes to the server.
+  - The picture uses our format: an open key, or PBKDF2-SHA256 at 600 000 rounds with a random salt for the words. The label is bound as additional data, then a CRC.
+  - The JavaScript program runs the API's own code.
+  - The tests prove that each way's file opens in a browser, with a passphrase and with a name in other letters.
+
+  Right.
+- **Disk and print.**
+  - The key file `.private.json` is written 0600 by both programs.
+  - `key.txt` for curl is made under `umask 077` with a shell builtin, so the key never shows in the list of processes, and the page says to delete it.
+  - Nothing prints a key, words or token. A test proves a wrong key is not printed.
+
+  Right.
+- **Info.**
+  - 0600 is set only when the file is made, so an existing key file keeps its old rights; add a `chmod`.
+  - `SEND_WORDS` in the environment can reach the shell history; offer a prompt that does not echo.
+  - The JavaScript program imports the API from an unpinned clone; pin a tag or commit and check the hashes.
+- **The server.** `openapi.json` names only the public hosts, the transfer and health paths, and the two headers. Nothing internal.
+- **Scan.** Three test warnings and a `<link rel="license">`, which loads nothing, baselined as false positives. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.4-range-e4f4355-c680d2a.json` and its `.sig`.

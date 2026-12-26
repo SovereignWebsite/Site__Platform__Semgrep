@@ -2738,6 +2738,42 @@
       "reason": "Test code: a made-up recording name with markup in it, to prove it stays words (read 26 Dec, S-09, round 119, the recorder).",
       "reviewer": "cl-1.security.semgrep@dinis",
       "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "6f20e284a66d8156",
+      "rule": "detect-non-literal-regexp",
+      "where": "tests/test_rest.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: the RegExp is built from the test's own heading names to find the commands on the page (read 26 Dec, S-09, round 120, v0.2.4).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "3027d0545f7a528d",
+      "rule": "html-in-template-string",
+      "where": "tests/test_rest.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a made-up page that runs the page's example against the twin's made-up key (read 26 Dec, S-09, round 120, v0.2.4).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "a254a4039529efd8",
+      "rule": "unknown-value-with-script-tag",
+      "where": "tests/test_rest.mjs",
+      "verdict": "false positive",
+      "reason": "Test code: a made-up page that runs the page's example against the twin's made-up key (read 26 Dec, S-09, round 120, v0.2.4).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
+    },
+    {
+      "fingerprint": "0d7e28bd866630ab",
+      "rule": "missing-integrity",
+      "where": "www/use/rest-api/index.html",
+      "verdict": "false positive",
+      "reason": "A <link rel=\"license\"> to the Creative Commons licence: a link relation, not a resource that loads, so integrity does not apply (read 26 Dec, S-09, round 120, v0.2.4).",
+      "reviewer": "cl-1.security.semgrep@dinis",
+      "date": "2026-12-26"
     }
   ]
 }
