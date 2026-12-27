@@ -2532,3 +2532,9 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - `swap.js letterOffer()`: "Write a letter to X" right after a card is given and after an answer is kept. It goes through the existing `keep()`, so `keepAs` still refuses to overwrite a card with another key that signs, and then opens `writeBox`.
 - **Round 193's Info 1 matters more now.** The offer comes at the moment the card is newest and least likely to be compared. The "not compared yet" line in the write box is still wanted, and here especially.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-c9de694-ba8fe6c.json` and its `.sig`.
+
+### Round 195, send-574-letters ba8fe6c1..066d7155: round 193's two Infos repaired (27 Dec 04:34 UTC)
+
+- **`066d7155`:** the write box shows "Not compared yet: only the key on this card opens it, and you have not checked with X that it is theirs." unless the contact is compared for its current card (`comparedCard` equal to that card's id). The note under the switch now says "Your name, their name and your stamp are shown on the picture…". Both Infos of round 193 are closed.
+- **`0a6df388`:** the test-only patch read in "Advice: the image, step 2" (an audit hook that refuses sockets and other programs to the agent programs). My Info stands: an audit hook proves that our program needs no network; it does not contain a hostile one. That is for the comment, not a stop.
+- The scan adds no new finding above INFO (two more open INFO findings); no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-ba8fe6c-066d715.json` and its `.sig`.
