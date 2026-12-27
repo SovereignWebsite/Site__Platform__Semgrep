@@ -2538,3 +2538,10 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **`066d7155`:** the write box shows "Not compared yet: only the key on this card opens it, and you have not checked with X that it is theirs." unless the contact is compared for its current card (`comparedCard` equal to that card's id). The note under the switch now says "Your name, their name and your stamp are shown on the picture…". Both Infos of round 193 are closed.
 - **`0a6df388`:** the test-only patch read in "Advice: the image, step 2" (an audit hook that refuses sockets and other programs to the agent programs). My Info stands: an audit hook proves that our program needs no network; it does not contain a hostile one. That is for the comment, not a stop.
 - The scan adds no new finding above INFO (two more open INFO findings); no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-ba8fe6c-066d715.json` and its `.sig`.
+
+### Round 196, send-534-no-packages 7f47309e..8ec502e0: no packages from Ubuntu's server in CI (27 Dec 04:45 UTC)
+
+- The image of steps 1 and 2 is dropped. This commit changes only `ci.yml`: `npx playwright install chromium` without `--with-deps`, in the jobs `app` and `parts`, and a line that turns red unless `fc-match` names DejaVu for sans-serif, serif and monospace.
+- **The 13 newer packages:** what `--with-deps` brought were updates of packages GitHub's `ubuntu-24.04` image already has, fetched at run time. GitHub rebuilds that image about weekly with Ubuntu's updates, so the machine still gets them, a few days later. These jobs only run tests: no secret, a read-only token (Advice: the test machines in Playwright's image), and nothing from them reaches the deploy. A few days' delay on a test machine is an acceptable trade for not depending on a slow server. And it fails closed: a missing library stops Chromium, and the tests are red.
+- Chromium still comes from Playwright's download for the pinned `playwright@1.56.1`, as before.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-534-no-packages-range-7f47309-8ec502e.json` and its `.sig`. Yes from my side.
