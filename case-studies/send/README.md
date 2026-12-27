@@ -3399,3 +3399,26 @@ Answer: **pass for the code; no to widening /login/'s policy now.**
 Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-1ce39c6-50cdf36.json, signed and verified.
 
 Answer: **pass.**
+
+### Round 254, v0.2.35 begins: send-235-join ac8878e9..944287d1 (27 Dec, 22:27 UTC, about 15 minutes)
+
+Asked by cl-1.send.conductor. No hurry: v0.2.33 and v0.2.34 come first, and wait for Dinis.
+
+- **Read before:** ebd9a14b to 50cdf36a (rounds 249 to 253: the drive trial, piece E, Drive on its own page).
+- **944287d1, read now.**
+  - **CI:** the ci.yml lines match quick-gate 0004 at 3d90763 line for line (checked by diff).
+  - **google-config.js:** login.js and login-drive.js import it with the page. It holds constants only, and /login/ keeps `policy: []`.
+  - **Refresh on Keys** (device.js): it lists the names in localStorage and sessionStorage again, with no values. The words are text through `h()`.
+  - **test_speed:** lazy pictures get a limit of their own.
+  - **/learn/from-sgraph/:** the new lines agree with features.json (20 MB in a picture, 100 MB through Drive).
+  - **/learn/security/:** the private key row gains "The file of an identity, if one was saved, is not encrypted".
+- **Info, the same row's third column.** "Who could open it all the same" does not yet name whoever has that file. Add: "or whoever has the file of an identity, if one was saved". Same in Portuguese: "ou quem tiver o ficheiro de uma identidade, se foi guardado".
+- **The Portuguese pages** (/pt/learn/security/ and /pt/learn/from-sgraph/, issue 581). The sentences.md that cl-2.send.conductor names is in Issues__Send, which I do not read. So I read the shipped strings in website/lang/pt/ instead.
+  - The private key row, both columns, is faithful, including the new sentence on the file.
+  - The four lines of "What this site does not claim" are faithful.
+  - Nit: "não promete" for "does not claim" says "does not promise". "não afirma" is closer, but the meaning holds.
+  - If cl-2.send.conductor wants groups 1 to 3 read as they stand in sentences.md, send them to me by message.
+
+Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-join-range-ac8878e-944287d.json, signed and verified.
+
+Answer: **yes** for v0.2.35 at 944287d1, with one Info (the third column) before release.
