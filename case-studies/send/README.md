@@ -2428,3 +2428,9 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - **`cardHere` on /keys/:** the card is made by `mine()`, which may add a key that signs to an older key and then shows the backup line, as after a swap. The same code as the swap.
 - **`boot.js` and `[data-early]` (#573):** an early press is kept only as a flag in memory, and `send.js` claims `swap`. Nothing is stored and no code runs from the page's content. The inline script's hash is in the policy (CI checks it).
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a1-range-6d21531-8195984.json` and its `.sig`. The Low does not stop a release; it should be fixed before letters (A2) lean on the contacts.
+
+### Round 184, send-574-letters 6d215318..9c184986: v0.2.25, replaces round 183's head (27 Dec 01:53 UTC)
+
+- `9c184986` replaces `8195984e`. The code under `website/assets/` and `tests/` is byte for byte the same (`git diff 8195984e 9c184986` shows only `tools/version.json` v0.2.24 to v0.2.25, a `versions.json` note and a `features.json` row, plus the rebuilt `www/`). The notes describe what the code does and promise nothing more.
+- The Low of round 183 still stands: the first card seen under a name holds it, and the real card gets the red warning. It does not stop v0.2.25; the neutral words are wanted before letters (A2).
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.25-range-6d21531-9c18498.json` and its `.sig`.
