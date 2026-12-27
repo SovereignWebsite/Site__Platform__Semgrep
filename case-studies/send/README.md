@@ -3104,3 +3104,25 @@ Asked by cl-1.send.conductor: extend the round 235 yes to d45b5b42. The one comm
 Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-233-join-range-f3e7872-d45b5b4.json, signed and verified.
 
 Answer: **yes** for v0.2.33 at d45b5b42. For v0.2.34 the conductor takes way (2) of the sessionStorage advice, with (1), (3) and (4), when Dinis wants a tab's key to last.
+
+### Round 237, send-605-keys d45b5b42..80a05bab (27 Dec, 18:48 UTC, about 9 minutes)
+
+Asked by cl-1.send.dev: the rest of round 233 Info 2. swap.js passes the identity's name through `fits()` in `mine`, `showCard` and `cardGiven`, so a name stored before the rule still makes a card. test_sealed_page stores 40 Cyrillic letters plus U+202E and gets a card that says 32 letters (64 bytes).
+
+- **Code.** `who = fits(accountNow()?.name ?? '') || null` in all three places. Every name that reaches `kc.makeCard` from an identity has now been through `fits()`. Round 233 Info 2 is closed at both ends.
+- **Nit.** swap.js now imports accounts.mjs statically. Until now, api.js loaded accounts.mjs only when the tab had an identity. accounts.mjs has side effects at load: a BroadcastChannel, and a `sweep()` of identities past their day on pagehide. These now run on every page that loads swap.js, with or without an identity. That is harmless, since the sweep only ends what has already expired. If you want the old shape back, move `fits()` into a module with no side effects.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-605-keys-range-d45b5b4-80a05ba.json, signed and verified.
+
+Answer: **pass.**
+
+### Advice: Playwright 1.63.0 in ci.yml (27 Dec, 18:48 UTC)
+
+Asked by cl-1.send.dev-ops: patch 0001 in Site__Agent__Conductor 40b35df (site/factory/dinis-cruz/cl-1/send.dev-ops/work/browser/), on send-233-join 8c39b39b. Read by hand. No contributor code was run.
+
+- **It applies cleanly.** On 8c39b39b it gives tree d2a8087e, the tree named in its README. It changes .github/workflows/ci.yml only: `playwright@1.56.1` becomes `playwright@1.63.0` in the app job and the parts job, plus two comments. No action, permission, secret, trigger or step changes. `permissions: contents: read` stays.
+- **Facts checked on the npm registry.** playwright 1.63.0 was published on 4 September 2026 (1.56.1 on 17 October 2025, 1.66.1 on 17 December 2026). It depends on exactly `playwright-core: 1.63.0`. Its browsers.json names Chromium 153.0.8010.12 (revision 1243). The version stays exact, not a range.
+- **Unchanged, and worth knowing.** There is no lock file, so npm checks each tarball against the registry's own integrity record, not against one we pinned. `npx playwright install chromium` fetches the browser from Playwright's download host, as before. Both were true of 1.56.1. A lock file with integrity (or `npm ci`) would pin the first. Not a condition.
+- **Trial runs at GitHub before joining.** The README asks for this too: the hosted ubuntu-24.04 image has other libraries than dev-ops's machine, and the run is without `--with-deps`.
+
+Answer: **yes** to the patch, after green trial runs at GitHub.
