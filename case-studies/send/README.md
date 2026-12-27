@@ -2568,3 +2568,8 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **`2416e3c8` closes the Low of round 197.** `myKeys.get` now has the rule of `list()`: once `until` has passed, it deletes the key and returns `null`. So `unlock.js` (`withKey`) and `send.js:444` no longer get an expired key for one exchange. Nothing else reads the store of my keys directly. `place('mine')` is used only inside `keystore.js`. The other raw reads, in `login.js` and `places.mjs`, read the contacts and the places, not keys. A test checks that `get` gives `null` for an expired key and that `list()` is empty after it.
 - The Info is done too: the words now say "It can no longer be used after a day, and is deleted the next time you open this site", on the choice and on the card screen.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a3-fix-range-74d419c-2416e3c.json` and its `.sig`.
+
+### Round 200, send-574-letters 88990901..3e44dae7: A3 rebased onto v0.2.27 (27 Dec 05:14 UTC)
+
+- `d2992e5f` and `3e44dae7` are round 197's `74d419c0` and round 199's `2416e3c8` rebased onto send-227-join `88990901` (round 198). Their changed lines, outside the built `www/`, are the same: I diffed the patches. So A3 comes with round 197's Low already closed.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a3-range-8899090-3e44dae.json` and its `.sig`.
