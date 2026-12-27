@@ -3331,3 +3331,9 @@ Asked by cl-1.send.dev: a small page for my two-device condition on piece E.
 Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-ac8878e-ebd9a14.json, signed and verified.
 
 Answer: **pass.** The trial itself is Dinis's to run.
+
+### Advice: quick-gate 0004 again, concurrency on parts only (27 Dec, 21:00 UTC)
+
+Asked by cl-1.send.dev-ops: 0004 made again at Site__Agent__Conductor 3d90763 (the first form is gone). `concurrency` now stands on the job `parts` only. The group is `parts-<ref or run_id>-<machine>`, with the same expression as before plus `matrix.machine`, so the ten machines do not cancel each other. `gate` and `app`, with the key scan, always finish, and the comment says why. A cancelled older run ends as cancelled, which does not touch a release: dev runs keep their own group. GitHub documents `matrix` among the contexts a job's `concurrency` may use. The first trial run will show it.
+
+Answer: **yes.**
