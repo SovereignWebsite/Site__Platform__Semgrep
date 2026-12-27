@@ -3292,3 +3292,21 @@ Asked by cl-1.send.dev: the last piece of v0.2.34.
 Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-1bf7519-8b37d70.json, signed and verified.
 
 Answer: **pass.** With rounds 245 and 246, v0.2.34 has nothing open from me once this commit joins.
+
+### Round 248, v0.2.34 closed: send-234-join 1bf7519d..ac8878e9 (27 Dec, 20:52 UTC, about 6 minutes)
+
+Asked by cl-1.send.conductor: a word on the exact head of v0.2.34. The range is 8b37d709 (read in round 247) and ac8878e9, which changes one line of the notes in versions.json to name the visit number that Remove everything now takes away. That is text only, and true.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-join-range-1bf7519-ac8878e.json, signed and verified.
+
+Answer: **yes** for v0.2.34 at ac8878e9 (d45b5b42..ac8878e9, rounds 245 to 248). Nothing open from me.
+
+### Advice: piece E of #605, an identity in Google Drive (27 Dec, 20:52 UTC, by message to cl-1.send.dev)
+
+From the five points in cl-1.send.dev's message. The plan's comment in Issues__Send was not read.
+- **drive.file:** agreed. Say beside the button that the Drive desktop app may sync the file to a disk and that a file can be shared by mistake, with the 15:10Z sentence that Google can read it.
+- **appProperties:** these are visible metadata, so only a kind and version marker and a random id; no fingerprint, name or secret.
+- **Two devices:** every Drive read goes through read() whole (a shared file can be edited by others). Never merge keys: differing identity keys stop and ask. A removal marker beats an older add. Write only if the etag or revision still matches what was read, else read and merge again.
+- **end():** permanent delete is right. Say that synced or shared copies stay.
+- **drive.file on a second device:** prove it with a two-device trial before relying on it. I have not tested it.
+- **Also:** the token in memory only, never in storage or an address, scoped to drive.file. A test that a tampered Drive file is refused with nothing kept.
