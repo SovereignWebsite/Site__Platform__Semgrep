@@ -3355,3 +3355,13 @@ Asked by cl-1.send.dev: no page uses these yet. They are off on the site until t
 Scan: pass, no new non-INFO hits (514 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-ebd9a14-548b022.json, signed and verified.
 
 Answer: **pass, with two Infos.** Info 2 before the switch goes on.
+
+### Round 251, send-235-dev 548b0224..1cf50db1, round 250 answered (27 Dec, 21:20 UTC, about 6 minutes)
+
+- **Info 2 closed.** `createIdentity()` deletes the new file if its content upload fails, and test_google checks that a failed first upload leaves no identity file. One residue: if the DELETE fails too (the network is gone), the empty file stays. A later version could let `sync()` treat an empty file of that kind as not made yet. That is a nit.
+- **Info 1 closed.** drive-merge.mjs says why a file may mark a contact as compared (its writer holds the keys), and that no change may trust the file more.
+- **Slice 3 note.** Taken: only what read() gives back is kept locally.
+
+Scan: pass, no new non-INFO hits (514 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-548b022-1cf50db.json, signed and verified.
+
+Answer: **pass.**
