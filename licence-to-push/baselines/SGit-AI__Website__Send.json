@@ -4412,6 +4412,15 @@
    "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "49822380846af6c1",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:50",
+   "verdict": "false positive",
+   "reason": "a build tool: the text is escaped with esc() first, and the address it makes a link of can hold only [\\w/-], so no quote or tag gets in (read 27 Dec, S-09, round 224, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

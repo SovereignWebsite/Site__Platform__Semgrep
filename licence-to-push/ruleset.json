@@ -30,8 +30,8 @@
   "tuning": [
     {
       "rule": "missing-integrity",
-      "drop_when_line_matches": "rel=\"canonical\"",
-      "reason": "a canonical link loads nothing, so subresource integrity does not apply (triaged 10 Dec, Site__Agent__Security)"
+      "drop_when_line_matches": "rel=\"(canonical|license|alternate)\"",
+      "reason": "a canonical, license or alternate (hreflang) link loads nothing, so subresource integrity does not apply (canonical triaged 10 Dec, Site__Agent__Security; license and alternate 27 Dec, S-09 rounds 207 to 224, SG/Send)"
     },
     {
       "rule": "jquery-insecure-method",

@@ -2876,3 +2876,17 @@ cl-1.send.dev's plan, received by message, on Dinis's decision: no words and no 
 - **A4, "Sign out":** with no words, signing out protects nothing on a shared device. The key stays, and anybody at this browser can choose the identity again. **The page must say so beside the button:** "Signing out keeps this identity in this browser: anyone who uses this browser can choose it again. To remove it, use Delete this identity." Without that sentence, people will take "Sign out" for what it means elsewhere.
 - **D, an identity per tab** (`sessionStorage`, last used as the default, its own database and storage prefix): right. Each tab names its identity in its header. Sign out and delete act only on the identity of their own tab. A test with two tabs should show that one tab's sign-out leaves the other's identity and key untouched.
 - Yes to the plan with those additions.
+
+### Round 224, send-233-join 42e1f157..3434500d: v0.2.33 begins, cards whose message is in words (27 Dec 15:34 UTC)
+
+- **`3434500d` (#525), `drawn/words.mjs`:** a card whose large words, alone or above one of our drawings, hold the marks.
+  - It changes only the maker. The card names where its marks are, in the band of round #555's format, so every reader since v0.2.20 opens it unchanged.
+  - The words are drawn on a canvas with `fillText`, never as HTML, and they also go into the picture's alt text as text.
+  - **Most important for people:** the words are on the picture for everybody. The card creator says so under the box: "Everybody who sees the picture can read it." The message itself stays in the marks, encrypted as before.
+  - `engine.mjs`: a drawing made while somebody types keeps its own plan cache, so it never fills the shared one. `message-card.mjs` and `live.mjs` take a drawing as an object.
+- **`6bddcb19`, `d40e8f0c` (#601):** "Open a letter" beside "Make my card". In an example, an address with a page becomes a link. `say()` escapes the text first, and the path it links can hold only `[\w/-]`, so no quote or tag can get in. The bare address stays text.
+- **`b6175fc7`:** six more of our own storage names explained on /keys/.
+- **`unlock.js`:** the name box is shown again when `ENAME` is thrown, closing round 222's nit.
+- **The rest is tests and data:** `tests/run.mjs` now refuses a check hidden behind a comment, and two tests that had not run for days run again. Also the Portuguese of /learn/, the v0.2.33 notes, and v0.2.32 kept served.
+- **A rule tuned, in this repository:** `missing-integrity` now drops a line with `rel="canonical"`, `rel="license"` or `rel="alternate"`. None of them loads anything, so integrity does not apply. Rounds 207 to 224 had baselined such lines one page at a time, and this round brought 20 more. With the tuning, 97 more lines are dropped and the open count falls by 51. `html-in-template-string` at `tools/use-cases/pages.mjs:50` (the `say()` above) baselined as a false positive.
+- The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.33-range-42e1f15-3434500.json` and its `.sig`.
