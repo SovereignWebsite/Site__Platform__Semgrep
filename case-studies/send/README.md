@@ -2718,3 +2718,13 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
 - `letter.py`, `agent.py` and `/test-agents/` are the same files as round 212's `c00dbe68`. The page "What a letter proves" and `letter-read.js` are those of round 214's `9423684b`. `tests/run.mjs` and `ci.yml` are the two-at-a-time change of "Advice: two parts of the tests at a time" (11:48 UTC). All checked with `git diff`.
 - New here: `d1686f73`, `letters.js` asks for a picture again only after a press of "Try this picture again", not on every scroll. The SHA-256 check stays. `043c72b6` and `0cc1edc6` are tests only. `dc93b22f` holds the notes and a features row.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.30-range-086dd57-e02f46b.json` and its `.sig`. **Yes for v0.2.30 at `e02f46b2`**; the release is Dinis's call.
+
+### Round 216, send-576-use-case e02f46b2..17e0d7b5: the use case "Write to each other" (27 Dec 12:37 UTC)
+
+- **The page** `/use-cases/write-to-each-other/` is generated from `use-cases.json`. It is a closed page (`QUIET` in `sitekit.py`): no counter, and `connect-src` shut, which `test_obs` checks. `letter-case.js` loads the pinned API from our own origin. After one press it opens `swap.js showCard` in the page's box: the name, then the card, made in the browser. There is no new cryptography and nothing is sent.
+- **Its questions, against what a letter proves (round 213):** "Can somebody else read a letter? No…", "How do I know who wrote it?" (only after comparing, and the stamp is no proof), "Can they show my letter to others? Yes… Write in it what you would sign", the key for one exchange, and 800 bytes all hold.
+- **Info, three sentences that say a little more than the code does:**
+  - The summary on the list of use cases says "you can check who wrote them". Say "and, once you have compared a number, who wrote them", as the page's own answer says.
+  - "We get nothing and keep nothing" is true of this page. But the other person opens the letters on /open/, which sends the counting step `secret.read` (name only). Say "We get nothing of your card or your letters".
+  - Step 2 says "Up to 800 letters and signs". The limit is 800 bytes, fewer with accents or emoji, as the questions say.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p1-range-e02f46b-17e0d7b.json` and its `.sig`.
