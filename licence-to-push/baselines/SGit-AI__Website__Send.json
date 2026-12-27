@@ -4223,6 +4223,33 @@
    "reason": "<link rel=\"license\"> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 207, send-228-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "ca1337b06e48801a",
+   "rule": "no-replaceall",
+   "where": "tests/test_lang_keys.mjs:39",
+   "verdict": "false positive",
+   "reason": "test code under Node 22, which has replaceAll; style rule only (read 27 Dec, S-09, round 210, send-229-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "becb0b8f8ee4af79",
+   "rule": "javascript-confirm",
+   "where": "website/assets/app/ui.js:123",
+   "verdict": "false positive",
+   "reason": "sure(): the one place where the page asks the browser's own yes or no before deleting or stopping; the questions were each baselined before at their call sites and now come through here (read 27 Dec, S-09, round 210, send-229-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "4d530ab8cdc052a9",
+   "rule": "javascript-confirm",
+   "where": "www/r/<build>/assets/app/ui.js:107",
+   "verdict": "false positive",
+   "reason": "the built copy of website/assets/app/ui.js sure(); same reason (read 27 Dec, S-09, round 210, send-229-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
