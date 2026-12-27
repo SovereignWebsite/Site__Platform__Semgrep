@@ -2471,3 +2471,15 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - `9683042a` is round 187's `e6b78f59` rebased onto send-226-join `7f47309e`; its changed lines are the same (diff of the two patches).
 - **`f56ec0ac` puts Advice: #574 question 3 right.** `readRecord` now needs `purpose`: it throws a `TypeError` when the caller names none, and refuses a record of any other purpose with the usual `record` sentence. `signed.js` passes `secret` from `unwrap()` and `file` from `checkFile()`. Those are the only two callers in the site. A name that is not a purpose (even `toString`, which `PURPOSES[...]` would find on the prototype) never equals a decoded purpose, so it fails closed. Tests cover the other purposes and a missing one. The letter reader of A2 is to pass `text`.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-range-7f47309-f56ec0a.json` and its `.sig`.
+
+### Round 190, send-574-letters f56ec0ac..2ce0fe16: the letter format on the site (27 Dec 03:21 UTC)
+
+- **`assets/secret/letter.mjs`** is the trial's `letter.mjs` (Site__Agent__Conductor `send.crm/letter/`, dev). `diff` shows only the header and `purpose: 'text'` in `readRecord`. **It carries Advice: #574 question 1 as I gave it:**
+  - everything inside is filled with zeros to a fixed 1,920 bytes, so every letter is 2,469 bytes, whatever its text or writer;
+  - the reader refuses any other length, a text length that does not fit, and padding that is not all zeros.
+  - The writer refuses what does not fit, and the signature stays over the text without the zeros.
+  - The other answers stand too: two days ahead refused; unwrap and GCM failures share "damaged"; the record checked against the card inside and my own card; purpose `text`, no name, no kind.
+- **The drawings:** `stamp.mjs` and `envelope.mjs` draw; `drawn/index.mjs` holds their patches, so what is drawn and what is read come from one place. The two reader entries go at the end of `ALL`, so the numbers of the drawings before them stay the same. `test-agents` gets the same plans. Data only.
+- `key-card.mjs`: `Object.hasOwn(PURPOSES, wanted)`, the Info of round 189. Good.
+- No page uses letters yet. The pages that read and write them (/open/, the home page) come next. That is where the stamp rules (a pattern redrawn from the checked key, and "the stamp helps you recognise, only the compared number proves") and "Written for your key" have to show.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-range-f56ec0a-2ce0fe1.json` and its `.sig`.
