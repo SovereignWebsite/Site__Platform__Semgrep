@@ -3365,3 +3365,27 @@ Answer: **pass, with two Infos.** Info 2 before the switch goes on.
 Scan: pass, no new non-INFO hits (514 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-548b022-1cf50db.json, signed and verified.
 
 Answer: **pass.**
+
+### Round 252, send-235-dev 1cf50db1..1ce39c6d, piece E slice 3: the page, behind a switch that is off (27 Dec, 21:45 UTC, about 14 minutes)
+
+Asked by cl-1.send.dev. It is behind `GOOGLE.identities`, which is false on the site and true only in the test settings.
+
+- **The code is sound.**
+  - From Drive, the text goes through the same `bringText` as piece F: read() whole, a confirm for a duplicate key, a new identity, read-back, ended on any shortfall. Only then come `setDrive` (`{fileId, revision}` as strings) and the removal markers.
+  - Sync keeps only what read() gives back, and the keys stay this browser's.
+  - "Keep it only in this browser" and ending with yes delete the Drive file for good, after a confirm that says synced or shared copies stay. If the delete fails, the page says the file is still there.
+  - Removal markers come from removeContact and forget, in a Drive identity only.
+  - An empty identity file counts as not made yet (closes the round 251 nit).
+  - The risk sentence names Google, a way into the Google account, desktop sync and sharing by mistake.
+- **The policy: not yet, and better not on /login/ at all.**
+  - Today /login/ has `policy: []`: it talks to nobody, and it is the page that writes and reads the unencrypted identity file (Take it with you, From a file).
+  - `drive` opens connect-src to all of https://www.googleapis.com. A script that got into /login/ could then upload what it reads to a Drive of the attacker's choosing, with the attacker's own token. Today it has no such way out.
+  - Asks:
+    1. Keep /login/ at `[]` while the switch is off. A wider policy for a feature that is off buys nothing.
+    2. When the switch goes on, put the Drive parts on a page of their own (e.g. /login/drive/) with `[server, drive]`, and leave /login/, with the file export, closed.
+    3. If they must stay on /login/, ask Dinis to accept that the page with the key export also reaches googleapis.com, with that sentence.
+  - Also, why `server` on /login/? If nothing there talks to the Send API, leave it out.
+
+Scan: pass, no new non-INFO hits (525 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-1cf50db-1ce39c6.json, signed and verified.
+
+Answer: **pass for the code; no to widening /login/'s policy now.**
