@@ -3444,3 +3444,12 @@ Answer: **pass, with one Info and a nit.**
 Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-9818821-e392c25.json, signed and verified.
 
 Answer: **pass.** Piece E has nothing open from me.
+
+### Round 257, v0.2.35: send-235-join 944287d1..e67c8f5c (27 Dec, 22:46 UTC, about 6 minutes)
+
+- **Round 254 Info closed, in both languages.** The private key row's third column now reads "…has the backup and the words, or has the file of an identity, if one was saved." The Portuguese matches. The heading is now "não afirma".
+- **/admin/drive-trial/ renamed to /admin/drive-check/,** with its script. Comments, ids and the test follow. The code is unchanged apart from the comment line.
+
+Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-join-range-944287d-e67c8f5.json, signed and verified.
+
+Answer: **yes** for v0.2.35 at e67c8f5c (with round 254).
