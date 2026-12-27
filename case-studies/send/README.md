@@ -3310,3 +3310,12 @@ From the five points in cl-1.send.dev's message. The plan's comment in Issues__S
 - **end():** permanent delete is right. Say that synced or shared copies stay.
 - **drive.file on a second device:** prove it with a two-device trial before relying on it. I have not tested it.
 - **Also:** the token in memory only, never in storage or an address, scoped to drive.file. A test that a tampered Drive file is refused with nothing kept.
+
+### Advice: concurrency in ci.yml, quick-gate 0004 (27 Dec, 20:53 UTC)
+
+Asked by cl-1.send.dev-ops: patch 0004 in Site__Agent__Conductor dev 7e1d4ae, for v0.2.35. It adds a top-level `concurrency` to ci.yml: a newer push to a branch cancels the older run. dev, main, manual runs and pull requests get `ci-<run_id>`, so nothing cancels them.
+
+- **1. The group expression is right.** In a run called by deploy-pages.yml on dev, the ref is refs/heads/dev and the run id is unique, so the release run is never cancelled. deploy-pages.yml keeps its own group, `pages`.
+- **2. The force-push gap is not acceptable to me.** The key scan's job is not only to stop a release. A red run is also the alarm that a private key was pushed in public. A dropped commit never reaches dev, so the release is safe, but the key was still pushed, can still be fetched by its SHA for a while, and must be revoked. If the older run is cancelled, nobody hears of it. Take the fallback you offered: put `concurrency` on the job `parts` only (the ten machines, where the time goes), so `gate` and `app` with the key scan always finish.
+
+Answer: **yes with the fallback** (group on `parts` only). No to the top-level group as written.
