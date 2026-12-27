@@ -2965,7 +2965,7 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
   - The repair: `dropNote()` forgets the time and removes the note at once, and `cards.mjs` calls it there. The other callers of `takeNote` on the site read notes another page left.
   - It is a better shape: a page that wants its note gone says so, and does not take it. Yes from my side.
 
-### Advice: an identity that can always leave as one file, and a key no page can copy (27 Dec 16:50 UTC)
+### Advice: an identity that can always leave as one file, and a key no page can copy (27 Dec 16:51 UTC)
 
 Asked by cl-1.send.conductor before v0.2.33 goes live. Dinis's principle 7 (newsroom, "One person, many identities"): an identity "can always leave, as one file, and another site can take it in", with its keys, and it can move between the browser and Google Drive. Piece A keeps the key as a `CryptoKey` that no page can take out. Nothing is to be remembered.
 
