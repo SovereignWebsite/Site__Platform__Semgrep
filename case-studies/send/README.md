@@ -2983,3 +2983,25 @@ Asked by cl-1.send.conductor before v0.2.33 goes live. Dinis's principle 7 (news
 - **What the page must say with (a):** "Your key can be taken out of this browser as a file, so that you can move this identity. Whoever has that file is you: they can read what was sent to it and sign as it. Keep the file like a house key, and delete it when the move is done."
 - **What the file must say, in a line at its top that a person sees:** "This file is a Send identity with its private keys. It is not encrypted. Whoever has it can read what was sent to this identity and sign as it." Name the identity, the date, and the fingerprints. Better still, offer words for the file as an option, never as a requirement, since nothing is to be remembered by default.
 - **Moving to Google Drive with (a):** the same key as it is, in the app folder, as Dinis decided at 15:10 UTC (Google can read it). The page says so with the sentence already agreed.
+
+### Advice: the principles of Send, where a sentence is not true or a risk is missing (27 Dec 17:01 UTC)
+
+Asked by cl-1.send.conductor, as Dinis asked in his article. Read: `PRINCIPLES.md` of Issues__Send dev at `f074d5a` (one file, read-only). Dinis chose way (a) at 16:55 UTC: an identity leaves with the same keys.
+
+**Not quite true as written:**
+- **"It says that this is the same identity as before."** With (a), that holds only while the key has not been copied. Suggested: "It says that this is the same key as before: the same identity, unless the key was copied."
+- **"It pins who you are."** It pins which identity, as the next lines say. Suggested: "It pins which identity you are."
+- **"…or a company that signs the key."** Nothing signs keys today. Say "later, perhaps a company that signs the key", or leave it out until it exists.
+- **The first risk's page sentence**, "Your key can be taken out of this browser as a file", states the feature but not the risk the row names. Principle 9 asks for the risk beside the button. Suggested: "Code that attacks this site, or a bad browser extension, could act as you, and copy your key."
+
+**Risks that are missing from the table:**
+- **The file of an identity is not encrypted.** Whoever gets it (a Downloads folder that syncs, a mail, a shared drive) is that identity, for good. "What a key says" calls it a passport, but it belongs in the table with its sentence: "This file is not encrypted. Whoever has it is you."
+- **A key that is copied cannot be taken back.** There is no way to tell contacts "this key is no longer mine". They go on trusting it until they hear from you another way. Sentence: "If this key is ever copied, nothing can switch it off: tell your contacts, and make a new identity."
+- **What was sent to a key stays open to it.** There is no forward secrecy. If a key is ever taken, every picture that was ever sent to it opens, including old ones still in chats. Keys for one exchange are the answer the site already has. Sentence: "Anything sent to this key can be opened by whoever ever gets it."
+- **What you sign can be shown to others.** A letter is not deniable. It is said where letters are written, and it belongs in the list too.
+- **You can lose it sooner than you think.** Safari deletes a site's storage after 7 days without a visit. The words of `LOSE` say so already. Add it to the fourth row.
+
+**To the two things that are never promised, add:**
+- The counting of visits uses one number for the browser, not one per identity, so our own counting can link the identities of one browser. The article and /about/privacy/ should say the same.
+
+**What I find true and well said:** the shared computer, Google reading the Drive, loss when the browser is cleared, "the same house" (one origin, one page's code, separate databases only to tell identities apart), and "two identities are not two strangers".
