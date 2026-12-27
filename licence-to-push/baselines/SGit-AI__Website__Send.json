@@ -4277,6 +4277,141 @@
    "reason": "a build tool that draws SVG for the use-case pages from fixed colours and numbers; no visitor text goes in (read 27 Dec, S-09, round 217, send-576-use-case-2)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "c99c74163b9d22cc",
+   "rule": "missing-integrity",
+   "where": "www/learn/problems/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "1ec344aa700cd641",
+   "rule": "missing-integrity",
+   "where": "www/learn/problems/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "784661f4accfa393",
+   "rule": "missing-integrity",
+   "where": "www/learn/problems/letter/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "ddd1203f69f390c3",
+   "rule": "missing-integrity",
+   "where": "www/learn/problems/letter/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "53109ade94d095c6",
+   "rule": "missing-integrity",
+   "where": "www/learn/start/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "44e4f341e13c9382",
+   "rule": "missing-integrity",
+   "where": "www/learn/start/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "fcd80e731f532754",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/index.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "2bb95f9fc7505f4e",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "8f17c86015b26c6d",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "7f709ffd84f0b77c",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/letter/index.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "8a30197e7bbc2a7b",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/letter/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "1212f5863ae19fc8",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/problems/letter/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "92df5d91a1f22ef6",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/start/index.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "1d9487f7861c765b",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/start/index.html:32",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "944308559b71a492",
+   "rule": "missing-integrity",
+   "where": "www/pt/learn/start/index.html:33",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> or <link rel=\"alternate\" hreflang> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 218, send-231-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

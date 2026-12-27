@@ -2737,3 +2737,17 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
 - **Still open from round 216:** the summary on the list says "you can check who wrote them", and step 2 still says "letters and signs" (a shorter word is in, but the limit is 800 bytes). Both are wording, not stops.
 - An envelope drawing for the answer, and "Your card is the picture of your key" before the button: text only.
 - **Triage:** `html-in-template-string` at `tools/use-cases/draw.mjs` lines 17 and 18 (a build tool drawing SVG from fixed colours and numbers) baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p1b-range-29f6694-ebb5594.json` and its `.sig`.
+
+### Round 218, send-231-join e02f46b2..71dfe734: v0.2.31 (27 Dec 13:07 UTC)
+
+- **Round 216's wording, done:** `1bd9f4d0` and `71dfe734` (cl-1.send.dev's `2546bd88`, and one sentence put better by the conductor). The summary now says "Only the other person can read them. Compare a number once, and you know whose letters they are." That is true: once the number is compared for that card, a letter signed by it is theirs. Step 2 says "Up to 800 bytes: about 800 plain letters, fewer with accents or emoji". With round 217's "Neither your card nor your letters ever come to us", all three Infos of round 216 are closed. `29f66944` and `ebb55943` are rounds 216 and 217.
+- **`3ddd5d82` (#509):** the panel on /keys/ counts the records of my keys and of my contacts with IndexedDB's `count()`, or `m.size` for a tab account. It reads none of them: no name and no key material. A count that fails says so.
+- **`54ed4c13` (#581, #598):**
+  - The Portuguese of /learn/start/, /learn/problems/ and /learn/problems/letter/, and three new checks in `lang.py`:
+    - a sentence must be in a file its page loads;
+    - a page that quotes what another page shows must use the same words;
+    - a short `{}` must not take half a sentence.
+  - I put all 1,402 sentence pairs of the changed language files through a rough test: a negation in one language and none in the other. 19 matched. All of them said the same thing in both: mostly "sem" for "without", "ainda por comparar" for "not compared", and "Não foi possível contar" for "Count unavailable". None was turned round.
+  - In /sent/ the name of a file has `translate="no"`, so a browser's translator leaves it as it is.
+- `911fa2d9`, `11c5612d`: tests only.
+- **Triage:** 15 `missing-integrity` WARNINGs on the new and translated help pages are all `<link rel="license">` and `<link rel="alternate" hreflang>`, which load nothing. Baselined as false positives. Teaching the rule to skip those `rel` values is on my list of rules to tune. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.31-range-e02f46b-71dfe73.json` and its `.sig`. **Yes for v0.2.31 at `71dfe734`**; the release is Dinis's call, after v0.2.30.
