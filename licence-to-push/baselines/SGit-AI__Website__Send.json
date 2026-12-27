@@ -4259,6 +4259,24 @@
    "reason": "<link rel=\"license\"> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 213, send-576-letter-page)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "37ca025cbd911b92",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:17",
+   "verdict": "false positive",
+   "reason": "a build tool that draws SVG for the use-case pages from fixed colours and numbers; no visitor text goes in (read 27 Dec, S-09, round 217, send-576-use-case-2)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "4e3c3b5919c1b312",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:18",
+   "verdict": "false positive",
+   "reason": "a build tool that draws SVG for the use-case pages from fixed colours and numbers; no visitor text goes in (read 27 Dec, S-09, round 217, send-576-use-case-2)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

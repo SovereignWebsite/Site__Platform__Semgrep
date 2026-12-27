@@ -2728,3 +2728,12 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
   - "We get nothing and keep nothing" is true of this page. But the other person opens the letters on /open/, which sends the counting step `secret.read` (name only). Say "We get nothing of your card or your letters".
   - Step 2 says "Up to 800 letters and signs". The limit is 800 bytes, fewer with accents or emoji, as the questions say.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p1-range-e02f46b-17e0d7b.json` and its `.sig`.
+
+### Round 217, send-576-use-case-2 29f66944..ebb55943: "Write to each other", five repairs (27 Dec 12:44 UTC)
+
+- `29f66944` holds round 216's page as the conductor joined it: no change to its code or data against `17e0d7b5`. `ebb55943` changes text and drawings only.
+- **"Neither your card nor your letters ever come to us"** replaces "We get nothing and keep nothing", round 216's second Info. True as far as I checked: keys and cards live in the browser's own IndexedDB, or only in memory for a tab account, and letters are pictures. The counting step on /open/ carries no part of either. An account's sealed key is the key that encrypts, encrypted, and is neither a card nor a letter.
+- **"Only the browser where their card was made opens it", and "the picture of a card opens nothing, so it may lie in the chat":** true. `letter-read.js` tries only my keys that have a card. A backup brings back the key that encrypts but never a card's key that signs (`restoreSigningKey` is used nowhere in `assets/app`). A card holds only public keys.
+- **Still open from round 216:** the summary on the list says "you can check who wrote them", and step 2 still says "letters and signs" (a shorter word is in, but the limit is 800 bytes). Both are wording, not stops.
+- An envelope drawing for the answer, and "Your card is the picture of your key" before the button: text only.
+- **Triage:** `html-in-template-string` at `tools/use-cases/draw.mjs` lines 17 and 18 (a build tool drawing SVG from fixed colours and numbers) baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p1b-range-29f6694-ebb5594.json` and its `.sig`.
