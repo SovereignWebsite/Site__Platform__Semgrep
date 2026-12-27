@@ -2964,3 +2964,22 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
   - The first version (advice of 15:46 UTC) broke /tools/cards/ "Try it". That page leaves a note, opens /secret/ in a new tab (which gets its own copy of `sessionStorage`), and cleared its own note with `takeNote()`. Once the page refused its own note, the encrypted card stayed in its tab for up to a minute. The whole set of tests found it before it joined.
   - The repair: `dropNote()` forgets the time and removes the note at once, and `cards.mjs` calls it there. The other callers of `takeNote` on the site read notes another page left.
   - It is a better shape: a page that wants its note gone says so, and does not take it. Yes from my side.
+
+### Advice: an identity that can always leave as one file, and a key no page can copy (27 Dec 16:50 UTC)
+
+Asked by cl-1.send.conductor before v0.2.33 goes live. Dinis's principle 7 (newsroom, "One person, many identities"): an identity "can always leave, as one file, and another site can take it in", with its keys, and it can move between the browser and Google Drive. Piece A keeps the key as a `CryptoKey` that no page can take out. Nothing is to be remembered.
+
+- **The hard fact first:** in Web Crypto, a key that can be taken out at any time is extractable, either directly or through `wrapKey`, which also needs an extractable key. And whatever the person's own press can do, a script on our origin can do too. So "can always leave" and "no page can copy it" cannot both hold for the same key with nothing to remember.
+- **(b) protects about as little more than (a) as the conductor guesses.** A second, extractable copy beside the used one can be read by the same script that would read (a). Without words, it cannot be encrypted with anything that script cannot also reach. (b) is more code for the same exposure. Do not build it.
+- **(a), extractable from the start, is the honest choice if principle 7 holds for every identity at any time.** What it gives up: a script on our origin, from a bad dependency or a fault of ours, could copy the key out and use it elsewhere, for good, not only while the page is open. What still stands against that: a strict policy (`script-src 'self'`, /secret/ talking to nobody), no code from other hosts, the pinned API with its manifest checked by the gate, and the reviews. That is a real but smaller line than "cannot be copied".
+- **(c), a better shape if the extra work is wanted:** keep the working key not extractable. "Take it with me" makes a **new** key pair for the file. It re-encrypts what the identity keeps (contacts, the list of what was sent, the keyring) to the new key, and the old key **signs** "my key is now this one" for the contacts.
+  - The browser's key is then never copyable. The cost: pictures sent to the old key before the move open only where the old key still is, and contacts must take the signed change.
+  - It also suits "move to Google Drive": the Drive gets the new key, and the browser's stays unexported.
+- **My advice to bring to Dinis:**
+  - (a) for v0.2.33 if moving must work now: simple, honest, and the page says it.
+  - (c) as the aim, if he wants the browser key never to be copyable.
+  - Not (b).
+  - If (a), the words of round 225 ("no page can copy it out") must change in the same release, or the page will promise what the code no longer does.
+- **What the page must say with (a):** "Your key can be taken out of this browser as a file, so that you can move this identity. Whoever has that file is you: they can read what was sent to it and sign as it. Keep the file like a house key, and delete it when the move is done."
+- **What the file must say, in a line at its top that a person sees:** "This file is a Send identity with its private keys. It is not encrypted. Whoever has it can read what was sent to this identity and sign as it." Name the identity, the date, and the fingerprints. Better still, offer words for the file as an option, never as a requirement, since nothing is to be remembered by default.
+- **Moving to Google Drive with (a):** the same key as it is, in the app folder, as Dinis decided at 15:10 UTC (Google can read it). The page says so with the sentence already agreed.
