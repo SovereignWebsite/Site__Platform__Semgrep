@@ -3126,3 +3126,14 @@ Asked by cl-1.send.dev-ops: patch 0001 in Site__Agent__Conductor 40b35df (site/f
 - **Trial runs at GitHub before joining.** The README asks for this too: the hosted ubuntu-24.04 image has other libraries than dev-ops's machine, and the run is without `--with-deps`.
 
 Answer: **yes** to the patch, after green trial runs at GitHub.
+
+### Round 238, send-234-dev 80a05bab..da26a4dd (27 Dec, 18:54 UTC, about 8 minutes)
+
+Asked by cl-1.send.dev: the last part of round 233 Info 2. The range d45b5b42..da26a4dd is 80a05bab (read in round 237) and da26a4dd, which puts one name rule in secret/name-rule.mjs.
+
+- **One rule.** key-card.mjs `cleanName` now refuses any name for which `nameOk` is false. `nameOk` checks for a non-empty string that equals its own NFC and trim, at most 64 UTF-8 bytes, with no control, line or direction characters. That is the same test as the old inline one, so cards from strangers are read exactly as before. accounts.mjs re-exports `fits` from the same module, and `fits` now returns '' unless `nameOk` takes its result. So a name of an identity can no longer be one the card refuses, by construction, not only by matching regexes. test_accounts checks this on 2,000 seeded made-up names, including combining marks, U+202E, U+200F, U+2028, U+061C, NUL and a surrogate pair.
+- **Loading.** accounts.mjs (app) imports ../secret/name-rule.mjs. Same origin, no side effects at load.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-80a05ba-da26a4d.json, signed and verified.
+
+Answer: **pass.** Round 233 Info 2 is closed for good. For piece F (the identity file) I sent cl-1.send.dev, by message, the file's first line from the principle 7 advice, word for word, and ten points for the writer and the reader: a file name with no secret, version and kind fields, a size limit and strict format, key-match probes, ask before replacing, a bounded KDF cost if optional words are used, the risk sentence, a reminder to delete the file, and a test that a changed file is refused.
