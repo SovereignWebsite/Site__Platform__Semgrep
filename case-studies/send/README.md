@@ -3097,7 +3097,7 @@ Asked by cl-1.send.conductor: now that an identity's key may leave, may a tab id
 4. **Tests.** A reload keeps the same fingerprint. A new tab (not a copy) has no key. `end()` leaves nothing in sessionStorage, localStorage or IndexedDB. A key for one exchange still never leaves.
 5. **Or keep it as it is.** An identity that ends after a day already gives a lasting key with the same risks, and a tab identity can stay "this page only". Both are honest. The choice belongs to the owner.
 
-### Round 236, v0.2.33 head: send-233-join f3e7872c..d45b5b42 (27 Dec, 18:42 UTC, about 5 minutes)
+### Round 236, v0.2.33 head: send-233-join f3e7872c..d45b5b42 (27 Dec, 18:41 UTC, about 5 minutes)
 
 Asked by cl-1.send.conductor: extend the round 235 yes to d45b5b42. The one commit changes only tests/test_browser_notes.mjs: a tab identity now has its key at once, so the test waits for the key and no longer for #make-key. website/ is unchanged.
 
