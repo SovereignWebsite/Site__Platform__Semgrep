@@ -3188,3 +3188,18 @@ Asked by cl-1.send.dev: its answer to round 239.
 Scan after triage: pass (510 open, 399 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-23594be-7d417fd.json, signed and verified.
 
 Answer: **pass.** Piece F (da26a4dd..7d417fd3) has nothing open from me but two nits: the label and CRLF.
+
+### Round 242, send-234-dev 11267a8d..5f8077c2, piece F: CRLF, and no file its reader would refuse (27 Dec, 19:40 UTC, about 11 minutes)
+
+Asked by cl-1.send.dev: two commits, rebased on send-234-join 11267a8d. 7d417fd3, read in round 241, is an ancestor of 11267a8d, and identity-file.mjs, login.js, swap.js, keystore.js and secret/ are unchanged between them. 11267a8d itself ("v0.2.34 begins") was not part of this request and is not read here.
+
+- **5cadb330, round 240 CRLF nit closed.** `jsonOf` turns CRLF and a lone CR into LF before it finds the JSON and checks the sum. JSON strings cannot hold a raw CR, so no key bytes change.
+- **5f8077c2, on the conductor's request.**
+  - take() runs read() on the very text it is about to save, and saves nothing read() refuses. A refused key is never left out: the page stops and says why. A refused contact or entry is named (label, name or id), and left out only after a confirm, so a "no" saves nothing. Refusals carry `at: { list, index }`. Each round removes one item, so the loop ends.
+  - write() puts the identity's name through `fits` (else "Without a name"), and maps an old contact's `compared: false` to null.
+- **Honest words.** Beside the button and before Delete, the page now says the file holds "any access keys kept here". Access keys for a server are kept in the identity's keyring and go into the file. That is correct to say. Whoever has the file can also use those keys at their server.
+- **Still a nit.** The PEM label versus keyscan.py: the conductor's call.
+
+Scan: pass, no new non-INFO hits (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-11267a8-5f8077c.json, signed and verified.
+
+Answer: **pass.** Piece F has nothing open from me but the keyscan nit.
