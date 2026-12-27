@@ -3073,3 +3073,26 @@ Asked by cl-1.send.dev: a small range for #605. On /keys/, an identity with no k
 Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-605-keys-range-8c39b39-9ade3a4.json, signed and verified.
 
 Answer: **pass.** One Info stays open from round 233.
+
+### Round 235, v0.2.33 head: send-233-join 01a47817..f3e7872c (27 Dec, 18:35 UTC, about 6 minutes)
+
+Asked by cl-1.send.conductor: a word on the exact head of v0.2.33. cl-1.send.dev's part was read in rounds 233 and 234. New here: loadApi as one shared promise, accounts.mjs `fits()`, a warning on Keys for a tab identity, Portuguese, and tests.
+
+- **loadApi (8c39b39b).** `loadApi = () => loading ??= load().catch(e => { loading = null; throw e })`. Every caller waits for the same load, which sets `account` before it resolves, so nobody gets the API before the tab's identity is known, and a fault lets the next caller try again. Before, a second caller could get the API while `account` was still undefined. `accountNow()` then threw, so the page failed instead of using the wrong identity. A fault, not a leak, in v0.2.32 too.
+- **fits() (closes round 233 Info 2).** It is used at `start` and `rename`. It applies NFC, turns control characters and U+2028/2029 into spaces, removes U+061C, U+200E/F, U+202A-202E and U+2066-2069, folds whitespace, and stops at 40 code points or 64 UTF-8 bytes. It walks by code point (`for...of`), so it never cuts a surrogate pair. Every character key-card.mjs `cleanName` refuses is either replaced or removed, so a name of an identity cannot stop its swap. v0.2.32 identities had no names, so no stored name is left over from before.
+- **Keys for a tab identity.** keys.js passes `tabOnly: accountNow()?.keys === null`. The page says the key lives in that page only and goes on leaving or reload. The words are plain text through `h()`.
+- **Tests and Portuguese.** Test code and strings only.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-233-join-range-01a4781-f3e7872.json, signed and verified.
+
+Answer: **yes** for v0.2.33 at f3e7872c. Nothing open from my rounds 230 to 234.
+
+### Advice: a tab identity's key in sessionStorage (27 Dec, 18:35 UTC, for v0.2.34)
+
+Asked by cl-1.send.conductor: now that an identity's key may leave, may a tab identity keep it in sessionStorage for the life of the tab? My answer is yes, under way (a), with these conditions:
+
+1. **Say what "the life of the tab" really is.** Browsers restore sessionStorage with "reopen closed tab" and with session restore after a restart, and they write it to disk in their session files to do so. Duplicating a tab copies it, so two tabs then hold the same identity and key. The page should say: kept until this tab is closed, the browser may bring it back with the tab, and a copy of the tab is the same identity.
+2. **Prefer no key as text.** sessionStorage holds strings only, so the key would sit there as PKCS8 or JWK text, easy to read in devtools and to copy by any script of the origin. Better: keep the CryptoKey objects in IndexedDB (they clone without becoming text), in a database named by the tab identity's random id, with only that id in sessionStorage. If that is too much for v0.2.34, text in sessionStorage is acceptable under way (a), but say so and keep it under the identity's own prefix.
+3. **Clean up.** `end()` and sign-out remove it. The IndexedDB way needs a sweep of databases whose tab is gone, by age, since a tab's closing cannot be seen. Never localStorage.
+4. **Tests.** A reload keeps the same fingerprint. A new tab (not a copy) has no key. `end()` leaves nothing in sessionStorage, localStorage or IndexedDB. A key for one exchange still never leaves.
+5. **Or keep it as it is.** An identity that ends after a day already gives a lasting key with the same risks, and a tab identity can stay "this page only". Both are honest. The choice belongs to the owner.
