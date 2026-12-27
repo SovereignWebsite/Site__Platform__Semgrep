@@ -3096,3 +3096,11 @@ Asked by cl-1.send.conductor: now that an identity's key may leave, may a tab id
 3. **Clean up.** `end()` and sign-out remove it. The IndexedDB way needs a sweep of databases whose tab is gone, by age, since a tab's closing cannot be seen. Never localStorage.
 4. **Tests.** A reload keeps the same fingerprint. A new tab (not a copy) has no key. `end()` leaves nothing in sessionStorage, localStorage or IndexedDB. A key for one exchange still never leaves.
 5. **Or keep it as it is.** An identity that ends after a day already gives a lasting key with the same risks, and a tab identity can stay "this page only". Both are honest. The choice belongs to the owner.
+
+### Round 236, v0.2.33 head: send-233-join f3e7872c..d45b5b42 (27 Dec, 18:42 UTC, about 5 minutes)
+
+Asked by cl-1.send.conductor: extend the round 235 yes to d45b5b42. The one commit changes only tests/test_browser_notes.mjs: a tab identity now has its key at once, so the test waits for the key and no longer for #make-key. website/ is unchanged.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-233-join-range-f3e7872-d45b5b4.json, signed and verified.
+
+Answer: **yes** for v0.2.33 at d45b5b42. For v0.2.34 the conductor takes way (2) of the sessionStorage advice, with (1), (3) and (4), when Dinis wants a tab's key to last.
