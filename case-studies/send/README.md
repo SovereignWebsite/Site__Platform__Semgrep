@@ -3017,3 +3017,19 @@ Asked by cl-1.send.conductor, as Dinis asked in his article. Read: `PRINCIPLES.m
 - **`b68724ac5`:** `CLAUDE.md` and `README.md` name the principles of Send first. Text.
 - **Info:** `check.py`'s list of closed pages (line 445), which makes the gate refuse a counter or an open `connect-src`, has `/use-cases/brief-a-board/` but not `/use-cases/write-to-each-other/`. That page is closed in `sitekit.py` (round 216), but only `test_obs` checks it, not the gate. **Ask:** add it to `check.py`'s list, or let `check.py` read `QUIET` from `sitekit.py`, so that the two can never differ.
 - **Triage:** `unsafe-dynamic-method` on `PLAY[n](now)` in `game.mjs` and its built copy (`n` is a level number from our own buttons), and `html-in-template-string` at `tools/use-cases/draw.mjs:32` (build-time SVG from constants), baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.33-range-08a0dc6-bca7936.json` and its `.sig`.
+
+### Round 231, send-605-keys df3803b6..b2e9c49b: way (a), an identity's keys can leave (27 Dec 17:29 UTC)
+
+Dinis chose way (a) at 16:55 UTC (PRINCIPLES.md 7). One commit, `b2e9c49b`.
+
+- **Inside an identity, its keys are extractable** (`leaves()` is true when an identity is in use):
+  - the first key and "Make my key";
+  - both keys of a swap's card;
+  - a key restored from a backup, with its signing half;
+  - a sealed key moved from before (`move`/`unlock` take `extractable`).
+  - **A key for one exchange never is** (`swap.mine`: `leaves() && !(once && !k)`).
+- **Outside an identity nothing changes:** `keystore.put` still refuses an extractable key there.
+- **The words:** "no page can copy it out" is gone for identities. In its place, where an identity is made, on Keys and in the user area: "Your key can be taken out of this browser as a file, so that you can move this identity. Whoever has that file is you: they can read what was sent to it and sign as it. Code that attacks this site, or a bad browser extension, could act as you, and copy your key." The risk is said beside the choice, as principle 9 asks.
+- **Info, the words run ahead of the code:** there is no way yet to take an identity out as a file (no export in `assets/app`). The keys are made extractable now, so that identities made today can move later. That is right, but the page says "can be taken out of this browser as a file" today. **Ask:** until the export exists, "will be able to leave this browser as a file". Or ship the export in the same release, with the file's first line as advised ("This file is a Send identity with its private keys. It is not encrypted…").
+- Tests: `test_sealed_page` 8, including "a swap inside an identity: both keys of the card can leave; a key for one exchange cannot; outside an identity nothing can".
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605keys-range-df3803b-b2e9c49.json` and its `.sig`.
