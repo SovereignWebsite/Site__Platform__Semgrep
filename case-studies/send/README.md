@@ -2816,3 +2816,24 @@ cl-1.send.dev's plan, received by message. Nothing was built.
 - **`243d423f` closes round 221's ask.** `test_backup_restore` 7: a contact with a foreign `mineCard`, a swap file restored with a name, the sentence shown, and the key back with no card and no `signingKey`. 7 of 7 pass, as the keeper reports. I read the test; it asserts all three.
 - **Nit:** the name box is shown when at least two lines of the file hold a block. `signingFrom` also looks at the whole text. If a file ever held its two blocks without a line break, the page would ask for a name (`ENAME`) while the box is hidden. Unhide the box when `ENAME` is thrown. Not a stop.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.32-range-7cc04a5-243d423.json` and its `.sig`. Round 221's review holds for `29d59c27`. **Nothing stops v0.2.32 at `243d423f` from my side.**
+
+### Round 223, send-232-join 7cc04a57..be5807f4: v0.2.32 as the conductor joined it (27 Dec 14:43 UTC)
+
+- `be5807f4` holds cl-1.send.dev's `5aea650b` and `243d423f` (round 222) and the conductor's `4462b503`. Against `243d423f`, the only difference is one sentence in `swap.js` and its Portuguese: beside "Save a backup", a file that holds only the signing half no longer promises to bring the key back. True words. Rounds 221 and 222 hold.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.32-range-7cc04a5-be5807f.json` and its `.sig`. **Yes for v0.2.32 at `be5807f4`**; the release is Dinis's call, after v0.2.31. Round 222's nit (unhide the name box on `ENAME`) is for later.
+
+### Advice: #574, a signing-only backup file brought back by the contacts, before code (27 Dec 14:43 UTC)
+
+cl-1.send.dev's plan for v0.2.33, received by message. A key made on Keys has a backup of the key only. When it later gets a card in a swap, the second file holds only the signing key, under other words. That file cannot bring the card back today.
+
+- **Option A is sound.** Keep the rebuilt card only if a contact's `mineCard` equals its id.
+  - The id hashes both public keys. A stranger's signing key gives another id, and matching a given 128-bit id is out of reach.
+  - `mineCard` is written by this browser itself, from its own card, when a letter or answer is opened or written. A stranger cannot set it.
+  - So the contacts are a real anchor, and nothing is kept without them. The plan's reason for being stricter than step 2 is right: two files under different words are bound by nothing else.
+- **Option B binds nothing, as the plan says.** Anyone can write a letter to the old card with a signing key of their own. Do not build it.
+- **Is A worth its code?** In my view, not now.
+  - It helps only when a key without its card comes back into a browser that kept its contacts, which is rare, since a cleared browser loses both.
+  - Most of these people can simply swap again with their contacts.
+  - **Better first:** the plan's 2b, both blocks in every backup (the Keys backup too, once its key has a card), so that no new signing-only files are made and the case dies out.
+  - If A is built later: exactly as planned, with the tests listed, plus one for "a contact names another card: refused".
+- **Leave it, and say so in #574:** "a signing-only file cannot bring a card back, because nothing proves whose it is; swap again with your contacts". Honest, and no new code that handles key material.
