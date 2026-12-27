@@ -2682,3 +2682,15 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **The key file:** it reads only `card` and `opens` from `letters.mjs`'s `key.json`, never `signs`, and writes nothing. The text is framed as a stranger's (`framed`, from `agent.py`), and the name passes through `plain`. It says plainly what it cannot tell: no list, so no repeat and no "it answers yours".
 - **Tests:** another key, a damaged byte, changed text and a changed purpose (re-encrypted with the real AES key, so the signature check is reached), a newer version, a fault, a note, the same number as `letters.mjs`, and nothing written. `test_letters_way` removes its temporary folder now (the nit of round 211).
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.30-letter-py-range-086dd57-c00dbe6.json` and its `.sig`.
+
+### Advice: two parts of the tests at a time on each machine (27 Dec 11:48 UTC)
+
+Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 0002), against `tests/run.mjs` and `ci.yml` of send-229-join `086dd571`. Nothing was run.
+
+- **0001:** `tests/parts.json`, the seconds of each part as measured at GitHub. Data only.
+- **0002:** `ci.yml` adds `--at-once 2` to one `run.mjs` call. No action, permission, secret, trigger or condition changes. In `run.mjs` the first lane takes `todo.pop()` and the other `todo.shift()`.
+- **Can a part be left out, or pass without running?** No:
+  - JavaScript runs one lane at a time between awaits, so each part leaves `todo` exactly once.
+  - The end is unchanged: `rest = parts.length - done.length`. The run is red when any part failed, when any was not run (`rest`), or when none ran. A part stopped after the first failure is not pushed to `done`, so it counts as not run.
+  - Each part still gets only its own Python tools. Two parts at once can disturb each other, but that makes a test fail, not pass. The clipboard tests already have their own browser (round 186's base).
+- Yes from my side.
