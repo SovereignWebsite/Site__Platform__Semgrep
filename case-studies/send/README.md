@@ -3337,3 +3337,21 @@ Answer: **pass.** The trial itself is Dinis's to run.
 Asked by cl-1.send.dev-ops: 0004 made again at Site__Agent__Conductor 3d90763 (the first form is gone). `concurrency` now stands on the job `parts` only. The group is `parts-<ref or run_id>-<machine>`, with the same expression as before plus `matrix.machine`, so the ten machines do not cancel each other. `gate` and `app`, with the key scan, always finish, and the comment says why. A cancelled older run ends as cancelled, which does not touch a release: dev runs keep their own group. GitHub documents `matrix` among the contexts a job's `concurrency` may use. The first trial run will show it.
 
 Answer: **yes.**
+
+### Round 250, send-235-dev ebd9a14b..548b0224, piece E slices 1 and 2: merge, and the file in Drive (27 Dec, 21:12 UTC, about 12 minutes)
+
+Asked by cl-1.send.dev: no page uses these yet. They are off on the site until the two-device trial.
+
+- **drive-merge.mjs.**
+  - Keys are never merged. If the fingerprint sets differ it throws EKEYS, and the result starts from `...mine`, so Drive's copy never replaces this browser's keys.
+  - Contacts are merged by fingerprint and entries by id, as a union. The latest removal marker per item is kept, and it wins over an add that is not newer (no time counts as older).
+  - read() now checks `removed` (at most 20,000, known lists, text ids, a time) and a contact's `created`.
+- **google.js.** `identityFiles()` queries by the constant kind. `readIdentity()` checks `appProperties.kind` before fetching bytes. `createIdentity()` sets only `{kind, v, id: random hex}`. `writeIdentity()` re-reads `headRevisionId` and refuses with 'changed' unless it matches. That is check-then-write, not atomic. The window is small, and a lost update comes back at the other device's next sync, since its union still holds its additions. Acceptable.
+- **drive-identity.mjs `sync()`.** It reads, runs read() whole, merges, runs read() on the result, and writes only on the revision it read. On 'changed' it reads and merges again, three times at most. A refused file is never written over.
+- **Info 1, trust state from Drive.** When this browser's copy of a contact is not compared and Drive's is, the merge takes Drive's `compared`. So the file can mark a contact as checked. That is acceptable only because whoever can write the file already holds the keys. Say it in a comment, so that no later change gives the file more trust than the keys.
+- **Info 2, a half-made file.** `createIdentity()` first creates the file with its appProperties, then uploads the content. If the upload fails, an empty file of kind send-identity stays. `sync()` will refuse it for ever (read() fails) and never write over it, so this identity cannot sync. On failure, delete the empty file. Or let `sync()` treat an empty file of that kind as "not made yet" and write the first copy.
+- **Note, names.** The merge works on the raw JSON (`parsed`), not read()'s cleaned output, so a contact's name in Drive keeps any characters that `fits` would take out. read() runs on the result, and what is kept locally should come from read()'s output. Make sure slice 3 keeps that.
+
+Scan: pass, no new non-INFO hits (514 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-ebd9a14-548b022.json, signed and verified.
+
+Answer: **pass, with two Infos.** Info 2 before the switch goes on.
