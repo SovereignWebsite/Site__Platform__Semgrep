@@ -2912,3 +2912,13 @@ Built on the advice of 15:06 UTC. One commit, `fd8c7921`.
   - A two-tab page test is included.
 - **Info:** for an identity that lives in one tab only (`ends === 'tab'`), "Sign out" ends it, and its key goes with it (`leave` calls `end`). No sentence says so. **Ask:** beside the button in that case, "Signing out ends this tab's identity and its key, for good."
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a-range-49a4921-fd8c792.json` and its `.sig`.
+
+### Advice: the note between pages is not taken by the page that left it (27 Dec 15:47 UTC)
+
+Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-not-lost-.patch` in Site__Agent__Conductor `b46daf4`, against `pass-on.mjs` of send-233-join `3434500d`. Nothing was run.
+
+- **The fault:** on a slow connection, the home page's own `send.js` started after the page had left its note for /open/ or /secret/, took the note as its own kind, and the next page came up empty.
+- **The change:** `leaveNote()` keeps only the time of the note it left (`left`), never the note itself, so no copy of a sealed secret stays in a page that waits for Back. `takeNote()` gives `null`, and leaves the note, when the note ends with `"at":<that time>}`.
+  - The note's keys (`sealed`, `noun`, `picture`, `mark`) never include `at`, so `at` is always last and the test is exact. A note of any other page or time is taken and removed at once, as before.
+- **What changes:** if the page stops before it goes on, its note stays in this tab's `sessionStorage` until another page of ours takes it, or until `sweep()` finds it older than a minute. `sweep()` runs wherever a page can leave or take a note. That is within what the design allowed already: one tab, one minute, read once. No new reader can take it.
+- Yes from my side.
