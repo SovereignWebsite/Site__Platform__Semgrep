@@ -3280,3 +3280,15 @@ Asked by cl-1.send.conductor: one more commit on v0.2.34, cl-1.send.dev's answer
 Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-join-range-b6817e1-1bf7519.json, signed and verified.
 
 Answer: **yes** for v0.2.34 at 1bf7519d (d45b5b42..1bf7519d, with round 245). The counter's forget comes apart.
+
+### Round 247, send-234-dev 1bf7519d..8b37d709, the counter forgets after Remove everything (27 Dec, 20:46 UTC, about 8 minutes)
+
+Asked by cl-1.send.dev: the last piece of v0.2.34.
+
+- **sg-obs.js v1.6.1, byte for byte.** Its SHA-256 b1f0595f…0a965 is the v1.6.1 line of client/SHA256SUMS in Site__Template__Observability dev a51b519 (read-only clone), and check.py pins it. The change from v1.6.0 is only `forget()`: it removes the stored visitor id and the identity choice, and for the rest of the page load `visitor()` gives '' and writes nothing. Notes still go, without an id, unless the person pauses.
+- **device.js.** `removeAll()` calls `SGObs.forget()` first, guarded, so a quiet page without sg-obs is unaffected. `left()` ignores only `localStorage sg.obs.vid`, which another open tab can draw anew. The page says a later visit gets a new random number and links to /about/privacy/ for the pause.
+- **Tests.** test_obs, with counting on, finds no id kept or written again after the removal, and a later note without one. It fails without `forget()`.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-1bf7519-8b37d70.json, signed and verified.
+
+Answer: **pass.** With rounds 245 and 246, v0.2.34 has nothing open from me once this commit joins.
