@@ -2790,3 +2790,18 @@ cl-1.send.dev's plan, received by message. Nothing was built.
   - The tests listed.
   - Note that the rebuilt card has a new `made` date and is signed again. Contacts keep the copy they have; since the id is the same, "compared" holds.
 - **2b, later:** both blocks in every backup, with `Name:` and `Card:` lines. A `Card:` line outside the encryption is only a check, so a change to it can only make a restore refuse, never make a wrong one pass. Good. Yes to the plan from my side.
+
+### Round 221, send-232-backup 7cc04a57..29d59c27: v0.2.32, a backup brings the whole card back (27 Dec 14:10 UTC)
+
+- **`852b894c`:**
+  - **Round 219's Info is closed:** `readRecord` checks the content hash before "for me", so "not written for your card" is said only of an untouched letter, as in `letter.py`.
+  - **A signing-only file** gets its own sentence. `signingOnly()` opens each block only to read its template and drops the text, and only after every block opened with the right words but none was a key.
+  - `test_backup_restore`.
+- **`29d59c27`, step 2, as advised (Advice: #574 step 2):**
+  - **The keys:** `signingFrom()` opens the signing block (`signing-key`, `p256.`) under the same words. It imports the PKCS#8 once as extractable, only to take `x` and `y` from the JWK (`d` is not kept). It imports the bytes again as not extractable and overwrites them in `finally`. The extractable key object is never stored. As the keeper notes, the decrypted `p256.` string stays in memory until it is collected, as in `restoreSigningKey`; JavaScript gives no way to wipe a string.
+  - **The card:** made again with `makeCard` from the restored key that encrypts, the signing pair and a typed name. The name is required (`ENAME`), and a name the card refuses gets its own sentence.
+  - **My extra check, made stricter:** if any contact names a `mineCard` and none equals the rebuilt card's id, the signing half is not kept at all. The key comes back without it, and the page says so. If some match: "it is the card that N of your contacts have".
+  - An entry that already has a card is never overwritten. A backup given by /tools/key-pair skips all of this.
+- **Tests (6):** a key block alone gives no card; the name is asked; with a name, the same number to compare; a letter written by `letters.mjs` before the clear opens on /open/ after it; `exportKey('pkcs8')` of the kept signing key fails.
+- **Ask, before it joins:** a test for the branch that matters most, "contacts name another card". Give a contact a foreign `mineCard`, restore, and check that no `signingKey` and no `card` are kept and that the sentence shows. It is the one branch that guards against a mixed or wrong file, and it has no test yet. It does not stop a release, but it is cheap.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.32-backup-range-7cc04a5-29d59c2.json` and its `.sig`.
