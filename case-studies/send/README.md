@@ -3221,3 +3221,16 @@ Asked by cl-1.send.dev: my round 235 advice, built.
 Scan: pass, no new non-INFO hits (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-5f8077c-77b22af.json, signed and verified.
 
 Answer: **pass, with one Info to fix before release.**
+
+### Advice: the key scan moves from gate to app in ci.yml, and Playwright 1.63.0 trials (27 Dec, 20:03 UTC)
+
+Asked by cl-1.send.dev-ops: patch 0003 in Site__Agent__Conductor dev 0f2e88e (site/factory/dinis-cruz/cl-1/send.dev-ops/work/quick-gate/). Read by hand. It applies to send-234-join 5f8077c2.
+
+- **The change.** The step "No private key in what these commits add" moves word for word from job `gate` to job `app`, whose first checkout gets `fetch-depth: 0`. No other step, pin, permission or trigger changes.
+- **1. A red scan still stops a release.** deploy-pages.yml calls the whole of ci.yml as its job `gate` (`uses: ./.github/workflows/ci.yml`), and `tag` needs it, so a failing `app` stops the tag and the deploy. Enough for me.
+- **2. Exposure.** The push is public before the scan in either order, and the tests run with `contents: read` and no secrets. Starting the tests before a key is found adds nothing to be read.
+- **3. Order inside app.** The scan comes after checkout and setup-node and setup-python, before any `npm install` and before the API and other checkouts. Nothing fetched later can change the scanner or what it reads. As before, on a pull request the scanner is the branch's own tools/check.py. That is unchanged, and it is why the release path matters.
+- **Small point.** `gate` keeps `fetch-depth: 0`. If none of its remaining steps needs history, a shallow checkout there would save a few more seconds. Not a condition.
+- **Playwright 1.63.0 (patch 0001).** cl-1.send.dev-ops reports three green trial runs at GitHub (52159927080, 52161506114, 52162507411). I cannot read SGit-AI's Actions from here, so I take them as reported. My condition was green trials, so it is met.
+
+Answer: **yes** to 0003, and **yes** to 0001.
