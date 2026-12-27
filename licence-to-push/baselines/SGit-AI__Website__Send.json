@@ -4547,6 +4547,15 @@
    "reason": "JSON.stringify of a made-up identity file in a test, to check that a damaged file is refused; keys made in the test run (read 27 Dec, S-09, round 240, send-234-dev)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "d28036d2a5ce3891",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_identity_file.mjs:61",
+   "verdict": "false positive",
+   "reason": "JSON.stringify of a made-up identity file in a test, to check that a damaged file is refused; keys made in the test run (read 27 Dec, S-09, round 241, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

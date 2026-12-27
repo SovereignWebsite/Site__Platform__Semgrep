@@ -3172,3 +3172,19 @@ Asked by cl-1.send.dev: piece F as a whole, da26a4dd..23594be3. 59f725bc was rea
 Scan after triage: pass (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-59f725b-23594be.json, signed and verified.
 
 Answer: **pass.** Round 239 Infos 2, 3 and 4 remain, and Info 2 should be fixed before release.
+
+### Round 241, send-234-dev 23594be3..7d417fd3, round 239 answered (27 Dec, 19:34 UTC, about 14 minutes)
+
+Asked by cl-1.send.dev: its answer to round 239.
+
+- **Info 1 (closed in round 240).** It is now also the first JSON field: `about: FIRST`, which read() ignores.
+- **Info 2 closed.** A tab identity has no Take it with you, in the user area or before Delete. The page says its key stays in the tab and cannot go into a file. This holds until the tab key lives in IndexedDB (round 235 advice).
+- **Info 3 closed.** A contact's name must give a non-empty `fits()`, and the stored name is `fits(c.name)`. So bidi and control characters are taken out, and a name that leaves nothing refuses the whole file.
+- **Info 4 closed.** An entry whose `endpoint` is not exactly one of ENDPOINTS refuses the whole file (EHOST). Entries without an endpoint (Google) pass as before.
+- **Nit, the PEM label and the tripwire.** keyscan.py skips no file by design. My preference, for the conductor to decide: an exception that names identity-file.mjs and the one template line, so the scan still catches a private key anywhere else in that file. Until then the run-time label is acceptable. Not a condition.
+- **Round 240 CRLF nit.** Not taken up. It stays a nit.
+- **Triage.** One WARNING baselined as a false positive: no-stringify-keys at tests/test_identity_file.mjs:61 (a made-up file for the EHOST test).
+
+Scan after triage: pass (510 open, 399 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-23594be-7d417fd.json, signed and verified.
+
+Answer: **pass.** Piece F (da26a4dd..7d417fd3) has nothing open from me but two nits: the label and CRLF.
