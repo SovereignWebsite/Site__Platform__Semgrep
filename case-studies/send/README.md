@@ -2434,3 +2434,11 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - `9c184986` replaces `8195984e`. The code under `website/assets/` and `tests/` is byte for byte the same (`git diff 8195984e 9c184986` shows only `tools/version.json` v0.2.24 to v0.2.25, a `versions.json` note and a `features.json` row, plus the rebuilt `www/`). The notes describe what the code does and promise nothing more.
 - The Low of round 183 still stands: the first card seen under a name holds it, and the real card gets the red warning. It does not stop v0.2.25; the neutral words are wanted before letters (A2).
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.25-range-6d21531-9c18498.json` and its `.sig`.
+
+### Round 185, send-574-letters f48211d9..a545122d: the round 183 Low repaired (27 Dec 02:10 UTC)
+
+- The base moved: dev `f48211d9` has the same tree as `6d215318`, and `2fedeb29` has the same tree as `9c184986` (round 184). Both checked with `git diff --quiet`.
+- **`a545122d` closes the Low of round 183.** When the other contact with the same name is not compared, `about()` now says "Two cards call themselves Ana, with different keys. At most one is Ana: compare the number with them before you trust either." The old words stay when that contact is compared. A test keeps two uncompared cards with one name and checks the neutral words. The name goes in as text, never as HTML.
+- **Info:** `about()` takes the first contact of that name with `find()`. If there are two or more, and an uncompared one comes before a compared one, the neutral words show where the compared contact should make the new card the suspect. Use `some()` over all contacts of that name, and count one as compared only when `comparedCard` is its current card, as the title already does. Rare; not a stop.
+- `tools/release.json` keeps the live build folder `bf471ec5ce`; `pt.mjs` gathers the #574 words. Nothing security-relevant.
+- The scan adds no new finding above INFO; no errors; pass. Three more open findings than round 184, all also present at the base (the kept build folder, matched through the `<build>` fingerprint), so none is new. Attestation: `SGit-AI__Website__Send-v0.2.25-range-f48211d-a545122.json` and its `.sig`. Nothing stops v0.2.25 from my side.
