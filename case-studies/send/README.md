@@ -3435,3 +3435,12 @@ Asked by cl-1.send.dev, at the conductor's request. When sync throws EKEYS, /log
 Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-944287d-9818821.json, signed and verified.
 
 Answer: **pass, with one Info and a nit.**
+
+### Round 256, send-236-dev 98188212..e392c25a, round 255 answered (27 Dec, 22:40 UTC, about 6 minutes)
+
+- **Info closed.** The overwrite confirm now ends "The one in your Drive stays in its version history for a while."
+- **Nit closed.** `bring()` returns true only once the identity from Drive is kept. `theirsToo` unlinks this identity only then, so on a refusal or a "no" the link stays.
+
+Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-9818821-e392c25.json, signed and verified.
+
+Answer: **pass.** Piece E has nothing open from me.
