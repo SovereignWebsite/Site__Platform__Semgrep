@@ -2366,3 +2366,12 @@ Range `f24d530d..91649987` on `send-522-pairs`. The look and the words only: the
 ### Round 179, #522: the look of the pair, final range (26 Dec 22:41 UTC)
 
 Range `f24d530d..191104c4` on `send-522-pairs`, which replaces `91649987` (round 178). On top of round 178 there is one CSS colour (`--sg-bg-surface`) and a test that finds the way back from the two pictures. No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-pairs-look2-range-f24d530-191104c.json` and its `.sig`.
+
+### Round 180, v0.2.21: the ten machines, rebased on v0.2.20 (27 Dec 00:09 UTC)
+
+Range `bc540659..acded6a3` on `send-534-rebased` (round 167's `send-534-machines`, rebased). Nothing under `website/assets/` changes.
+- The API copy step (`diff -r` and `cmp` against the API repository, then the live manifest, with a warning only when that host does not answer) now runs in the job `app`, after `gate` (`needs: gate`). The conditions of round 168, with the change accepted at 19:09 UTC, hold.
+- `tests/run.mjs` gains `--where` (a page path starting `/`, never with `--group`), and prints the command to run a failed part again. It still uses `spawn` with no shell.
+- `parts.json` has four lines more.
+- `permissions: contents: read`, the pinned actions, and `${{ }}` values only in `env:` are as in round 167.
+- No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-ci-machines-rebased-range-bc54065-acded6a.json` and its `.sig`.
