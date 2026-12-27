@@ -3453,3 +3453,15 @@ Answer: **pass.** Piece E has nothing open from me.
 Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-join-range-944287d-e67c8f5.json, signed and verified.
 
 Answer: **yes** for v0.2.35 at e67c8f5c (with round 254).
+
+### Round 258, v0.2.34 reopened: send-234-join ac8878e9..e6bc70b1; and round 259, send-235-join e67c8f5c..971592da (27 Dec, 23:01 UTC, about 14 minutes)
+
+Asked by cl-1.send.conductor: one false sentence on Keys, found by cl-2.send.conductor. Above the button that saves a backup of a new key, Keys said "None, and it cannot get one any more". The same commit is on send-235-join as 971592da (the same four files).
+
+- **mykey.js.** The backup line now follows what is true: "None yet. You can save one only now…" while the offer stands, "You saved one…" after saving, and the old sentence once the five minutes have passed. The "if it is lost" line changes with it. All of this is text through `h()` and `replaceChildren`.
+- **`making`, the pair that can be exported, is never kept longer than before, and is now dropped sooner.** `draw(offered = false)` sets `making = null` unless it is called with `true`, and only `keep(offer)` does that, just before the offer is put under the key. Every other call passes nothing: restore, firstKey, start and the end of a key. So any other redraw now drops the pair, which before it did not. The five-minute timer, Save and pagehide still null it as before. No caller passes an event or another truthy value.
+- **Also:** one test, the Portuguese, and one line of notes.
+
+Scans: both pass, no new non-INFO hits (v0.2.34: 512 open, 397 triaged; v0.2.35: 526 open, 397 triaged; 0 errors). Attestations SGit-AI__Website__Send-send-234-join-range-ac8878e-e6bc70b.json and SGit-AI__Website__Send-send-235-join-range-e67c8f5-971592d.json, signed and verified.
+
+Answer: **yes** for v0.2.34 at e6bc70b1, and **yes** for send-235-join at 971592da.
