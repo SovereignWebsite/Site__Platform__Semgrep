@@ -2933,3 +2933,15 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
 - **Nit:** dropping the extractable pair also when the backup `details` is closed unopened, or after a few minutes, would shorten the time a script on the page could export it. Not a stop.
 - Round 225's Info (a tab-only identity ends on "Sign out", unsaid) stands.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a-range-3434500-31a3b73.json` and its `.sig`.
+
+### Round 227, send-605-a2 c4b9b77d..25a89a8c: #605 piece A, second step (27 Dec 16:26 UTC)
+
+- **The base:** the conductor joined piece A as `8b31462a` in send-233-join, with the same changed lines under `website/assets` as round 225's `fd8c7921` (patches diffed). So round 226 (`31a3b737`) is not on that path. Its `mykey.js` change comes here in `25a89a8c`. `978174c1` is media data only: new SHA-256 values that the page checks, as in round 127.
+- **`25a89a8c`:**
+  - **Round 225's Info is closed.** Beside "Sign out" for a tab identity: "Signing out ends this tab's identity and its key, for good."
+  - **A tab writes the identity it took (from `HERE`) into its own `CHOSEN` at once**, in `accounts.mjs current()`. So another tab's sign-out or new identity can no longer switch it.
+  - The bar is set with `textContent` at once after start and rename.
+  - "Account" becomes "identity" in the words. The Google half no longer promises "Google cannot read it", which agrees with Dinis's decision of 15:10 UTC.
+  - /keys/ outside an identity, as in round 226: the key at once, the backup offered, `LOSE` still shown. Round 226's nit (drop the extractable pair sooner) stands.
+- **Not read yet:** `670122d1` (#605 C, three made-up examples in the box that sends) and `c4b9b77d`, which are on send-233-join below this range. I read them when they are sent.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a2-range-c4b9b77-25a89a8.json` and its `.sig`.
