@@ -3872,6 +3872,240 @@
    "reason": "acorn 8.19.2 dist/acorn.mjs, vendored for tests only, byte for byte the npm package (sha256 7ae995d3, checked against npm pack); the parser's own internals, never served (read 26 Dec, S-09, round 171)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-26"
+  },
+  {
+   "fingerprint": "b96ceab6bb82e48b",
+   "rule": "html-in-template-string",
+   "where": "tests/test_examples.mjs:39",
+   "verdict": "false positive",
+   "reason": "a test builds HTML or a pattern from its own fixed strings; no outside input (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "47297736076e8a94",
+   "rule": "html-in-template-string",
+   "where": "tests/test_home.mjs:161",
+   "verdict": "false positive",
+   "reason": "a test builds HTML or a pattern from its own fixed strings; no outside input (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "e9ddb84a729d2a3c",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_lang.mjs:17",
+   "verdict": "false positive",
+   "reason": "a test builds HTML or a pattern from its own fixed strings; no outside input (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "18587b2f644728f3",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/files.mjs:56",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "3d0b6a5aba2f9f1a",
+   "rule": "no-replaceall",
+   "where": "tools/examples/make.mjs:73",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "9eb0f5d5d8b6d472",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:6",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "3d345b1f27ce4833",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:7",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "fcdc6ad3d9a0f358",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:8",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "18c2b7d82773a639",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:9",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "6504e263af9d96d1",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:10",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "5960fa67924d292c",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:12",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "ecf3281a9529415c",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:13",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "2c7078351dc924fc",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:14",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "a08381646ab7127e",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:15",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "6b3b05590bd7765c",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:16",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "5e1f4929e54ab7fa",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:17",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "286c2980ed03ef4b",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:22",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "db4304b01e72dd08",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:23",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "b613450873e057e5",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:25",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "2641fd1f8a497b32",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:26",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "ce2542f45dbb9c57",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:27",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "537f43e89f1bc796",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:29",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "e3d3c489a226f5b8",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:30",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "09c459b697cccd95",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:31",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "7dc2e66f1272adf3",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:32",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "1ed8c077a8555589",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/scenes.mjs:33",
+   "verdict": "false positive",
+   "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

@@ -2375,3 +2375,22 @@ Range `bc540659..acded6a3` on `send-534-rebased` (round 167's `send-534-machines
 - `parts.json` has four lines more.
 - `permissions: contents: read`, the pinned actions, and `${{ }}` values only in `env:` are as in round 167.
 - No new hits, no errors, pass. Attestation: `SGit-AI__Website__Send-ci-machines-rebased-range-bc54065-acded6a.json` and its `.sig`.
+
+### Round 181, v0.2.22 to v0.2.24: Examples, Portuguese, a name on an answer (27 Dec 00:37 UTC)
+
+Range `acded6a3..60c249b2` on `send-222-join`. I read `lang/say.mjs` and `?example=` first, as the conductor asked, then `lang.js`, `pt.mjs`, `example.js`, `example-list.js`, the changes to `open.js`, `swap.js`, `unlock.js`, `given.mjs` and `secret.mjs`, and `28c89bb3` and `5738a569`.
+
+- **`?example=`.** The name must be in the list (`MESSAGES`, or `Object.hasOwn(SUMS, id)`) before anything is fetched. A picture from the public vault is opened only if its SHA-256 matches the list; a message example comes from our own `/assets/examples/`. Whoever can write to the vault cannot change what the page shows. Fine.
+- **A name of one's own on an answer** (`swap.js`) is limited to 64 bytes, put into the card, and shown as text. `unlock.js` names a known contact as text. Fine.
+- **Low, `say.mjs`: a sender's text can hang the page for a Portuguese reader.**
+  - **The cause.** `put()` runs `turn(node.data)` on every text node *before* it asks whether the node belongs to the sender (`THEIRS`). So a secret's text, a file name and a text file's preview all go through the patterns, even though the result is then thrown away.
+  - **The pattern.** One pattern, `'{}, {}, {}.'`, becomes `^(.+?), (.+?), (.+?)\.$`, and on text full of commas it is cubic. I measured it in node with the real `pt.mjs` list: 4,000 characters of `", "` take about 3 seconds, and 16,000 did not finish in over a minute.
+  - **What it costs.** A secret of a few thousand such characters, opened by somebody whose browser language is Portuguese, freezes their tab. No data leaks.
+  - **Fix.** Check `theirs()` first and never call `turn()` on sender content. Skip any text node longer than the longest sentence in the list (about 300 characters). Make the many-`{}` patterns linear, for example with `([^,]+?)` for a part between commas.
+- **Info.**
+  - `THEIRS` is a list of what *not* to translate. A new element that shows sender content and is missing from it would get its text rewritten when it happens to equal a sentence in the list, so the person would read something other than what was sent. Mark every element that shows sender content with `translate="no"` where it is made, and keep `THEIRS` as the second line of defence.
+  - `toExample()` sends any dropped or pasted file whose name holds `send-example-<word>` to `/open/?example=<word>`. The word is still checked against the list, so this is only a surprise for a renamed file, not a risk.
+- **The rest.**
+  - `28c89bb3` (test_pair against v0.2.13, three stray files out of `/assets/`) and `5738a569` (the order of the parts) are fine.
+  - The 45 WARNINGs were all in build tools that draw made-up example scenes from fixed numbers, and in tests. They were baselined as false positives. The `say.mjs` pattern was found by hand and measured; the scanner did not flag it.
+- No new hits remain, no errors, pass. Attestation: `SGit-AI__Website__Send-v0.2.24-range-acded6a-60c249b.json` and its `.sig`. **For going live:** fix the Low before Portuguese reaches people. It is a reorder and a length check.
