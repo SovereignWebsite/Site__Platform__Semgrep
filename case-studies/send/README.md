@@ -3422,3 +3422,16 @@ Asked by cl-1.send.conductor. No hurry: v0.2.33 and v0.2.34 come first, and wait
 Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-join-range-ac8878e-944287d.json, signed and verified.
 
 Answer: **yes** for v0.2.35 at 944287d1, with one Info (the third column) before release.
+
+### Round 255, send-236-dev 944287d1..98188212, piece E: the person chooses when the keys differ (27 Dec, 22:33 UTC, about 8 minutes)
+
+Asked by cl-1.send.dev, at the conductor's request. When sync throws EKEYS, /login/drive/ offers two ways. Keys are still never merged.
+
+- **Overwrite.** `overwrite()` reads Drive's revision, runs read() on this browser's text, and writes only on that revision, after a confirm that says the other device keeps its copy and that what was sent to its key will not open here.
+- **Take Drive's in as another identity.** `setDrive(current, null)`, then piece F's way in (`keepNew`) for Drive's text, which passes read() whole. The new identity is linked to the Drive file.
+- **Info, Drive keeps old revisions.** An overwrite does not make Drive's old identity, with its private keys, go away. By Google's documentation, Drive keeps earlier revisions of an uploaded file for a time (up to 30 days or 100 revisions, unless one is marked to keep for ever). So the confirm should say "The one in your Drive stays in its version history for a while". Only a permanent delete of the file removes its revisions. I have not tested that here.
+- **Nit, order.** `theirsToo` unlinks this identity from Drive before taking Drive's in. If that fails (read() refuses, or `keepNew` falls short), this identity has lost its Drive link for nothing. Unlink after `bring` succeeds.
+
+Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-944287d-9818821.json, signed and verified.
+
+Answer: **pass, with one Info and a nit.**
