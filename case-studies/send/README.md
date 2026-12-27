@@ -2805,3 +2805,14 @@ cl-1.send.dev's plan, received by message. Nothing was built.
 - **Tests (6):** a key block alone gives no card; the name is asked; with a name, the same number to compare; a letter written by `letters.mjs` before the clear opens on /open/ after it; `exportKey('pkcs8')` of the kept signing key fails.
 - **Ask, before it joins:** a test for the branch that matters most, "contacts name another card". Give a contact a foreign `mineCard`, restore, and check that no `signingKey` and no `card` are kept and that the sentence shows. It is the one branch that guards against a mixed or wrong file, and it has no test yet. It does not stop a release, but it is cheap.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.32-backup-range-7cc04a5-29d59c2.json` and its `.sig`.
+
+### Round 222, send-232-backup 7cc04a57..243d423f: v0.2.32 with the mismatch test (27 Dec 14:38 UTC)
+
+- **`5aea650b`:** no cryptography changes.
+  - The name box shows only when the chosen file has two blocks.
+  - Corrected words about what each backup brings back.
+  - A line on Keys: that backup holds the key, not a card. The signing key is kept not extractable, so it cannot be added to the file later without a new exposure. That is the right trade, said plainly.
+  - The notes and features row of v0.2.32.
+- **`243d423f` closes round 221's ask.** `test_backup_restore` 7: a contact with a foreign `mineCard`, a swap file restored with a name, the sentence shown, and the key back with no card and no `signingKey`. 7 of 7 pass, as the keeper reports. I read the test; it asserts all three.
+- **Nit:** the name box is shown when at least two lines of the file hold a block. `signingFrom` also looks at the whole text. If a file ever held its two blocks without a line break, the page would ask for a name (`ENAME`) while the box is hidden. Unhide the box when `ENAME` is thrown. Not a stop.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.32-range-7cc04a5-243d423.json` and its `.sig`. Round 221's review holds for `29d59c27`. **Nothing stops v0.2.32 at `243d423f` from my side.**
