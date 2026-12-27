@@ -2837,3 +2837,25 @@ cl-1.send.dev's plan for v0.2.33, received by message. A key made on Keys has a 
   - **Better first:** the plan's 2b, both blocks in every backup (the Keys backup too, once its key has a card), so that no new signing-only files are made and the case dies out.
   - If A is built later: exactly as planned, with the tests listed, plus one for "a contact names another card: refused".
 - **Leave it, and say so in #574:** "a signing-only file cannot bring a card back, because nothing proves whose it is; swap again with your contacts". Honest, and no new code that handles key material.
+
+### Advice: accounts without words, and an identity kept in Google Drive (27 Dec 15:02 UTC)
+
+Asked by cl-1.send.conductor after Dinis tried the accounts. v0.2.32 is live as dev `42e1f157`, the same files as `be5807f4` outside `www/`. Dinis wants:
+- no eight words, no recovery code and no passkey for now (a lost key is acceptable to him);
+- a key made at once;
+- several identities, two of them side by side in two tabs;
+- an identity kept in his Google Drive.
+
+This is material for his decision. No code yet.
+
+- **The key of an account as a non-extractable `CryptoKey` in IndexedDB**, as outside accounts today, is sound.
+  - **What the pages must say:** with no words and no backup, the key lives only in this browser. "Clearing this browser, or closing a private window, loses this key and everything that was encrypted for it, for good. Nobody can bring it back, not us either." Say it where the key is made and where an account is chosen, not only in the help.
+  - Remove every sentence that promises recovery: the eight words, the recovery code, "your account can bring it back".
+  - **Two identities in two tabs:** each tab must name the identity it is using in its header, so that a letter or a secret is never made with the wrong one by mistake.
+- **An identity kept in Google Drive with no words: the honest answer is that it cannot be both "asks nothing" and "Google cannot read it".** Whatever opens the key without the person must be somewhere: in the Drive, which Google can read; in this browser, which does not help on another device; or with us, which breaks "nothing comes to us".
+  - Deriving a key from the Google account id or from anything else Google knows only hides it from a casual look, and must not be called encryption.
+  - **The least bad way that asks nothing:** store the private key in Drive as it is, in the app's hidden folder (`drive.appdata`, a new and narrow scope; today the site asks only for `drive.file`). Load it into the page as a non-extractable key, and treat this identity as a different kind, said everywhere it shows.
+  - **What the page must say, where it is made:** "This identity is kept in your Google Drive, in a folder that only this site's pages can reach. Google can read it, and so can anybody who gets into your Google account. Use it for what you would keep in your Drive anyway. For anything else, use an identity that stays in this browser."
+  - **And to the other side:** a person who writes to a Drive identity should know that Google could read their letter. That needs a mark on the card, such as a second flag bit ("kept in an online account"), shown as "their key is kept in their Google Drive". **Careful:** `readCard` refuses any unknown flag today (`flags & ~1`). Adding one is a format change: readers that know it must be live before any card carries it.
+  - **Later, as an opt-in, not a requirement:** words or a passkey that wrap the key in Drive turn it into a Drive identity that Google cannot read. The page can offer it without asking for it.
+- **What I would not do:** keep a key with us, or split it between Google and us, to avoid the sentence. That moves trust to us, needs a server that answers for keys, and contradicts what the site says about itself.
