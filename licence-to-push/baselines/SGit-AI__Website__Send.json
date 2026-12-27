@@ -4142,6 +4142,24 @@
    "reason": "the built copy of website/assets/secret/start.mjs; same reason (read 27 Dec, S-09, round 188, send-226-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "e6eee3017e3c7973",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_lang.mjs:25",
+   "verdict": "false positive",
+   "reason": "test code: the pattern is built from the repository's own language files, never from a visitor (read 27 Dec, S-09, round 198, send-227-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "fd6640512868d1e3",
+   "rule": "no-replaceall",
+   "where": "tests/test_lang.mjs:154",
+   "verdict": "false positive",
+   "reason": "test code under Node 22, which has String.prototype.replaceAll; style rule only (read 27 Dec, S-09, round 198, send-227-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
