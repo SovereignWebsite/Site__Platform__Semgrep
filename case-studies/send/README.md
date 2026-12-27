@@ -2584,3 +2584,15 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **Info, `key.json` writes:** `writeFileSync` with `mode` sets the mode only when the file is created, and it rewrites `key.json` in place. A crash halfway would leave a broken key file. Writing to a temporary file in the same folder (0600) and renaming it would make each change whole. A test program, no stop.
 - **Triage:** `unsafe-dynamic-method` on `DO[what]` (line 71, and its built copy) baselined as false positives: the same line checks `Object.hasOwn(DO, what)` first.
 - The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a5-range-3e44dae-7973b5a.json` and its `.sig`.
+
+### Round 202, send-227-join 88990901..651b8220: v0.2.27 as it goes green (27 Dec 05:39 UTC)
+
+- `651b8220` adds one commit to round 198's `88990901`, and it changes only `tests/test_home.mjs` (the foot of a page asked for in the page's language). Nothing shipped changes, so round 198 holds for this exact commit.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.27-green-range-8899090-651b822.json` and its `.sig`. **Yes for v0.2.27 at `651b8220`**; the release is Dinis's call.
+
+### Round 203, send-574-letters 7973b5aa..a2fa045a: a fault of ours never accuses the letter (27 Dec 05:39 UTC)
+
+- **`a2fa045a`, `letter.mjs`:** an error from `readRecord` gives "changed" only when it is a `CardError`, the check's own refusal. Any other error is a fault in our code. It now gives a new code, `broken` ("This page could not check the letter. Load it again."), and goes to `console.error`. Both still refuse: nothing of the letter is shown, and nothing is kept, since `keepAs` comes after `readLetter` succeeds.
+- **Weighed:** could somebody craft a letter that throws something other than a `CardError`, to see "broken" instead of "changed"? Only the words would differ, in the reader's own browser, with nothing shown; it is no oracle of value (as for "changed"/"damaged" in Advice: #574). Telling a person "this letter was changed" when our own page is broken would be untrue, and it would teach them to distrust good letters. No reason against it.
+- Tests: a `TypeError` from `readRecord` gives `broken`; a `CardError` gives `changed`.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-broken-range-7973b5a-a2fa045.json` and its `.sig`.
