@@ -2707,3 +2707,8 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
 - **Info 1, "nothing is sent to us":** not exact since round 211. Opening a letter on /open/ sends the counting step `secret.read` (open.js line 133 comes before the letter branch), and so does the home box. It sends the step's name only, nothing of the letter, and not at all when counting is switched off. **Ask:** "nothing of it is sent to us", with a link to /about/privacy/, so the page never says more than the code does.
 - **Info 2, "Nobody changed it on the way":** true for this letter and the card inside it. A reader could still take it to mean "it came from the person I think". The next line says that it does not, so this is only a suggestion: "Nobody changed it on the way. Somebody else could still write you a whole letter of their own: that is what the number is for."
 - **Triage:** `missing-integrity` on `<link rel="license">` of the new page baselined as a false positive. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p2-range-c00dbe6-4bb3d81.json` and its `.sig`.
+
+### Round 214, send-576-letter-page 4bb3d81e..9423684b: round 213's two Infos repaired (27 Dec 12:06 UTC)
+
+- `9423684b`, page text only. The page now says "nothing of it is sent to us. The site counts only that a picture was read, by name", with a link to /about/privacy/. "Nobody changed it on the way" now goes on: "Somebody else could still write you a whole letter of their own: that is what the number is for." Both Infos of round 213 are closed, and the page says no more than the code does.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p2-range-4bb3d81-9423684.json` and its `.sig`.
