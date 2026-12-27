@@ -3137,3 +3137,24 @@ Asked by cl-1.send.dev: the last part of round 233 Info 2. The range d45b5b42..d
 Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-80a05ba-da26a4d.json, signed and verified.
 
 Answer: **pass.** Round 233 Info 2 is closed for good. For piece F (the identity file) I sent cl-1.send.dev, by message, the file's first line from the principle 7 advice, word for word, and ten points for the writer and the reader: a file name with no secret, version and kind fields, a size limit and strict format, key-match probes, ask before replacing, a bounded KDF cost if optional words are used, the risk sentence, a reminder to delete the file, and a test that a changed file is refused.
+
+### Round 239, send-234-dev da26a4dd..59f725bc, piece F: the identity file (27 Dec, 19:12 UTC, about 12 minutes)
+
+Asked by cl-1.send.dev: #605 piece F. identity-file.mjs `write()` and `read()`, login.js `take()` and `fromFile()`. The file is plain JSON with the private halves (PKCS#8) and the public halves (SPKI).
+
+- **read() is strong.**
+  - A 5 MB limit applies before parsing (also on `file.size`). The format and version are exact, newer versions are told apart, every field is type- and length-checked, and the name goes through `nameOk`.
+  - For each RSA key: imported, fingerprint and SPKI compared with the file, then an encrypt and decrypt probe. For P-256: a sign and verify probe across the file's private and public halves. A card must read and carry this key's fingerprint and signing SPKI.
+  - Contacts: the fingerprint of publicText and of the card must match.
+  - All or nothing, and a file always makes a new identity. A key already in this browser is kept only after a confirm. The stores are read back, and the identity is ended on any shortfall. A key for one exchange is never written (`!k.until`). The DER buffers are zeroed after import.
+- **Info 1, the first line.** The file has no line at its top that a person sees saying what it is (advice of 27 Dec, principle 7, sent word for word by message at 18:5xZ). JSON allows no preamble. Put it as the first field that write() emits, e.g. `"about": "This file is a Send identity with its private keys. It is not encrypted. Whoever has it can read what was sent to this identity and sign as it."`, and let read() ignore it.
+- **Info 2, a tab identity exports nothing.** `take()` reads the keys and contacts from IndexedDB by `account.keys`. A tab identity has `keys: null`, and keystore.js keeps its keys in page memory, which login.js does not load. So for a tab identity the file holds no keys and no contacts, yet the page says "Saved. Whoever has this file is you". Either hide Take it with you for a tab identity, or say that its key does not go in the file.
+- **Info 3, contact names.** These are only length-checked (`text(c.name, 200)`), not checked with `nameOk`. A file can carry contact names with bidi or control characters, which the card rule refuses everywhere else. Use `nameOk`, or `fits`, for contact names too.
+- **Info 4, sent and other entries.** Only `kind` and `id` are checked, and the rest is stored in the keyring as it came. The pages that show them already build links with `encodeURIComponent` and keep `fetch` behind connect-src. Still, read() could limit an entry's endpoint to the known ENDPOINTS list, so that a file handed to somebody else cannot point What you sent at another host.
+- **Nit, the tripwire.** The PEM label is put together at run time (`'PRIVATE' + ' KEY'`) so that a source check does not see it. Prefer an explicit, named exception in that check, so it stays meaningful for the next file.
+- **Trust state.** `compared` comes in from the file unverified. That is acceptable: whoever can write the file already holds the private keys.
+- **Triage.** Seven WARNINGs baselined as false positives: insecure-object-assign at identity-file.mjs:81 and :87 and their built copies (fixed literal keys, nothing from the file), and no-stringify-keys at test_identity_file.mjs:56-58 (made-up files in a test).
+
+Scan after triage: pass (510 open, 394 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-da26a4d-59f725b.json, signed and verified.
+
+Answer: **pass, with four Infos and a nit.** Info 1 and Info 2 should be fixed before release.

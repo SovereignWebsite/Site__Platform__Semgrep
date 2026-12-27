@@ -4475,6 +4475,69 @@
    "reason": "a test assertion; the name is one the page made for the identity in this test run, not input from a stranger, and the regex runs only in the test (read 27 Dec, S-09, round 233, send-605-keys)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "5b92cc67efbf9c90",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_identity_file.mjs:56",
+   "verdict": "false positive",
+   "reason": "JSON.stringify of a made-up identity file in a test, to check that a damaged file is refused; keys made in the test run (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "053c0e308d3c16c4",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_identity_file.mjs:57",
+   "verdict": "false positive",
+   "reason": "same: a made-up file in a test (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "2f0e31ce5f935c50",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_identity_file.mjs:58",
+   "verdict": "false positive",
+   "reason": "same: a made-up file in a test (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "4a751ff9dfdf1b93",
+   "rule": "insecure-object-assign",
+   "where": "website/assets/app/identity-file.mjs:81",
+   "verdict": "false positive",
+   "reason": "Object.assign onto a new local entry with a literal object of fixed keys (signingKey, signingPublic, name / card, name); no key comes from the file, so no prototype can be reached (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "5648bc1762146242",
+   "rule": "insecure-object-assign",
+   "where": "website/assets/app/identity-file.mjs:87",
+   "verdict": "false positive",
+   "reason": "Object.assign onto a new local entry with a literal object of fixed keys (signingKey, signingPublic, name / card, name); no key comes from the file, so no prototype can be reached (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "c73390e8e1f75ffb",
+   "rule": "insecure-object-assign",
+   "where": "www/r/<build>/assets/app/identity-file.mjs:72",
+   "verdict": "false positive",
+   "reason": "the built copy of identity-file.mjs; same reason (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "2272c3f66a9d5125",
+   "rule": "insecure-object-assign",
+   "where": "www/r/<build>/assets/app/identity-file.mjs:78",
+   "verdict": "false positive",
+   "reason": "the built copy of identity-file.mjs; same reason (read 27 Dec, S-09, round 239, send-234-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
