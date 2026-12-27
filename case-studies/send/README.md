@@ -2640,3 +2640,8 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **`897f7cab`:** `lang.js` goes on only when the `hreflang` pathname matches `^/(?!/)`, a path of ours with exactly one `/` at its start. `new URL().pathname` already turns `\` into `/` for an https address, so `/\host` cannot slip past either. This closes the Info of rounds 198 and 207. `lang.py problems()` refuses a translation that names an address (`https?://`, or a name ending in a common top-level domain) its English does not have, with a test. That closes the other Info of round 207.
 - **`bb2f9d7a`, `65ec7a27`:** "What you can do" under each refusal of a letter, to its part of `/learn/problems/letter/`, chosen from a fixed map by the refusal's code. Static links of ours. `03311a66`, `tests/parts.json`: tests only.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.28-range-f8d3d8e-897f7ca.json` and its `.sig`. Nothing stops v0.2.28 at `897f7cab` from my side.
+
+### Round 209, send-228-join 897f7cab..9eaf8023: v0.2.28 as it goes green (27 Dec 07:32 UTC)
+
+- `9eaf8023` adds one commit to round 208's `897f7cab`. In `site.css`, a menu group now opens on hover only under `@media (hover: hover)`, so a finger no longer opens it over the page. The rest is its test in `test_home.mjs`, one sentence in `versions.json`, and the rebuilt pages. CSS and data only, so round 208 holds for this exact commit.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.28-green-range-897f7ca-9eaf802.json` and its `.sig`. **Yes for v0.2.28 at `9eaf8023`**; the release is Dinis's call.
