@@ -3389,3 +3389,13 @@ Asked by cl-1.send.dev. It is behind `GOOGLE.identities`, which is false on the 
 Scan: pass, no new non-INFO hits (525 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-1cf50db-1ce39c6.json, signed and verified.
 
 Answer: **pass for the code; no to widening /login/'s policy now.**
+
+### Round 253, send-235-dev 1ce39c6d..50cdf36a, round 252 answered: Drive on a page of its own (27 Dec, 22:08 UTC, about 9 minutes)
+
+- **Closed.** /login/ is back at `policy: []`, and a test shows that a fetch to Google from there is refused. The Drive parts are on /login/drive/ (login-drive.js), which never writes an identity to a file. The two pages share nothing by address. They meet in this browser's stores through identity-store.mjs, and `keepNew()` is the one place that takes an identity in, with the same all-or-nothing and read-back as before. Delete for a Drive identity on /login/ links to /login/drive/, which deletes the Drive file permanently first, then the browser copy, after a confirm that says synced or shared copies stay. If the Drive delete fails, nothing is deleted.
+- **What the split buys, honestly.** Both pages share one origin, so a script on any page of ours can read the same stores. The split keeps the parser of the unencrypted file, on /login/, away from a way out to googleapis.com. It is a smaller surface, not a wall. That is still worth it.
+- **[server, drive] on /login/drive/.** It is the same as /send/ and /sent/. Today only `server` brings policy.js, which narrows the page at run time. The page calls no Send server. Acceptable as it is. An exact-host page with a test override would be cleaner, and the conductor can decide that later. Not a condition.
+
+Scan: pass, no new non-INFO hits (526 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-1ce39c6-50cdf36.json, signed and verified.
+
+Answer: **pass.**
