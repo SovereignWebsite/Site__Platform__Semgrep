@@ -2712,3 +2712,9 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
 
 - `9423684b`, page text only. The page now says "nothing of it is sent to us. The site counts only that a picture was read, by name", with a link to /about/privacy/. "Nobody changed it on the way" now goes on: "Somebody else could still write you a whole letter of their own: that is what the number is for." Both Infos of round 213 are closed, and the page says no more than the code does.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p2-range-4bb3d81-9423684.json` and its `.sig`.
+
+### Round 215, send-230-join 086dd571..e02f46b2: v0.2.30 as it goes green (27 Dec 12:23 UTC)
+
+- `letter.py`, `agent.py` and `/test-agents/` are the same files as round 212's `c00dbe68`. The page "What a letter proves" and `letter-read.js` are those of round 214's `9423684b`. `tests/run.mjs` and `ci.yml` are the two-at-a-time change of "Advice: two parts of the tests at a time" (11:48 UTC). All checked with `git diff`.
+- New here: `d1686f73`, `letters.js` asks for a picture again only after a press of "Try this picture again", not on every scroll. The SHA-256 check stays. `043c72b6` and `0cc1edc6` are tests only. `dc93b22f` holds the notes and a features row.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.30-range-086dd57-e02f46b.json` and its `.sig`. **Yes for v0.2.30 at `e02f46b2`**; the release is Dinis's call.
