@@ -3203,3 +3203,21 @@ Asked by cl-1.send.dev: two commits, rebased on send-234-join 11267a8d. 7d417fd3
 Scan: pass, no new non-INFO hits (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-11267a8-5f8077c.json, signed and verified.
 
 Answer: **pass.** Piece F has nothing open from me but the keyscan nit.
+
+### Round 243, send-234-dev 5f8077c2..77b22af3, a tab identity's key lasts as long as its tab (27 Dec, 19:54 UTC, about 12 minutes)
+
+Asked by cl-1.send.dev: my round 235 advice, built.
+
+- **What is right.**
+  - A tab identity's keys live in IndexedDB `send.sgit.ai.keys.<id>` as CryptoKeys. sessionStorage holds only the tab record, and localStorage only `TABS` (id and last-seen time). A test checks that no key text is in either storage.
+  - `end()` deletes the database and the TABS entry. `sweep()` deletes databases not seen for 2 days, never the current tab's (tested with an old current tab).
+  - The words name "reopening a closed tab can bring it back for a while" and "a copy of this tab is the same identity". Take it with you now works for a tab identity, and its file comes in as an identity that stays. The page and the button changed together.
+  - keystore.js is unchanged: it is the same database shape as any identity's.
+- **Info 1 (fix before release), a tab in use can lose its key.** `TABS[id]` is refreshed only by `current()`, that is, on a page load. A tab left open on one page for more than 2 days (a weekend) is then "not seen". The next page load in any other tab sweeps its database. keystore.js closes its connection on `versionchange` (line 27), so the delete goes through under the open tab. That tab still shows the identity. On its next use it finds no key, and on /keys/ `firstKey` silently makes a new one, so its contacts hold a card for a key that is gone. Fix: refresh `TABS[id]` while the page is open (on `visibilitychange` to visible and on a timer, say hourly). In keystore.js, when `versionchange` comes with `newVersion === null` for a tab identity, say plainly that this tab's identity was removed after two days unused, rather than making a new key.
+- **Tests missing from my list.** A new tab (not a copy) has no identity and no key, unless the two-tabs tests already cover it. A key for one exchange in a tab identity is never extractable and never in the file. A tab whose database was swept says so (with Info 1). The rest are in.
+- **2 days** is the right age, once "seen" means "open", not "loaded".
+- **TABS in localStorage.** It holds ids and times only, and its entry is removed even when the delete fails. Acceptable. My message preferring a marker inside each database crossed with this commit. Either is fine.
+
+Scan: pass, no new non-INFO hits (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-5f8077c-77b22af.json, signed and verified.
+
+Answer: **pass, with one Info to fix before release.**
