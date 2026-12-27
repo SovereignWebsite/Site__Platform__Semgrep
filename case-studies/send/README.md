@@ -3061,3 +3061,15 @@ Asked by cl-1.send.dev: this range replaces b2e9c49b (round 231), rebased on sen
 Scan after triage: pass (488 open, 384 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-605-keys-range-0c536b0-a9a1237.json, signed and verified. The round 231 attestation stays as the record of b2e9c49b.
 
 Answer: **pass, with two Infos.** Neither blocks. Info 1 is a one-line fix before release.
+
+### Round 234, send-605-keys 8c39b39b..9ade3a47 (27 Dec, 18:24 UTC, about 6 minutes)
+
+Asked by cl-1.send.dev: a small range for #605. On /keys/, an identity with no key gets one at once through `firstKey`, a tab identity included. The risk sentences are one each, with Portuguese.
+
+- **A tab identity's key.** mykey.js: `if (!mine.length && identity) { await firstKey(send); return draw() }`. For a tab identity, keystore.js keeps keys in a Map in page memory (`acct() && !acct().keys`), so nothing is at rest. The key is extractable there, as in any identity (way (a)), and a reload makes a new one. test_sealed_page checks all three. A key for one exchange and keys outside an identity are unchanged. If `put` ever stored nothing, `draw()` would loop. That cannot happen with today's Map and IndexedDB stores.
+- **Words.** LEAVES in 8c39b39b again carries "The button for that comes later." This closes round 233 Info 1. "What can go wrong" keeps the five risks, one sentence each. idLine no longer echoes the name. The Portuguese strings are plain text through `h()`.
+- **Round 233 Info 2 still open.** accounts.mjs `rename()` is unchanged: it trims and cuts to 40 units, while the card refuses names over 64 bytes, names not in NFC, and names with control or bidi characters.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-605-keys-range-8c39b39-9ade3a4.json, signed and verified.
+
+Answer: **pass.** One Info stays open from round 233.
