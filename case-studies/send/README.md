@@ -2669,3 +2669,16 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **`086dd571`:** the number shows in groups with spaces wherever it appears.
 - `c8c470e5`: tests only (`test_letters_way`, made-up names, a temporary folder).
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.29-range-01ecee8-086dd57.json` and its `.sig`. **Yes for v0.2.29 at `086dd571`**; the release is Dinis's call.
+
+### Round 212, send-574-agent-py 086dd571..c00dbe68: letter.py, a letter opened in Python (27 Dec 11:46 UTC)
+
+- **`letter.py`** is a Python reader for agents: `letter.mjs readLetter` with `key-card.mjs readCard`, `readRecord` (purpose `text` only) and `pairCompare`. Read, not run (agent code). Against the JavaScript it keeps every check:
+  - the exact length of 2,469 bytes, version, and "for whom";
+  - RSA-OAEP-SHA256 unwrap and AES-GCM with the label and head as AAD, both failures giving one "damaged";
+  - the three length fields, at most 800 bytes of text, all-zero padding;
+  - the card's checks (sizes, RSA-4096 with e = 65537, P-256, name characters, mailbox, the date, its own signature);
+  - the record: version 1, purpose 3, the signer's card id, my card id, the SHA-256 of the label, card and text, no name and no kind, at most two days ahead;
+  - "changed" only for a check's own refusal, and "a fault of this program" for anything else, as in round 203. The ECDSA r‖s from Web Crypto is converted to DER before it is verified.
+- **The key file:** it reads only `card` and `opens` from `letters.mjs`'s `key.json`, never `signs`, and writes nothing. The text is framed as a stranger's (`framed`, from `agent.py`), and the name passes through `plain`. It says plainly what it cannot tell: no list, so no repeat and no "it answers yours".
+- **Tests:** another key, a damaged byte, changed text and a changed purpose (re-encrypted with the real AES key, so the signature check is reached), a newer version, a fault, a note, the same number as `letters.mjs`, and nothing written. `test_letters_way` removes its temporary folder now (the nit of round 211).
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.30-letter-py-range-086dd57-c00dbe6.json` and its `.sig`.
