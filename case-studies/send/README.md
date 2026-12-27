@@ -2859,3 +2859,20 @@ This is material for his decision. No code yet.
   - **And to the other side:** a person who writes to a Drive identity should know that Google could read their letter. That needs a mark on the card, such as a second flag bit ("kept in an online account"), shown as "their key is kept in their Google Drive". **Careful:** `readCard` refuses any unknown flag today (`flags & ~1`). Adding one is a format change: readers that know it must be live before any card carries it.
   - **Later, as an opt-in, not a requirement:** words or a passkey that wrap the key in Drive turn it into a Drive identity that Google cannot read. The page can offer it without asking for it.
 - **What I would not do:** keep a key with us, or split it between Google and us, to avoid the sentence. That moves trust to us, needs a server that answers for keys, and contradicts what the site says about itself.
+
+### Advice: #605 piece A, identities whose key stays in the browser, before code (27 Dec 15:07 UTC)
+
+cl-1.send.dev's plan, received by message, on Dinis's decision: no words and no passkey. A key lost with a cleared browser is accepted.
+
+- **A1, the key as outside an account:** a non-extractable `CryptoKey` in the identity's own IndexedDB (`send.sgit.ai.keys.<id>`), or in page memory for a tab identity. Sound.
+  - The `<id>` must be random, never made from an e-mail address or a Google id, because database names are visible to anyone who looks at the browser's storage.
+  - A script on our origin can use the key but not copy it, as outside accounts today.
+- **A2, a key made at once with a made-up name:** fine. Use the words of "Advice: accounts without words" where it is made.
+- **A3, the move of an old sealed key ("I still have the words"):** keep two things of the sealed design.
+  - **The public-copy check:** after the sealed key opens, compare its public key (its fingerprint) with the public copy and the fingerprint the account already has, before anything is imported. A wrong or foreign sealed file must never become the identity's key.
+  - **A proof that the new key works before anything is deleted:** encrypt a few random bytes to the public copy and open them with the newly imported key. Only after that, and after the `put` succeeds, remove the sealed file.
+  - As planned, the extractable copy lives only inside the one function, and nothing of it is logged.
+  - **"Remove this key and make a new one", with no words:** it is a deletion that cannot be undone. Use `sure()` with plain words, e.g. "Everything that was encrypted for this key can never be opened again. Contacts need your new card." It should also not delete the public copy before the new key exists.
+- **A4, "Sign out":** with no words, signing out protects nothing on a shared device. The key stays, and anybody at this browser can choose the identity again. **The page must say so beside the button:** "Signing out keeps this identity in this browser: anyone who uses this browser can choose it again. To remove it, use Delete this identity." Without that sentence, people will take "Sign out" for what it means elsewhere.
+- **D, an identity per tab** (`sessionStorage`, last used as the default, its own database and storage prefix): right. Each tab names its identity in its header. Sign out and delete act only on the identity of their own tab. A test with two tabs should show that one tab's sign-out leaves the other's identity and key untouched.
+- Yes to the plan with those additions.
