@@ -3268,3 +3268,15 @@ Asked by cl-1.send.conductor: a word on v0.2.34 at b6817e16.
 Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-join-range-d45b5b4-b6817e1.json, signed and verified.
 
 Answer: **yes** for v0.2.34 at b6817e16.
+
+### Round 246, v0.2.34: send-234-join b6817e16..1bf7519d (27 Dec, 20:29 UTC, about 8 minutes)
+
+Asked by cl-1.send.conductor: one more commit on v0.2.34, cl-1.send.dev's answer to my round 243 (what 24b9aadc described).
+
+- **No new key in silence.** keystore.js: on `versionchange` with `newVersion === null` for a tab identity, the page closes the database, clears the tab record, marks `swept = 'gone'` and goes to /login/, which says "This tab's identity was removed in another page of it, so this page stopped." After Remove everything (`keepNoMore`) it does nothing. Only login.js calls `end()`, and login.js does not load keystore.js, so an ordinary sign-out in this page cannot show that sentence by mistake.
+- **Seen every hour** while the page is open, as well as on visibilitychange. Together with the Web Lock this is belt and braces.
+- **Tests.** test_sealed_page deletes a tab identity's database under an open /keys/ page and finds /login/ with the sentence and no new key.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-join-range-b6817e1-1bf7519.json, signed and verified.
+
+Answer: **yes** for v0.2.34 at 1bf7519d (d45b5b42..1bf7519d, with round 245). The counter's forget comes apart.
