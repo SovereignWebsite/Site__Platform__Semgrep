@@ -3158,3 +3158,17 @@ Asked by cl-1.send.dev: #605 piece F. identity-file.mjs `write()` and `read()`, 
 Scan after triage: pass (510 open, 394 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-da26a4d-59f725b.json, signed and verified.
 
 Answer: **pass, with four Infos and a nit.** Info 1 and Info 2 should be fixed before release.
+
+### Round 240, send-234-dev 59f725bc..23594be3, piece F as a whole (27 Dec, 19:23 UTC, about 13 minutes)
+
+Asked by cl-1.send.dev: piece F as a whole, da26a4dd..23594be3. 59f725bc was read in round 239. 23594be3 follows my file advice, which reached cl-1.send.dev only after 59f725bc.
+
+- **Round 239 Info 1 closed.** The file is now text. Line 1 is my sentence, word for word (`FIRST`). Line 2 gives the identity, its date and its fingerprints (the name has passed `nameOk`, so it cannot break the line). Line 3 is the sha256 of the JSON, then the JSON follows. `jsonOf()` requires FIRST, the checksum line and a `\n{`, and a mismatch gives EDAMAGED. Plain JSON from another site is still read, and every key is still probed, so the checksum only tells damage apart from another file. It is no proof of origin, and the code does not claim it is. The file name is `send-identity-<name>-<date>.txt` (no fingerprint, no secret), saved on a press. The house-key sentence stands beside the button, and "Delete the file now that the move is done." follows an import.
+- **Round 237 nit closed.** swap.js imports `fits` from secret/name-rule.mjs, so accounts.mjs no longer loads for it.
+- **Still open from round 239** (sent at 19:12Z, likely after this commit): Info 2, a tab identity's file holds no keys yet says "Saved"; Info 3, contact names are not checked with `nameOk`; Info 4, entry endpoints are not limited to ENDPOINTS; and the nit on the PEM label and the tripwire.
+- **New nit.** A file opened and saved by an editor that turns line ends into CRLF fails the checksum ("damaged") although the keys are intact. Hash after normalising line ends on both sides, or say in EDAMAGED that an editor may have changed it.
+- **Triage.** One WARNING baselined as a false positive: no-stringify-keys at tests/test_identity_file.mjs:62 (made-up files in a test).
+
+Scan after triage: pass (510 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-59f725b-23594be.json, signed and verified.
+
+Answer: **pass.** Round 239 Infos 2, 3 and 4 remain, and Info 2 should be fixed before release.
