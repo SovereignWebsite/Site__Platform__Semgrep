@@ -2614,3 +2614,8 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 - **`5a2f7ddd`…`a41ada99`, tests only, by cl-1.send.dev-ops (#535):** the browser tests go through `browser.mjs`, and Playwright and Chromium are found in one place (`tests/chromium.mjs`). `tools/serve.mjs` gains `asIs`, which serves a page without the local machine added to its policy, for a test of the policy as published. That server runs only for tests and development.
 - `0289fe61`: the v0.2.28 version entry and a features row, data only.
 - **Triage:** `detect-redos` in `tests/test_file_picture_page.mjs:191` (six words read from our own page in a test browser) baselined as a false positive. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-bca8c82-80617bc.json` and its `.sig`.
+
+### Round 206, send-574-letters 80617bcb..b1a47ce2: round 205's nit repaired (27 Dec 06:17 UTC)
+
+- `b1a47ce2`: when a contact names a key of mine (`mineCard`) that is no longer in this browser, the contacts page says "None: the key of yours that they have is no longer in this browser." instead of a number that could not match theirs. The nit of round 205 is closed.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-80617bc-b1a47ce.json` and its `.sig`.
