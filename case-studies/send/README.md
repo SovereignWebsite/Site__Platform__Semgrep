@@ -2465,3 +2465,9 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
   - Also for `problems()`: an English key that no page has, or one with many `{}`, makes a pattern that runs on our own texts. `say.mjs` bounds its input to our longest sentence plus 300 characters, but a long key raises that bound. Refusing keys that no page has (`unused` already finds them), and more than three `{}`, closes it. Info.
 - **Triage:** four new WARNINGs baselined as false positives: `no-replaceall` in `start.mjs` and its built copy (every supported browser has it; the input is our own page name) and in `test_lang.mjs`, and `detect-non-literal-regexp` in `test_letters_page.mjs` (a test, built from our own JSON).
 - The rescan adds no new ERROR; the two say.mjs WARNINGs stay open as the Info above; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.26-range-0bc0fc6-7f47309.json` and its `.sig`. Nothing stops v0.2.26 from my side.
+
+### Round 189, send-574-letters 7f47309e..f56ec0ac: each reader asks for its own purpose (27 Dec 03:03 UTC)
+
+- `9683042a` is round 187's `e6b78f59` rebased onto send-226-join `7f47309e`; its changed lines are the same (diff of the two patches).
+- **`f56ec0ac` puts Advice: #574 question 3 right.** `readRecord` now needs `purpose`: it throws a `TypeError` when the caller names none, and refuses a record of any other purpose with the usual `record` sentence. `signed.js` passes `secret` from `unwrap()` and `file` from `checkFile()`. Those are the only two callers in the site. A name that is not a purpose (even `toString`, which `PURPOSES[...]` would find on the prototype) never equals a decoded purpose, so it fails closed. Tests cover the other purposes and a missing one. The letter reader of A2 is to pass `text`.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-range-7f47309-f56ec0a.json` and its `.sig`.
