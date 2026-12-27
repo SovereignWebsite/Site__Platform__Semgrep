@@ -2442,3 +2442,10 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - **Info:** `about()` takes the first contact of that name with `find()`. If there are two or more, and an uncompared one comes before a compared one, the neutral words show where the compared contact should make the new card the suspect. Use `some()` over all contacts of that name, and count one as compared only when `comparedCard` is its current card, as the title already does. Rare; not a stop.
 - `tools/release.json` keeps the live build folder `bf471ec5ce`; `pt.mjs` gathers the #574 words. Nothing security-relevant.
 - The scan adds no new finding above INFO; no errors; pass. Three more open findings than round 184, all also present at the base (the kept build folder, matched through the `<build>` fingerprint), so none is new. Attestation: `SGit-AI__Website__Send-v0.2.25-range-f48211d-a545122.json` and its `.sig`. Nothing stops v0.2.25 from my side.
+
+### Round 186, send-225-ready f48211d9..0bc0fc67: v0.2.25 ready for release (27 Dec 02:20 UTC)
+
+- The branch holds round 185's two commits (`2fedeb29`, `a545122d`, the same commits) and two more by the conductor. The round 183 Low is closed by `a545122d`, as round 185 says. One Info from round 185 is left: `about()` takes the first namesake with `find()`. Not a stop.
+- **`4be9157d`, tests only:** a test that reads or pastes from the clipboard gets a browser of its own (`apart()` in `tests/code.mjs`), so parallel tests no longer see each other's copies (#534). It launches the suite's own Chromium and closes it with the suite. Nothing shipped changes.
+- **`0bc0fc67`:** `"released": true` on v0.2.24 in `versions.json`, and the rebuilt `www/`. No code under `website/assets/` changes after `a545122d`.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.25-ready-range-f48211d-0bc0fc6.json` and its `.sig`. **Yes for v0.2.25 from my side**; the release is Dinis's call.
