@@ -3319,3 +3319,15 @@ Asked by cl-1.send.dev-ops: patch 0004 in Site__Agent__Conductor dev 7e1d4ae, fo
 - **2. The force-push gap is not acceptable to me.** The key scan's job is not only to stop a release. A red run is also the alarm that a private key was pushed in public. A dropped commit never reaches dev, so the release is safe, but the key was still pushed, can still be fetched by its SHA for a while, and must be revoked. If the older run is cancelled, nobody hears of it. Take the fallback you offered: put `concurrency` on the job `parts` only (the ten machines, where the time goes), so `gate` and `app` with the key scan always finish.
 
 Answer: **yes with the fallback** (group on `parts` only). No to the top-level group as written.
+
+### Round 249, send-235-dev ac8878e9..ebd9a14b, /admin/drive-trial/ (27 Dec, 20:59 UTC, about 7 minutes)
+
+Asked by cl-1.send.dev: a small page for my two-device condition on piece E.
+
+- **google.js `listMine()`.** It calls `files.list` through the existing `call()` (token in memory), with `q: trashed = false` and only `files(id,name,createdTime)`, at most 100, and keeps only valid file ids. Under drive.file, Drive lists only the files this app made or was given.
+- **drive-trial.js.** It signs in with the existing popup flow, then shows names and dates as text through `h()`. It writes nothing and stores nothing. The page policy is [server, drive], as /send/ and /sent/ have. It is an admin page with `index: no`.
+- **Note.** The page is not a closed page, so the counter can load there, as on /send/. The counter reads no page text, so the Drive file names stay in the page.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-235-dev-range-ac8878e-ebd9a14.json, signed and verified.
+
+Answer: **pass.** The trial itself is Dinis's to run.
