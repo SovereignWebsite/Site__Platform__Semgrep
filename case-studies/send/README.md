@@ -2493,3 +2493,9 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - **Routing:** `carry.mjs` knows `letter.`; /open/, the home box and /send/ open it in place; /secret/ refuses it and points to Open.
 - Still to come, where letters are written: the sentence that a signature can be shown to others.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-read-range-2ce0fe1-5113824.json` and its `.sig`.
+
+### Round 192, send-574-letters 5113824a..e2f465ef: Portuguese, and the first frame of a movie (27 Dec 03:55 UTC)
+
+- **`3c025b0b`:** Portuguese only (`open-letters.json`, `terms.json`). No `<` in what was added; the gate checks it too.
+- **`e2f465ef`, `send-look.js`:** the still of a movie is drawn once its frame is painted (`requestVideoFrameCallback`, or after 500 ms where there is none). The callback asks again only while the seek is still running, so the wait ends. A canvas left empty gives `null`, and the page shows the sign of the kind instead of a black picture. `getImageData` works because the video is a local blob, the page's own origin. Also the v0.2.27 draft notes. Nothing security-relevant.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-5113824-e2f465e.json` and its `.sig`.
