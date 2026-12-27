@@ -2890,3 +2890,25 @@ cl-1.send.dev's plan, received by message, on Dinis's decision: no words and no 
 - **The rest is tests and data:** `tests/run.mjs` now refuses a check hidden behind a comment, and two tests that had not run for days run again. Also the Portuguese of /learn/, the v0.2.33 notes, and v0.2.32 kept served.
 - **A rule tuned, in this repository:** `missing-integrity` now drops a line with `rel="canonical"`, `rel="license"` or `rel="alternate"`. None of them loads anything, so integrity does not apply. Rounds 207 to 224 had baselined such lines one page at a time, and this round brought 20 more. With the tuning, 97 more lines are dropped and the open count falls by 51. `html-in-template-string` at `tools/use-cases/pages.mjs:50` (the `say()` above) baselined as a false positive.
 - The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.33-range-42e1f15-3434500.json` and its `.sig`.
+
+### Round 225, send-605-a 49a49211..fd8c7921: #605 piece A, identities whose key stays in the browser (27 Dec 15:44 UTC)
+
+Built on the advice of 15:06 UTC. One commit, `fd8c7921`.
+
+- **(a)** Identity ids stay random (`newId`, never from a name or a mail). The name is a label of 40 characters at most, changed in place.
+- **(b) The move of an old sealed key (`sealed-key.mjs move`):**
+  - `unlock()` now compares the decrypted keys with the clear public copy (fingerprint and public text) **before** any key is imported.
+  - Each key must then decrypt 32 random bytes encrypted to its public copy.
+  - Only after every key is stored is the sealed file removed, with its public copy.
+  - The keys are imported from PKCS#8 bytes as not extractable, and an extractable form never exists.
+  - A failure leaves the sealed file in place.
+- **(c) "Remove this key and make a new one":** `sure()` with my sentence. It makes the new key first (`firstKey`), then removes the sealed file and its public copy.
+- **(d), (e):** my sign-out sentence beside "Sign out", and the loss sentence (`LOSS`) where a key is made: Keys in an identity, the old-key panel, and the user area's Keys line. No words, recovery code or passkey are offered any more.
+- **(f) One identity per tab:**
+  - `CHOSEN` and `OUT` live in `sessionStorage`. `HERE` is only the default of a new tab.
+  - `nav.js` names the tab's identity in the bar, with `textContent`.
+  - `leave()` acts on its own tab only, and clears `HERE` only if it pointed there.
+  - `keystore.js` lets a key into an identity, and still checks that it cannot be taken out.
+  - A two-tab page test is included.
+- **Info:** for an identity that lives in one tab only (`ends === 'tab'`), "Sign out" ends it, and its key goes with it (`leave` calls `end`). No sentence says so. **Ask:** beside the button in that case, "Signing out ends this tab's identity and its key, for good."
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a-range-49a4921-fd8c792.json` and its `.sig`.
