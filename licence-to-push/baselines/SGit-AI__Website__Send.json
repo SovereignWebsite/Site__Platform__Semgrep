@@ -4106,6 +4106,42 @@
    "reason": "a build tool that draws made-up example scenes as SVG from fixed numbers and our own words, on a developer machine; never in a visitor's page (read 27 Dec, S-09, round 181, v0.2.22-v0.2.24)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "fe054c95c5cd78cd",
+   "rule": "no-replaceall",
+   "where": "tests/test_lang.mjs:107",
+   "verdict": "false positive",
+   "reason": "test code under Node 22, which has String.prototype.replaceAll; style rule only (read 27 Dec, S-09, round 188, send-226-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "413672f38bbed83a",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_letters_page.mjs:29",
+   "verdict": "false positive",
+   "reason": "test code: the pattern is built from the repository's own letters.json in a test, never from a visitor (read 27 Dec, S-09, round 188, send-226-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "271fd1951228dfa2",
+   "rule": "no-replaceall",
+   "where": "website/assets/secret/start.mjs:7",
+   "verdict": "false positive",
+   "reason": "replaceAll is in every browser the site supports (ES2021); style rule only; the input is body.dataset.page of our own HTML (read 27 Dec, S-09, round 188, send-226-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "21e0c4bdc1708d3d",
+   "rule": "no-replaceall",
+   "where": "www/r/<build>/assets/secret/start.mjs:6",
+   "verdict": "false positive",
+   "reason": "the built copy of website/assets/secret/start.mjs; same reason (read 27 Dec, S-09, round 188, send-226-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
