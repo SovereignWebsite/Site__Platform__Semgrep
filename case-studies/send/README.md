@@ -2922,3 +2922,14 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
   - The note's keys (`sealed`, `noun`, `picture`, `mark`) never include `at`, so `at` is always last and the test is exact. A note of any other page or time is taken and removed at once, as before.
 - **What changes:** if the page stops before it goes on, its note stays in this tab's `sessionStorage` until another page of ours takes it, or until `sweep()` finds it older than a minute. `sweep()` runs wherever a page can leave or take a note. That is within what the design allowed already: one tab, one minute, read once. No new reader can take it.
 - Yes from my side.
+
+### Round 226, send-605-a 3434500d..31a3b737: #605 piece A rebased, and a key at once outside identities too (27 Dec 16:08 UTC)
+
+- `31a3b737` replaces round 225's `fd8c7921`, rebased onto round 224's `3434500d`. Against `fd8c7921`, the site code differs only in `mykey.js` and one Portuguese word in `nav.js`. The rest of the difference is `3434500d`'s own (round 224).
+- **New in `mykey.js`:** outside an identity too, /keys/ makes the key at once and keeps it as not extractable. The backup (eight words and a file) is now offered, not required, as a small `details` that can be left.
+  - The page still says `LOSE` there: "Without a backup, clearing this browser loses the key…, Safari does it when you do not use a site for 7 days." So nobody loses a key without having been told.
+  - The extractable pair, needed only to make the backup, waits in this tab's memory until the backup is saved or the page is left (`pagehide`). Before, it waited until the backup was saved, so the exposure is the same kind. Never in storage.
+  - The key holder's badge still comes only with a saved backup.
+- **Nit:** dropping the extractable pair also when the backup `details` is closed unopened, or after a few minutes, would shorten the time a script on the page could export it. Not a stop.
+- Round 225's Info (a tab-only identity ends on "Sign out", unsaid) stands.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a-range-3434500-31a3b73.json` and its `.sig`.
