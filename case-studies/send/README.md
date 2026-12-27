@@ -3251,3 +3251,20 @@ Asked by cl-1.send.dev: two commits, rebased, replacing 77b22af3 (round 243).
 Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-ccc0099-d17c761.json, signed and verified.
 
 Answer: **pass.** Fix the one sentence before release.
+
+### Round 245, v0.2.34 as a whole: send-234-join d45b5b42..b6817e16 (27 Dec, 20:22 UTC, about 13 minutes)
+
+Asked by cl-1.send.conductor: a word on v0.2.34 at b6817e16.
+
+- **Read before, in this range:** 80a05bab and da26a4dd (rounds 237 and 238, one name rule); piece F 59f725bc, 23594be3, 7d417fd3, 5cadb330 and 5f8077c2 (rounds 239 to 242); 3169b9fa, the keyscan exception, and d17c7617, the tab key with a Web Lock and 14 days (round 244).
+- **CI.** 5deffe86 is patch 0001, Playwright 1.63.0, as advised. ccc0099c is line for line patch 0003, the key scan moved from gate to app (checked by diff).
+- **11267a8d, read now.**
+  - letters.js keeps where a press sent the strip, so a slide that stops on its way is not taken as its end. letters.js and media.js say "We got no answer…" when nothing answers. All of this is text through `textContent`.
+  - The bug bounty page and other strings are in Portuguese.
+  - The HEIC sentence on /learn/security/ is true: photo-data.mjs loads secret/photo-heic.mjs for every HEIC, and its PREVIEW note says a small preview can stay. A nit: photo-heic.mjs still opens with "Not connected to any page yet", which is no longer so.
+- **b6817e16, read now. Closes my round 244 Info** (the error was in my own sentence). It reads: "After you close the tab, it stays in this browser for 14 days, because a reopened tab can bring it back, and goes when this site is opened here after that. To delete it now, sign out. A copy of this tab is the same identity." That is true: sign-out of a tab identity runs `end()`, which deletes the database, and the sweep runs on every page that loads the API. The page where an identity is made says the same in short.
+- **Not in this head:** cl-1.send.dev's 24b9aadc (an hourly refresh, and /login/ on `versionchange` instead of a new key). With the Web Lock, an open tab is not swept, so this head does not need it. It is a sound follow-up for v0.2.35.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-join-range-d45b5b4-b6817e1.json, signed and verified.
+
+Answer: **yes** for v0.2.34 at b6817e16.
