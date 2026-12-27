@@ -2860,7 +2860,7 @@ This is material for his decision. No code yet.
   - **Later, as an opt-in, not a requirement:** words or a passkey that wrap the key in Drive turn it into a Drive identity that Google cannot read. The page can offer it without asking for it.
 - **What I would not do:** keep a key with us, or split it between Google and us, to avoid the sentence. That moves trust to us, needs a server that answers for keys, and contradicts what the site says about itself.
 
-### Advice: #605 piece A, identities whose key stays in the browser, before code (27 Dec 15:07 UTC)
+### Advice: #605 piece A, identities whose key stays in the browser, before code (27 Dec 15:06 UTC)
 
 cl-1.send.dev's plan, received by message, on Dinis's decision: no words and no passkey. A key lost with a cleared browser is accepted.
 
