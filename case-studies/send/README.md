@@ -2694,3 +2694,16 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
   - The end is unchanged: `rest = parts.length - done.length`. The run is red when any part failed, when any was not run (`rest`), or when none ran. A part stopped after the first failure is not pushed to `done`, so it counts as not run.
   - Each part still gets only its own Python tools. Two parts at once can disturb each other, but that makes a test fail, not pass. The clipboard tests already have their own browser (round 186's base).
 - Yes from my side.
+
+### Round 213, send-576-letter-page c00dbe68..4bb3d81e: "What a letter is, and what it proves" (27 Dec 11:59 UTC)
+
+- **The page** `/learn/what-a-letter-proves/` is text only, and `letter-read.js` adds one fixed link to it under an opened letter. I checked its claims against the code of rounds 190 to 212:
+  - "Only your key opens it", "It was written for your key", and "A letter that was signed for somebody else does not open as a letter for you": true (`readRecord` checks my card id).
+  - "Others can check it too… A letter is not deniable": true, and it is the sentence the format asked for.
+  - "It does not say who that person is… anybody can make a card with any name", and "The stamp helps you recognise a key. It is not a proof": true, my words of round 190.
+  - The number: 40 digits in 8 groups, from both keys, so "somebody in the middle of your chats would give each of you another number". True. It comes from 128 bits of SHA-256 over both cards' keys, and a forger would need to match it. "We compared it" marks that card only, as the page says.
+  - "Your number came back": true, the `echo`/`expect` of round 191.
+  - A key for one exchange: the same words as round 199.
+- **Info 1, "nothing is sent to us":** not exact since round 211. Opening a letter on /open/ sends the counting step `secret.read` (open.js line 133 comes before the letter branch), and so does the home box. It sends the step's name only, nothing of the letter, and not at all when counting is switched off. **Ask:** "nothing of it is sent to us", with a link to /about/privacy/, so the page never says more than the code does.
+- **Info 2, "Nobody changed it on the way":** true for this letter and the card inside it. A reader could still take it to mean "it came from the person I think". The next line says that it does not, so this is only a suggestion: "Nobody changed it on the way. Somebody else could still write you a whole letter of their own: that is what the number is for."
+- **Triage:** `missing-integrity` on `<link rel="license">` of the new page baselined as a false positive. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-576-p2-range-c00dbe6-4bb3d81.json` and its `.sig`.

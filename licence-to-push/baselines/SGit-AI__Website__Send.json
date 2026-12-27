@@ -4250,6 +4250,15 @@
    "reason": "the built copy of website/assets/app/ui.js sure(); same reason (read 27 Dec, S-09, round 210, send-229-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "48b9d0e38c9f3549",
+   "rule": "missing-integrity",
+   "where": "www/learn/what-a-letter-proves/index.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 213, send-576-letter-page)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
