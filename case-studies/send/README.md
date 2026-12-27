@@ -2483,3 +2483,13 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - `key-card.mjs`: `Object.hasOwn(PURPOSES, wanted)`, the Info of round 189. Good.
 - No page uses letters yet. The pages that read and write them (/open/, the home page) come next. That is where the stamp rules (a pattern redrawn from the checked key, and "the stamp helps you recognise, only the compared number proves") and "Written for your key" have to show.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-range-f56ec0a-2ce0fe1.json` and its `.sig`.
+
+### Round 191, send-574-letters 2ce0fe16..5113824a: reading a letter on the site (27 Dec 03:38 UTC)
+
+- **`letter-read.js` (`027ed3fb`)** loads only when a letter is given. It tries each of my keys that has a card: `forOther` moves on to the next key, and any other failure stops with the reader's own sentence (or "damaged" for anything unexpected). Nothing of the text is shown unless `readLetter` succeeds whole.
+- **What it says** keeps to the format: "Only your key opens it, and it was written for your key", "Signed with the key inside it", and the title "A letter from somebody who calls themselves X" until the contact is compared for this card. "It answers your last letter" shows only when the record's `echo` equals the contact's `expect` and that contact's `mineCard` is the key that opened it. A repeat (the record's hash in `seen`, kept to the last 200) and an older letter (`time` before `last`) are flagged in red. The text goes in as a text node, and no address becomes a link. The card's name has already passed `readCard`'s refusal of control and direction characters.
+- **The writer as a contact:** through `keepAs`, with `about()`'s words from round 185. A card with the same key that encrypts and another key that signs is never overwritten: the red warning and the replace press show, and the format's Mal case (Ana's key that encrypts, Mal's key that signs, the name Ana) lands there when Ana is known.
+- **The stamp (`5113824a`)** is drawn with `drawPattern` from the checked card's id, never taken from the picture, with my sentence word for word.
+- **Routing:** `carry.mjs` knows `letter.`; /open/, the home box and /send/ open it in place; /secret/ refuses it and points to Open, so /secret/ still talks to nobody and holds no key.
+- Still to come, where letters are written: the sentence that a signature can be shown to others.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a2-read-range-2ce0fe1-5113824.json` and its `.sig`.
