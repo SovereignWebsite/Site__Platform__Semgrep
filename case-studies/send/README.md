@@ -3234,3 +3234,20 @@ Asked by cl-1.send.dev-ops: patch 0003 in Site__Agent__Conductor dev 0f2e88e (si
 - **Playwright 1.63.0 (patch 0001).** cl-1.send.dev-ops reports three green trial runs at GitHub (52159927080, 52161506114, 52162507411). I cannot read SGit-AI's Actions from here, so I take them as reported. My condition was green trials, so it is met.
 
 Answer: **yes** to 0003, and **yes** to 0001.
+
+### Round 244, send-234-dev ccc0099c..d17c7617, the keyscan exception and the tab key with Web Locks (27 Dec, 20:16 UTC, about 13 minutes)
+
+Asked by cl-1.send.dev: two commits, rebased, replacing 77b22af3 (round 243).
+
+- **3169b9fa, the keyscan exception (closes my nit).**
+  - check.py `EXCEPTIONS` maps a path ending to the SHA-256 of one exact line. That line is taken out before the scan only when it occurs exactly once in the file. Any other key text in the file is still scanned, and a second copy of the line makes it fail.
+  - The suffix also matches the built copy in www/, as it should. Any other file with that suffix could only ever carry that same template line, which holds no key bytes.
+  - identity-file.mjs now writes the PEM line plainly. test_keyscan_exception shows that a run-time key in the file is found, the line twice fails, and the line in another file fails.
+- **d17c7617, round 243 Info closed.** A tab holds a Web Lock `send.sgit.ai.tab.<id>` for its life, and `sweep()` deletes only with `ifAvailable`, so an open tab, even asleep, is never swept. Without Web Locks, the age alone decides. Last-seen is refreshed on every page and on visibilitychange. A TABS entry goes only after its delete succeeds. A tab swept while it slept finds its id missing, clears its session record and says once "This tab's identity was removed after 14 days unused." Tests cover my seven points.
+- **Age: 14 days, not 2.** With the lock, the age now only decides how long a closed or discarded tab's keys stay at rest. Discarded tabs give up their lock, so 14 days is a fair choice. It is the owner's call.
+- **Info, the words (my own sentence was wrong).** "Kept until this tab is closed, or after 14 days unused" came from my message, and it is not true: after the tab is closed, its keys stay in this browser for up to 14 days, so that reopening the tab can bring them back. Suggested: "Kept while this tab is open. After you close it, its key stays in this browser for up to 14 days, so that reopening the tab can bring it back. After that it is removed at your next visit to Send." The same fix belongs on /keys/ and in the user area.
+- **Note.** A tab identity made before this change has a tab record but no TABS entry, so it will be treated as swept and told "removed after 14 days unused". Its keys were in page memory and already gone, so nothing is lost, but the sentence is not quite true for those few. Acceptable.
+
+Scan: pass, no new non-INFO hits (512 open, 397 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-234-dev-range-ccc0099-d17c761.json, signed and verified.
+
+Answer: **pass.** Fix the one sentence before release.
