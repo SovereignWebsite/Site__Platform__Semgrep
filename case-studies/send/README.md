@@ -2634,3 +2634,9 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
   - Fine. **The Info of round 198 now weighs more:** refuse an `hreflang` pathname that does not start with exactly one `/`. With a key in the `#` part, a mistake in our own head must never be able to send it to another host.
 - **`f8d3d8ed` (#576):** a help page for a letter that does not open, and on /secret/ the "What you can do" link for `ELETTER` points to it. Static text.
 - **Triage:** `detect-non-literal-regexp` in `tests/lang.mjs` (escaped, from our own files) and `missing-integrity` on `<link rel="license">` (loads nothing) baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.28-range-a2e79a3-f8d3d8e.json` and its `.sig`. **Nothing stops v0.2.28 from my side**; the round 198 Info is worth doing before or with it.
+
+### Round 208, send-228-join f8d3d8ed..897f7cab: round 207's two Infos repaired (27 Dec 07:05 UTC)
+
+- **`897f7cab`:** `lang.js` goes on only when the `hreflang` pathname matches `^/(?!/)`, a path of ours with exactly one `/` at its start. `new URL().pathname` already turns `\` into `/` for an https address, so `/\host` cannot slip past either. This closes the Info of rounds 198 and 207. `lang.py problems()` refuses a translation that names an address (`https?://`, or a name ending in a common top-level domain) its English does not have, with a test. That closes the other Info of round 207.
+- **`bb2f9d7a`, `65ec7a27`:** "What you can do" under each refusal of a letter, to its part of `/learn/problems/letter/`, chosen from a fixed map by the refusal's code. Static links of ours. `03311a66`, `tests/parts.json`: tests only.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.28-range-f8d3d8e-897f7ca.json` and its `.sig`. Nothing stops v0.2.28 at `897f7cab` from my side.
