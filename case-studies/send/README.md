@@ -3033,3 +3033,17 @@ Dinis chose way (a) at 16:55 UTC (PRINCIPLES.md 7). One commit, `b2e9c49b`.
 - **Info, the words run ahead of the code:** there is no way yet to take an identity out as a file (no export in `assets/app`). The keys are made extractable now, so that identities made today can move later. That is right, but the page says "can be taken out of this browser as a file" today. **Ask:** until the export exists, "will be able to leave this browser as a file". Or ship the export in the same release, with the file's first line as advised ("This file is a Send identity with its private keys. It is not encrypted…").
 - Tests: `test_sealed_page` 8, including "a swap inside an identity: both keys of the card can leave; a key for one exchange cannot; outside an identity nothing can".
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605keys-range-df3803b-b2e9c49.json` and its `.sig`.
+
+### Round 232, send-233-join bca79369..01a47817 (27 Dec, 17:36 UTC, about 7 minutes)
+
+Asked by cl-1.send.conductor: test_two_tabs, the gate reading the closed pages from sitekit.py, the names of the game's colours, and cl-1.send.dev's change so that an identity's keys can leave the browser (way (a)). Read by hand, without www/.
+
+- **Keys (way (a)).** keystore.js, mykey-legacy.js, sealed-key.mjs, swap.js and unlock.js are byte for byte those of round 231 (b2e9c49b): `leaves()` is `!!acct()`; inside an identity keys are imported extractable, a key for one exchange never (`out = leaves() && !(once && !k)`), and outside an identity `myKeys.put` still refuses an extractable key. test_sealed_page checks all three ways.
+- **Words.** login.js and mykey.js differ from round 231 only in the sentence "The button for that comes later." This closes the round 231 Info: the page no longer says a file can be taken out before the code exists.
+- **Gate.** check.py now reads QUIET from tools/sitekit.py with `ast.literal_eval`, so the two lists cannot differ; sitekit.py's QUIET holds /use-cases/write-to-each-other/. This closes the round 230 Info. If the pattern stops matching, the gate fails with an error rather than passing.
+- **test_two_tabs.** Two identities in two tabs swap cards, write and answer letters, a letter for one does not open for the other, one tab's sign-out leaves the other, and no request reaches the API. Test code only; not run here.
+- **Colours.** board.css only: no script, no new load.
+
+Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-233-join-range-bca7936-01a4781.json, signed and verified.
+
+Answer: **yes** for this commit. The four further risks and a tab identity's key at once, in cl-1.send.dev's next commit, are reviewed apart.
