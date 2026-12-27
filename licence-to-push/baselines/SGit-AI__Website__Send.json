@@ -4205,6 +4205,24 @@
    "reason": "test code: the pattern reads six words from our own page in a test browser, never text from a visitor (read 27 Dec, S-09, round 205, send-574-letters)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "0f15ddcbbaba8547",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/lang.mjs:12",
+   "verdict": "false positive",
+   "reason": "test code: patterns built from our own language files, escaped, never from a visitor (read 27 Dec, S-09, round 207, send-228-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "503f313cc6d08f23",
+   "rule": "missing-integrity",
+   "where": "www/learn/problems/letter/index.html:11",
+   "verdict": "false positive",
+   "reason": "<link rel=\"license\"> loads nothing; integrity does not apply (the known rule-to-tune case) (read 27 Dec, S-09, round 207, send-228-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }

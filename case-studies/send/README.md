@@ -2619,3 +2619,18 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 
 - `b1a47ce2`: when a contact names a key of mine (`mineCard`) that is no longer in this browser, the contacts page says "None: the key of yours that they have is no longer in this browser." instead of a number that could not match theirs. The nit of round 205 is closed.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-range-80617bc-b1a47ce.json` and its `.sig`.
+
+### Round 207, send-228-join a2e79a37..f8d3d8ed: v0.2.28, the home page in Portuguese, a retry, a help page (27 Dec 06:59 UTC)
+
+- **`6ad57d85` (#585):** "Try this picture again" on /learn/letters/. It asks again through the same `vaultFiles`, so the SHA-256 check of round 188 still holds. Fine.
+- **`c36a9ece` (#592), the global `sgWords`:** `say.mjs` puts its translator on `globalThis.sgWords`, and `forFriend()` (in `ui.js`, and its copy in `secret.mjs`) runs each line meant for a friend through it.
+  - **On /secret/:** only our own scripts run there (`script-src 'self'`, and the page talks to nobody). A script that could replace `sgWords` could already do anything on the page, so the global adds no new way in.
+  - What it changes is text in a message box that the person copies. Any line the list does not have stays English.
+- **The passphrase words:** `translate="no"` moved from the whole line to the `<b>` that holds the words. `say.mjs` leaves `[translate=no]` alone (it is in `THEIRS`), and so does a browser's own translator. So the words are never turned into others, and the sentence around them can be translated. Good.
+- **Info, what a translation can put into a line for a friend:** those lines carry our address (`…open it here: https://send.sgit.ai/…`). `lang.py` already checks that a translation keeps the same places and has no `<`. But a translation could still add an address of its own around the `{}`, e.g. "or open it at another-site.example". **Ask:** `problems()` refuses a translation that names a host or `https://` that its English does not have. A review of a translator's file would catch it too; this makes it a rule.
+- **/ to /pt/ with the `#` part:** the home page's `#` part can hold a key.
+  - The redirect keeps it in the browser: `location.replace` to the same origin, so no extra history entry, and a fragment is never sent to a server or in a `Referer`.
+  - /pt/ loads the same `home.js`. The observability script sends only `location.pathname`, never the hash.
+  - Fine. **The Info of round 198 now weighs more:** refuse an `hreflang` pathname that does not start with exactly one `/`. With a key in the `#` part, a mistake in our own head must never be able to send it to another host.
+- **`f8d3d8ed` (#576):** a help page for a letter that does not open, and on /secret/ the "What you can do" link for `ELETTER` points to it. Static text.
+- **Triage:** `detect-non-literal-regexp` in `tests/lang.mjs` (escaped, from our own files) and `missing-integrity` on `<link rel="license">` (loads nothing) baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.28-range-a2e79a3-f8d3d8e.json` and its `.sig`. **Nothing stops v0.2.28 from my side**; the round 198 Info is worth doing before or with it.
