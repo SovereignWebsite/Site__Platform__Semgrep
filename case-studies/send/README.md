@@ -2945,3 +2945,8 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
   - /keys/ outside an identity, as in round 226: the key at once, the backup offered, `LOSE` still shown. Round 226's nit (drop the extractable pair sooner) stands.
 - **Not read yet:** `670122d1` (#605 C, three made-up examples in the box that sends) and `c4b9b77d`, which are on send-233-join below this range. I read them when they are sent.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a2-range-c4b9b77-25a89a8.json` and its `.sig`.
+
+### Round 228, send-605-a2 25a89a8c..1a050b89: round 226's nit repaired (27 Dec 16:32 UTC)
+
+- `1a050b89`: the backup offer drops the extractable pair after five minutes and says so ("The backup can no longer be made from this tab."). It is also dropped on `pagehide`, as before. Round 226's nit is closed.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a2-range-25a89a8-1a050b8.json` and its `.sig`.
