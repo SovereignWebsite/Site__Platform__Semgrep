@@ -3005,3 +3005,15 @@ Asked by cl-1.send.conductor, as Dinis asked in his article. Read: `PRINCIPLES.m
 - The counting of visits uses one number for the browser, not one per identity, so our own counting can link the identities of one browser. The article and /about/privacy/ should say the same.
 
 **What I find true and well said:** the shared computer, Google reading the Drive, loss when the browser is cleared, "the same house" (one origin, one page's code, separate databases only to tell identities apart), and "two identities are not two strangers".
+
+### Round 230, send-233-join 08a0dc64..bca79369: v0.2.33 with a game, "Brief a board" (27 Dec 17:20 UTC)
+
+- **Already read in this range:** `5723b0b4` (round 228's five-minute drop), `7ba8e2cb` (the pass-on note with `dropNote`, advice of round 229), and tests.
+- **`fc36005e`, words on photos:** "Send it as a file, not as a photo. A photo is made smaller, and then you…", said before and after a picture is given. In the way chooser, "no server" becomes "send it as a file". Truer words, no code.
+- **`bca79369`, /use-cases/brief-a-board/, a game by cl-1.send.crm:**
+  - The page is closed (`QUIET` in `sitekit.py` and in `check.py`'s list): no counter, and `connect-src` shut.
+  - At Start, `people.mjs` makes six people's keys in the tab with the pinned API, both halves not extractable. It writes nothing to the keystore or the contacts, and keeps them only in memory.
+  - The words are ours (`story.mjs`), set with `textContent` and elements, never `innerHTML`.
+- **`b68724ac5`:** `CLAUDE.md` and `README.md` name the principles of Send first. Text.
+- **Info:** `check.py`'s list of closed pages (line 445), which makes the gate refuse a counter or an open `connect-src`, has `/use-cases/brief-a-board/` but not `/use-cases/write-to-each-other/`. That page is closed in `sitekit.py` (round 216), but only `test_obs` checks it, not the gate. **Ask:** add it to `check.py`'s list, or let `check.py` read `QUIET` from `sitekit.py`, so that the two can never differ.
+- **Triage:** `unsafe-dynamic-method` on `PLAY[n](now)` in `game.mjs` and its built copy (`n` is a level number from our own buttons), and `html-in-template-string` at `tools/use-cases/draw.mjs:32` (build-time SVG from constants), baselined as false positives. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.33-range-08a0dc6-bca7936.json` and its `.sig`.

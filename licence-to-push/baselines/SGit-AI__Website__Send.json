@@ -4439,6 +4439,33 @@
    "reason": "ALL[id]() where id is the data-try of one of our own three buttons (card, photo, text) in parts/send.html; no visitor value reaches it, and a wrong id only throws (read 27 Dec, S-09, round 229, send-233-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "6dfb76ca2528241e",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:32",
+   "verdict": "false positive",
+   "reason": "a build tool that draws SVG for the use-case pages from fixed colours and numbers; no visitor text goes in (read 27 Dec, S-09, round 230, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "88a509c6e446fe02",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/board/game.mjs:174",
+   "verdict": "false positive",
+   "reason": "PLAY[n](now) where n is the number of a level from our own buttons; no visitor value chooses the function (read 27 Dec, S-09, round 230, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "5a5b4107f10f1eaf",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/board/game.mjs:163",
+   "verdict": "false positive",
+   "reason": "the built copy of game.mjs; same reason (read 27 Dec, S-09, round 230, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
