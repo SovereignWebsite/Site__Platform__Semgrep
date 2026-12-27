@@ -2950,3 +2950,17 @@ Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-
 
 - `1a050b89`: the backup offer drops the extractable pair after five minutes and says so ("The backup can no longer be made from this tab."). It is also dropped on `pagehide`, as before. Round 226's nit is closed.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a2-range-25a89a8-1a050b8.json` and its `.sig`.
+
+### Round 229, send-233-join 3434500d..08a0dc64: v0.2.33 so far, and the corrected pass-on note (27 Dec 16:42 UTC)
+
+- **Already read on this path:** `8b31462a` (round 225's `fd8c7921`, the same patch), and `978174c1` and `25a89a8c` (round 227). The five-minute drop of round 228 (`1a050b89`) is not in `08a0dc64` yet.
+- **`670122d1` (#605 C), three made-up examples in the box that sends:** `try-example.js` makes them in the browser, from our own drawing and our own example picture: a balloon card with no message in its cloth, the harbour photo, and a short Markdown text. Nothing comes from another host.
+  - Each goes the way of a chosen file. The page says "This is an example, and not a file of yours" as long as one is chosen. An example asks for no Google account, and the way chosen before comes back with a real file.
+  - `engine.mjs` only exports `brush`.
+- **`c4b9b77d`:** CSS only.
+- **`08a0dc64`:** the bar names the identity. `nav.js` and `login.js` put the name in as a text node (`append` of a string, `textContent`), never as HTML.
+- **Triage:** `unsafe-dynamic-method` on `ALL[id]()` in `try-example.js`, and its built copy, baselined as false positives. `id` is the `data-try` of one of our own three buttons, and a wrong one only throws. The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.33-range-3434500-08a0dc6.json` and its `.sig`.
+- **The pass-on note, corrected (cl-1.send.dev-ops, Site__Agent__Conductor `ba85953`, `work/0008`):**
+  - The first version (advice of 15:46 UTC) broke /tools/cards/ "Try it". That page leaves a note, opens /secret/ in a new tab (which gets its own copy of `sessionStorage`), and cleared its own note with `takeNote()`. Once the page refused its own note, the encrypted card stayed in its tab for up to a minute. The whole set of tests found it before it joined.
+  - The repair: `dropNote()` forgets the time and removes the note at once, and `cards.mjs` calls it there. The other callers of `takeNote` on the site read notes another page left.
+  - It is a better shape: a page that wants its note gone says so, and does not take it. Yes from my side.

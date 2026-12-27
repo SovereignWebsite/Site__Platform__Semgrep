@@ -4421,6 +4421,24 @@
    "reason": "a build tool: the text is escaped with esc() first, and the address it makes a link of can hold only [\\w/-], so no quote or tag gets in (read 27 Dec, S-09, round 224, send-233-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "3f860290e884e8fa",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/try-example.js:34",
+   "verdict": "false positive",
+   "reason": "ALL[id]() where id is the data-try of one of our own three buttons (card, photo, text) in parts/send.html; no visitor value reaches it, and a wrong id only throws (read 27 Dec, S-09, round 229, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "89686762d43f7e7e",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/try-example.js:29",
+   "verdict": "false positive",
+   "reason": "ALL[id]() where id is the data-try of one of our own three buttons (card, photo, text) in parts/send.html; no visitor value reaches it, and a wrong id only throws (read 27 Dec, S-09, round 229, send-233-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
