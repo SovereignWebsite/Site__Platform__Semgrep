@@ -4178,6 +4178,24 @@
    "reason": "DO[what] is called only after Object.hasOwn(DO, what) on the same line, so only the program's own commands run; the program runs on the agent's own machine with its own arguments (read 27 Dec, S-09, round 201, send-574-letters A5)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "ff80d5c50285e1bb",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/letters.mjs:85",
+   "verdict": "false positive",
+   "reason": "DO[what] is called only after Object.hasOwn(DO, what) on the same line, so only the program's own commands run; the same finding as round 201, moved to line 85 (read 27 Dec, S-09, round 204, send-574-letters A5)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "b07944f93cbbf631",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/letters.mjs:85",
+   "verdict": "false positive",
+   "reason": "DO[what] is called only after Object.hasOwn(DO, what) on the same line, so only the program's own commands run; the same finding as round 201, moved to line 85 (read 27 Dec, S-09, round 204, send-574-letters A5)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
