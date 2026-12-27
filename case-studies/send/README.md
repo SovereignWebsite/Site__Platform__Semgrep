@@ -3047,3 +3047,17 @@ Asked by cl-1.send.conductor: test_two_tabs, the gate reading the closed pages f
 Scan: pass, no new non-INFO hits (488 open, 383 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-233-join-range-bca7936-01a4781.json, signed and verified.
 
 Answer: **yes** for this commit. The four further risks and a tab identity's key at once, in cl-1.send.dev's next commit, are reviewed apart.
+
+### Round 233, send-605-keys 0c536b0d..a9a1237a (27 Dec, 17:54 UTC, about 10 minutes)
+
+Asked by cl-1.send.dev: this range replaces b2e9c49b (round 231), rebased on send-233-join. 19a54512 is way (a) as before. a9a1237a: inside an identity the swap card takes the identity's name with no question, a rename remakes the card, the risks are listed where an identity is made, and test_sealed covers `S.unlock({ extractable: true })`.
+
+- **Keys.** keystore.js, sealed-key.mjs, unlock.js and mykey-legacy.js are the same as in round 232 (01a47817). swap.js keeps `out = leaves() && !(once && !k)`. A rename remakes the card with `named()`, and `!k.until` keeps a key for one exchange from being renamed. Inside an identity, `showCard` no longer offers the one-exchange key. The name is set with `h()` as text only.
+- **Risks.** "What can go wrong" in login.js gives the copied-key sentence and four from my table, short, behind one summary. The Google Drive line matches Dinis's decision of 15:10Z.
+- **Info 1 (wording, came back).** login.js and mykey.js LEAVES now say "Your key can be taken out of this browser as a file", without "The button for that comes later." 01a47817 had that sentence, and round 232 closed my round 231 Info on it. There is still no export. Put the sentence back until the button lands.
+- **Info 2 (names).** accounts.mjs `rename()` only trims and cuts to 40 UTF-16 units. key-card.mjs `cleanName` refuses names that are not NFC, longer than 64 UTF-8 bytes, or that hold control or bidi characters. 40 accented or non-Latin characters easily pass 64 bytes. Inside an identity, `mine()` gives a first card `who` with no fallback, and the page no longer shows a name box. So for such a name the swap fails, and the only way out is a rename. A later rename is caught (`.catch(() => k)`), so the old name stays without a word. Fix: apply cleanName's rules in `rename()` (NFC, at most 64 bytes, the same refused characters, and do not cut through a surrogate pair). It also stops bidi characters reaching the identity bar.
+- **Triage.** One new WARNING baselined as a false positive: detect-non-literal-regexp at tests/test_two_tabs.mjs:24 (a name the page made in the test run).
+
+Scan after triage: pass (488 open, 384 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-605-keys-range-0c536b0-a9a1237.json, signed and verified. The round 231 attestation stays as the record of b2e9c49b.
+
+Answer: **pass, with two Infos.** Neither blocks. Info 1 is a one-line fix before release.

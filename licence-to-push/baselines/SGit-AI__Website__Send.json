@@ -4466,6 +4466,15 @@
    "reason": "the built copy of game.mjs; same reason (read 27 Dec, S-09, round 230, send-233-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "e4ee0b916cdc1366",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_two_tabs.mjs:24",
+   "verdict": "false positive",
+   "reason": "a test assertion; the name is one the page made for the identity in this test run, not input from a stranger, and the regex runs only in the test (read 27 Dec, S-09, round 233, send-605-keys)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-27"
   }
  ]
 }
