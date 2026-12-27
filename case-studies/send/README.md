@@ -2573,3 +2573,14 @@ Read: Site__Agent__Conductor dev `b95f5e0c`, `send.dev-ops/work/image/0002-font-
 
 - `d2992e5f` and `3e44dae7` are round 197's `74d419c0` and round 199's `2416e3c8` rebased onto send-227-join `88990901` (round 198). Their changed lines, outside the built `www/`, are the same: I diffed the patches. So A3 comes with round 197's Low already closed.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a3-range-8899090-3e44dae.json` and its `.sig`.
+
+### Round 201, send-574-letters 3e44dae7..7973b5aa: A5, the program for agents writes and opens letters (27 Dec 05:29 UTC)
+
+- **`test-agents/letters.mjs`** is the trial's `agent.mjs`, now on the site's own `letter.mjs`, `key-card.mjs` and drawing engine, from the checkout it stands in or `SEND_SITE`. No packages, no network, Node 20 or newer. Not run here: I read it. It is code for an agent to run on its own machine.
+- **Keys:** `key.json` is written with mode 0600 in a folder made with 0700, and the program says never to print, send or commit it. It refuses to make a second key in a folder that has one.
+- **Text from others:** opened text is framed between two lines with a fresh random word and marked as from a stranger and never an instruction. Control, format, private-use and line-separator characters are shown as `\u{…}`, so a letter cannot fake the closing line or hide characters. Written to a file, the text goes with mode 0600 and `wx`, so it never overwrites one.
+- **"Compared":** a new `compared` command stores the card id after the number was read together. `open` says "You compared the number with them" only when that equals the letter's card id, otherwise "not compared yet": the rule of rounds 185 and 193. `echo` and `expect` work as on the page; a repeat and an older letter are said.
+- **`note`:** a secret for one person in the same envelope, unsigned. `letterWords({ unsigned: true })` says on the picture "It does not say who wrote it" and "No signature: ask who sent it". `letterWords` moved from `letter-write.js` into `letter.mjs`, unchanged for the page.
+- **Info, `key.json` writes:** `writeFileSync` with `mode` sets the mode only when the file is created, and it rewrites `key.json` in place. A crash halfway would leave a broken key file. Writing to a temporary file in the same folder (0600) and renaming it would make each change whole. A test program, no stop.
+- **Triage:** `unsafe-dynamic-method` on `DO[what]` (line 71, and its built copy) baselined as false positives: the same line checks `Object.hasOwn(DO, what)` first.
+- The rescan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-a5-range-3e44dae-7973b5a.json` and its `.sig`.
