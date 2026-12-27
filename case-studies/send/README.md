@@ -2758,3 +2758,35 @@ Read: Site__Agent__Conductor `2a30a40`, `send.dev-ops/work/two-at-once/` (0001, 
 - **`letter.mjs`, a new refusal `notForCard`:** when a letter opens with my key that encrypts but its signed record names another card, it now says "This letter was not written for your card. It may be for an earlier card of yours… or a letter for somebody else that was sent on to you. Nothing was opened." It used to say "changed". That is right: a letter its reader seals again for me (the forwarding case, in `test_letter`) looks the same as one for my earlier card, and the record's card id is exactly what stops it opening. It is still refused, and nothing is shown or kept.
 - **Info, the order of the checks:** `letter.py` says `notForCard` only after the signature, the signer and the content hash all fit. `key-card.mjs readRecord` checks "for me" (`notForMe`) before the content hash. So in the browser, a genuinely signed record for another card with any other content attached is called "not written for your card" rather than "changed". It is still refused, so only the wording is off. **Ask:** check the content hash before `notForMe` in `readRecord`, so "not for your card" is said only of an untouched letter, as `letter.py` does.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-backup1-range-71dfe73-c1e4247.json` and its `.sig`.
+
+### Round 220, send-231-join 71dfe734..7cc04a57: v0.2.31 with the backup that comes back (27 Dec 13:35 UTC)
+
+- `7cc04a57` is round 219's `c1e42472` and one sentence in `versions.json`. `website/assets`, `website/static` and `tests` are the same files as `c1e42472` (`git diff --quiet`).
+- **The conductor's question, the cost of trying each block of a file under 100 KB:** it is bounded.
+  - A block that is not well formed fails before any key derivation, so it is cheap.
+  - The first block the words do not open (`EOPEN`) ends the loop.
+  - Only a block that opens with the person's own words goes on, and making one needs those words.
+  - So a crafted file costs at most one failed derivation, plus cheap refusals. Blocks are de-duplicated.
+- **Nit:** when an early block is damaged and a later one meets wrong words, the message is the first fault ("damaged"), not "wrong words". Not a stop.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.31-range-71dfe73-7cc04a5.json` and its `.sig`. **Yes for v0.2.31 at `7cc04a57`**; the release is Dinis's call, after v0.2.30. Round 219's Info (check the content hash before `notForMe`) is for the next version.
+
+### Advice: #574 step 2, a backup that brings back the whole card, before code (27 Dec 13:35 UTC)
+
+cl-1.send.dev's plan, received by message. Nothing was built.
+
+- **The one-moment extractable import: acceptable.**
+  - When the block opens, the PKCS#8 bytes of the signing key are already plain in the page's memory. Importing them once as extractable, only to export the public point (x, y), adds no exposure that is not already there.
+  - Keep it in one function. Take only `x` and `y` from the JWK, and let `d` go out of scope. Then import the same bytes non-extractable for keeping, and overwrite the array (best effort in JavaScript).
+  - A test that `exportKey` on the kept key fails, as planned.
+  - An alternative with no extractable key at all: a P-256 PKCS#8 from Web Crypto usually carries the public key in its `ECPrivateKey`. It could be read from there, but the parsing is more code to get right. Either way is fine.
+- **"Same words" as the binding of the two blocks in old files: enough.** To make a block that opens with somebody's words, you need those words. Whoever has them has the key that encrypts already, so stitching in a signing key of their own gains them nothing they could not do anyway. The real risk is a person mixing blocks of two of their own backups. Generated words make two backups under the same words unlikely, and a mixed file gives a card with another id.
+  - **A check that costs nothing:** the card id hashes both public keys. After the restore, compare the rebuilt card's id with the `mineCard` of the contacts. If any contact has it, say "This is the card that N of your contacts have". If none do but some name a `mineCard`, warn before keeping it. That proves the right pair without a new format. Showing the number to compare as well is good.
+- **The rest is right:**
+  - The name is asked again (it is not in old files, and it changes neither the id nor the number).
+  - A one-block file brings back only the key and says the card is new.
+  - A signing-only file is refused with its own sentence.
+  - An existing entry with a card is not overwritten.
+  - Fixed sentences only, and nothing of a key in a message or the console.
+  - The tests listed.
+  - Note that the rebuilt card has a new `made` date and is signed again. Contacts keep the copy they have; since the id is the same, "compared" holds.
+- **2b, later:** both blocks in every backup, with `Name:` and `Card:` lines. A `Card:` line outside the encryption is only a check, so a change to it can only make a restore refuse, never make a wrong one pass. Good. Yes to the plan from my side.
