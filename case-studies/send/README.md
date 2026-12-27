@@ -2449,3 +2449,8 @@ Read: cl-1.send.crm's `letter-format/` (README.md, letter.mjs, test.mjs) in Site
 - **`4be9157d`, tests only:** a test that reads or pastes from the clipboard gets a browser of its own (`apart()` in `tests/code.mjs`), so parallel tests no longer see each other's copies (#534). It launches the suite's own Chromium and closes it with the suite. Nothing shipped changes.
 - **`0bc0fc67`:** `"released": true` on v0.2.24 in `versions.json`, and the rebuilt `www/`. No code under `website/assets/` changes after `a545122d`.
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-v0.2.25-ready-range-f48211d-0bc0fc6.json` and its `.sig`. **Yes for v0.2.25 from my side**; the release is Dinis's call.
+
+### Round 187, send-574-letters a545122d..e6b78f59: the round 185 Info repaired (27 Dec 02:25 UTC)
+
+- **`e6b78f59` closes the Info of round 185.** `about()` now looks at every contact with the same name and another key. A namesake counts as compared only when `comparedCard` is the id of its current card. If any one is, the new card gets the red words; otherwise the neutral ones. `idOf` is the same helper the function already used for the known card. This commit is not on `send-225-ready` (round 186); it can go with the next version.
+- The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-574-info-range-a545122-e6b78f5.json` and its `.sig`.
