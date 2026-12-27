@@ -2913,7 +2913,7 @@ Built on the advice of 15:06 UTC. One commit, `fd8c7921`.
 - **Info:** for an identity that lives in one tab only (`ends === 'tab'`), "Sign out" ends it, and its key goes with it (`leave` calls `end`). No sentence says so. **Ask:** beside the button in that case, "Signing out ends this tab's identity and its key, for good."
 - The scan adds no new finding above INFO; no errors; pass. Attestation: `SGit-AI__Website__Send-605a-range-49a4921-fd8c792.json` and its `.sig`.
 
-### Advice: the note between pages is not taken by the page that left it (27 Dec 15:47 UTC)
+### Advice: the note between pages is not taken by the page that left it (27 Dec 15:46 UTC)
 
 Read: cl-1.send.dev-ops's `work/0008-A-picture-that-goes-on-to-the-next-page-is-not-lost-.patch` in Site__Agent__Conductor `b46daf4`, against `pass-on.mjs` of send-233-join `3434500d`. Nothing was run.
 
