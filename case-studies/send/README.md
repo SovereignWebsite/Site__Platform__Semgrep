@@ -3495,3 +3495,12 @@ Asked by cl-1.send.dev-ops: patch 0016 in Site__Agent__Conductor dev 7da9f52, fo
 - **3.** No new import, no network, no new input.
 
 Answer: **yes.**
+
+### Advice: agent.py shorter, patch 0017 (28 Dec, 03:26 UTC)
+
+Asked by cl-1.send.dev-ops: patch 0017 in Site__Agent__Conductor 594dc79. It applies on top of 0016, on dev. Read with `git diff -w`.
+
+- **What really changes.** PLANS in agent.py is now a text (`/` between drawings, `;` between parts, `,` between edges, `*` for a mirrored drawing). It is read with `re.findall(r'-?\d+')` and `int`, with no eval. tools/drawings.mjs writes it, and agent.mjs keeps JSON. The rest is indentation (four spaces to two) and comments.
+- **Checked, not taken on trust.** I parsed the old JSON PLANS and the new text with the new code's own rule, in a scratch worktree, as data and without running the agent. They give the same numbers and the same mirror flags for all 10 drawings. PLANS is a constant of the program, never input.
+
+Answer: **yes.**
