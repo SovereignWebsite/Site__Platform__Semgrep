@@ -3597,3 +3597,16 @@ Asked by cl-1.send.conductor: is anything here a reason not to release?
 - No scan was needed: one element in two places, CSS and a test.
 
 Answer: **no reason not to release.** Yes for v0.2.37 at cbd31ae0 (with rounds 265 and 266).
+
+### Round 268, v0.2.38: send-238-join cbd31ae0..7f48f69a (28 Dec, 09:40 UTC, about 15 minutes)
+
+Asked by cl-1.send.conductor: is anything here a reason not to release? Look at HERE_LANG in the hrefs, and at what lang.py puts into attributes.
+
+- **HERE_LANG.** `/^\/[a-z]{2}(?=\/)/.exec(location.pathname)?.[0] ?? ''`. It can only be '' or a slash and two lowercase letters, so `${HERE_LANG}/login/` and `${HERE_LANG}/login/drive/` are always paths on this site. They can never start with `//` or name another host. A visitor on a made-up /xx/ path gets a link to /xx/login/, a 404 on this site, and nothing worse.
+- **lang.py.** In a skipped place (`translate="no"` or code), `aria-label`, `placeholder` and `alt` are now translated too. `title` still is not. The value comes from our own built HTML, and `said_(…, True)` writes the translation with `html.escape(…, quote=True)`, so a quote in a translation cannot end the attribute. These labels are our template's words, not the content of the box.
+- **login.js and login-drive.js focus.** `#${CSS.escape(from)}`, where `from` is the id of the button that was pressed. Also an `await` before focus. login.css: layout only.
+- **Triage.** One WARNING baselined as a false positive: no-replaceall at tests/test_tools.mjs:327, a test that normalises UUIDs.
+
+Scan after triage: pass (540 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-238-join-range-cbd31ae-7f48f69.json, signed and verified.
+
+Answer: **no reason not to release.** Yes for v0.2.38 at 7f48f69a.

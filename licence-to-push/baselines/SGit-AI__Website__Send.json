@@ -4619,6 +4619,15 @@
    "reason": "a test that strips comments from our own source files to look for the word account; input is our repository, not a stranger's (read 28 Dec, S-09, round 265, send-237-dev)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "8f58e36ff3b79357",
+   "rule": "no-replaceall",
+   "where": "tests/test_tools.mjs:327",
+   "verdict": "false positive",
+   "reason": "a test that normalises text read from our own page before comparing it; no escaping and no stranger's input (read 28 Dec, S-09, round 268, send-238-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
