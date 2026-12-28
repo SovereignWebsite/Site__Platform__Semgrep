@@ -3504,3 +3504,17 @@ Asked by cl-1.send.dev-ops: patch 0017 in Site__Agent__Conductor 594dc79. It app
 - **Checked, not taken on trust.** I parsed the old JSON PLANS and the new text with the new code's own rule, in a scratch worktree, as data and without running the agent. They give the same numbers and the same mirror flags for all 10 drawings. PLANS is a constant of the program, never input.
 
 Answer: **yes.**
+
+### Round 262, send-236-dev 885301d0, the tools in Portuguese: hand-on.mjs (28 Dec, 03:31 UTC, about 8 minutes)
+
+Asked by cl-1.send.dev, for the conductor: the part of v0.2.36 that touches the six words and contact names. Read: hand-on.mjs, key-pair.mjs and common.mjs in 885301d0.
+
+- **The six words.** `line` (`<b>`) now carries `translate="no"`, and the sentence around it may be translated. The site's own translation (say.mjs) runs from local JSON, skips `[translate=no]`, and keeps `{!}` exactly, so the words stay as they are. The words are still in the page only.
+- **"The picture that you took opens with: …".** It is kept by a `data-before` mark instead of matching English words, which is a fix. All paths use textContent or `replaceChildren`.
+- **Contact names.** `<option translate="no">`, and "For <name>" is built from parts with the name in `<b translate="no">`. No innerHTML. `keyOf()` returns `{ publicText, name, itself }`, and a card's name has already passed `nameOk` in readCard.
+- **key-pair.mjs** uses `sure()` (`confirm(forFriend(text))`) in place of `confirm()`. The same question, in the page's language.
+- **Info, the old words are open to a browser's translator.** The `data-before` span holds the six words of a picture already taken inside its own text, with no `translate="no"` around them. That was already so before this commit, but this is the moment to close it. A browser's own page translation (not say.mjs) can send page text to a translation service, so the words that open a picture already sent could leave the page. Fix: build that line from parts, as personSays now is, with the words in `<b translate="no">`.
+
+Scan: pass, no new non-INFO hits (533 open, 392 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-009c1f479-885301d.json, signed and verified.
+
+Answer: **pass, with one Info** (the old words' span), before v0.2.36 is released.
