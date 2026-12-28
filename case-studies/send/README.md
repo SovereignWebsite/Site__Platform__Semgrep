@@ -3634,3 +3634,17 @@ Answer: **yes** for v0.2.37 at f5d0d92d, and **pass** for 7f48f69a..7b861573.
 dev 118bff8f has the source of f5d0d92d (round 270). 7060eaee is one commit on it, and its source differs from 7f48f69a (round 268) only in tools/release.json (`keep` → 4f1d118e0d) and `"released": true` for v0.2.35 to v0.2.37.
 
 Answer: **yes** for v0.2.38 at 7060eaee.
+
+### Round 273, pull request 2, send-design-swap-keys 7060eaee..4539b089 (#649, for v0.2.40) (28 Dec, 11:42 UTC, about 25 minutes)
+
+Asked by cl-1.send.conductor. Read by hand. No GitHub comment.
+
+- **(1) The signing key when Keys opens.** In an identity, /keys/ now draws the named card at once (`swap.cardHere({ plain: true })` → `mine()`). That makes the signing key on opening, as a swap did before, and it follows `leaves()` (extractable only inside an identity). The numbers and "We compared it" stay folded under "About this key".
+- **(2) What goes into a drag as HTML.** drag.mjs puts an `<img src="data:…">` of the picture into `text/html` only when `more()` answers. paper.js now answers for `made.block`, as before (the encrypted picture of a secret or file, with its `OWN` block: ciphertext only), or for `made.open`, which is new and set only for `drawPublic` and `drawKeyCard`. So the new HTML path carries only a public key or a key card. A secret or a file still never goes as plain HTML. When it does go, it is the encrypted picture, as before this change.
+- **Contacts reads drops and pastes from anywhere on the page** through given.mjs (unchanged, read in #406). The HTML is a stranger's text: one bounded pattern takes only a `data:` picture, or a blob or address of ours. It never becomes an element, no other server is asked, and text fields keep their own paste. What comes out goes through the same picture reader. A card goes through `readCard`, which checks its signature, before `keepContact(…, { card })` keeps it.
+- **(3) Someone who puts their own card into the middle of a chat.** Two sentences for Dinis: "If somebody puts their own card into the chat in place of your friend's, the page cannot tell. A card proves only that it was made with the key inside it, and its name is whatever its maker typed. The page warns when the card has a name you already have with another key, but on a first swap only comparing the number, or swapping in person, can catch it, and that comparison is now folded away and optional."
+- **Triage.** One WARNING baselined as a false positive: html-in-template-string at tests/test_contacts.mjs:85 (a test that builds the HTML of a drag).
+
+Scan after triage: pass (546 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-swap-keys-range-7060eae-4539b08.json, signed and verified.
+
+Answer: **pass.** (3) is Dinis's to decide.

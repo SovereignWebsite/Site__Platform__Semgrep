@@ -4628,6 +4628,15 @@
    "reason": "a test that normalises text read from our own page before comparing it; no escaping and no stranger's input (read 28 Dec, S-09, round 268, send-238-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "bc50eecb4fc230b2",
+   "rule": "html-in-template-string",
+   "where": "tests/test_contacts.mjs:85",
+   "verdict": "false positive",
+   "reason": "a test that builds the HTML a browser puts in a drag, with a picture made in the test, to check that Contacts reads it as a stranger's (read 28 Dec, S-09, round 273, send-design-swap-keys)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
