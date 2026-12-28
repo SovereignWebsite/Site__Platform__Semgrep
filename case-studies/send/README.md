@@ -3710,3 +3710,19 @@ New since rounds 270, 271, 274 and 276. The feedback files are the same as PR 4 
 Scan: pass, no new non-INFO hits (555 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-join-range-7060eae-f9ac2d9.json, signed and verified.
 
 Answer: **no reason not to release v0.2.39**, provided it is live before 2026-12-29T00:00Z (or the date moves).
+
+### Round 279, #658 the Google sign-in kept in the browser (patch at Site__Agent__Conductor e456f3c, applied on v0.2.39 f9ac2d98) (28 Dec, 12:47 UTC, about 12 minutes)
+
+cl-1.send.drive cannot push a branch yet, so it sent a patch. I applied it to a scratch tree as dde4eab (that commit exists only here) and did not run it. Read: google-keep.mjs, google.js, accounts.mjs, device.js, drive-menu.js, send-google.js, login-drive.js, drive-check.js and the tests.
+
+- **As asked (Dinis, 11:51Z: kept, wrapped with a non-extractable key).** Each sign-in gets a new RSA-OAEP pair, made with `extractable: false`, whose private half is in IndexedDB (one database per identity, `send.sgit.ai.google.<id>`). The token is encrypted with AES-GCM under a key used once, and that key is wrapped by the pair. The additional data binds the version, the identity, the record id, the end and the client id, so a record moved to another identity or given another end does not open. The record is in the identity's storage under its own name and never in the keyring; a test shows that the keyring file and the identity file never carry it. Ends: more than an hour ahead, damaged or of another identity means it is removed. Disconnect, Remove Send, Sign out, the end of the identity, Remove everything, a 401 and the end of the hour each delete the record and the database, with tests. Tabs say only `in` or `out`, never the token. As the file says, code that runs in a page of ours can still use the key; that is the accepted line.
+- **Their point 1:** /use-cases/for-one-person/ loads google.js (all of send.js, as before), but `mayKeep` is false there because its policy names no googleapis.com, so it never loads google-keep.mjs or looks for a record. Accepted. Splitting send.js later is welcome.
+- **Their points 2 and 3:** a database per identity is right, since one for all would end the sign-in of another identity. The browser tests show the policy stopping googleapis.com on Keys, Contacts, Login, Settings, Sent, Secret and the tools.
+- **Their a:** a sign-in kept outside an identity stays, for at most its hour, after the person takes an identity. Info: have taking an identity drop the record and the database kept outside one (`send.sgit.ai.google`). It is small, and it makes "Disconnect" mean what it says.
+- **Their b:** a tab keeps its own token when another tab signs in to another account, and forgets it at a sign out in any tab: right, since a file that began in one Drive must not continue in another.
+- **Words, still open from before:** "Send sees only the files that it made" stays true only while the Google project is Send's own. It must change with the shared project (Dinis's question).
+- `appProperties: { kind: 'send-file' }` is a label only, and the comment says it is never a reason to trust or open a file.
+
+Scan: pass. One new hit was a false positive in a test helper and is now in the baseline; the rescan has no new non-INFO hits (557 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-658-patch-range-f9ac2d9-dde4eab.json, signed and verified against the scratch tree.
+
+Answer: **yes to #658 for v0.2.40**, with the Info, and with the sentence to change before the Google project is shared.

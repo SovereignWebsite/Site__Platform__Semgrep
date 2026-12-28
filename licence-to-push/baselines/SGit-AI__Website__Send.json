@@ -4664,6 +4664,15 @@
    "reason": "a test: a local server of another address frames /feedback/ to check that it shows nothing there; the template holds our own origin only (read 28 Dec, S-09, round 277, send-design PR 6)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "e8e98acb3b580c37",
+   "rule": "unsafe-dynamic-method",
+   "where": "tests/test_signin.mjs:36",
+   "verdict": "false positive",
+   "reason": "a test helper: it calls an export of our own accounts.mjs by a name that the test itself gives, in the test browser (read 28 Dec, S-09, round 279, #658)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
