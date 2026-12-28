@@ -4853,6 +4853,105 @@
    "reason": "the key is a name from our own code (FILES, FORMS) or the data-page attribute of our own built page, never from the fetched file (read 28 Dec, S-09, round 283, v0.2.41)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "97c7b38ee28a9828",
+   "rule": "no-replaceall",
+   "where": "tests/test_persona.mjs:111",
+   "verdict": "false positive",
+   "reason": "a test with made-up data in the test browser (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "6ae54bb937f72e5f",
+   "rule": "no-replaceall",
+   "where": "tests/test_switch.mjs:68",
+   "verdict": "false positive",
+   "reason": "a test with made-up data in the test browser (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "cc96d07ec07e1e26",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/draw.mjs:32",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "c61bca8e0f5276f9",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/draw.mjs:43",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "e60941cd95a6b3d1",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/draw.mjs:44",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "9db00ad6ad17987d",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/draw.mjs:59",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "26e4c842e77fb172",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/pages.mjs:37",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "8f74cd00be801edd",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/pages.mjs:43",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "422c8d3165b2095d",
+   "rule": "html-in-template-string",
+   "where": "tools/groups/pages.mjs:49",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the pages of /for/ from our own website/data/groups.json and fixed lists in its own code (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "7a6d7a3fbba6c895",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/persona-menu.mjs:18",
+   "verdict": "false positive",
+   "reason": "go(name) is called only with names written in the menu code itself (change, newTab, fresh, file, look, signOut), never with data (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "2f34d68d4f56bf86",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/persona-menu.mjs:9",
+   "verdict": "false positive",
+   "reason": "go(name) is called only with names written in the menu code itself (change, newTab, fresh, file, look, signOut), never with data (read 28 Dec, S-09, round 284, v0.2.42)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }

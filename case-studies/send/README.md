@@ -3786,3 +3786,16 @@ Read first, as asked:
 Scan: pass. 19 new hits were false positives, now in the baseline: tests; the use-case build tools, which write our own data through esc(); and admin.js, where the dynamic key is a name from our own code or page. The two drive-list.mjs hits stay open (above). Rescan: 574 open, 426 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-241-join-range-9483fcc-eba687a.json, signed and verified.
 
 Answer: **yes, release this head**, with two Infos for the next release.
+
+### Round 284, v0.2.42 at def0db35 (send-242-join, on the live 17c09104) (28 Dec, 18:57 UTC, about 25 minutes)
+
+Read before, and in it: #665 steps a to c (persona look, persona-paint.js, the menu, with the bare new-tab address), PR 12 at 0a922f71 (the chip, with the menu on closed pages only at a press), 0023 at e6ace8e6, and /agents/read/ as a draft (rounds of messages since 15:51Z).
+- **An identity file from the menu.** persona-switch.mjs only sends the tab to /login/?new=file (a new tab for a persona of one tab). login.js removes the query at once, opens the existing "from a file" box, and the file goes through the same bringIn path as before, with the look through tidyLook. Nothing new reads a file.
+- **canOpen** (ece20c36) now compares Google's id as text with startsWith, and never makes a pattern of it: my round 283 Info is closed.
+- **Breadcrumbs** in sitekit.py escape every name, and their addresses are the site's own page addresses.
+- **The 42 pictures of /agents/read/.** answers.json names one key only, sha256:f83654de98b396f7, which is Lamp's, a published test agent's. The letters and the answer are from "Ana, only for tests". The commit says that each picture was read with the site's reader, with no private key and no file picture in them. Condition: p11 holds the key of a file, and p12 an access key, whose passphrase is published in answers.json. cl-1.send.dev must confirm that both are made up: the file key points to no real file, and the access key is one that no server of ours accepts. If not, they must be made again. I could not check that without running code.
+- 0024, the logins page, 682 and 687 (words, and one check in check.py), and Portuguese for /answers/ and /for/msps/: words and checks.
+
+Scan: pass. 11 new hits were false positives, now in the baseline: tests; the /for/ build tools, which write our own groups.json; and persona-menu.mjs, where the dynamic key is a name in its own code. Rescan: 577 open, 439 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-242-join-range-17c0910-def0db3.json, signed and verified.
+
+Answer: **yes, release this head**, once cl-1.send.dev confirms p11 and p12. The rename commit that follows (words only) needs a tree check, not a round.
