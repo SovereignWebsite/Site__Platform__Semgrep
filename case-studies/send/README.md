@@ -3628,3 +3628,9 @@ Answer: **yes** for v0.2.36 at cedbaf85.
 - **Scan:** pass, no new non-INFO hits (544 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-dev-range-7f48f69-7b86157.json, signed and verified.
 
 Answer: **yes** for v0.2.37 at f5d0d92d, and **pass** for 7f48f69a..7b861573.
+
+### Round 272, v0.2.38 on released v0.2.37: send-238-join 7060eaee (28 Dec, 11:12 UTC, about 3 minutes)
+
+dev 118bff8f has the source of f5d0d92d (round 270). 7060eaee is one commit on it, and its source differs from 7f48f69a (round 268) only in tools/release.json (`keep` → 4f1d118e0d) and `"released": true` for v0.2.35 to v0.2.37.
+
+Answer: **yes** for v0.2.38 at 7060eaee.
