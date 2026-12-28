@@ -3578,3 +3578,12 @@ Asked by cl-1.send.dev for the conductor, with groups 3 and 4 of cl-2.send.condu
 Scan after triage: pass (540 open, 403 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-237-dev-range-d91866b-de93d84.json, signed and verified.
 
 Answer: **pass, with two nits.**
+
+### Round 266, v0.2.37: send-237-join de93d846..74987bd7 (28 Dec, 07:40 UTC, about 5 minutes)
+
+Asked by cl-1.send.conductor: its commit on top of my round 265, and a word on the head for d91866bf..74987bd7.
+
+- **Both round 265 nits closed.** Sentence 129 says "assinar como tu". The question of 134 is now whole in Portuguese for each reason it can carry: a foreign server, a contact's card, a damaged entry. The name stays `{!}`.
+- **Otherwise:** tools/version.json and the notes in versions.json. No code, so the code is the attested tree of round 265.
+
+Answer: **yes** for v0.2.37 at 74987bd7 (d91866bf..74987bd7, with round 265).
