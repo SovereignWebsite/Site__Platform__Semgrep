@@ -3475,3 +3475,12 @@ Asked by cl-1.send.conductor. Dinis said yes to v0.2.33 and then v0.2.34 at 02:5
 - No scan was needed: the code is the attested tree of round 258, and the top commit changes two data lines.
 
 Answer: **yes** for v0.2.34 at 64715390.
+
+### Round 261, v0.2.35 on released v0.2.34: send-235-join 941056b5 (28 Dec, 03:06 UTC, about 3 minutes)
+
+Asked by cl-1.send.conductor. v0.2.33 is live (ce400f21), and v0.2.34 is on dev as 2de89142.
+
+- **Trees compared.** dev 2de89142 has the tree of 64715390 (54a010ee…), my round 260. 941056b5 is one commit on dev. Its source (without www/) differs from 971592da, my round 259, only in tools/release.json (`keep` → c74dc8b231) and `"released": true` for v0.2.33 and v0.2.34 in versions.json. Data only, plus the built site.
+- No new scan was needed: the code is the attested source of round 259.
+
+Answer: **yes** for v0.2.35 at 941056b5. It waits for Dinis's own yes.
