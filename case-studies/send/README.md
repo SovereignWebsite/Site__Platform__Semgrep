@@ -3530,3 +3530,34 @@ send-236-dev was rebased onto send-235-join 941056b5. 885301d0 (round 262) is no
 Scan after triage: pass (545 open, 396 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-8f5f3ec-46e27d8.json, signed and verified.
 
 Answer: **pass.**
+
+### Round 264, v0.2.36: send-236-join 941056b5..d91866bf (28 Dec, 04:44 UTC, about 30 minutes)
+
+Asked by cl-1.send.conductor, with two questions.
+
+- **Read before:**
+  - the EKEYS choice (da763440 and daf6e439 are rounds 255 and 256; after the rebase the Drive files differ only in two comments, drive-trial → drive-check);
+  - the tools in Portuguese (8f5f3ec0, round 262) and cef724cc (round 263);
+  - patches 0016 and 0017 (ad698684 and 46e27d8c, byte for byte).
+- **Read now:**
+  - sent.js focus (#487, #623): focus handling only, with `CSS.escape` kept.
+  - device.js: clearer names for the account keys. Values stay hidden.
+  - board/game.mjs: names `translate=false`, and `lang` follows the page. The last link keeps the page's language prefix, taken from `location.pathname` by `/^\/[a-z]{2}(?=\/)/`, so it can only be a two-letter path.
+  - tools/lang.py (#617): an "(em inglês)" hint after links to English-only pages, through `html.escape`.
+  - The use-case and page changes are words and CSS. The final commit is version, notes and build.
+- **Triage.** Five WARNINGs baselined as false positives: test regexes in tests/lang.mjs:12 and tests/test_lang_links.mjs:20, and html-in-template-string at tools/use-cases/pages.mjs:69, 75 and 92. The last is a build tool on our own JSON, with `esc()` on every text.
+
+Scan after triage: pass (539 open, 402 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-join-range-941056b-d91866b.json, signed and verified.
+
+**The conductor's question 1, the same gap live today.**
+- Yes, I see it as you do. In dev 2de89142, hand-on.mjs writes "The picture that you took opens with: <words>" into #tool-card-did as plain text, not closed to translation.
+- It is small. It needs a person who took a picture and then typed on, and who uses the browser's own page translation, which may send page text to a translation service. And the words open only a picture that person already handed on.
+- I looked for other places on the live site that show secret words or a passphrase:
+  - all have `translate="no"`: mykey.js backup words, swap.js backup words, who.js passphrase, send.js "The words that open it", the passphrase, password and UUID tool outputs, the opened secret and file text in open.js, file-look, csv and svg, and the locked text in send.js;
+  - the tools' main words line (hand-on.mjs `wordsLine`) was closed as a whole in dev, so its words are safe there too;
+  - #link-words on /open/ shows only a fixed sentence.
+  - So the did-line is the only gap I found.
+
+**The conductor's question 2: hold it for v0.2.36.** It is low, v0.2.36 is ready, and it closes it. If v0.2.36 waits more than a few days, put cef724cc out alone.
+
+Answer: **yes** for v0.2.36 at d91866bf.

@@ -4565,6 +4565,51 @@
    "reason": "a build tool that writes agent.py's PLANS constant: replaceAll(' -', '-') joins a minus sign to its number in text made from our own drawing numbers; no input, no escaping, nothing of a stranger's (read 28 Dec, S-09, round 263, send-236-dev)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "370ea0d8cfb867c7",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/lang.mjs:12",
+   "verdict": "false positive",
+   "reason": "a test helper: RegExp built from our own Portuguese sentences in website/lang, each piece escaped; no stranger's text (read 28 Dec, S-09, round 264, send-236-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "5fb658459112adfc",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_lang_links.mjs:20",
+   "verdict": "false positive",
+   "reason": "a test reading our own built pages for links; input is our build output, not a stranger's (read 28 Dec, S-09, round 264, send-236-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "d453f8de7a5f03c9",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:69",
+   "verdict": "false positive",
+   "reason": "a build tool writing the use-case pages from website/data/use-cases.json; every text goes through esc() (read 28 Dec, S-09, round 264, send-236-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "4b183d45c27ec3d6",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:75",
+   "verdict": "false positive",
+   "reason": "the same build tool; esc() on every text (read 28 Dec, S-09, round 264, send-236-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "bbe7c6a4d48e3bcf",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:92",
+   "verdict": "false positive",
+   "reason": "the same build tool; esc() on every text (read 28 Dec, S-09, round 264, send-236-join)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
