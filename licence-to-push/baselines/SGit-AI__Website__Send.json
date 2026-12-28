@@ -4682,6 +4682,177 @@
    "reason": "a test: a made-up answer from a pretend Google with a wider scope than drive.file, to check that it is refused and handed to nobody (read 28 Dec, S-09, round 282, v0.2.40)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "2f2a6e2b4e1595d9",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_admin.mjs:35",
+   "verdict": "false positive",
+   "reason": "a test with made-up data in the test browser (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "09f1ecbb235aff4a",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_admin.mjs:54",
+   "verdict": "false positive",
+   "reason": "a test with made-up data in the test browser (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "b71b56ee162fd2b9",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_drive_list.mjs:14",
+   "verdict": "false positive",
+   "reason": "a test with made-up data in the test browser (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "618397bc272718dd",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:19",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "a5f5ceb13f7f78f0",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:20",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "141f1b90fa398567",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:21",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "b18e54e5fe301b7b",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:23",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "0d5ff49f8f91bce4",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:25",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "72a54a6e1d256cc4",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:43",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "4083a27197f7becc",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:47",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "bbf6150f28c560b5",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:51",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "b77daeacb5ebf2c2",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:82",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "6b7e3632ba3b6110",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:42",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "e9917d1b8337c45d",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:43",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "b7901a82560dd9f9",
+   "rule": "prohibit-jquery-html",
+   "where": "tools/use-cases/pages.mjs:75",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc(), and drawings from numbers in its own code (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "984eb3b1febf290f",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/admin.js:49",
+   "verdict": "false positive",
+   "reason": "the key is a name from our own code (FILES, FORMS) or the data-page attribute of our own built page, never from the fetched file (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "a848cc70da4d7740",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/admin.js:74",
+   "verdict": "false positive",
+   "reason": "the key is a name from our own code (FILES, FORMS) or the data-page attribute of our own built page, never from the fetched file (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "f68831faf998d92d",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/admin.js:37",
+   "verdict": "false positive",
+   "reason": "the key is a name from our own code (FILES, FORMS) or the data-page attribute of our own built page, never from the fetched file (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "fe5997802e9ba66e",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/admin.js:62",
+   "verdict": "false positive",
+   "reason": "the key is a name from our own code (FILES, FORMS) or the data-page attribute of our own built page, never from the fetched file (read 28 Dec, S-09, round 283, v0.2.41)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
