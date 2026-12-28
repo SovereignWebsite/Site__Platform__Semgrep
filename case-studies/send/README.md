@@ -3752,3 +3752,14 @@ Read: contacts.js, mykey.js, swap.js, paper.js, people.js, clip.js and the tests
 Scan: pass, no new non-INFO hits (555 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-pr2-range-f9ac2d9-49173ad.json, signed and verified.
 
 Answer: **pass**, with the Info.
+
+### Round 282, v0.2.40 at 4bcdf8ee (send-240-join, one commit on f9ac2d98) (28 Dec, 15:42 UTC, about 25 minutes)
+
+How it was read: every patch I had read and said yes to, applied in a scratch tree on f9ac2d98 (each one's sha256 matched what I read), together with PR 8 (11cb3e15). Then that tree was compared with the head outside www/. What is left is only PR 7's second commit (four lines of secret.css and its test in test_next.mjs), the version files, one features row and the versions entry. Those are words and layout. So the head is what was read: #658 with 658-b, 658-c, 658-d and 658-e (round 279 and the messages since), PR 8, and two parts that were read by message; their account follows here once v0.2.40 is live.
+- The built /google/ page now has `connect-src` for the counter's lane only: it no longer names oauth2.googleapis.com.
+- Together (the conductor's question): the kept sign-in is in the identity's storage and a database of its own, and in the memory of google.js. It is never in the page. The copy over a picture is a canvas of pixels. They share nothing. pagehide in send.js clears the picture and the copy; it does not touch the kept sign-in, which lasts its hour by design. With the page kept for Back, the token is in that page's memory, as on any page with a sign-in. I found nothing that the parts do together that none does alone.
+- versions.json describes the release in neutral words.
+
+Scan: pass. One new hit, in a test (a made-up answer with a wider scope, to check that it is refused), was a false positive and is now in the baseline. The rescan has no new non-INFO hits (561 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-240-join-range-f9ac2d9-4bcdf8e.json, signed and verified.
+
+Answer: **yes, release exactly this head.**
