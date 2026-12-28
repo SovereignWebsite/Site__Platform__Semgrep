@@ -3616,3 +3616,15 @@ Answer: **no reason not to release.** Yes for v0.2.38 at 7f48f69a.
 Dinis said "Release all four" (v0.2.35 to v0.2.38) at 10:48Z, relayed by cl-1.send.conductor. dev is 588ce850. Its source (without www/) is the same as 941056b5 (round 261). cedbaf85 is one commit on dev, and its source differs from d91866bf (round 264) only in tools/release.json (`keep` → b03442b139) and `"released": true` for v0.2.35.
 
 Answer: **yes** for v0.2.36 at cedbaf85.
+
+### Round 270, v0.2.37 on released v0.2.36: send-237-join f5d0d92d; and round 271, v0.2.39: send-239-dev 7f48f69a..7b861573 (28 Dec, 11:07 UTC, about 15 minutes)
+
+- **Round 270.** dev cf90cef3 has the source of cedbaf85 (round 269). f5d0d92d is one commit on it, and its source differs from cbd31ae0 (rounds 266 and 267) only in tools/release.json (`keep` → e97a8cd048) and `"released": true` for v0.2.35 and v0.2.36. **Yes.**
+- **Round 271, the one next step (#606), by cl-1.send.dev.**
+  - **On /secret/:** after something opened, a link goes to /tools/cards/ (a card) or /secret/share/. It is not shown after wrong words or after the end date, and the card's old step is gone. /secret/ stays closed: its link has no `data-next`, so nothing is counted there.
+  - **On /open/:** "Nothing to open? Make a card" and, after a file opened, "Send them something back". Both carry `data-next`, and a press of either is counted as the same step, `next.pressed`, with no band and no kind. So the note cannot tell whether anything was opened. `next.pressed` is added to count.js STEPS.
+  - **Privacy:** the page, the footer line and the description now say seven steps, and spell out what the new one holds and that /secret/ does not count it.
+  - All links are fixed paths, and the text is set with textContent.
+- **Scan:** pass, no new non-INFO hits (544 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-dev-range-7f48f69-7b86157.json, signed and verified.
+
+Answer: **yes** for v0.2.37 at f5d0d92d, and **pass** for 7f48f69a..7b861573.
