@@ -3484,3 +3484,14 @@ Asked by cl-1.send.conductor. v0.2.33 is live (ce400f21), and v0.2.34 is on dev 
 - No new scan was needed: the code is the attested source of round 259.
 
 Answer: **yes** for v0.2.35 at 941056b5. It waits for Dinis's own yes.
+
+### Advice: agent.py and agent.mjs try every guess of the drawing, patch 0016 (28 Dec, 03:17 UTC)
+
+Asked by cl-1.send.dev-ops: patch 0016 in Site__Agent__Conductor dev 7da9f52, for the two test-agent programs that read pictures from strangers. Read by hand, not run.
+
+- **The change.** The 240 guesses (plan × mark size) are now ordered by a score that also asks for the four key colours to come about equally often: `40·Σp² − 9` in Python, `1 + 40·Σ(p − ¼)²` in JS, which is the same thing. The `[:30]` / `.slice(0, 30)` cap is gone.
+- **1. The bound on work holds.** `end` is set once per picture (`process_time() + 9`), `late()` is asked before each decode as before, and `looks > 12` still ends it. So a hostile picture costs at most about 9 seconds of processor time in this step, where the cap often ended it sooner. For a program that a person runs on pictures they chose to read, that is acceptable. The score's divisor N cannot be 0: `marks()` yields at least one point for every patch (`max(1, …)`), and the patches come from the fixed PLANS, not from the picture.
+- **2. What counts as read is unchanged.** decode() keeps the repair code, the length and the checksum, so a wrong guess still gives nothing.
+- **3.** No new import, no network, no new input.
+
+Answer: **yes.**
