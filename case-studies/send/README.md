@@ -3726,3 +3726,29 @@ cl-1.send.drive cannot push a branch yet, so it sent a patch. I applied it to a 
 Scan: pass. One new hit was a false positive in a test helper and is now in the baseline; the rescan has no new non-INFO hits (557 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-658-patch-range-f9ac2d9-dde4eab.json, signed and verified against the scratch tree.
 
 Answer: **yes to #658 for v0.2.40**, with the Info, and with the sentence to change before the Google project is shared.
+
+### Round 280, PR 5 (Messages, the conversation) at 778af6d and PR 6 (the drawer) at 1dc737d, both on v0.2.39 (28 Dec, 13:04 UTC, about 25 minutes)
+
+PR 5 against f9ac2d98. The page is now a conversation: each message has its state and steps, can be sent again and forgotten, and has small copies of its pictures.
+- The photo is still cleaned first: `fit()` keeps the `strip()` of round 276, and only its comment got shorter (nit: put back the sentence that says so). The small copy is drawn again from the cleaned picture on a canvas, so it carries nothing of the phone. It is kept with the rest, encrypted with the key, never as text.
+- Everything shown goes in as text through `h()`, and the steps show only what the page knows (algorithms, endpoint, fingerprints). Sending again goes on from `m.sent`, so the words never go twice. Pictures not yet sent live only in the page, and the page says so when they are lost.
+- A set-up now starts its identity with a made-up name (swap.js `madeUpName`), as the user area does.
+- Nit, not security: the small copies are `data:` addresses, but the policy of /feedback/ has `img-src 'self' blob:`, so the browser will refuse to show them. No test looks. Better to keep the policy and make a `blob:` address of each at draw time than to add `data:`.
+
+PR 6 against round 277: all four points are in. sitekit adds the drawer only where the page has `server` (connect-src `https:`), and test_policy checks every page: frame-src is nothing, `/count/` or `/feedback/` exactly, and `/feedback/` exactly where connect-src is `https:` (22 pages). framed.mjs is page.mjs's first import, so a throw there stops every module after it. The drawer takes no note. popup.js now treats only a frame-src of `/designs/` as its own, so the drawer's frame does not switch on the designs pop-up.
+
+Scan: pass, no new non-INFO hits (555 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-pr6-range-f9ac2d9-1dc737d.json (PR 5 is inside it), signed and verified.
+
+Answer: **pass for both**, with one nit each.
+
+### Round 281, PR 2 (swap keys, the quiet line, #646) at 49173ad, on v0.2.39 (28 Dec, 13:04 UTC, same sitting)
+
+Read: contacts.js, mykey.js, swap.js, paper.js, people.js, clip.js and the tests. Beyond rounds 273 and 274:
+- **The quiet line reads the fingerprints of this browser's identities.** `ours` opens `send.sgit.ai.keys` and `send.sgit.ai.keys.<id>` for each identity in `list()`, only those that `indexedDB.databases()` names, and takes `getAllKeys()` of `mine`: fingerprints only, never a key. Identities in one browser are no wall against our own code on the same origin, so this reads nothing it could not have read before. It only hides the line for one's own key. Info: if another tab deletes a database between `databases()` and `open()`, the open makes a new empty one with no store. Give it `onupgradeneeded = () => r.transaction.abort()` so that nothing is made. Firefox before 126 has no `databases()`, so the line just stays: fine.
+- **A key card in Contacts.** `readCard` checks that the name and the key are signed together. The name box starts with their name, under "What do you call them? Keep their name, or type your own", and a contact shows "They call themselves …" when the two differ. The name is their claim, as in round 278; look-alikes and a second key for a known name are still flagged by `alikeWarning` and `instead/both`. One's own card is refused.
+- **#646 in an identity.** The card's file name goes through `keyFileName`, the same rule as round 278.
+- Pasting and dropping go through given.mjs, so an address is refused as before. `unfold()` takes the hash only through `getElementById`. A drag may carry a public key or key card as it is, both public.
+
+Scan: pass, no new non-INFO hits (555 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-pr2-range-f9ac2d9-49173ad.json, signed and verified.
+
+Answer: **pass**, with the Info.
