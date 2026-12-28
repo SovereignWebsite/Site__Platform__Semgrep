@@ -3698,3 +3698,15 @@ Read: button.mjs, page.mjs, sitekit.py (the policy), feedback.css, site.css and 
 Scan: pass. One new hit was a false positive in the test (a template holding our own origin) and is now in the baseline; the rescan has no new non-INFO hits (546 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-pr6-range-bf3fd60-7351a8e.json, signed and verified.
 
 Answer: **yes to Q1 for the `https:` pages, and yes to Q2**, with the condition and the Info above.
+
+### Round 278, v0.2.39 at f9ac2d98 (send-239-join, one commit on 7060eaee) (28 Dec, 12:33 UTC, about 10 minutes)
+
+New since rounds 270, 271, 274 and 276. The feedback files are the same as PR 4 at ff7f99c. send-239-dev 44082bb7 lies wholly inside this head, so this round answers that range too.
+
+- **The name on a public key (#646), the conductor's question.** In the picture, `drawPublic` writes it on a canvas, as text and not as markup. The alt goes through `h()` as an attribute. The name is drawn only: it is not in the bytes, so no reader takes it from the picture as data. An identity's name is already cut by name-rule.mjs `fits()` (NFC, 40 characters and 64 bytes, no control, line or direction characters; round 238), so it cannot reverse the words around it on the card. In the file name, `keyFileName` keeps ASCII letters and digits only (after NFKD and with accents removed), joins them with `-`, cuts at 40, and falls back to the old name when nothing is left: no path, no dot, nothing a file system minds. Info: the name is the holder's own claim, as on a key card. A person who receives the picture should still name the contact themselves, as now.
+- **retain forever.** The privacy page and config.js say the same thing, and check.py now fails the build if they differ. Condition: `retain_kept_from` is 2026-12-29T00:00Z, so v0.2.39 must be live before midnight UTC tonight. If it slips, notes sent after midnight under the old page (400 days) would be kept forever: move the date to the hour it goes live.
+- ec2cf5d7: `/pt` + `a.pathname` builds a path on our own origin whatever the link was, and only on our `[data-next]` links; secret.mjs sets fixed paths. a42d9532: "Not signed" shows for a file in a picture for one person; swap.js no longer says that such a file is signed. sent.js: words only. popup.js: focus only. tools/feedback.mjs reads `files`. count.js adds `next.pressed`, a name with no band, and the privacy page lists it.
+
+Scan: pass, no new non-INFO hits (555 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-join-range-7060eae-f9ac2d9.json, signed and verified.
+
+Answer: **no reason not to release v0.2.39**, provided it is live before 2026-12-29T00:00Z (or the date moves).
