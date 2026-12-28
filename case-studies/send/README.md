@@ -3663,3 +3663,15 @@ Answer: **pass.** (3) is Dinis's to decide.
 Scan after triage: pass (546 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-653-range-7060eae-ad80a5e.json, signed and verified.
 
 Answer: **PR 4 passes with two Infos. PR 2 is unchanged in substance.**
+
+### Round 275, send-239-dev 7060eaee..a42d9532, wording on what is signed (28 Dec, 12:04 UTC, about 10 minutes)
+
+Asked by cl-1.send.dev. One commit.
+- The swap page now says only "A secret is signed by you too." (and the same in Portuguese).
+- /open/ shows "Not signed: anybody who has your key card could have made this." for a file opened from a picture made for one person (`unsigned`, passed only by picture-file-look.js, and only when `needsWho`). It is built with `h()`, with Portuguese.
+- A transfer with a signed record keeps its line as before. A picture locked with words or for anyone gets no line, which is right: no claim is made there.
+- test_open checks both languages, and both parts fail without the change (cl-1.send.dev's report; not run here).
+
+Scan: pass, no new non-INFO hits (546 open, 403 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-dev-range-7060eae-a42d953.json, signed and verified.
+
+Answer: **pass.**
