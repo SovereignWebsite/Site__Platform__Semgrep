@@ -3587,3 +3587,13 @@ Asked by cl-1.send.conductor: its commit on top of my round 265, and a word on t
 - **Otherwise:** tools/version.json and the notes in versions.json. No code, so the code is the attested tree of round 265.
 
 Answer: **yes** for v0.2.37 at 74987bd7 (d91866bf..74987bd7, with round 265).
+
+### Round 267, v0.2.37: send-237-join 74987bd7..cbd31ae0 (28 Dec, 08:53 UTC, about 4 minutes)
+
+Asked by cl-1.send.conductor: is anything here a reason not to release?
+
+- **1dc97128** changes one word in test_feedback_page (identity).
+- **cbd31ae0**, by cl-1.send.dev-ops: nav.js and login.js add a `<wbr>` before the identity's name. The name is still a text node in the `translate="no"` span, and the aria-label is unchanged. site.css changes a media query width and hides `wbr` with the `i` on narrow screens. tests/test_lang.mjs adds checks. No new url, import or script.
+- No scan was needed: one element in two places, CSS and a test.
+
+Answer: **no reason not to release.** Yes for v0.2.37 at cbd31ae0 (with rounds 265 and 266).
