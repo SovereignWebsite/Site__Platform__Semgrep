@@ -3518,3 +3518,15 @@ Asked by cl-1.send.dev, for the conductor: the part of v0.2.36 that touches the 
 Scan: pass, no new non-INFO hits (533 open, 392 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-009c1f479-885301d.json, signed and verified.
 
 Answer: **pass, with one Info** (the old words' span), before v0.2.36 is released.
+
+### Round 263, send-236-dev 8f5f3ec0..46e27d8c: round 262 answered, and patches 0016 and 0017 joined (28 Dec, 04:32 UTC, about 14 minutes)
+
+send-236-dev was rebased onto send-235-join 941056b5. 885301d0 (round 262) is now 8f5f3ec0, with the same assets/tools (checked).
+
+- **cef724cc, round 262 Info closed.** The `data-before` line is now `span('The picture that you took opens with: ', b[translate=no](words))`, so the words are their own element closed to any translator. The Portuguese sentences end at the colon, without `{!}`. test_lang checks the line in Portuguese and the words' `translate="no"`.
+- **ad698684 and 46e27d8c are patches 0016 and 0017.** website/static/test-agents/agent.py at 46e27d8c is byte for byte the file I got by applying 0016 then 0017 on dev (cmp). The built copies in www/ follow.
+- **Triage.** One WARNING baselined as a false positive: no-replaceall at tools/drawings.mjs:15. The build tool joins a minus sign to its number in a constant made from our own drawing data.
+
+Scan after triage: pass (545 open, 396 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-236-dev-range-8f5f3ec-46e27d8.json, signed and verified.
+
+Answer: **pass.**

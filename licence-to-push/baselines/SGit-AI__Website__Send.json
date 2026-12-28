@@ -4556,6 +4556,15 @@
    "reason": "JSON.stringify of a made-up identity file in a test, to check that a damaged file is refused; keys made in the test run (read 27 Dec, S-09, round 241, send-234-dev)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-27"
+  },
+  {
+   "fingerprint": "49046b6d4d367866",
+   "rule": "no-replaceall",
+   "where": "tools/drawings.mjs:15",
+   "verdict": "false positive",
+   "reason": "a build tool that writes agent.py's PLANS constant: replaceAll(' -', '-') joins a minus sign to its number in text made from our own drawing numbers; no input, no escaping, nothing of a stranger's (read 28 Dec, S-09, round 263, send-236-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
