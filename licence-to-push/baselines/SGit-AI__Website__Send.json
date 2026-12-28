@@ -4655,6 +4655,15 @@
    "reason": "the built copy of page.mjs; same reason (read 28 Dec, S-09, round 274, send-design-653)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "50ef252d99c8d8cb",
+   "rule": "html-in-template-string",
+   "where": "tests/test_feedback_page.mjs:96",
+   "verdict": "false positive",
+   "reason": "a test: a local server of another address frames /feedback/ to check that it shows nothing there; the template holds our own origin only (read 28 Dec, S-09, round 277, send-design PR 6)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }

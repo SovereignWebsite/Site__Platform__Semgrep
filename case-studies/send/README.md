@@ -3684,3 +3684,17 @@ Answer: **pass.**
 Scan: pass, no new non-INFO hits (546 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-653-range-ad80a5e-ff7f99c.json, signed and verified.
 
 Answer: **pass.** PR 4 has nothing open from me.
+
+### Round 277, PR 6 (the drawer of Messages, draft) at 7351a8e (28 Dec, 12:25 UTC, about 19 minutes)
+
+Read: button.mjs, page.mjs, sitekit.py (the policy), feedback.css, site.css and the new test, and the policy of every built page that gets the frame.
+
+- **Q1, may test_policy name `/feedback/` beside `/count/`?** Yes for /send/, /open/ and /keys/. Their connect-src is already `https:`, so the frame lets the page reach nothing new. Page and frame share an origin, so they share storage and keys whether there is a frame or not: reaching into each other adds no power that the page did not have. What issue 339 protects is that these pages frame nothing else, so the test should pin the exact source `https://send.sgit.ai/feedback/` and nothing more. (A source that ends in `/` matches everything under that path: all ours, but worth knowing.)
+- **Condition: only where it widens nothing.** 41 pages get the frame. 22 have connect-src `https:`. 19 have connect-src of the counter's lane alone, among them /login/, /secret/done/ and /admin/*, and there the frame's realm adds the feedback lane. That lane is write-only and read only by our reader, so it is not a leak to anyone else, but those pages were kept narrow on purpose. Ask: sitekit adds the drawer only where connect-src is already `https:`, other pages keep the link alone, and test_policy checks it.
+- **Q2, the check in page.mjs instead of frame-ancestors: enough.** `frame-ancestors` counts only in a header, and Pages sends none of ours. The check needs the parent to be the top window and of our origin (a parent of another site throws and is caught), and it stops the module before `write()`. Under another site's sandbox without scripts, only the static shell shows; with scripts but no same origin, the check refuses. Nit: "before it reads anything" is not quite so, because its imports run first. accounts.mjs reads the current account and pass-on.mjs sweeps old notes. In a frame of another site, storage is partitioned, so nothing of ours is there. Put the check in a module of its own, imported first, so that it truly runs first.
+- **Info: the drawer takes the page's note.** In the drawer, `takeNote(['feedback'])` removes whatever note is in the tab's session storage before it looks at the noun. A frame shares session storage with its page. If /open/ or /secret/ has not yet taken its note (a slow connection, #534), opening Messages throws it away. It fails safe (nothing leaks), but the page loses what it was given. Fix: in the drawer, take no note (`drawer ? null : takeNote(...)`), since a setup always comes to /feedback/ as a whole page.
+- postMessage: both sides check the source window and the origin, and the frame says only `fb-ready` and `fb-close`. The page tells the frame its path and nothing else.
+
+Scan: pass. One new hit was a false positive in the test (a template holding our own origin) and is now in the baseline; the rescan has no new non-INFO hits (546 open, 406 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-pr6-range-bf3fd60-7351a8e.json, signed and verified.
+
+Answer: **yes to Q1 for the `https:` pages, and yes to Q2**, with the condition and the Info above.
