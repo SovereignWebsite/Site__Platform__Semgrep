@@ -3800,3 +3800,20 @@ Scan: pass. 11 new hits were false positives, now in the baseline: tests; the /f
 
 Answer: **yes, release this head**, once cl-1.send.dev confirms p11 and p12. The rename commit that follows (words only) needs a tree check, not a round.
 - **Round 284, condition met (19:05 UTC).** cl-1.send.dev read p11 and p12 with the site's own reader, without the network, and reports: p11 is a file key with a made-up Drive id (g.MadeUpMadeUpMadeUpMadeUp) and a key of 43 letters A; p12 is an access key for https://send.example (a reserved example domain) with the key "made-up". Neither reaches anything real. This is cl-1.send.dev's report; I did not open them myself. v0.2.42 at def0db35: **yes**.
+
+### Round 285, v0.2.43 at 9507c2b5 (send-243-join, on the live 08da1e3d) (28 Dec, 22:10 UTC, about 25 minutes)
+
+Checked as the same as what I approved by message since 20:50Z:
+- letter-read.js and swap.js are as PR 15 at 6a98ab3f.
+- The closed page /use-cases/wifi-for-a-guest/ is as PR 16 at 140c4bda.
+- send.mjs is the second form of 0027 (no stranger's name in `say`).
+- The page /agents/send/ (0029), with folder_id() in sitekit.py, gives the tree id git would give each folder, and the page says that the ids come from this site.
+- The text of /agents/read/.
+- The persona part of send.mjs (0030) is not in this release.
+New for me:
+- **#522 step two, commit a, with its repair** (28c29e61..cc9d8d9f): a file in two pictures. No single secret that opens alone can come from the pair way: lockKey gives null, and opener() throws. Neither the page nor the keyring holds both halves; the keyring keeps the data half only. /open/ checks the mark after opening. The repair brings back six words as the start for a file in a picture, hides the pair choice there and for a secret, turns a stale pair choice into six words (never fewer locks), and has picture-file.js throw on pair. One test I asked for is still to come: that the 43 characters of the file key stand nowhere in the page or the keyring in pair mode.
+- **letter-case.js:** it only opens the swap of the home page in place. It sends nothing.
+
+Scan: pass. 14 new hits were false positives, now in the baseline: the use-case build tools, and send.mjs, where the dynamic key is a name of the program itself or an opening kind from a fixed set, and replaceAll runs on a fixed pair of strings. Rescan: 579 open, 453 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-243-join-range-08da1e3-9507c2b.json, signed and verified.
+
+Answer: **yes, release this head.**

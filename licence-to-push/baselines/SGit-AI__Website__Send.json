@@ -4952,6 +4952,132 @@
    "reason": "go(name) is called only with names written in the menu code itself (change, newTab, fresh, file, look, signOut), never with data (read 28 Dec, S-09, round 284, v0.2.42)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "7a6644c8d0beecb5",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:20",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc() (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "d57a2c35da5ddeae",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:48",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc() (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "6c2fe6ea3ed618f0",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:49",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc() (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "5d40172960fc8a03",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:24",
+   "verdict": "false positive",
+   "reason": "a build tool: it writes the use-case pages from our own website/data/use-cases.json, words through esc() (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "7178c2ee6fe8a546",
+   "rule": "no-replaceall",
+   "where": "website/static/test-agents/send.mjs:63",
+   "verdict": "false positive",
+   "reason": "replaceAll on a fixed pair of strings, to show a stranger text with its hidden characters written out (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "ba0efb1e80f409aa",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:109",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "8563ccbafd058dc7",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:114",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "caf3dc2ce0d3b68f",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:116",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "8c63e3ec5d4ff2ad",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:208",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "1e53299c831b5f30",
+   "rule": "no-replaceall",
+   "where": "www/test-agents/send.mjs:63",
+   "verdict": "false positive",
+   "reason": "replaceAll on a fixed pair of strings, to show a stranger text with its hidden characters written out (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "08dd71c95824c7de",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:109",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "3c7cfc3835f6b2b4",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:114",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "21b30edf57d04023",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:116",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "6e64cefde5e91084",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:208",
+   "verdict": "false positive",
+   "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
