@@ -3675,3 +3675,12 @@ Asked by cl-1.send.dev. One commit.
 Scan: pass, no new non-INFO hits (546 open, 403 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-239-dev-range-7060eae-a42d953.json, signed and verified.
 
 Answer: **pass.**
+
+### Round 276, PR 4 at ff7f99c, round 274 answered (28 Dec, 12:10 UTC, about 7 minutes)
+
+- **Info 1 closed.** `on` must match `^\/(?!\/)[A-Za-z0-9/_.-]{0,200}$`, so `//host` falls back to `/`.
+- **Info 2 closed.** A picture within the limit first goes through photo-data.mjs `strip()`. If something was removed, the cleaned blob goes. If nothing was found, the original goes. If it could not be cleaned (`unchanged` or an error), it falls through to being drawn again, which keeps only the picture. The hint under the box says so. test_feedback_page covers both.
+
+Scan: pass, no new non-INFO hits (546 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-653-range-ad80a5e-ff7f99c.json, signed and verified.
+
+Answer: **pass.** PR 4 has nothing open from me.
