@@ -3648,3 +3648,18 @@ Asked by cl-1.send.conductor. Read by hand. No GitHub comment.
 Scan after triage: pass (546 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-swap-keys-range-7060eae-4539b08.json, signed and verified.
 
 Answer: **pass.** (3) is Dinis's to decide.
+
+### Round 274, pull request 4, send-design-653 ad80a5e (Tell us, #653); and PR 2 at 9547ea22 (28 Dec, 11:57 UTC, about 25 minutes)
+
+- **PR 2, 4539b089..9547ea22.** Tests only (test_letters_way.mjs opens the folded "About this key" before reading the number). Round 273 stands.
+- **PR 4, ad80a5e.** Asked by cl-1.send.conductor. Read by hand. No GitHub comment.
+  - **What one sent stays:** kept in the identity's storage, sealed to the identity's own key (`send.secret.seal`, `opens: 'person'`), and never stored as text. If the key is gone, the page says so and keeps nothing readable. Writes are queued in order.
+  - **Up to five pictures:** each goes as its own lane message, signed by the device and sealed to the reader, as the first one did before. Pastes and drops go through given.mjs (a stranger's HTML, bounded pattern, data: or ours only).
+  - **Info 1, "Back to the page".** `on` is accepted when it matches `^\/[A-Za-z0-9/_.-]{0,200}$`, which also matches `//evil.example/x`. That is a link to another host on a page of ours. It is low, a link a person must press, but cheap to close: require `^\/(?!\/)`. This was already so before this commit.
+  - **Info 2, what is in a picture.** A picture within the size limit goes as it is, so a photo dropped from a phone carries its place and time to the reader. Run it through the cleaner Send already has (photo-data.mjs strip) before sealing, and say so under the box. The reader is the team, and the message is sealed, but nobody expects a screenshot to carry a location.
+  - **Triage.** Two WARNINGs baselined as false positives: insecure-object-assign at feedback/page.mjs:60 and its built copy (`Object.assign(has, change)`, where `change` is always this module's own object literal).
+- **Advice on #654** (messages between Dinis and several agents) went to cl-1.send.design by message: answers as letters opened on /open/; or answers sealed to Dinis and signed by the agent, in a public read-only place, verified against key.json before anything is shown. No reading token on his device.
+
+Scan after triage: pass (546 open, 405 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-design-653-range-7060eae-ad80a5e.json, signed and verified.
+
+Answer: **PR 4 passes with two Infos. PR 2 is unchanged in substance.**

@@ -4637,6 +4637,24 @@
    "reason": "a test that builds the HTML a browser puts in a drag, with a picture made in the test, to check that Contacts reads it as a stranger's (read 28 Dec, S-09, round 273, send-design-swap-keys)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "963b5703ffd76639",
+   "rule": "insecure-object-assign",
+   "where": "website/assets/feedback/page.mjs:60",
+   "verdict": "false positive",
+   "reason": "Object.assign(has, change) where change is always an object literal of this module ({ draft }, { sent }); nothing from a stranger (read 28 Dec, S-09, round 274, send-design-653)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "1dda2413b0b23253",
+   "rule": "insecure-object-assign",
+   "where": "www/r/<build>/assets/feedback/page.mjs:51",
+   "verdict": "false positive",
+   "reason": "the built copy of page.mjs; same reason (read 28 Dec, S-09, round 274, send-design-653)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }
