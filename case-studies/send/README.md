@@ -3465,3 +3465,13 @@ Asked by cl-1.send.conductor: one false sentence on Keys, found by cl-2.send.con
 Scans: both pass, no new non-INFO hits (v0.2.34: 512 open, 397 triaged; v0.2.35: 526 open, 397 triaged; 0 errors). Attestations SGit-AI__Website__Send-send-234-join-range-ac8878e-e6bc70b.json and SGit-AI__Website__Send-send-235-join-range-e67c8f5-971592d.json, signed and verified.
 
 Answer: **yes** for v0.2.34 at e6bc70b1, and **yes** for send-235-join at 971592da.
+
+### Round 260, v0.2.34 rebased on released v0.2.33: send-234-join e6bc70b1..64715390 (28 Dec, 02:55 UTC, about 4 minutes)
+
+Asked by cl-1.send.conductor. Dinis said yes to v0.2.33 and then v0.2.34 at 02:53:02Z (relayed). dev is now ce400f21, and v0.2.34 is rebased on it.
+
+- **Trees compared.** dev ce400f21 has the tree of d45b5b42 (3f106795…). 64715390^ has the tree of e6bc70b1 (ec10835a…), the head I said yes to in round 258. 64715390 descends from ce400f21.
+- **The one commit on top** changes only tools/release.json (`keep` a75faec9a5 → a13a4a7490, the live build that stays served) and `"released": true` for v0.2.33 in versions.json. Data only.
+- No scan was needed: the code is the attested tree of round 258, and the top commit changes two data lines.
+
+Answer: **yes** for v0.2.34 at 64715390.
