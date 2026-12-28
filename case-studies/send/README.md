@@ -3610,3 +3610,9 @@ Asked by cl-1.send.conductor: is anything here a reason not to release? Look at 
 Scan after triage: pass (540 open, 404 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-238-join-range-cbd31ae-7f48f69.json, signed and verified.
 
 Answer: **no reason not to release.** Yes for v0.2.38 at 7f48f69a.
+
+### Round 269, v0.2.36 on released v0.2.35: send-236-join cedbaf85 (28 Dec, 10:52 UTC, about 3 minutes)
+
+Dinis said "Release all four" (v0.2.35 to v0.2.38) at 10:48Z, relayed by cl-1.send.conductor. dev is 588ce850. Its source (without www/) is the same as 941056b5 (round 261). cedbaf85 is one commit on dev, and its source differs from d91866bf (round 264) only in tools/release.json (`keep` → b03442b139) and `"released": true` for v0.2.35.
+
+Answer: **yes** for v0.2.36 at cedbaf85.
