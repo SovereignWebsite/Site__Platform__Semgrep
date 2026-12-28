@@ -4610,6 +4610,15 @@
    "reason": "the same build tool; esc() on every text (read 28 Dec, S-09, round 264, send-236-join)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "6e588321177f7213",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_accounts.mjs:122",
+   "verdict": "false positive",
+   "reason": "a test that strips comments from our own source files to look for the word account; input is our repository, not a stranger's (read 28 Dec, S-09, round 265, send-237-dev)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-28"
   }
  ]
 }

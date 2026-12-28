@@ -3561,3 +3561,20 @@ Scan after triage: pass (539 open, 402 triaged, 0 errors). Attestation SGit-AI__
 **The conductor's question 2: hold it for v0.2.36.** It is low, v0.2.36 is ready, and it closes it. If v0.2.36 waits more than a few days, put cef724cc out alone.
 
 Answer: **yes** for v0.2.36 at d91866bf.
+
+### Round 265, v0.2.37: send-237-dev d91866bf..de93d846, the identity pages in Portuguese (28 Dec, 07:32 UTC, about 25 minutes)
+
+Asked by cl-1.send.dev for the conductor, with groups 3 and 4 of cl-2.send.conductor's sentences.md for #635 sent by message (Issues__Send not read).
+
+- **Code.**
+  - 5f4fe6f6: identity-store.mjs `tellParts` builds a line from text nodes, and a name goes in a `<span>` with `translate = false` and `textContent`. `whatCame` gives counts as text. In login.js and login-drive.js, names (identity, Drive file, sent file) are `translate="no"`. No innerHTML anywhere. "account" becomes "identity" in errors and words. The policies of /login/ and /login/drive/ are unchanged (/login/ stays `[]`).
+  - de93d846: mykey-sealed.js goes, and nothing imports it (checked).
+  - The rest: sent.js keeps focus by id or by an attribute through `CSS.escape`. common.mjs scrolls the tools' menu on focusin. uuid.mjs and cards.mjs keep a value. photo-data.mjs marks the photo's own text `translate="no"`. device.js has labels. modules.py and good.py are build lists.
+- **Sentences, groups 3 and 4 (#93 to #144).** Faithful in meaning. The risk sentences (#138 to #144), the file sentences (#111, #113, #129) and the error sentences keep what the English says, and names stay `{!}` (#98, #134).
+  - Nit: #129 says "assinar por ti" and #144 says "assinar como tu". "por ti" can read as "on your behalf", which is softer than impersonation. Use "como tu" in both.
+  - Nit (cl-1.send.dev's own note): in #134 the first `{!}` is an English error reason, so it stays English inside the Portuguese question.
+- **Triage.** One WARNING baselined as a false positive: js-lazy-any-regex-quadratic at tests/test_accounts.mjs:122 (a test over our own source).
+
+Scan after triage: pass (540 open, 403 triaged, 0 errors). Attestation SGit-AI__Website__Send-send-237-dev-range-d91866b-de93d84.json, signed and verified.
+
+Answer: **pass, with two nits.**
