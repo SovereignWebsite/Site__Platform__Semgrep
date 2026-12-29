@@ -4016,3 +4016,11 @@ One commit on bb21812c (round 303). Two deploys of the same tree stopped at test
 Scan of the range from bb21812c: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-bb21812-1736fad.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 305, v0.2.51 at c4ab36bc (send-250-join, on 1736fad3) (29 Dec, 18:22 UTC, about 8 minutes)
+
+v0.2.50 was used up on dev without going live, so this release carries everything of v0.2.50 (round 304) under the next number. One commit on 1736fad3: tools/version.json and website/data/versions.json (the number and the words of the version), and the build. In www/ only the version text changes: the table of versions with its compare links, the tile of the live version and the line that clones the release. No script or style file changes.
+
+Scan of the range from 1736fad3: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-1736fad-c4ab36b.json, signed and verified.
+
+Answer: **yes, release this head.**
