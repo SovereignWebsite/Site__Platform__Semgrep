@@ -3977,3 +3977,16 @@ In place of 5a91b944 (round 299): one commit, tests/test_tools.mjs only. An asse
 Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-46edf8b.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 301, v0.2.50 at 14207efe (send-250-join, on 46edf8b8) (29 Dec, 17:23 UTC, about 14 minutes)
+
+One commit on 46edf8b8. Checked by building it again in a scratch worktree from its pieces (send-250-drive 9dcdfe5c, pull request 29 at 04fdc011, send-249-844 ae23be17, dev-ops patches 0064 and 0065): what is left is the slow-line part of #749 and the conductor's own lines, and all of it was read by hand.
+- After sending (9dcdfe5c, read in this session at 17:09): the files of the next page are asked for ahead from a fixed list on our own origin, which tools/check.py compares with the imports; app/after-steps.js is added to that list.
+- #844 (ae23be17): a text typed before Start again, or in the box for a key, comes back to the message and is never thrown away; with a contact chosen, the box for a key is closed; going from one person to whoever has the picture asks first, with the person's name, as text. Private keys are still emptied from the box and never moved.
+- #749 slow line: on a slow connection /open/ waits up to a minute for our host or for the hidden frame of /secret/, whichever comes first, and says so. A secret is still never shown on /open/ itself; one with a passphrase still goes to /secret/ when our host answers.
+- 0064: every new feature row says what is counted of it, and the privacy page marks each step it names; 0065: test tooling only.
+- Wording: an open-kind secret is now headed "Now send it to them"; the warning that anyone who has the picture can read it stays.
+
+Scan of the range from 46edf8b8: pass. One new WARNING, a false positive in tests/run.mjs (the runner quotes the address of its own chromium.mjs), is in the baseline; 10 new INFO. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-46edf8b-14207ef.json, signed and verified.
+
+Answer: **yes, release this head.**

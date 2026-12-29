@@ -5429,6 +5429,15 @@
    "reason": "the timeline of the recorder saves its own record as JSON; it holds no key, text, name or file (read 29 Dec, S-09, round 297, v0.2.49)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "5784e24561bd6bff",
+   "rule": "no-stringify-keys",
+   "where": "tests/run.mjs:91",
+   "verdict": "false positive",
+   "reason": "the test runner quotes the address of its own chromium.mjs into the code of a child process, to read the browser version; no key, text or name (read 29 Dec, S-09, round 301, v0.2.50)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }
