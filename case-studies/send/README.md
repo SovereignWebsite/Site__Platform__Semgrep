@@ -4097,3 +4097,13 @@ In place of de036a90 (round 312): one commit. The first deploy of v0.2.52 had st
 Scan of the range from 237050b9: pass. Two new WARNINGs in tests are false positives and are in the baseline: the other site of test_open.mjs posts with "*" on purpose, and test_versions.mjs builds the row it looks for as text. 657 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-b277f70.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 314, v0.2.53 at 33ed69b6 (send-253-join, on b277f702) (29 Dec, 22:15 UTC, about 13 minutes)
+
+In place of b277f702 (round 313): one commit, read by hand.
+- A persona in Google Drive is open to everybody: identities is true, and the trial page and its mark are gone. This is Dinis Cruz's decision, checked at source in cl-1.send.drive's session: "Open to everybody" (21:47:32Z) and "I accept that risk for this release" (21:48:07Z). The risk is said before the choice, on /login/ and on /login/drive/ above both buttons: the file holds the persona's keys and is not encrypted; Google, whoever gets into the account and our other sites of the same sign-in can read it; whoever reads it can be that persona; the Drive app can copy it to a disk. The security page, the privacy page and "Why Google Drive?" say the same, with the six sites and "There can be more addresses in the same Google project than these". To take it back, "Delete it here and in Google Drive" deletes the file for good, not into the bin, and says that synced or shared copies stay.
+- A debrief sent on as a file keeps its signed files (cl-1.send.crm): when a PNG ends in a ZIP that names parcel/1.json, strip() leaves it as it is and the page says so, because taking anything off would break the signature.
+
+Scan of the range from 237050b9: pass, no new non-INFO hit. 656 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-33ed69b.json, signed and verified.
+
+Answer: **yes, release this head.**
