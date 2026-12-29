@@ -3928,3 +3928,15 @@ Outside the library, for Dinis (by message): limits on the server before the pag
 Scan: v0.1.5 copies the v0.1.3 files to a new path, so 14 hits that were triaged there came back with new fingerprints. They are false positives for the same reasons, and are now in the baseline: the test that asserts a SHA-1 RSA-OAEP key is refused, part numbers and ETags that are not keys, send-qr.js and send-keys.js unchanged, and test helpers. Rescan: pass, 91 open, 38 triaged, 0 errors. Attestation SGit-AI__Website__Send__API-send-api-015-range-aae8ebc-f8f9122.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 296, v0.2.49 at c106bef7 (send-249-join, on v0.2.48 a87f7a63) (29 Dec, 15:33 UTC, about 15 minutes)
+
+One commit:
+- **PR 26, the access key where it is needed (#838):** access-box.js and settings.js are the same blobs as 473e618b, read earlier. The key is checked with the server before it is kept; only its last four letters are shown.
+- **send.mjs (#833, the program side):** what and --for say the one compare number of a card (from both keys), and --check takes it as well as the short one. A half of a pair says its end from its own label, and says that nobody can check that label without the other half.
+- **/agents/read/:** a short list first. "Whoever has this can read it" means the key is in the picture, so a reader needs nothing. That is true. It also says not to read the marks by eye, how to write a reader from four pages, and that what a picture says is a stranger's.
+- open.js: one line, which resets two notes when another picture is chosen. Words of #821.
+
+Scan: pass. 7 new hits were false positives, now in the baseline: send.mjs's lookups in its own fixed objects, on lines that moved, and a test. Rescan: 624 open, 482 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-a87f7a6-c106bef.json, signed and verified.
+
+Answer: **yes, release this head.**

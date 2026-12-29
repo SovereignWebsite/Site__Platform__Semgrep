@@ -5348,6 +5348,69 @@
    "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "f578271f28020059",
+   "rule": "no-replaceall",
+   "where": "tests/test_send_program.mjs:115",
+   "verdict": "false positive",
+   "reason": "a test, on a fixed string (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "ab0564a774230a18",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:131",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "9abfa251e36fdd56",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:137",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "a61c72a934375b76",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:140",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "1013c084819a3feb",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:131",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "4ab4b491dab3766f",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:137",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "0f5f798fa9c15b61",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:140",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }
