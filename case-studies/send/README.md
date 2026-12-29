@@ -3953,3 +3953,11 @@ Only tools/release.json is new beside them, and patch 0063 changes tests only.
 Scan: pass. 2 new hits were false positives, now in the baseline: the recorder's timeline saves its own record as JSON, with no key in it. 13 new INFO hits are open, as INFO always is. Rescan: 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-cdad730.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 298, v0.2.49 at 1d03bba9 (send-249-join, on cdad730b) (29 Dec, 16:21 UTC, about 10 minutes)
+
+In place of cdad730b (round 297): one commit, PR 30's 98910ec0d. Messages takes added pictures one after another and says so at once, counts the same picture twice in a row once, keeps at most five, and waits for them before sending. The rest is the built www/. Nothing near keys, storage, addresses or policy.
+
+Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-1d03bba.json, signed and verified.
+
+Answer: **yes, release this head.**
