@@ -3990,3 +3990,11 @@ One commit on 46edf8b8. Checked by building it again in a scratch worktree from 
 Scan of the range from 46edf8b8: pass. One new WARNING, a false positive in tests/run.mjs (the runner quotes the address of its own chromium.mjs), is in the baseline; 10 new INFO. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-46edf8b-14207ef.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 302, v0.2.50 at a07fb15f (send-250-join, on 14207efe) (29 Dec, 17:37 UTC, about 8 minutes)
+
+One commit on 14207efe (round 301), and it is exactly its three pieces (8 files): send-250-twin b08e3adc (in google.js a 401 ends the kept sign-in with Google only for a request that carried it, so a visitor's request with the public key alone can sign nobody out; the stand-in for Google in the trial copy), send-design-250-looks 05e7a036 (while the page asks "This was for (name) only", the picture that anyone can open is not shown, so it cannot be dragged away before the answer; two Portuguese sentences) and the words of pull request 27's last line (6644c2df, /admin/timeline/). All read by hand.
+
+Scan of the range from 14207efe: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-14207ef-a07fb15.json, signed and verified.
+
+Answer: **yes, release this head.**
