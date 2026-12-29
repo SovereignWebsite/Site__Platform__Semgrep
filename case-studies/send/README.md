@@ -3900,3 +3900,11 @@ One commit on top of round 291:
 Scan: pass, no new hit. 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-248-join-range-0157ead-16ebe21.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 293, v0.2.48 at 1f39afe9 (send-248-join, on 0157ead8) (29 Dec, 15:11 UTC, about 15 minutes)
+
+One commit on top of 16ebe210 (round 292), two test files only. tests/test_agents.mjs runs the two stored pictures of small-pictures, whose end date came during the deploy, with the clock set to 28 December (Date.now and time.time, in the test runner only); agent.py and agent.mjs are untouched. tests/test_persona.mjs measures the menu after its animations end. No assertion is weakened, and nothing under website/ or tools/ changes. Dinis's yes to release, at 14:52:05Z, was relayed by cl-1.send.conductor. v0.2.47 is not deployed on its own; v0.2.48 holds it.
+
+Scan of the whole range from 0157ead8 (round 291): pass, no new hit. 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-248-join-range-0157ead-1f39afe.json, signed and verified.
+
+Answer: **yes, release this head.**
