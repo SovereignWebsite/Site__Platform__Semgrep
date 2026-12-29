@@ -4032,3 +4032,13 @@ In place of c4ab36bc (round 305), whose gate failed on the weight of /open/. One
 Scan of the range from 1736fad3: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-1736fad-488a36d.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 307, v0.2.52 at e8555761 (send-251-join, on 488a36d8) (29 Dec, 18:43 UTC, about 19 minutes)
+
+Two commits on 488a36d8 (round 306). Checked by applying pull request 32 at 5222a1250 and send-250-853 at efaabd13 in a scratch worktree: what is left is the number and the words of the version, the build and one "since" in features.json.
+- Pull request 32 (with 31): the viewer of a debrief, /briefing/, in a frame with an origin of its own (sandbox without allow-same-origin; read at 157854b, a8efc7636 and 7282a6a07), and "Open it" in Messages. Since 7282a6a07 only colours with names in two style files.
+- #853 (send-250-853): the files sent are counted as four steps that stand apart. Each goes through SGObs.alone() (sg-obs v1.6.3, sha256 f020bb50, pinned) at its own random moment one to eight seconds later, with no visitor number and no page view number, and at most 15 file.sent for one send. Only words from fixed lists leave: twelve size steps (u1m to 1g), eleven types and five ways. Never a name, an ending, a size or a link. The privacy page names exactly those words, and a test holds the page to the lists of app/files-count.js. They are the same lists that the drain of Site__Template__Observability keeps as counts per hour (DETACHED_VALUES), which was the condition for the first release that sends them.
+
+Scan of the range from 488a36d8: pass. Six new WARNINGs are false positives and are in the baseline: two in tests/test_counted.mjs (patterns over our own files), the wildcard target of postMessage to the opaque-origin frame of /briefing/ (reviewed), and Object.assign with four fixed keys in feedback/page.mjs, each also in its built copy. 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-e855576.json, signed and verified.
+
+Answer: **yes, release this head.**

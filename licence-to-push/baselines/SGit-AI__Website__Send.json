@@ -5438,6 +5438,60 @@
    "reason": "the test runner quotes the address of its own chromium.mjs into the code of a child process, to read the browser version; no key, text or name (read 29 Dec, S-09, round 301, v0.2.50)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "4a2e4dc3d4493fcd",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_counted.mjs:36",
+   "verdict": "false positive",
+   "reason": "the test builds a pattern from its own list names (SIZES, TYPES, WAYS) to read our own files-count.js; no input from anybody (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "4d61c7ba61ae6e41",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_counted.mjs:37",
+   "verdict": "false positive",
+   "reason": "the test reads one list item of our own privacy page; a test on our files, never on input (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "1149cd40e64bc089",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "website/assets/briefing/in-frame.mjs:16",
+   "verdict": "false positive",
+   "reason": "the frame of /briefing/ has an opaque origin (sandbox without allow-same-origin), so it has no name to target; it is known by e.source and origin \"null\", the bytes go once after its HERE, and frame-src lets only /briefing/ stand there (reviewed 29 Dec) (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "15e372173672e848",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "www/r/<build>/assets/briefing/in-frame.mjs:11",
+   "verdict": "false positive",
+   "reason": "the built copy of website/assets/briefing/in-frame.mjs; see that entry (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "ad3a82ddc6b183f6",
+   "rule": "insecure-object-assign",
+   "where": "website/assets/feedback/page.mjs:93",
+   "verdict": "false positive",
+   "reason": "Object.assign with four fixed keys (read, last, looked, answers) onto our own record; no key comes from the data, so nothing can reach a prototype (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "9e60d76b64e3d3e1",
+   "rule": "insecure-object-assign",
+   "where": "www/r/<build>/assets/feedback/page.mjs:79",
+   "verdict": "false positive",
+   "reason": "the built copy of website/assets/feedback/page.mjs; see that entry (read 29 Dec, S-09, round 307, v0.2.52)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }
