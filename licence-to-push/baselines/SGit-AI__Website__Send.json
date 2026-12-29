@@ -5078,6 +5078,159 @@
    "reason": "the key is a name of the program itself (did, checked with Object.hasOwn against FLAGS) or an opening kind that S.inspect gives from a fixed set; anything else is a TypeError that main turns into its one fixed sentence (read 28 Dec, S-09, round 285, v0.2.43)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-28"
+  },
+  {
+   "fingerprint": "41ce9ea05ec56c56",
+   "rule": "no-replaceall",
+   "where": "tests/test_obs.mjs:186",
+   "verdict": "false positive",
+   "reason": "replaceAll on a fixed string in our own tool or test; the target is Node, which has it (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "4b404e5fc989f559",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_send_program.mjs:109",
+   "verdict": "false positive",
+   "reason": "a test builds a damaged key file on purpose; no real key (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "5974c0c2f5257c64",
+   "rule": "no-replaceall",
+   "where": "tools/examples/closed.mjs:29",
+   "verdict": "false positive",
+   "reason": "replaceAll on a fixed string in our own tool or test; the target is Node, which has it (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "d2027205afa6d59f",
+   "rule": "detect-non-literal-regexp",
+   "where": "tools/examples/live.mjs:27",
+   "verdict": "false positive",
+   "reason": "the pattern is our own fixed list of reasons (tools/examples), not input (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "7f2526619a6d265b",
+   "rule": "no-replaceall",
+   "where": "tools/examples/make.mjs:73",
+   "verdict": "false positive",
+   "reason": "replaceAll on a fixed string in our own tool or test; the target is Node, which has it (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "5739b8600b833780",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tools/talks.mjs:9",
+   "verdict": "false positive",
+   "reason": "reads our own tools/sitekit.py at build time; no input from others (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "c5a00cb7a862c4e1",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:61",
+   "verdict": "false positive",
+   "reason": "our own SVG drawing for a use-case page, from fixed numbers (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "932a55c9e9744557",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:137",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "f6754ceb0ebc64d2",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:207",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "04bf1429d6a37be3",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:333",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "df4edf7346ecc2ca",
+   "rule": "prototype-pollution-loop",
+   "where": "website/static/test-agents/vendor/jpeg-js/0.4.4/decoder.js:124",
+   "verdict": "false positive",
+   "reason": "vendored jpeg-js 0.4.4 decoder, unchanged (0033): walks a Huffman tree by bits 0 and 1 (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "bf821a995595c9e0",
+   "rule": "prototype-pollution-assignment",
+   "where": "website/static/test-agents/vendor/jpeg-js/0.4.4/decoder.js:539",
+   "verdict": "false positive",
+   "reason": "vendored jpeg-js 0.4.4 decoder, unchanged (0033): numeric indexes into typed sample lines (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "9129d99fe7b301fd",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:137",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "e36076eafc928dc1",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:207",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "6bd69365097719d0",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:333",
+   "verdict": "false positive",
+   "reason": "lookup in a fixed object of our own (WHO, SAYS, the five commands after said() checks the name); a strange key gives only a wrong word, never a call of the stranger's choosing (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "1e26222ca59f542f",
+   "rule": "prototype-pollution-loop",
+   "where": "www/test-agents/vendor/jpeg-js/0.4.4/decoder.js:124",
+   "verdict": "false positive",
+   "reason": "vendored jpeg-js 0.4.4 decoder, unchanged (0033): walks a Huffman tree by bits 0 and 1 (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "fd315e3b3d1e6794",
+   "rule": "prototype-pollution-assignment",
+   "where": "www/test-agents/vendor/jpeg-js/0.4.4/decoder.js:539",
+   "verdict": "false positive",
+   "reason": "vendored jpeg-js 0.4.4 decoder, unchanged (0033): numeric indexes into typed sample lines (read 29 Dec, S-09, round 286, v0.2.44)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }

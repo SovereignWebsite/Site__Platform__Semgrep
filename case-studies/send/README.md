@@ -3817,3 +3817,18 @@ New for me:
 Scan: pass. 14 new hits were false positives, now in the baseline: the use-case build tools, and send.mjs, where the dynamic key is a name of the program itself or an opening kind from a fixed set, and replaceAll runs on a fixed pair of strings. Rescan: 579 open, 453 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-243-join-range-08da1e3-9507c2b.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 286, v0.2.44 at b863947c (send-244-join, on dev ec394718) (29 Dec, 00:25 UTC, about 17 minutes)
+
+Checked as the same as what I approved by message:
+- send.mjs is byte for byte the approved chain 0030, 0031, 0032, 0033, 0034, 0035, 0039 and 0041 (second form), applied in a scratch worktree on ec394718: the same blob, 444f0bf4. With it come the persona part (0030), the refusal of a persona file inside a git repository (0031), JPEG reading with the vendored jpeg-js 0.4.4 decoder and its pixel limit (0033), signing with a persona (0034), and a file in one picture or in two (0039, 0041).
+- #522 step b (c68e6f93..8c07cbb8) and step c (eb6b67d1): the files of step c are in the release head with the same patch ids, except agent.py (below).
+- PR 17 (83d9229c), the text of /agents/read/, and design 17.
+New for me:
+- **agent.py, one line of cl-1.send.conductor:** a sealed name `key` or `file` with any four word characters after a dash is refused and never printed. That is wider than the mark alphabet, so it refuses more, never less. agent.mjs keeps the exact alphabet; both refuse every name the site makes. Info only: keep the two alike when next touched.
+- agent.py also says what a whole picture is (a half, a letter, a file picture, a key card, an answer, an access key, a persona file) instead of a wrong "no key here", as in 0035.
+Found and closed before release (step c, by message): /secret/ would have shown a sealed `key` or `key-<mark>` as text. It never reached the live site.
+
+Scan: pass. 17 new hits were false positives, now in the baseline: replaceAll on fixed strings in tools and tests, a test that builds a damaged key file, regular expressions from our own lists and files, our own SVG, send.mjs lookups in fixed objects of its own, and the vendored jpeg-js decoder (a Huffman walk by bits 0 and 1, and numeric indexes). Rescan: 624 open, 470 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-244-join-range-ec39471-b863947.json, signed and verified.
+
+Answer: **yes, release this head.**
