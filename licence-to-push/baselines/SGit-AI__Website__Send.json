@@ -5231,6 +5231,33 @@
    "reason": "vendored jpeg-js 0.4.4 decoder, unchanged (0033): numeric indexes into typed sample lines (read 29 Dec, S-09, round 286, v0.2.44)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "25a7c587f75084be",
+   "rule": "html-in-template-string",
+   "where": "tests/test_open.mjs:303",
+   "verdict": "false positive",
+   "reason": "a test page that frames /secret/ from another origin, on purpose; no input from others (read 29 Dec, S-09, round 287, v0.2.45)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "9fb54daa133e5624",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_open.mjs:304",
+   "verdict": "false positive",
+   "reason": "the test plays the hostile site: it posts to /secret/ with \"*\" to show the message is refused (read 29 Dec, S-09, round 287, v0.2.45)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "04b9b672b29cbd43",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_paste.mjs:83",
+   "verdict": "false positive",
+   "reason": "a test builds the pattern from its own fixed words (read 29 Dec, S-09, round 287, v0.2.45)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }

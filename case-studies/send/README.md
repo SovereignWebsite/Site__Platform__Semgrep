@@ -3832,3 +3832,20 @@ Found and closed before release (step c, by message): /secret/ would have shown 
 Scan: pass. 17 new hits were false positives, now in the baseline: replaceAll on fixed strings in tools and tests, a test that builds a damaged key file, regular expressions from our own lists and files, our own SVG, send.mjs lookups in fixed objects of its own, and the vendored jpeg-js decoder (a Huffman walk by bits 0 and 1, and numeric indexes). Rescan: 624 open, 470 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-244-join-range-ec39471-b863947.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 287, v0.2.45 at 4a6d9f8a (send-245-join, on dev 71fd8445) (29 Dec, 03:30 UTC, about 12 minutes)
+
+Checked as the same as what I approved by message:
+- The hidden frame of /secret/ (#749 part 1, 6cdc43cb): secret.mjs, open.js, obs/frame.js, sitekit.py and the two pages have the same patch ids as send-244-dev e16b4899..6ee3946e, which I read at 02:54Z.
+- Design 19 at 843849e2 (say.mjs, ui.js, copy-quote.js): the same blobs. The language that starts an address is two letters or nothing.
+- dev-ops 0046 (page-kinds.json with a why for each page, talks.mjs, check.py, chromium.mjs): applied on design 19, the same blobs. 0042 and 0044 change only waits in tests.
+- #749 parts 2 and 3 (one last day; a file picture on /secret/ gets a link to /open/), and the step c follow-up (another pair with the same letters does not belong together).
+Not in it: step e of #522 and the new rule for names (v0.2.46).
+
+What the frame can do, as asked:
+- **What /secret/ takes from its parent:** nothing but the fact that it is there. It checks that its parent is the top window, on this origin, at /open/ or /pt/open/, and it acts only on the exact string send.sgit.ai/take-the-note from that window. The secret comes from the tab's own note, read once and removed. It answers nothing and counts nothing in a frame.
+- **What /open/ can see of it (Info):** everything. The frame is on the same origin, so a script of /open/ can read the frame's page, the secret once it is shown, and a passphrase typed there. /open/ already held the sealed secret it wrote into the note, so only the passphrase is new. This happens only offline, where nothing can be sent at that moment. The guarantee here is the code of /open/, which sends nothing, and not the policy, because /open/ has connect-src https:. Online, nothing changes: /open/ navigates to /secret/ and is gone.
+
+Scan: pass. 3 new hits were false positives, now in the baseline: the test that plays a hostile site posting with "*" to a framed /secret/, its test page, and a test pattern from fixed words. Rescan: 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-4a6d9f8.json, signed and verified.
+
+Answer: **yes, release this head.**
