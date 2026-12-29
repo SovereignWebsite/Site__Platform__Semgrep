@@ -4006,3 +4006,13 @@ In place of a07fb15f (round 302): one commit, exactly two pieces, read by hand. 
 Scan of the range from a07fb15f: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-a07fb15-bb21812.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 304, v0.2.50 at 1736fad3 (send-250-join, on bb21812c) (29 Dec, 18:14 UTC, about 6 minutes)
+
+One commit on bb21812c (round 303). Two deploys of the same tree stopped at tests that depended on time, so this one adds two small repairs. It is exactly send-design-steps-save cf583e2a and dev-ops patch 0066, checked by applying both in a scratch worktree, which gives the same tree outside www/. All read by hand.
+- cf583e2a (send-file.css): "Save the picture" stays in sight once step 1 is done; CSS only, with tests.
+- 0066 (send.js, site.css): when another photo takes the place of a file, data-looking is "again", and what is not offered keeps its room with visibility: hidden instead of display: none. A hidden control still cannot be clicked or reached with Tab, so nothing is offered to send while a picture is looked at (#749); the first look stays display: none.
+
+Scan of the range from bb21812c: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-bb21812-1736fad.json, signed and verified.
+
+Answer: **yes, release this head.**
