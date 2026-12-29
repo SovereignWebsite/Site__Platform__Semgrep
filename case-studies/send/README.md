@@ -3916,3 +3916,15 @@ In place of 1f39afe9 (round 293): one more line of tests/test_agents.mjs, where 
 Scan of the whole range from 0157ead8: pass, no new hit. 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-248-join-range-0157ead-a87f7a6.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 295, the Send API library v0.1.5 at f8f91228 (SGit-AI__Website__Send__API send-api-015, on aae8ebc) (29 Dec, 15:20 UTC, about 40 minutes over the day)
+
+Large files go up in parts, straight to the storage. Under releases/v0.1.5 the head is exactly cl-1.send.dev's four patches as I read them, plus the release date in manifest.json (applied on aae8ebc and compared): 0001 (parts) 3dd2a23d, 0002 (the storage refuses credential headers, proven by a test with a mutation check; https-only storage addresses) 28daeaec, 0003 (less memory, the same bytes, one random IV per encryption) 1481f77b, 0004 (a download ceiling of 200 MB plus 64 KB and the transfer's own size, a body counted as it comes) 9f5a07f3.
+- The access token goes only to initiate, complete and cancel. A part and a download are bare requests to the address the server gave.
+- Failure cancels what was put. Retries are bounded. EAUTH, EFORBIDDEN and EPROTOCOL are never retried.
+- The payload is AES-GCM, so a changed part fails at opening.
+Outside the library, for Dinis (by message): limits on the server before the page offers more than 4 MB.
+
+Scan: v0.1.5 copies the v0.1.3 files to a new path, so 14 hits that were triaged there came back with new fingerprints. They are false positives for the same reasons, and are now in the baseline: the test that asserts a SHA-1 RSA-OAEP key is refused, part numbers and ETags that are not keys, send-qr.js and send-keys.js unchanged, and test helpers. Rescan: pass, 91 open, 38 triaged, 0 errors. Attestation SGit-AI__Website__Send__API-send-api-015-range-aae8ebc-f8f9122.json, signed and verified.
+
+Answer: **yes, release this head.**
