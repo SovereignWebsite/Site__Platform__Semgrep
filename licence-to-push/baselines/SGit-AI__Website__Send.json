@@ -5519,6 +5519,24 @@
    "reason": "the built copy of website/assets/app/send.js; see that entry (read 29 Dec, S-09, round 311, v0.2.53)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "fd1e8eef70a49af7",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_open.mjs:313",
+   "verdict": "false positive",
+   "reason": "the test plays another site that frames /secret/ and posts the signal with \"*\" on purpose, to prove that the framed page refuses it (read 29 Dec, S-09, round 313, v0.2.53)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "db3ae9f30b1025ef",
+   "rule": "html-in-template-string",
+   "where": "tests/test_versions.mjs:92",
+   "verdict": "false positive",
+   "reason": "the test builds the row it expects in our own built /versions/ page and looks for it as text; nothing is rendered (read 29 Dec, S-09, round 313, v0.2.53)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }

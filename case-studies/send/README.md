@@ -4089,3 +4089,11 @@ In place of 6b851450 (round 311): one commit. features.json no longer names the 
 Scan of the range from 237050b9: pass. The new non-INFO hits are the three of round 311, all in the baseline; 7 new INFO. 657 open, 497 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-de036a9.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 313, v0.2.53 at b277f702 (send-253-join, on de036a90) (29 Dec, 22:01 UTC, about 12 minutes)
+
+In place of de036a90 (round 312): one commit. The first deploy of v0.2.52 had stopped at a test that looked once, at the load event, for the refusal of /secret/ when another site frames it; the refusal can come a moment later. The test now waits for #framed and fails when it never comes, so it still proves the refusal; secret.mjs is not touched. /versions/ shows when each version went live: times in versions.json, two lines in tools/sitekit.py, and live-time.js, which reads document.lastModified, asks nothing and writes with textContent into one cell. Read by hand.
+
+Scan of the range from 237050b9: pass. Two new WARNINGs in tests are false positives and are in the baseline: the other site of test_open.mjs posts with "*" on purpose, and test_versions.mjs builds the row it looks for as text. 657 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-b277f70.json, signed and verified.
+
+Answer: **yes, release this head.**
