@@ -3998,3 +3998,11 @@ One commit on 14207efe (round 301), and it is exactly its three pieces (8 files)
 Scan of the range from 14207efe: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-14207ef-a07fb15.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 303, v0.2.50 at bb21812c (send-250-join, on a07fb15f) (29 Dec, 17:44 UTC, about 7 minutes)
+
+In place of a07fb15f (round 302): one commit, exactly two pieces, read by hand. send-250-844b f8e52a26 is a repair in who.js, with a test, to what the box for a key looks at before any text leaves it; its details stay out of this page until it is live. send-250-twin 87b52eaf is a comment in google.js only: the pieces of an upload carry no token, and a 401 to them ends the sign-in on the cautious side.
+
+Scan of the range from a07fb15f: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-a07fb15-bb21812.json, signed and verified.
+
+Answer: **yes, release this head.**
