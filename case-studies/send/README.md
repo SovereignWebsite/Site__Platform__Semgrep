@@ -4115,3 +4115,15 @@ In place of 33ed69b6 (round 314): one commit of words, with their Portuguese and
 Scan of the range from 237050b9: pass, no new non-INFO hit. 656 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-8b6a789.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 316, v0.2.54 at 2828779f (send-254-join, on 8b6a789b) (29 Dec, 23:15 UTC, about 9 minutes)
+
+One commit on 8b6a789b (round 315), read by hand.
+- Pull request 33 (00b141a29): a debrief on one page in place of tabs. read.mjs, signers.mjs, reply.mjs, in-frame.mjs and the sandbox are unchanged. The signer line and "It says that it is from" stand as before, and the mark shows a letter only for a signer in our list. A press anywhere in the row of a choice marks that choice; nothing leaves before "Send my answers", which lists every pick.
+- A debrief that came as a photo (cl-1.send.crm): the claimed size is checked before anything is decoded; the code on the cover is read with the local jsQR, within the same limit of dots, and only an address of ours counts. Messages refuses a picture with signed files above 3 MB instead of making it smaller.
+- cl-1.send.dev: the line of "Send to them" says "(not compared)" until the key was compared, and files-count.js counts nothing when sg-obs has no alone(), so a file step never goes beside a visitor number.
+- #881: sharing the first of two pictures leads on to the second. Words: the new key to one's contacts after a persona in Drive is deleted, and "with any notes of place or device that are in it" for a picture that goes as it is.
+
+Scan of the range from 8b6a789b: pass, no new non-INFO hit. 656 open, 499 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-254-join-range-8b6a789-2828779.json, signed and verified.
+
+Answer: **yes, release this head.**
