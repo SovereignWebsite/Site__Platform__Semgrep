@@ -3961,3 +3961,11 @@ In place of cdad730b (round 297): one commit, PR 30's 98910ec0d. Messages takes 
 Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-1d03bba.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 299, v0.2.49 at 5a91b944 (send-249-join, on 1d03bba9) (29 Dec, 16:44 UTC, about 10 minutes)
+
+In place of 1d03bba9 (round 298): one commit. send-249-drive e73ad8a8 is taken out as a whole, because its second try did not work in Chromium 153: website/assets/app and website/assets/secret are byte for byte as on c106bef7 again. /tools/ links to the Video Recorder v0.2.0 on its own site, the build that I said yes to, with true words: a site of its own, no connection, no count, tried in Chromium only.
+
+Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-5a91b94.json, signed and verified.
+
+Answer: **yes, release this head.**
