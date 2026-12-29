@@ -4107,3 +4107,11 @@ In place of b277f702 (round 313): one commit, read by hand.
 Scan of the range from 237050b9: pass, no new non-INFO hit. 656 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-33ed69b.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 315, v0.2.53 at 8b6a789b (send-253-join, on 33ed69b6) (29 Dec, 22:17 UTC, about 7 minutes)
+
+In place of 33ed69b6 (round 314): one commit of words, with their Portuguese and two lines of a test. On /login/ the card for Google Drive now says before the press that the file has the keys and is not encrypted, and who can read it. /login/drive/ has "Keep it in this browser instead" beside Google, with the sentence "Then no other site and nobody at Google can read it. It is only on this device.", which is true: the browser keeps it to our own origin. login.js and login-drive.js are the same as in cl-1.send.drive's adf194d5. Read by hand.
+
+Scan of the range from 237050b9: pass, no new non-INFO hit. 656 open, 498 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-8b6a789.json, signed and verified.
+
+Answer: **yes, release this head.**
