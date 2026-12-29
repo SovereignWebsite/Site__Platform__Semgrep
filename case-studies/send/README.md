@@ -3857,3 +3857,13 @@ The head moved from 4a6d9f8a (round 287). New since then: open.js scrolls the sh
 Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-1aab070.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 289, v0.2.45 at 93af234a (send-245-join, on dev 71fd8445) (29 Dec, 03:51 UTC, about 10 minutes)
+
+The head moved from 1aab0709 (round 288). New: dev-ops 0048 as I read it at 03:39Z, with my nit applied (getElementById('broken')?.hidden). /open/ says "Ready" only when the frame's code runs, which the frame shows by one fixed mark, data-waits="1", that says nothing of a note or a secret. The Ready sentence now adds "unless it is for one person's key". 0049 changes only tests.
+
+A correction to round 287, from cl-1.send.dev: /open/'s page policy has connect-src https:, but policy.js adds a second policy at run time that narrows it to the chosen server, https://*.amazonaws.com, https://www.googleapis.com and one feedback write address. The Info stands, because two of those are open-ended.
+
+Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-93af234.json, signed and verified.
+
+Answer: **yes, release this head.**
