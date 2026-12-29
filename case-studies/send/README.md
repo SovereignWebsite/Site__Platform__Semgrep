@@ -4024,3 +4024,11 @@ v0.2.50 was used up on dev without going live, so this release carries everythin
 Scan of the range from 1736fad3: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-1736fad-c4ab36b.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 306, v0.2.51 at 488a36d8 (send-250-join, on c4ab36bc) (29 Dec, 18:29 UTC, about 6 minutes)
+
+In place of c4ab36bc (round 305), whose gate failed on the weight of /open/. One commit more: the rule that keeps the room of what is not offered while a second photo is looked at (visibility: hidden for data-looking="again") moves from site.css to send-file.css. send.js says "again" only when send-file.css has loaded (its link has a sheet); otherwise "yes", and site.css still takes the controls away with display: none. Either way nothing is offered to send while a picture is looked at (#749). Read by hand.
+
+Scan of the range from 1736fad3: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-1736fad-488a36d.json, signed and verified.
+
+Answer: **yes, release this head.**
