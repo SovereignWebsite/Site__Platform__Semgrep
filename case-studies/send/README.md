@@ -4042,3 +4042,11 @@ Two commits on 488a36d8 (round 306). Checked by applying pull request 32 at 5222
 Scan of the range from 488a36d8: pass. Six new WARNINGs are false positives and are in the baseline: two in tests/test_counted.mjs (patterns over our own files), the wildcard target of postMessage to the opaque-origin frame of /briefing/ (reviewed), and Object.assign with four fixed keys in feedback/page.mjs, each also in its built copy. 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-e855576.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 308, v0.2.51 at 93d54323 (send-250-join, on 488a36d8) (29 Dec, 18:50 UTC, about 6 minutes)
+
+In place of 488a36d8 (round 306), whose full run had one part out of time: a helper of the tests waited 30 seconds where nothing is copied. One commit, tests/browser.mjs only (that wait is now 2 s); the site is byte for byte the same.
+
+Scan of the range from 488a36d8: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-488a36d-93d5432.json, signed and verified.
+
+Answer: **yes, release this head.**
