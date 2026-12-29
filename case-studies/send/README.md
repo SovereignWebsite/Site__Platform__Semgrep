@@ -3867,3 +3867,11 @@ A correction to round 287, from cl-1.send.dev: /open/'s page policy has connect-
 Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-93af234.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 290, v0.2.45 at ded6431b (send-245-join, on dev 71fd8445) (29 Dec, 13:09 UTC, about 10 minutes)
+
+The head moved from 93af234a (round 289) by one commit, in the words of its release note: "Hide on an opened secret takes its picture away too, and a picture that sets up feedback goes on only when you press." Its eight source files are byte for byte a patch that I read by hand before it was pushed, applied on 93af234a, with a test that fails without each part. One sentence in versions.json. Nothing else changed.
+
+Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-ded6431.json, signed and verified.
+
+Answer: **yes, release this head.**
