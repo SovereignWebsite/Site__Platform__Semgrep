@@ -3875,3 +3875,17 @@ The head moved from 93af234a (round 289) by one commit, in the words of its rele
 Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-ded6431.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 291, v0.2.46 and v0.2.47 at 0157ead8 (send-247-join, on live v0.2.45 0a96c9aa = ded6431b) (29 Dec, 14:28 UTC, about 25 minutes)
+
+Checked as the same as what I read by message:
+- send.mjs's WebP reader (dev-ops 0054, second form): webp.mjs and tables.mjs are the same blobs.
+- read.py (cl-2, send-683 part 2): the file I read, plus my two asks. It writes a saved file with os.open, O_EXCL and 0600, and its notes say never to put it behind a service that answers strangers again and again.
+- #522 step e (no passphrase made for sending; an open picture first, with the dated sentence "also after <day>, when our pages stop opening it"), design 20 to 24, the frame of /secret/ for a phone that thinks it is online, lang-first.js, the vault words, the preview addresses and next.pressed: as read.
+New for me: photo-data.mjs (#810) offers the ZIP of cleaned photos from above the list. Same name filter (leftBehind), nothing new kept or sent.
+Not in it: the new rule for names, the letter words, and one more wording change on /feedback/. They come as their own small release.
+Asked of me: whether this version makes any open point worse than it is live. No. Step e makes open pictures common, and Hide now covers their drawing too. No passphrase is made for sending any more. The Drive identity feature, which has a point to settle first, is still off (identities: false).
+
+Scan: pass. 10 new hits were false positives, now in the baseline: tests that build made-up keys and files, test patterns, and the build tool tools/use-cases/pages.mjs, which writes our own HTML from our own files. Rescan: 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-247-join-range-ded6431-0157ead.json, signed and verified.
+
+Answer: **yes, release this head.**

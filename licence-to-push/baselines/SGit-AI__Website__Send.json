@@ -5258,6 +5258,96 @@
    "reason": "a test builds the pattern from its own fixed words (read 29 Dec, S-09, round 287, v0.2.45)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "1eec97fc7367a43c",
+   "rule": "html-in-template-string",
+   "where": "tests/test_home.mjs:68",
+   "verdict": "false positive",
+   "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "1913bf1622d1b98d",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_secret.mjs:780",
+   "verdict": "false positive",
+   "reason": "a test builds made-up keys or files on purpose; no real key (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "8de103619cde15e3",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_webp.mjs:27",
+   "verdict": "false positive",
+   "reason": "a test pattern over our own short test data (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "07602d8a625d5e59",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_webp.mjs:35",
+   "verdict": "false positive",
+   "reason": "a test builds made-up keys or files on purpose; no real key (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "eb7c5cc351320e8e",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_webp.mjs:60",
+   "verdict": "false positive",
+   "reason": "a test builds made-up keys or files on purpose; no real key (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "5ff5ff0d3d64e7ab",
+   "rule": "detect-non-literal-regexp",
+   "where": "tools/use-cases/pages.mjs:44",
+   "verdict": "false positive",
+   "reason": "the build tool makes a pattern from a fixed id of our own parts/send.html (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "2442ced78401205f",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:48",
+   "verdict": "false positive",
+   "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "18539f6ba89469f4",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:49",
+   "verdict": "false positive",
+   "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "68726a2901dabc2e",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:55",
+   "verdict": "false positive",
+   "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "5350ce7b31c31b46",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:75",
+   "verdict": "false positive",
+   "reason": "our own HTML, made at build time or in a test from our own files and fixed words (read 29 Dec, S-09, round 291, v0.2.47)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }
