@@ -3849,3 +3849,11 @@ What the frame can do, as asked:
 Scan: pass. 3 new hits were false positives, now in the baseline: the test that plays a hostile site posting with "*" to a framed /secret/, its test page, and a test pattern from fixed words. Rescan: 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-4a6d9f8.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 288, v0.2.45 at 1aab0709 (send-245-join, on dev 71fd8445) (29 Dec, 03:45 UTC, about 10 minutes)
+
+The head moved from 4a6d9f8a (round 287). New since then: open.js scrolls the shown frame into sight (scrollIntoView, then focus without a scroll); test_policy.mjs now allows frame-src https://send.sgit.ai/secret/ on /open/ alone, and fails it anywhere else; five Portuguese sentences; one test line. Nothing else changed. The frame and the signal are as in round 287.
+
+Scan: pass, no new hit. 624 open, 474 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-245-join-range-71fd844-1aab070.json, signed and verified.
+
+Answer: **yes, release this head.**
