@@ -3940,3 +3940,16 @@ One commit:
 Scan: pass. 7 new hits were false positives, now in the baseline: send.mjs's lookups in its own fixed objects, on lines that moved, and a test. Rescan: 624 open, 482 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-a87f7a6-c106bef.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 297, v0.2.49 at cdad730b (send-249-join, on c106bef7) (29 Dec, 16:14 UTC, about 15 minutes)
+
+One commit on top of round 296. Every code file in it is byte for byte one that I read and said yes to:
+- PR 27 at 5683b2739: the recorder for Dinis's own browser. It never runs on a closed page, and a test opens every one.
+- PR 28 at 0ad9b0fa: Messages keeps its pictures in the device's database, encrypted.
+- PR 30 at d6eae87d: the way back of Messages, with one read-only address on /feedback/, redirects refused, and trusted-types send-vault limited to the library's own files.
+- send-249-drive e73ad8a8: the page after sending.
+Only tools/release.json is new beside them, and patch 0063 changes tests only.
+
+Scan: pass. 2 new hits were false positives, now in the baseline: the recorder's timeline saves its own record as JSON, with no key in it. 13 new INFO hits are open, as INFO always is. Rescan: 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-cdad730.json, signed and verified.
+
+Answer: **yes, release this head.**

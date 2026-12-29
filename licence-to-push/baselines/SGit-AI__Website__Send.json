@@ -5411,6 +5411,24 @@
    "reason": "lookup in a fixed object of send.mjs (WHO, NEED, the commands); moved lines since round 286 (read 29 Dec, S-09, round 296, v0.2.49)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "7fd547d15be0f7bc",
+   "rule": "no-stringify-keys",
+   "where": "website/assets/recorder/timeline.js:53",
+   "verdict": "false positive",
+   "reason": "the timeline of the recorder saves its own record as JSON; it holds no key, text, name or file (read 29 Dec, S-09, round 297, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "dc9323b24b626039",
+   "rule": "no-stringify-keys",
+   "where": "www/r/<build>/assets/recorder/timeline.js:47",
+   "verdict": "false positive",
+   "reason": "the timeline of the recorder saves its own record as JSON; it holds no key, text, name or file (read 29 Dec, S-09, round 297, v0.2.49)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }
