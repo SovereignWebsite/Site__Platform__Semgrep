@@ -4127,3 +4127,13 @@ One commit on 8b6a789b (round 315), read by hand.
 Scan of the range from 8b6a789b: pass, no new non-INFO hit. 656 open, 499 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-254-join-range-8b6a789-2828779.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 317, v0.2.54 at a8cefd4a (send-254-join, on 2828779f) (29 Dec, 23:56 UTC, about 6 minutes)
+
+In place of 2828779f (round 316): one commit, read by hand, the same sources as described to me beforehand. Dinis Cruz's yes to the release, checked at source in cl-1.send.conductor's session (23:49:49Z).
+- A debrief says whose key it has: the viewer warns, above the headline and as text, when a picture uses one of our names, or one like it, without the key that goes with that name. The copied answers then do not repeat that name. The comparison is in briefing/signers.mjs, and the tests (test_briefing, test_briefing_page) hold it.
+- cl-1.send.drive's send-254-drive 18f97c79, read before: Google's window opens in the press itself (Safari), the new persona is made first so that the sign-in is kept with it, and "What you sent" says where the list is for a persona in Drive. login-drive.js and sent.js are byte for byte that commit.
+
+Scan of the range from 8b6a789b: pass, no new non-INFO hit. 656 open, 499 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-254-join-range-8b6a789-a8cefd4.json, signed and verified.
+
+Answer: **yes, release this head.**
