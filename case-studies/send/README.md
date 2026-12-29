@@ -3969,3 +3969,11 @@ In place of 1d03bba9 (round 298): one commit. send-249-drive e73ad8a8 is taken o
 Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-5a91b94.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 300, v0.2.49 at 46edf8b8 (send-249-join, on 5a91b944) (29 Dec, 16:51 UTC, about 8 minutes)
+
+In place of 5a91b944 (round 299): one commit, tests/test_tools.mjs only. An assertion that stood behind a comment, and so never ran, now runs, and it checks words of /tools/. It tests more, never less, and the site is the same.
+
+Scan of the range from c106bef7: pass, no new hit. 637 open, 484 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-249-join-range-c106bef-46edf8b.json, signed and verified.
+
+Answer: **yes, release this head.**
