@@ -4050,3 +4050,11 @@ In place of 488a36d8 (round 306), whose full run had one part out of time: a hel
 Scan of the range from 488a36d8: pass, no new hit. 643 open, 485 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-250-join-range-488a36d-93d5432.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 309, v0.2.52 at da0ceef1 (send-251-join, on e8555761) (29 Dec, 18:56 UTC, about 6 minutes)
+
+In place of e8555761 (round 307): the same one-line test commit as round 308, tests/browser.mjs only; the site is byte for byte the same as in round 307.
+
+Scan of the range from 488a36d8 (both commits of v0.2.52): pass. The new non-INFO hits are the six of round 307, all in the baseline; 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-da0ceef.json, signed and verified.
+
+Answer: **yes, release this head.**
