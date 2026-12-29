@@ -3889,3 +3889,14 @@ Asked of me: whether this version makes any open point worse than it is live. No
 Scan: pass. 10 new hits were false positives, now in the baseline: tests that build made-up keys and files, test patterns, and the build tool tools/use-cases/pages.mjs, which writes our own HTML from our own files. Rescan: 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-247-join-range-ded6431-0157ead.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 292, send-248-join at 16ebe210 (on 0157ead8, round 291) (29 Dec, 14:35 UTC, about 20 minutes)
+
+One commit on top of round 291:
+- **#833, the page part (cl-1.send.dev, 37d0d8e3):** /keys/ now shows, for a key with a card, the card's own compare number, 128 bits from both of its keys (readCard().compare). That is the number that the other person sees in Contacts and where they send. Without a card it shows the number of the key that encrypts, as before. The card is our own, from this browser's keyring, and readCard checks its signature first. The program side is still to come.
+- **The menu (cl-1.send.design):** a bar of languages built at build time with html.escape, "User area" holding keys, contacts, what you sent and the theme, and three plain links in the persona menu. No new file, request or storage.
+- **/skills/:** words only, with copy-quote.js. It keeps the line that the company that runs an agent may see what it reads or makes.
+
+Scan: pass, no new hit. 624 open, 481 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-248-join-range-0157ead-16ebe21.json, signed and verified.
+
+Answer: **yes, release this head.**
