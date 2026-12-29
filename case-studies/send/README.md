@@ -4058,3 +4058,11 @@ In place of e8555761 (round 307): the same one-line test commit as round 308, te
 Scan of the range from 488a36d8 (both commits of v0.2.52): pass. The new non-INFO hits are the six of round 307, all in the baseline; 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-da0ceef.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 310, v0.2.52 at 237050b9 (send-251-join, on da0ceef1) (29 Dec, 19:03 UTC, about 7 minutes)
+
+In place of da0ceef1 (round 309): one commit, tools/sitekit.py and tests/test_policy.mjs. The six use cases that hold the box of /send/ (send-a-film, send-pictures, send-something-to-read, file-for-one-person, security-report, several-files, and their Portuguese pages) may now frame https://send.sgit.ai/briefing/ as /send/ does, and nothing else is added: in the build, twelve pages gain exactly that source in frame-src. The use cases are found from website/data/use-cases.json, and test_policy names the six, so a new one has to be looked at. Read by hand.
+
+Scan of the range from 488a36d8: pass. The new non-INFO hits are the six of round 307, all in the baseline; 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-237050b.json, signed and verified.
+
+Answer: **yes, release this head.**
