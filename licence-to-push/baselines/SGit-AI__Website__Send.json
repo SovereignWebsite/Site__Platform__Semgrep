@@ -5492,6 +5492,33 @@
    "reason": "the built copy of website/assets/feedback/page.mjs; see that entry (read 29 Dec, S-09, round 307, v0.2.52)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "0e5d91e4c1d9bd06",
+   "rule": "html-in-template-string",
+   "where": "tools/preview-pt.mjs:37",
+   "verdict": "false positive",
+   "reason": "a build tool draws the Portuguese preview picture in its own headless page, from the words of our lang/pt files; it never runs on the site (read 29 Dec, S-09, round 311, v0.2.53)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "15b1588dd9c5143b",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/send.js:344",
+   "verdict": "false positive",
+   "reason": "who[how](text), where how is only ever the literal 'choose' (the default) or 'contact' (send.js line 712); nothing from outside names the method (read 29 Dec, S-09, round 311, v0.2.53)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "809e132a262bbbe6",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/send.js:305",
+   "verdict": "false positive",
+   "reason": "the built copy of website/assets/app/send.js; see that entry (read 29 Dec, S-09, round 311, v0.2.53)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-29"
   }
  ]
 }

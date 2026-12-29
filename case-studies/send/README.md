@@ -4066,3 +4066,18 @@ In place of da0ceef1 (round 309): one commit, tools/sitekit.py and tests/test_po
 Scan of the range from 488a36d8: pass. The new non-INFO hits are the six of round 307, all in the baseline; 8 new INFO. 652 open, 492 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-251-join-range-488a36d-237050b.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 311, v0.2.53 at 6b851450 (send-253-join, on 237050b9) (29 Dec, 21:04 UTC, about 14 minutes)
+
+One commit on 237050b9 (round 310), read by hand outside www/ (61 files).
+- The trial of personas in Google Drive (send-253-google, the content read at 6278f8ca): identities is 'trial', so it is on only in a browser where /login/drive/trial/ set its mark. That page is not indexed, says that it is for Dinis Cruz alone and that the switch protects nothing, says that the file holds the persona's private keys unencrypted, and lists the sites that share the sign-in. google.js is split: the identity calls move to google-identity.mjs unchanged, and call, asJson, file and fail are exported for it. A contact's removal now names the one it removed by its "created", so a contact added again stays, and no clock decides.
+- Google's button and the Drive logo come from our own address: g.png and drive.png, with their SHA-256 in PICTURES of tools/check.py, and their sources in website/assets/google/README.md. No code and no picture is loaded from Google.
+- /learn/google-drive/: its sentences on what Google and our other sites see agree with the code (the file and its name encrypted in the browser, no server of ours in between, drive.file only, the other sites of the same sign-in see the files that each made, Google sees the size, the date and who fetches). Its two quotes of Google's pages were not checked here.
+- #843 (send-251-843): persona-keys.mjs makes keys in memory and stores nothing; no page uses it yet. made-up-name.mjs is moved out of swap.js.
+- #831: a key card dropped in the field for their key is read by swap.js inField() as cardGiven reads it; one's own card and an answer are told apart, and the name shows as "Calls themselves X, not compared yet".
+- #844: "Send to them" opens with the person and one box; a test agent or a warning about the key opens More choices by itself.
+- #839: the steps after sending move on only after a copy or a share that worked.
+
+Scan of the range from 237050b9: pass. Three new WARNINGs are false positives and are in the baseline: a build tool that draws the Portuguese preview from our own words, and who[how]() in send.js, where how is only "choose" or "contact" (and its built copy). 7 new INFO. 657 open, 497 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-6b85145.json, signed and verified.
+
+Answer: **yes, release this head.**
