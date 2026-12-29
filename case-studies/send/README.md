@@ -4081,3 +4081,11 @@ One commit on 237050b9 (round 310), read by hand outside www/ (61 files).
 Scan of the range from 237050b9: pass. Three new WARNINGs are false positives and are in the baseline: a build tool that draws the Portuguese preview from our own words, and who[how]() in send.js, where how is only "choose" or "contact" (and its built copy). 7 new INFO. 657 open, 497 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-6b85145.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 312, v0.2.53 at de036a90 (send-253-join, on 6b851450) (29 Dec, 21:13 UTC, about 7 minutes)
+
+In place of 6b851450 (round 311): one commit. features.json no longer names the address of the trial page (it is linked only from /login/drive/, once the trial is on), and two tests change (test_home knows that page; test_pictures goes on when a refused page arrives late). Read by hand.
+
+Scan of the range from 237050b9: pass. The new non-INFO hits are the three of round 311, all in the baseline; 7 new INFO. 657 open, 497 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-253-join-range-237050b-de036a9.json, signed and verified.
+
+Answer: **yes, release this head.**
