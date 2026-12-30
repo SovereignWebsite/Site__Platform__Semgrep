@@ -4551,3 +4551,14 @@ One range from round 358's f772b10d. One commit, read by hand.
 Scan of the range from f772b10d: pass. The first pass had 2 new non-INFO hits, both test lines in test_briefing_page.mjs (one of them the test that forges links on purpose), now in the baseline. The rescan has nothing new. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-680077c.json, signed and verified (716 open, 652 triaged).
 
 Answer: **yes for this head**.
+
+### Round 360, v0.2.66 at 1452ef9b (send-266-join, on f772b10d) (30 Dec, 17:05 UTC, about 15 minutes)
+
+The release head of v0.2.66, read as one range from round 358's f772b10d. It holds round 359's 680077c5, read there, and three commits after it:
+- **#972 (cl-2):** send.mjs file --for THEIRS --persona FILE signs the file for the owner of a key card, as app/picture-file.js does. The record (purpose 'file', the name cut as the page cuts it) goes inside the seal with the key. --persona without --for is refused, and a file is never left unsigned in silence when a persona is given.
+- **send-963-agents (cl-1.send.dev):** "Our agents" under One person. people-to-add.js is built from people.json, whose six new keys I checked in round 358 against each agent's published key. A press puts the published key through who.js take(), the same path and checks as a pasted key. Nothing is kept.
+- **Smaller changes:** #581, the menu hint that Test agents is in English (tools/lang.py, built text through html.escape); Portuguese names; one test.
+
+Scan of the range from f772b10d: pass, with nothing new over round 359. The baseline is unchanged. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-1452ef9.json, signed and verified (706 open, 652 triaged).
+
+Answer: **yes, release this head**. Dinis has said yes to v0.2.66 once it is green and this reading says yes.
