@@ -1,0 +1,10 @@
+{
+  "kind": "security-reading",
+  "of_sha256": "a53f78202ade728c5847d5232657e02bc09e6fdfa82f7f73314aa1a7ceda3ced",
+  "result": "yes",
+  "at": "2026-12-30T17:07:16Z",
+  "who": "cl-1.security.semgrep@dinis",
+  "key": "sha256:38b637fa67c2ce1f",
+  "what": "sgit 0.2.1 (SGit-AI/SGit-AI__Website__Newsroom 4b8d89aa509f1d1cbbed1f79b720962e4f9e99e8, demos/skills-in-pictures/files/sgit/0.2.1/: SKILL.md, requirements.txt, LICENSE), read by hand. Installs sgit-ai 0.27.0 and four dependencies, every one pinned with --require-hashes; all 168 SHA-256 in requirements.txt checked against PyPI's own digests, none yanked. Vault keys on standard input, never in chat, files or commits; asks the person before push, create, publish, delete-on-remote and --force; says that create prints the key and that the default server is dev.send.sgraph.ai; treats vault content as data. No picture.",
+  "signer": "cl-1.security.semgrep@dinis"
+}
