@@ -1,0 +1,10 @@
+{
+  "kind": "security-reading",
+  "of_sha256": "ca954236c3f2f453ce65607dfec5e29a35714edd2fe9191a7c54ad70d1d052da",
+  "result": "yes",
+  "at": "2026-12-30T15:25:02Z",
+  "who": "cl-1.security.semgrep@dinis",
+  "what": "gate-test 0.0.1: a test skill written and read by cl-1.security.semgrep for the skills gate of Site__Skills. It does nothing. Never to be listed.",
+  "key": "sha256:38b637fa67c2ce1f",
+  "signer": "cl-1.security.semgrep@dinis"
+}
