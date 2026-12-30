@@ -4196,3 +4196,11 @@ One commit on fa82aefc (round 322). Checked by applying send-dev-843 1f5c83d0 an
 Scan of the range from fa82aefc: pass, no new non-INFO hit. 688 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-ddf3798.json, signed and verified.
 
 Answer: **yes, release this head**, with the sentence of "Welcome back" changed when it can be.
+
+### Round 324, v0.2.57 at bc91e747 (send-257-join, on ddf3798b) (30 Dec, 03:31 UTC, about 7 minutes)
+
+In place of ddf3798b (round 323): one commit, read by hand. The line of a first visit lies at the lower edge of the window at every width, so it covers nothing of the page. Its ✕ writes one entry, send.sgit.ai.first.closed = "1", in this tab's sessionStorage, and only after the press, so that the line does not come back on the next page of the tab. device.js names the entry, so "Remove everything" and the list on Keys know it. Nothing else is stored before a press.
+
+Scan of the range from fa82aefc: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-bc91e74.json, signed and verified.
+
+Answer: **yes, release this head**, with the sentence of "Welcome back" (round 323) changed when it can be.
