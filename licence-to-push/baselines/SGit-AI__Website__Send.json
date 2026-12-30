@@ -6545,6 +6545,51 @@
    "reason": "the sandboxed Ask Send frame tells its parent the constant string 'ask-ready'; no data goes with it, and the frame takes a port only from e.source === parent (read 30 Dec, S-09, round 355, v0.2.65)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "4d6e74c872c057b2",
+   "rule": "no-replaceall",
+   "where": "tests/test_problems.mjs:164",
+   "verdict": "false positive",
+   "reason": "a test that reads the built page of /learn/problems/ in Node to find its headings; it writes nothing into a page and runs in no browser of a visitor (read 30 Dec, S-09, round 356, v0.2.65)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b1a98bba74ab1234",
+   "rule": "html-in-template-string",
+   "where": "tests/test_problems.mjs:164",
+   "verdict": "false positive",
+   "reason": "a test that reads the built page of /learn/problems/ in Node to find its headings; it writes nothing into a page and runs in no browser of a visitor (read 30 Dec, S-09, round 356, v0.2.65)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "d704c2e42a46ffad",
+   "rule": "html-in-template-string",
+   "where": "tests/test_problems.mjs:165",
+   "verdict": "false positive",
+   "reason": "a test that reads the built page of /learn/problems/ in Node to find its headings; it writes nothing into a page and runs in no browser of a visitor (read 30 Dec, S-09, round 356, v0.2.65)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "2657150367af473b",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:66",
+   "verdict": "false positive",
+   "reason": "the build of the use-case pages, run by us at build time: every value from website/data/use-cases.json (our own file) goes through esc() before it stands in the HTML, the new data-quote-for and the u-or link too; nothing a visitor gives reaches it (read 30 Dec, S-09, round 356, v0.2.65)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "166776f28b9df857",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:99",
+   "verdict": "false positive",
+   "reason": "the build of the use-case pages, run by us at build time: every value from website/data/use-cases.json (our own file) goes through esc() before it stands in the HTML, the new data-quote-for and the u-or link too; nothing a visitor gives reaches it (read 30 Dec, S-09, round 356, v0.2.65)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }

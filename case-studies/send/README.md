@@ -4482,3 +4482,23 @@ Scan of the range from 089a62c8: pass. The first pass had 18 new non-INFO hits, 
 The rescan has only INFO new. Attestation SGit-AI__Website__Send-send-265-join-range-089a62c-575e567.json, signed and verified (709 open, 625 triaged).
 
 Answer: **yes, release this head**, with the condition on Keys and Settings for any later step. Dinis decides.
+
+### Round 356, v0.2.65 at 9042e2c4 (send-265-join, on 575e5673) (30 Dec, 16:07 UTC, about 20 minutes)
+
+One range from 575e5673 (round 355), as the head moved on after that round. Eight commits:
+- Ask Send can say that no page answers, and answers a clear question at once.
+- The Portuguese words of Ask Send come from website/lang/pt/ask.json and from the words of each page. tools/lang.py builds them into assets/ask/words.mjs as JSON data.
+- send-950-password: who.js keeps the chosen contact when it reads the list again, after the other tab.
+- send-843-start: login.js wording, read at 15:30.
+- Five answers on /learn/problems/, the quote page of cg-1, and two links on Tools and Admin.
+
+Read by hand.
+- My condition of round 355 is in tools.mjs. PAGES marks Home, Send, Open, Keys and Settings with holds. REACHES is false, and none() refuses every holds page once it is true, in may(), listed() and pageOf(). tests/test_ask.mjs goes red when REACHES changes.
+- page.go is now kind undo, not press: another page opens by itself when nothing is unsent, by Dinis's decision of 30 December. It still goes only to a listed address, and still asks when something is not sent.
+- The frame can no longer ask for the whole screen. The size button is now the page's own.
+- The words module is data only: strings, made with json.dumps.
+- pages.mjs puts data-quote-for and the new u-or link in through esc(), from our own use-cases.json.
+
+Scan of the range from 575e5673: pass. The first pass had 5 new non-INFO hits, all false positives, now in the baseline: 2 test lines in test_problems.mjs, and 3 template lines of the use-case build, where every value goes through esc(). The rescan has nothing new. Attestation SGit-AI__Website__Send-send-265-join-range-575e567-9042e2c.json, signed and verified (709 open, 630 triaged).
+
+Answer: **yes, release this head**. Dinis decides.
