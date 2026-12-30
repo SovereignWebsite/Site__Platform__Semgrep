@@ -4280,3 +4280,11 @@ In place of cc8fdddf (round 332): one commit adds /use/credit/thanks/, the page 
 Scan of the range from aeb6871d: one new hit (no-replaceall, in tests/test_obs.mjs), a false positive, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-design-259-counter-range-aeb6871-7151f99.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his word on it.
+
+### Round 334, v0.2.59 at d41f7132 (send-259-counter-join, on aeb6871d) (30 Dec, 10:46 UTC, about 7 minutes)
+
+The final head of v0.2.59: design's 7151f993 (round 333) plus the version rows (v0.2.59, and v0.2.58 released 09:52Z), one features row (status trial, "counted: no", evidence named, no real payment tried), and one sentence in credit-page.mjs: once a payment has been added, the number says "left, with what you paid. Thank you." It reads only the length of the hashes kept. PAY is still empty. Read by hand against 7151f993.
+
+Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-d41f713.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his word on it. When PAY gets its address, that one line wants a look before it goes live: a Stripe address on buy.stripe.com or checkout.stripe.com, nothing of ours in it.
