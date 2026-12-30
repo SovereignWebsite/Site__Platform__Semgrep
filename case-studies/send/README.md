@@ -4368,3 +4368,11 @@ In place of fee9f77a (round 343). v0.2.60 went live at 12:28Z (relayed). One com
 Scan of the range from fee9f77a: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-fee9f77-1d80dab.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 345, v0.2.62 at 81138e8c (send-262-join, on 1d80dabb) (30 Dec, 13:11 UTC, about 20 minutes)
+
+One join on v0.2.61, checked against what I had read. take.js is byte for byte send-261-take 8bae5e35 (read at 12:00: tools by exact origin from a list, only the opener, one film per load, size and first bytes first, name cleaned, nothing sent without a press, three words back). login.js, persona-menu.mjs and persona-switch.mjs are design's send-design-account-top 3d4217a1, read here: the masked account (first letter and domain, as accounts.mjs keeps it) shown beside the Drive mark at the top of the user area and in the persona menu, as text. own.mjs, sitekit.py, settings.js and admin.js carry dev-ops' 0068 second form (sha256 3d479bb4…: a copy says on every page that SGit does not run it, no number or PAY in a copy, the guide pins by hash and commit) and 0070 (7d9065b4…: four agents.json fields as text, each dropped alone when wrong), read at 12:37. picture-file.js and send.js are v0.2.61's merged with /take/'s "sent only after save, copy or share".
+
+Scan of the range from 1d80dabb: 4 new hits (tests/test_take.mjs, and the URL host that own.mjs writes into the settings page of a copy), false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-262-join-range-1d80dab-81138e8.json, signed and verified.
+
+Answer: **yes, release this head** after v0.2.61. Then the Video Recorder v0.2.2 (files.json a7b7b3f7…) may be published.

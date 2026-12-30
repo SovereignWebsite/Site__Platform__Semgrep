@@ -5996,6 +5996,42 @@
    "reason": "a style rule for old browsers: replaceAll on a fixed pattern in our own code; no security meaning (read 30 Dec, S-09, round 340, v0.2.61)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "f6ffbe2d9c1ace83",
+   "rule": "html-in-template-string",
+   "where": "tests/test_take.mjs:18",
+   "verdict": "false positive",
+   "reason": "a Node test of /take/: it serves its own made-up tool page, builds patterns from its own fixed words, and posts with \"*\" only to test that /take/ refuses a message from a window that is not its opener; never on the site (read 30 Dec, S-09, round 345, v0.2.62)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3ec0e13ec42aed7c",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_take.mjs:30",
+   "verdict": "false positive",
+   "reason": "a Node test of /take/: it serves its own made-up tool page, builds patterns from its own fixed words, and posts with \"*\" only to test that /take/ refuses a message from a window that is not its opener; never on the site (read 30 Dec, S-09, round 345, v0.2.62)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a4702072ab0f1075",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_take.mjs:73",
+   "verdict": "false positive",
+   "reason": "a Node test of /take/: it serves its own made-up tool page, builds patterns from its own fixed words, and posts with \"*\" only to test that /take/ refuses a message from a window that is not its opener; never on the site (read 30 Dec, S-09, round 345, v0.2.62)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "7337629c52da2219",
+   "rule": "html-in-template-string",
+   "where": "tools/own.mjs:51",
+   "verdict": "false positive",
+   "reason": "own.mjs writes into the settings page only new URL(server).host, which origin() has checked to be https and a host alone: a URL host cannot carry < > or quotes; it runs on the builder's machine, not on the site (read 30 Dec, S-09, round 345, v0.2.62)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
