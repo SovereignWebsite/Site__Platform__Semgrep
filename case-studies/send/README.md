@@ -4212,3 +4212,13 @@ In place of bc91e747 (round 324): two commits, read by hand. 41968ae7 changes th
 Scan of the range from fa82aefc: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-0368634.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 326, v0.2.58 candidate at be02dc7d (send-258-join, on 0368634c) (30 Dec, 04:21 UTC, about 15 minutes)
+
+One commit, read by hand. Two new pages: "Send a quote, with photos" (the send form set to a picture first, by a data-way attribute that only the page itself sets) and "Send a dinner invitation" (the card tool, its form now a shared part, website/parts/card-creator.html, with a made-up example read from the page). The first-visit line is shorter: "Your own key is ready, with no account. Kept here once you use it." No change to cryptography, storage or what is sent.
+
+The invitation page says, in its first paragraph and before the form, that anyone with the picture can read the invitation, the chat service included; it says it again by the message field, in a panel about the door code, and under Questions. That is early enough for an address. On the quote page the same warning stands below the form; it is true, and it would be better above, as on the invitation page.
+
+Scan of the range from 0368634c: 12 new WARNING hits (html-in-template-string), all in build-time tools (tools/use-cases/draw.mjs, pages.mjs, quote.mjs) that join our own constants or escaped data from the repository; false positives, in the baseline. Rescan: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-join-range-0368634-be02dc7.json, signed and verified.
+
+Answer: **yes for this head**, when Dinis gives his.

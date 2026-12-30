@@ -5717,6 +5717,114 @@
    "reason": "a test pastes an img of a key card picture that the test made itself into the field of Contacts, to check how it is read; nothing from outside, never on the site (read 30 Dec, S-09, round 321, v0.2.56)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "1b5212d20ddbe0c9",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:31",
+   "verdict": "false positive",
+   "reason": "build-time drawing tool, run by the keeper: the template strings join SVG from numeric constants and the module's own colour constants; no input from a visitor, nothing reaches a browser but the written page (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a90c7e9f4ec9069a",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:33",
+   "verdict": "false positive",
+   "reason": "build-time drawing tool, run by the keeper: the template strings join SVG from numeric constants and the module's own colour constants; no input from a visitor, nothing reaches a browser but the written page (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "10aec22b3682ca64",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:38",
+   "verdict": "false positive",
+   "reason": "build-time drawing tool, run by the keeper: the template strings join SVG from numeric constants and the module's own colour constants; no input from a visitor, nothing reaches a browser but the written page (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "59bf5d7caf8b9a52",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:68",
+   "verdict": "false positive",
+   "reason": "build-time drawing tool, run by the keeper: the template strings join SVG from numeric constants and the module's own colour constants; no input from a visitor, nothing reaches a browser but the written page (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "00a81f12d91490d0",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/draw.mjs:69",
+   "verdict": "false positive",
+   "reason": "build-time drawing tool, run by the keeper: the template strings join SVG from numeric constants and the module's own colour constants; no input from a visitor, nothing reaches a browser but the written page (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "ee988e54aebac1a4",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:26",
+   "verdict": "false positive",
+   "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json in the repository, and every text value is passed through esc(); no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "1e5e6616a7d73e53",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:107",
+   "verdict": "false positive",
+   "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json in the repository, and every text value is passed through esc(); no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a153ee46ec02c609",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/quote.mjs:15",
+   "verdict": "false positive",
+   "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "fb6ef68cc7ffbc99",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/quote.mjs:16",
+   "verdict": "false positive",
+   "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "34c364066cd19067",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/quote.mjs:21",
+   "verdict": "false positive",
+   "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "69ec932de65b712a",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/quote.mjs:32",
+   "verdict": "false positive",
+   "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3365963a2e1e2f4f",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/quote.mjs:33",
+   "verdict": "false positive",
+   "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
