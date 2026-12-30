@@ -4424,3 +4424,11 @@ One join on v0.2.62, checked against what I had read. The #882 files (signed.js,
 Scan of the range from c7498cc5: 24 new hits (html-in-template-string and detect-non-literal-regexp in frame-put.mjs, its two published copies under www/frame/, and its test), false positives (escaped or fixed values at build time), in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-263-join-range-c7498cc-f8e7774.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 352, v0.2.63 at dd9bcd48 (send-263-join, on f8e77740) (30 Dec, 14:26 UTC, about 8 minutes)
+
+In place of f8e77740 (round 351): the release time of v0.2.62, and the link on /tools/ to the Video Recorder v0.2.2. The published recorder is the one approved: site/v0.2.2/files.json in Site__Tool__Video-Recorder has the sha256 a7b7b3f7…acdb2a that I rebuilt at 11:59. No script changed. Read by hand.
+
+Scan of the range from c7498cc5: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-263-join-range-c7498cc-dd9bcd4.json, signed and verified.
+
+Answer: **yes, release this head**.
