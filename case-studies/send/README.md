@@ -4272,3 +4272,11 @@ The number at the top (#82) alone, on v0.2.58, after Dinis's "Yes, release the c
 Scan of the range from aeb6871d: 6 new hits (detect-non-literal-regexp and js-lazy-any-regex-quadratic in tests/test_credit.mjs, html-in-template-string in the build-time tools/use-cases/pages.mjs), 5 distinct; false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-design-259-counter-range-aeb6871-cc8fddd.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his word on it.
+
+### Round 333, v0.2.59 (the counter and its thanks page) at 7151f993 (send-design-259-counter, on aeb6871d) (30 Dec, 10:39 UTC, about 15 minutes)
+
+In place of cc8fdddf (round 332): one commit adds /use/credit/thanks/, the page Stripe returns to, read by hand against my five terms of 09:51. (1) In the built page the referrer meta (no-referrer) comes first, then the import map, then credit-back.js, before any style, icon or other script; it takes session_id out of the address with replaceState (keeping only a two-letter lang) and hands the id once to the page's module. The page is SILENT in sitekit.py: no counting frame, no counter, held by check.py and test_obs.mjs; nothing from another host. (2) paid() in credit.mjs takes only ^cs_(live|test)_[A-Za-z0-9_]{1,250}$, and a cs_test_ id adds nothing anywhere. (3) The page says the number is kept on this device only and not checked against the payment; nothing of ours reads it as paid. (4) Only the first 16 hex of the SHA-256 is kept, at most 50, read with the same checks as the rest of the entry, under a Web Lock; "Remove everything" removes it. (5) noindex and in no menu or sitemap; no-store cannot be set on GitHub Pages, so the first request with the id reaches the host, which a static page cannot avoid. Also: the price table is now written at build time from prices.mjs, and the Pay link (still empty) opens in the same tab with rel="noreferrer".
+
+Scan of the range from aeb6871d: one new hit (no-replaceall, in tests/test_obs.mjs), a false positive, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-design-259-counter-range-aeb6871-7151f99.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his word on it.

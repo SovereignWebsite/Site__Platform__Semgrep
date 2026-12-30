@@ -5915,6 +5915,15 @@
    "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json, every text passed through esc(), and the \"Free*\" link is a fixed string; no input from a visitor (read 30 Dec, S-09, round 332, v0.2.59 counter)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "7f9cfff5ea9f4afc",
+   "rule": "no-replaceall",
+   "where": "tests/test_obs.mjs:207",
+   "verdict": "false positive",
+   "reason": "a style rule for old browsers: replaceAll in a Node test that turns fixed page paths into names; never on the site (read 30 Dec, S-09, round 333, v0.2.59 counter and thanks page)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
