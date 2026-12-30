@@ -4158,3 +4158,11 @@ Pull requests 34 and 35 are as read in round 318.
 Scan of the range from a8cefd4a: pass, no new non-INFO hit (the build-tool false positives of round 318 are in the baseline). 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-255-join-range-a8cefd4-f149e63.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 320, v0.2.55 at 3305eaf7 (send-255-join, on f149e63d) (30 Dec, 00:37 UTC, about 7 minutes)
+
+In place of f149e63d (round 319): one commit, with no code of the site. website/data/versions.json gains the time at which v0.2.54 went live (00:24Z), and the three pages built from it follow (www/versions/, www/llms-full.txt). Two tests know the new home page: four selectors in test_swap.mjs, and in test_pictures.mjs the leaving page is answered with 204. Read by hand.
+
+Scan of the range from a8cefd4a: pass, no new non-INFO hit. 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-255-join-range-a8cefd4-3305eaf.json, signed and verified.
+
+Answer: **yes, release this head.**
