@@ -4222,3 +4222,11 @@ The invitation page says, in its first paragraph and before the form, that anyon
 Scan of the range from 0368634c: 12 new WARNING hits (html-in-template-string), all in build-time tools (tools/use-cases/draw.mjs, pages.mjs, quote.mjs) that join our own constants or escaped data from the repository; false positives, in the baseline. Rescan: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-join-range-0368634-be02dc7.json, signed and verified.
 
 Answer: **yes for this head**, when Dinis gives his.
+
+### Round 327, v0.2.58 candidate at 7265c3ef (send-258-join, on be02dc7d) (30 Dec, 04:28 UTC, about 6 minutes)
+
+In place of be02dc7d (round 326): one commit, read by hand. One entry in website/lang/pages.json: the Portuguese invitation page also loads shared-examples, for the names of the drawings. Words only; no script changes.
+
+Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-join-range-0368634-7265c3e.json, signed and verified.
+
+Answer: **yes for this head**, when Dinis gives his. The suggestion of round 326 for the quote page stands.
