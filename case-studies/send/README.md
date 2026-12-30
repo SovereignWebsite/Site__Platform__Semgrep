@@ -4166,3 +4166,14 @@ In place of f149e63d (round 319): one commit, with no code of the site. website/
 Scan of the range from a8cefd4a: pass, no new non-INFO hit. 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-255-join-range-a8cefd4-3305eaf.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 321, v0.2.56 at 5c8a7d13 (send-256-join, on 3305eaf7) (30 Dec, 01:14 UTC, about 13 minutes)
+
+One commit on 3305eaf7 (round 320): pull request 36 (send-design-one-person 3cddcf53, read by hand) with the version row, the time at which v0.2.55 went live, and one row in features.json. "To one person, one thing at a time": a key that comes to Contacts takes the page, and after Save one large button writes to them. keepContact, the check of a conflict and the refusal of private keys are unchanged. Names reach the page as text, also the first letter and the drawn card, which CSS shows from data attributes. The look-alike warning stands on the saved view too. Send says "Now paste it in your chat with <name>" only for a known contact.
+One sentence is asked to change: after Save the page says "What you send them now opens only for them", while the key's number has not been compared. Until it is, the true words are that it opens only for this key, and that comparing the number once shows that the key is theirs.
+
+Also, now that v0.2.54 is live: rounds 316 to 317 held a repair for a debrief that used the name of one of us with a key that is not that one's. The viewer now warns about it, also for names that look like ours. It went live with v0.2.54 at 00:24Z.
+
+Scan of the range from 3305eaf7: pass. One new WARNING, in tests/test_contacts.mjs (the test pastes a picture of a key card that it made itself), is a false positive and is in the baseline. 670 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-256-join-range-3305eaf-5c8a7d1.json, signed and verified.
+
+Answer: **yes, release this head**, with the one sentence changed when it can be.

@@ -5708,6 +5708,15 @@
    "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "4a16b38d470f39a2",
+   "rule": "html-in-template-string",
+   "where": "tests/test_contacts.mjs:103",
+   "verdict": "false positive",
+   "reason": "a test pastes an img of a key card picture that the test made itself into the field of Contacts, to check how it is read; nothing from outside, never on the site (read 30 Dec, S-09, round 321, v0.2.56)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
