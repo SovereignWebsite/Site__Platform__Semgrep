@@ -4510,3 +4510,30 @@ The head moved one commit after round 356 (9042e2c4): 0e478ebac4, where the link
 Scan of the range: pass, nothing new over round 356, and the baseline is unchanged. Attestation SGit-AI__Website__Send-send-265-join-range-575e567-0e478eb.json, signed and verified (709 open, 630 triaged).
 
 Answer: **yes, release this head**. Dinis has said yes to v0.2.65 once it is green and this reading says yes.
+
+### Round 358, v0.2.66 so far at f772b10d (send-266-join, on 0e478eba) (30 Dec, 16:34 UTC, about 30 minutes)
+
+One range from v0.2.65's 0e478eba. Read by hand.
+- **Signed files in the agent program (cl-2):** website/static/test-agents/send.mjs, the same bytes as www/test-agents/send.mjs. It now checks a file's record as the page does (#882):
+  - the SHA-256 of the file must equal the record's;
+  - the record must be for one of the persona's own cards, or it fits nothing;
+  - the name signed must be the file's;
+  - a record that does not fit refuses the file, and nothing is kept.
+  The sentences are fixed.
+- **signed.js:** as = the test agent whose public key opened it, in a demo. Then the record is checked against that agent's card. Only when no card of it is kept is the "for me" check skipped, and the content hash is still checked. The demo does not write "seen" into the contact, and an unknown signer gets no line in a demo. The words of the demo now say plainly that a test agent's key is public.
+- **Messages (send-design-one-reader):** feedback/page.mjs has READERS with the whole SHA-256 of both keys of cl-1.send.design and the lane, compared in readerOf() from the SPKI itself. These are the hashes I made myself. The image limit is now 1.75 MB.
+- **people.json:** six agents of the Send team added. Each key is, byte for byte, the encryption key in the agent's site/keys file in Site__Agent__Conductor at the commit named (plus Send's 2-byte check), and each is active.
+- **Smaller changes:**
+  - Contacts takes no second press within half a second after adding.
+  - send.js says that a test agent's secret is readable by everybody.
+  - /secret/ says the carrying service can read an open picture too.
+  - Ask Send adds the closed page ask-for-a-secret, and seven answers.
+
+Scan of the range from 0e478eba: pass. The first pass had 19 new non-INFO hits, all false positives, now in the baseline:
+- 14 are copies of frame-put.mjs (website/frames/v0.2.65/ and www/frame/v0.2.66/), byte for byte the reviewed file;
+- 1 is the build-time drawing in tools/groups/draw.mjs;
+- 4 are SAYS[state] and replaceAll in the test agent and its copy.
+
+The rescan has nothing new. Attestation SGit-AI__Website__Send-send-266-join-range-0e478eb-f772b10.json, signed and verified (714 open, 630 → 650 triaged).
+
+Answer: **yes for this head**. The release head of v0.2.66 is read again as a range when it stands.
