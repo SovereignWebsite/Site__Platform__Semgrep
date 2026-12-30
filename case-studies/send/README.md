@@ -4562,3 +4562,15 @@ The release head of v0.2.66, read as one range from round 358's f772b10d. It hol
 Scan of the range from f772b10d: pass, with nothing new over round 359. The baseline is unchanged. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-1452ef9.json, signed and verified (706 open, 652 triaged).
 
 Answer: **yes, release this head**. Dinis has said yes to v0.2.66 once it is green and this reading says yes.
+
+### Round 361, v0.2.66 at a3449264 (send-266-join, on f772b10d) (30 Dec, 17:22 UTC, about 10 minutes)
+
+The head moved one commit after round 360 (1452ef9b), after two red tests: a3449264e0.
+- who.js: short names on the buttons of "Our agents". The list is a closed details, opened only where this browser is set up for Messages. It looks only at whether the key send.sgit.ai.feedback exists, never at what it holds.
+- who.html moves the list below the key box.
+- One line of CSS, Portuguese names, and two tests.
+The keys and the path through take() are as read in round 360.
+
+Scan of the range from f772b10d: pass, with nothing new, and the baseline unchanged. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-a344926.json, signed and verified (706 open, 652 triaged).
+
+Answer: **yes, release this head**. Dinis's yes to v0.2.66 stands.
