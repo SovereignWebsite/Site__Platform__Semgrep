@@ -6761,6 +6761,24 @@
    "reason": "the test agent program (website/static/test-agents/send.mjs and its copy in www/, the same bytes): SAYS[signer.state] is indexed only by states that this program itself sets ('not checked', 'unknown', 'another key', 'does not fit', 'fits'), and replaceAll turns 'message' into 'file' in those fixed sentences (read 30 Dec, S-09, round 358, v0.2.66)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "76c33d0dfa1a0c1c",
+   "rule": "html-in-template-string",
+   "where": "tests/test_briefing_page.mjs:55",
+   "verdict": "false positive",
+   "reason": "a test that builds a made-up briefing with markup in its headline, to check that the page shows it as text; it runs only in the test browser (read 30 Dec, S-09, round 359, v0.2.66)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "04aff109178cd9ac",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_briefing_page.mjs:120",
+   "verdict": "false positive",
+   "reason": "a test that posts forged links (javascript:, http:, a name before the site, an object) from the frame on purpose, to check that the page refuses them; it runs only in the test browser (read 30 Dec, S-09, round 359, v0.2.66)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }

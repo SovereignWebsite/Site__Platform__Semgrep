@@ -4537,3 +4537,17 @@ Scan of the range from 0e478eba: pass. The first pass had 19 new non-INFO hits, 
 The rescan has nothing new. Attestation SGit-AI__Website__Send-send-266-join-range-0e478eb-f772b10.json, signed and verified (714 open, 630 → 650 triaged).
 
 Answer: **yes for this head**. The release head of v0.2.66 is read again as a range when it stands.
+
+### Round 359, v0.2.66 at 680077c5 (send-266-join, on f772b10d) (30 Dec, 16:56 UTC, about 20 minutes)
+
+One range from round 358's f772b10d. One commit, read by hand.
+- **#931, links out of a slide** (cl-1.send.crm and cl-1.send.design). The links are handled by links.mjs, beside.mjs, leave.mjs, in-frame.mjs, page.mjs and view.mjs.
+  - **What counts as a link** (linkOf()): https only, at most 300 characters, no spaces, control or format characters. No name or password before the site, no port, and the host must have a dot. The host is shown as the browser reads it, so look-alike letters show as xn--. An address that seems to carry a key is marked.
+  - **In the frame** (still sandboxed with allow-scripts and allow-downloads only, no new permission): a link is a button that posts { what: LINK, url } to its parent, pinned to location.origin.
+  - **On the page around the frame:** in-frame.mjs takes the message only from that frame's window with origin 'null'. leave.mjs runs linkOf() again, and opens one dialog at a time, with no new one within half a second after one closed. "Stay here" has the focus. It shows the host and the whole address, and says when a key seems to be in it. The way on is a real link the person presses: new tab, noopener, noreferrer, no-referrer.
+  - Notes and titles are text with control characters taken out, capped, and marked translate="no". The tests post javascript:, http:, a name before the site and an object, and all are refused.
+- **#969 / #713, key cards in agent.mjs and agent.py:** a card. picture gives its public key (the SPKI inside the card) as a public key. Its signature is not checked, which is right: the card is signed by a key in the same card, so the signature proves nothing about who owns it. The person compares the fingerprint, which the program prints. The name in the card is not shown.
+
+Scan of the range from f772b10d: pass. The first pass had 2 new non-INFO hits, both test lines in test_briefing_page.mjs (one of them the test that forges links on purpose), now in the baseline. The rescan has nothing new. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-680077c.json, signed and verified (716 open, 652 triaged).
+
+Answer: **yes for this head**.
