@@ -4588,3 +4588,16 @@ Seven commits since the v0.2.66 release head, run 52811334959. Read by hand:
 Scan of the range from 9f2e307f: pass. There were 18 new non-INFO hits, all false positives: 16 in the two copies of the reviewed frame-put.mjs, and 2 in test_green.mjs, where the patterns are built from fixed names in the test. Baseline 77f22f5e. Attestation SGit-AI__Website__Send-send-267-join-range-9f2e307-378b3da.json, signed and verified (711 open, 670 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.67.
+
+### Round 363, v0.2.68 at b6188b4b (send-268-join, on ec34c634) (30 Dec, 19:10 UTC, about 15 minutes)
+
+Six commits since the v0.2.67 head. What I read by hand:
+- send.mjs: --key-words FILE opens a private key that has a passphrase (as sgit keeps it), in memory only. The words come from a file (or -), with one line end taken off. They are never echoed, and --key-words without --key is refused. Since b6188b4b, a passphrase file that other users of the machine can read (mode & 0o077) is refused before it is read, except for - and on Windows. That was my condition.
+- who.js names one of our agents from our own list when its key is not known. signed.js has the own-path wording for a future time.
+- The page use/chat-licence, by cl-2, and its four screens. They show no name or address, and they carry only VP8 data, with no EXIF or XMP. Its links go to our own sites, and it loads only /assets/copy-quote.js. The words claim no safety. draw.mjs adds one fixed drawing.
+- The frozen frame v0.2.67, and www/frame/v0.2.68: frame-put.mjs is the reviewed 7068279a… and menu.js is the same as before. frame.css has no url().
+- Portuguese (#981) and tests.
+
+Scan of the range from ec34c634: pass. There were 20 new non-INFO hits, all false positives: 16 in the two copies of frame-put.mjs, 2 in the fixed SVG of draw.mjs, and 2 replaceAll in a test. Baseline e59c2798. Attestation SGit-AI__Website__Send-send-268-join-range-ec34c63-b6188b4.json, signed and verified (711 open, 690 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.68.
