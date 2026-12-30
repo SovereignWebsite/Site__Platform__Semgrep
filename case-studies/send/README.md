@@ -4147,3 +4147,14 @@ On a8cefd4a (round 317), read by hand. The version file still says v0.2.54.
 Scan of the range from a8cefd4a: pass. 19 new WARNINGs, html-in-template-string in tools/examples/home-art.mjs and home.mjs (a build tool draws the example pictures from our own fixed art in a headless page, never on the site), are false positives and are in the baseline. 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-design-home-range-a8cefd4-0057cc7.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 319, v0.2.55 at f149e63d (send-255-join, on a8cefd4a) (30 Dec, 00:30 UTC, about 7 minutes)
+
+One commit on a8cefd4a (round 317), read by hand. Dinis Cruz's word for releasing the new designs, checked at source in cl-1.send.conductor's session (29 Dec, 23:52:28Z). Against 0057cc7c (round 318), what is new:
+- show-inside (cl-1.send.crm): a debrief that came as a file and was opened on /open/ gets "Show what is in it", which shows it in the same /briefing/ frame, which can talk to nobody, and only on a press. Its words are written with textContent.
+- Two tests, the version, a row in the list of features.
+Pull requests 34 and 35 are as read in round 318.
+
+Scan of the range from a8cefd4a: pass, no new non-INFO hit (the build-tool false positives of round 318 are in the baseline). 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-255-join-range-a8cefd4-f149e63.json, signed and verified.
+
+Answer: **yes, release this head.**
