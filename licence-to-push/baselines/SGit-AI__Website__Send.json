@@ -7211,6 +7211,150 @@
    "reason": "inOrder() sorts the keys of every object, at every level, before JSON.stringify, so the comparison does not depend on key order; same() compares our own two persona files to avoid writing an unchanged file (read 30 Dec, S-09, round 364, v0.2.69; the www/r copy is the built copy of the same file)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "004773d2d8d28beb",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "5819969a0b8da6a3",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a95edf2cc4f71611",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "cb7de301ca56ee48",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "8313968e793ceb60",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "ef6bc8e1b2b7e062",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/frames/v0.2.69/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "65856dd8ce58feb3",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.69/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "6ab0d31eaf2d61a2",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/static/test-agents/send.mjs:243",
+   "verdict": "false positive",
+   "reason": "SAYS[signature]: signature is one of the fixed states that send.mjs itself computes from the check (none, fits, does not fit, unknown), never text from a picture; SAYS is a fixed object of our sentences (read 30 Dec, S-09, round 365, v0.2.70; www/test-agents is the built copy)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "94230fa12e94fd91",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b85808112d23a9b2",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "366c2402c6ccbd09",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a96138e3fa83145d",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "7c38347a318e735b",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "a29fe59bd221d3f5",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.70/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "804817ef94d42e78",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.70/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "byte for byte the reviewed frame-put.mjs (sha256 7068279a9607bc59…, the same as tools/frame/ and v0.2.63 to v0.2.69): it runs at the build of another site of ours; every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 365, v0.2.70)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "536e2a3b47fa984f",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/test-agents/send.mjs:243",
+   "verdict": "false positive",
+   "reason": "SAYS[signature]: signature is one of the fixed states that send.mjs itself computes from the check (none, fits, does not fit, unknown), never text from a picture; SAYS is a fixed object of our sentences (read 30 Dec, S-09, round 365, v0.2.70; www/test-agents is the built copy)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }

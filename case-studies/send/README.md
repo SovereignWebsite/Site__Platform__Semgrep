@@ -4614,3 +4614,18 @@ Since the v0.2.68 head, three joins. Each feature is behind a switch that is off
 Scan of the range from 9193b7b8: pass. There were 19 new non-INFO hits, all false positives: 16 in the frame-put copies, 2 for drive-identity.mjs (keys sorted at every level before JSON.stringify, and its built copy), and 1 in a test. Baseline 75586397. Attestation SGit-AI__Website__Send-send-269-join-range-9193b7b-78a6ba3.json, signed and verified (725 open, 709 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.69.
+
+### Round 365, v0.2.70 at 1a8a9c6f (send-270-join, on 314613bc) (30 Dec, 23:02 UTC, about 20 minutes)
+
+Two joins. What I read by hand:
+- The way back (#991): along.js shows "Your key goes with it, so they can answer", ticked, with its cost ("They will also know a later message from this persona"), and only for an agent whose card is in the list that ships with the page. signed.js puts only the sending persona's own card inside the seal, after the signature, and only for such an agent and a text of at most 800 bytes. send.mjs --card keeps a card that came inside only when its id is that of the signer.
+- "Signed by one of our agents" (#995): ourAgent() takes cards only from people-to-add.js. Each must read as a whole card, with the fingerprint of its entry, and the signer must be that card. The name comes from the list. A card that arrives in a message never counts.
+- tools/people-cards.mjs --check, run in the gate: each card is whole and self-signed, holds the key and the signing key that its entry names, carries its entry's name and no mailbox, and is neither retired nor doubled. One card for now: send-tester.
+- Smaller: patch 0076, the model on 17 more reading pages (not /for/msps/, not /learn/letters/), the mode check for --keys, a rule in find.mjs, two addresses without /pt/, and words.
+- The frozen frame v0.2.69, and www/frame/v0.2.70: frame-put.mjs is the reviewed 7068279a….
+
+Conditions for the next card, not for this head: the check compares each card only with its own entry in people.json, and the signing fingerprint there is 16 hex. Before a second card goes in, compare the card with keys that the agent published outside people.json (the Factory's team/keys.json, or its own site/keys file), and keep the whole SHA-256 of the signing key.
+
+Scan of the range from 314613bc: pass. There were 18 new non-INFO hits, all false positives: 16 in the frame-put copies, and 2 for SAYS[signature] in send.mjs and its built copy, where signature is one of send.mjs's own fixed states. Baseline 73a57ecd. Attestation SGit-AI__Website__Send-send-270-join-range-314613b-1a8a9c6.json, signed and verified (728 open, 725 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.70.
