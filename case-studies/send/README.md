@@ -4213,7 +4213,7 @@ Scan of the range from fa82aefc: pass, no new non-INFO hit. Attestation SGit-AI_
 
 Answer: **yes, release this head**.
 
-### Round 326, v0.2.58 candidate at be02dc7d (send-258-join, on 0368634c) (30 Dec, 04:21 UTC, about 15 minutes)
+### Round 326, v0.2.58 candidate at be02dc7d (send-258-join, on 0368634c) (30 Dec, 04:20 UTC, about 15 minutes)
 
 One commit, read by hand. Two new pages: "Send a quote, with photos" (the send form set to a picture first, by a data-way attribute that only the page itself sets) and "Send a dinner invitation" (the card tool, its form now a shared part, website/parts/card-creator.html, with a made-up example read from the page). The first-visit line is shorter: "Your own key is ready, with no account. Kept here once you use it." No change to cryptography, storage or what is sent.
 
