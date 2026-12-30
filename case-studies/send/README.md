@@ -4574,3 +4574,17 @@ The keys and the path through take() are as read in round 360.
 Scan of the range from f772b10d: pass, with nothing new, and the baseline unchanged. Attestation SGit-AI__Website__Send-send-266-join-range-f772b10-a344926.json, signed and verified (706 open, 652 triaged).
 
 Answer: **yes, release this head**. Dinis's yes to v0.2.66 stands.
+
+### Round 362, v0.2.67 at 378b3daa (send-267-join, on 9f2e307f) (30 Dec, 18:32 UTC, about 20 minutes)
+
+Seven commits since the v0.2.66 release head, run 52811334959. Read by hand:
+- signed.js is byte for byte send-966-own 0a24d89b6 (blob 1a39943e), with my two changes. Another persona of this browser now reads "Signed by X, another persona of this browser." in the warn style. The own path flags a time more than two days ahead. open.js treats the own state like named and compared for the "who sent it" sentence.
+- who.js (send-963-on): Messages is set up is now asked of the storage of this tab's persona (accountNow().storage), and only whether the key exists, never what it holds.
+- nav.js: on /learn/problems/ the language links carry the hash only when it is one of the page's own h3 ids. Nothing else of the address is carried.
+- tools/green.py, tools/keyscan.py, tools/check.py, ci.yml, deploy-pages.yml and their tests are byte for byte dev-ops patches 0072 to 0075 applied on 9f2e307f. I read those patches earlier: the browser tests are left out only for a tree that a whole first-try green ci.yml run of this repository tested in the last 24 hours. The token is not sent on redirects. The tag names the earlier run.
+- The frozen frame website/frames/v0.2.66/ and www/frame/v0.2.67/frame-put.mjs: frame-put.mjs is the reviewed 7068279a…, menu.js is the same as in v0.2.65, and frame.css has no url() or @import.
+- Words (answers.mjs, problems pages, PT), version files and tests (take, contacts, file, lang, problems, swap).
+
+Scan of the range from 9f2e307f: pass. There were 18 new non-INFO hits, all false positives: 16 in the two copies of the reviewed frame-put.mjs, and 2 in test_green.mjs, where the patterns are built from fixed names in the test. Baseline 77f22f5e. Attestation SGit-AI__Website__Send-send-267-join-range-9f2e307-378b3da.json, signed and verified (711 open, 670 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.67.
