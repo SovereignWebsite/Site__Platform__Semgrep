@@ -4177,3 +4177,11 @@ Also, now that v0.2.54 is live: rounds 316 to 317 held a repair for a debrief th
 Scan of the range from 3305eaf7: pass. One new WARNING, in tests/test_contacts.mjs (the test pastes a picture of a key card that it made itself), is a false positive and is in the baseline. 670 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-256-join-range-3305eaf-5c8a7d1.json, signed and verified.
 
 Answer: **yes, release this head**, with the one sentence changed when it can be.
+
+### Round 322, v0.2.56 at fa82aefc (send-256-join, on 5c8a7d13) (30 Dec, 01:33 UTC, about 7 minutes)
+
+In place of 5c8a7d13 (round 321): two commits, read by hand. After Save, Contacts now says "What you send now opens only for this key. Compare the number with them once, to know that it is theirs." The short sentence, "What you send them now opens only for them.", stands only when the contact was compared, or when the key is that of a persona of this browser. A test holds the sentence, and its Portuguese moved to a file of its own (contacts-one.json).
+
+Scan of the range from 3305eaf7: pass, no new non-INFO hit. 670 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-256-join-range-3305eaf-fa82aef.json, signed and verified.
+
+Answer: **yes, release this head.**
