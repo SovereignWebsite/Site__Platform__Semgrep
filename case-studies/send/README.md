@@ -4440,3 +4440,11 @@ One join, read by hand. cl-2's #954: with-words.js offers a line with a file tha
 Scan of the range from dd9bcd48: 15 new hits, all in the frozen and published copies of frame-put.mjs and one test, false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-264-join-range-dd9bcd4-a71ca18.json, signed and verified.
 
 Answer: **yes, release this head**, with the one word in the /open/ text changed when it can be (not a hold).
+
+### Round 354, v0.2.64 at 622c197f (send-264-join, on 90375505) (30 Dec, 14:49 UTC, about 8 minutes)
+
+In place of a71ca184 (round 353), read as one range from v0.2.63's 90375505 (one test file over dd9bcd48, www unchanged). Over a71ca184: dev-ops' patch 0071 exactly as read at 14:42 (oldIsFull() asks two counts of the old store and reads no entry; a store that does not open counts as full; any store of a persona still means no offer), the test that Save stays shut while the picture is drawn again, and one CSS rule for the list on Open. The one word on /open/ ("site name" for "address") is still to change, not a hold.
+
+Scan of the range from 90375505: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-264-join-range-9037550-622c197.json, signed and verified.
+
+Answer: **yes, release this head**.
