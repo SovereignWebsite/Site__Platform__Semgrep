@@ -4246,3 +4246,13 @@ In place of 4cb9ad32 (round 328): one commit, cl-2.send.conductor's patch, read 
 Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-repair-range-0368634-aeb6871.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his.
+
+### Round 330, v0.2.59 candidate at 2de6cec1 (send-259-join, on aeb6871d) (30 Dec, 08:52 UTC, about 30 minutes)
+
+One join, read by hand against what I had read: send-dev-843b 2306da5b (#843 step B, read at 08:39), the quote and invitation pages since 7265c3ef (round 327), and sg-obs.js v1.6.4. identity-store.mjs is the same as at 2306da5b, so the repair I asked for there is not in yet: moveKeysIn puts each key from before into the persona's store by its fingerprint and, on a fault, deletes those fingerprints again. If the persona already holds a key of the same fingerprint (a second "Bring them in" after the old copy could not be deleted, which the code allows, or a key that came in by an identity file), the put overwrites it and the rollback deletes it: a way to lose a key. The repair is small: fingerprints already in the persona are not put and not rolled back. Two smaller points stand with it (a sign and verify check for the re-imported signing key; a test that the Drive copy holds no key from before).
+
+The rest holds. The quote page now says who can open it above the box, as asked in round 326. The invitation's choices are folded into one disclosure, by moving the existing controls; the line follows the title. check.py checks each use-case page's canonical, og:url and descriptions. sg-obs.js is byte for byte the v1.6.4 approved on 29 Dec (sha256 0ef49201…, pinned): read notes and steps add input "yes" or "no", from isTrusted events, and nothing else.
+
+Scan of the range from aeb6871d: 5 new WARNING hits (html-in-template-string) in tools/preview.mjs, a build-time tool that draws the link previews from the repository's own texts in a local browser; false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-259-join-range-aeb6871-2de6cec.json, signed and verified.
+
+Answer: **not yet**: yes once the moveKeysIn repair is in (the two smaller points may follow). v0.2.58 at aeb6871d stays releasable.

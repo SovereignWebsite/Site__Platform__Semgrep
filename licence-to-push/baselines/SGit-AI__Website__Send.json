@@ -5825,6 +5825,51 @@
    "reason": "build-time picture tool, run by the keeper in a test browser: the strings are made-up prices and kitchen drawings from constants in the file, used only to draw the preview pictures; no input from a visitor (read 30 Dec, S-09, round 326, v0.2.58 candidate)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "e2fddd9e3314a099",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:24",
+   "verdict": "false positive",
+   "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b420b21d8bac9683",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:31",
+   "verdict": "false positive",
+   "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "dede65c64524962d",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:33",
+   "verdict": "false positive",
+   "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "2d45d7ba290bf66e",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:37",
+   "verdict": "false positive",
+   "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "8580ef026ce5d75d",
+   "rule": "html-in-template-string",
+   "where": "tools/preview.mjs:43",
+   "verdict": "false positive",
+   "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
