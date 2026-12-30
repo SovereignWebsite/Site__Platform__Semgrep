@@ -4288,3 +4288,11 @@ The final head of v0.2.59: design's 7151f993 (round 333) plus the version rows (
 Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-d41f713.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his word on it. When PAY gets its address, that one line wants a look before it goes live: a Stripe address on buy.stripe.com or checkout.stripe.com, nothing of ours in it.
+
+### Round 335, v0.2.59 at 081537ae (send-259-counter-join, on aeb6871d) (30 Dec, 10:56 UTC, about 6 minutes)
+
+In place of d41f7132 (round 334): one commit, read by hand. sitekit.py marks the prices in the built table translate="no". nav.js record() now also stays away from a page whose first script is credit-back.js: the thanks page has no script[data-count] because it counts nothing, so with the timeline switched on in a browser the local recorder would have loaded there, beside a payment id in memory. Good that the full run found it; test_timeline.mjs now asks every closed page for one of the two marks. No other source change.
+
+Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-081537a.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his word on it. The PAY line, when it comes, still wants its look.
