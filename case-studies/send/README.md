@@ -4416,3 +4416,11 @@ In place of 0bf19e21 (round 349). Dinis said yes to v0.2.62 (relayed). Since 0bf
 Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-c7498cc.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 351, v0.2.63 at f8e77740 (send-263-join, on c7498cc5) (30 Dec, 14:15 UTC, about 15 minutes)
+
+One join on v0.2.62, checked against what I had read. The #882 files (signed.js, unlock.js, open-file.js, open.js, lock.js, with-files.js, file-card.mjs) are byte for byte send-882-sign f30e9348 (read at 12:21 and 12:39: the record over the plaintext inside the seal, bound to the recipient, nothing shown on bad, an unknown signer's record still checked for its "to" and content). The #941 frame files are send-263-dev ca66921c, whose frame-put.mjs differs from 2fb5d8aa (read at 12:48) only in design's small points (a counter of pages, a looser match of lang="pt"). New, read here: cl-2's #948, the picture of a file inside the picture with no account now says what is inside, through says-picture.js; a persona whose name was made up carries "unnamed" (taken off by rename), and neither such a name nor "You" is printed or offered; while the picture is drawn again, Save, Copy and Share are disabled, so a picture with a name just taken off cannot be taken.
+
+Scan of the range from c7498cc5: 24 new hits (html-in-template-string and detect-non-literal-regexp in frame-put.mjs, its two published copies under www/frame/, and its test), false positives (escaped or fixed values at build time), in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-263-join-range-c7498cc-f8e7774.json, signed and verified.
+
+Answer: **yes, release this head**.
