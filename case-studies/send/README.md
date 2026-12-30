@@ -4256,3 +4256,11 @@ The rest holds. The quote page now says who can open it above the box, as asked 
 Scan of the range from aeb6871d: 5 new WARNING hits (html-in-template-string) in tools/preview.mjs, a build-time tool that draws the link previews from the repository's own texts in a local browser; false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-259-join-range-aeb6871-2de6cec.json, signed and verified.
 
 Answer: **not yet**: yes once the moveKeysIn repair is in (the two smaller points may follow). v0.2.58 at aeb6871d stays releasable.
+
+### Round 331, v0.2.59 at 7b04e764 (send-259-join, on 800abcbb) (30 Dec, 09:19 UTC, about 9 minutes)
+
+In place of 2de6cec1 and 800abcbb (round 330): the hold of round 330 is repaired. identity-store.mjs and its tests are byte for byte those of send-259-moves 88eea2a4, read at 09:02 and 09:04: moveKeysIn reads the persona's keys first, so a fingerprint already there is neither put nor taken out by a rollback; each copy in the persona is checked before any old copy goes, the signing key now included (one signature, verified with the card's signing key or its own public half); a test reads the Drive copy back and finds no key from before (keep, sync and overwrite all go through write()). hand-on.mjs is byte for byte send-259-tools 9cc4e7d3, read at 09:11: the tools learn which persona is current by api.js rebind(), with no request and no store made, before contacts and the signer. Also: cg-2's patch in cards.mjs (an "Edit words" button beside a too-long error, which opens the folded choices and focuses the field; text only), two shorter lines on the quote page (who can open it still first), and Portuguese words of tests from the dictionary. keystore.js unchanged.
+
+Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-join-range-aeb6871-7b04e76.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his.
