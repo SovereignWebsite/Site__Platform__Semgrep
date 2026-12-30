@@ -4264,3 +4264,11 @@ In place of 2de6cec1 and 800abcbb (round 330): the hold of round 330 is repaired
 Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-join-range-aeb6871-7b04e76.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his.
+
+### Round 332, v0.2.59 (the counter) at cc8fdddf (send-design-259-counter, on aeb6871d) (30 Dec, 10:19 UTC, about 15 minutes)
+
+The number at the top (#82) alone, on v0.2.58, after Dinis's "Yes, release the counter as built" (relayed by the conductor). credit.mjs, credit-page.mjs and prices.mjs are byte for byte those of bd70c8f9, which I said yes to; read again by hand around them: nav.js shows only a whole number within ±100,000 pence from the entry send.sgit.ai.credit, by textContent; send.js and send-google.js call note(kind) after a send; device.js names the entry for "Remove everything"; sitekit.py puts the number on counted pages only, never on /open/, closed pages, /briefing/ or /feedback/. The page /use/credit/ says the number stays in this browser, is not in a persona's file or Drive, can be changed, and that paying is not open; the privacy page says the same. "Free*" on six use-case pages and their cards links to it. No request carries the number. The Stripe return page (/use/credit/thanks/) is not in this head: it needs its own reading under the terms I gave at 09:51.
+
+Scan of the range from aeb6871d: 6 new hits (detect-non-literal-regexp and js-lazy-any-regex-quadratic in tests/test_credit.mjs, html-in-template-string in the build-time tools/use-cases/pages.mjs), 5 distinct; false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-design-259-counter-range-aeb6871-cc8fddd.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his word on it.

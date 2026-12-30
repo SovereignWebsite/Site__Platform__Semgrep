@@ -5870,6 +5870,51 @@
    "reason": "build-time tool, run by the keeper in a local headless browser to draw the link preview pictures: the strings join the logo, the home page heading and site.json texts from the repository with fixed styles; no input from a visitor, nothing of it runs on the site (read 30 Dec, S-09, round 330, v0.2.59 candidate)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "55654c44f3b1111c",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_credit.mjs:40",
+   "verdict": "false positive",
+   "reason": "a test of the counter page: the regular expressions are built from the fixed PRICES table of the repository and match the test's own page text; never on the site (read 30 Dec, S-09, round 332, v0.2.59 counter)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "67a2af90f2d40dad",
+   "rule": "js-lazy-any-regex-quadratic",
+   "where": "tests/test_credit.mjs:86",
+   "verdict": "false positive",
+   "reason": "a test of the counter page: the regular expressions are built from the fixed PRICES table of the repository and match the test's own page text; never on the site (read 30 Dec, S-09, round 332, v0.2.59 counter)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0d2d8b1a6220b1fc",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:85",
+   "verdict": "false positive",
+   "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json, every text passed through esc(), and the \"Free*\" link is a fixed string; no input from a visitor (read 30 Dec, S-09, round 332, v0.2.59 counter)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "814f56e1b5bf23ba",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:107",
+   "verdict": "false positive",
+   "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json, every text passed through esc(), and the \"Free*\" link is a fixed string; no input from a visitor (read 30 Dec, S-09, round 332, v0.2.59 counter)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "2eb0e23b251ec957",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:110",
+   "verdict": "false positive",
+   "reason": "build-time page writer, run by the keeper: the strings come from website/data/use-cases.json, every text passed through esc(), and the \"Free*\" link is a fixed string; no input from a visitor (read 30 Dec, S-09, round 332, v0.2.59 counter)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
