@@ -5537,6 +5537,177 @@
    "reason": "the test builds the row it expects in our own built /versions/ page and looks for it as text; nothing is rendered (read 29 Dec, S-09, round 313, v0.2.53)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-29"
+  },
+  {
+   "fingerprint": "9afbd00946113599",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:6",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "9a43e219c546f4c8",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:7",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "1e3131861f9a2676",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:8",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0d0654179c65a37e",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:9",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "7b490bfa01ebabcd",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:11",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0e88c5c2dac789cf",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:17",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "608242748fe4a6a8",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:24",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0750b86d9aa701c8",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:25",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "d9590474b398b35e",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:26",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "986ec620bdcf0785",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:27",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "e49a98cac09e2793",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:29",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "ba3ce95f37f44477",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:30",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "f059313e150663c0",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:31",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "82d1a15067b321d4",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:34",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "607a25981ed3e71c",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:36",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0e107f385150945b",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:37",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3abe247c86bd70c9",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:38",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3b369364d4b58dfd",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home-art.mjs:39",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "e7880616f07fdff5",
+   "rule": "html-in-template-string",
+   "where": "tools/examples/home.mjs:17",
+   "verdict": "false positive",
+   "reason": "a build tool draws the made-up example pictures of the home page from our own fixed art in a headless page; nothing from outside, and it never runs on the site (read 30 Dec, S-09, round 318, send-design-home on v0.2.54)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }

@@ -4137,3 +4137,13 @@ In place of 2828779f (round 316): one commit, read by hand, the same sources as 
 Scan of the range from 8b6a789b: pass, no new non-INFO hit. 656 open, 499 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-254-join-range-8b6a789-a8cefd4.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 318, send-design-home at 0057cc7c (pull requests 34 and 35, on send-254-join a8cefd4a) (30 Dec, 00:16 UTC, about 12 minutes)
+
+On a8cefd4a (round 317), read by hand. The version file still says v0.2.54.
+- The new home page (#496, pull request 34, read at 0db2517fe): nine made-up examples drawn by code. home-examples.js reads only our own markup and assets, writes text with textContent, keeps only an example number in history.state, and sends nothing. Choosing who should read it sets the radio in the box with a change event, so the question of #844 still runs. index.html again says that the chat service can read a picture for anybody. Its policy is unchanged and its scripts are our own.
+- Pull request 35: a press in the row of a choice does not count while text is selected; a "1 question for you" button only scrolls to the question; a style line hides one line of the box while a debrief is open; home.js brings the box into sight.
+
+Scan of the range from a8cefd4a: pass. 19 new WARNINGs, html-in-template-string in tools/examples/home-art.mjs and home.mjs (a build tool draws the example pictures from our own fixed art in a headless page, never on the site), are false positives and are in the baseline. 658 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-design-home-range-a8cefd4-0057cc7.json, signed and verified.
+
+Answer: **yes, release this head.**
