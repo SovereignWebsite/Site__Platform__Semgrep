@@ -4304,3 +4304,9 @@ One join on v0.2.59, checked file by file against what I had read. Every changed
 Scan of the range from 081537ae: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-081537a-54e8b7d.json, signed and verified.
 
 Answer: **yes, release this head** after cl-2's walk, as Dinis set it ("Yes, release it then", relayed by the conductor).
+
+### Round 337, v0.2.59 at 4f0f4016 (send-259-counter-join, on 081537ae) (30 Dec, 11:13 UTC, about 5 minutes)
+
+In place of 081537ae (round 335): one line in tests/lang.mjs (a price such as 5p is not a word to translate); nothing that is served changed. Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-4f0f401.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his word on it.
