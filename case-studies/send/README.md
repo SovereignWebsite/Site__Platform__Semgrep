@@ -4502,3 +4502,11 @@ Read by hand.
 Scan of the range from 575e5673: pass. The first pass had 5 new non-INFO hits, all false positives, now in the baseline: 2 test lines in test_problems.mjs, and 3 template lines of the use-case build, where every value goes through esc(). The rescan has nothing new. Attestation SGit-AI__Website__Send-send-265-join-range-575e567-9042e2c.json, signed and verified (709 open, 630 triaged).
 
 Answer: **yes, release this head**. Dinis decides.
+
+### Round 357, v0.2.65 at 0e478eba (send-265-join, on 575e5673) (30 Dec, 16:15 UTC, about 10 minutes)
+
+The head moved one commit after round 356 (9042e2c4): 0e478ebac4, where the link on /tools/ now goes to Narrated Review v0.1.1 (read at 15:50 at e41f7128), with its test line. Nothing else changed. Read again as one range from 575e5673, as asked.
+
+Scan of the range: pass, nothing new over round 356, and the baseline is unchanged. Attestation SGit-AI__Website__Send-send-265-join-range-575e567-0e478eb.json, signed and verified (709 open, 630 triaged).
+
+Answer: **yes, release this head**. Dinis has said yes to v0.2.65 once it is green and this reading says yes.
