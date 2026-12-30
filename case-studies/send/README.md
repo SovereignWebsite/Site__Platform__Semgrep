@@ -4344,3 +4344,11 @@ In place of eb3b1114 (round 340). d46334bf adds #935: says-inside.mjs, says-pict
 Scan of the range from ef2d4490: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-ef2d449-cf63f78.json, signed and verified.
 
 Answer: **yes, release this head** after v0.2.60 and cl-2's walk.
+
+### Round 342, v0.2.60 at be56c92c (send-260-join, on ef2d4490) (30 Dec, 12:14 UTC, about 10 minutes)
+
+In place of ef2d4490 (round 339): cl-2.send.conductor's patch, read by hand. A friend's card kept before the browser has a persona is now marked on the contact itself (early: true, set by people.js only while there is no persona), in place of the page's memory, so a card opened today and a first key made on a later day both reach the persona. fresh() still counts any other contact or key from before as not fresh; moveContactsIn takes only contacts marked early, drops the mark, copies, reads back, never writes over a contact the persona has, and only then removes the old copy. cl-2's question, on a browser two people share: the friend opened by one goes into the persona of whoever makes the first key there. Accepted: it is a public key card, in a browser that has nothing else of Send, and today anybody at that browser sees those contacts anyway. Asked as a follow-up: a bound in time on the mark (a card kept weeks before should count as from before and go through Welcome back), and the first key saying which contacts go in.
+
+Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-be56c92.json, signed and verified.
+
+Answer: **yes, release this head** when its run is green.
