@@ -4310,3 +4310,11 @@ Answer: **yes, release this head** after cl-2's walk, as Dinis set it ("Yes, rel
 In place of 081537ae (round 335): one line in tests/lang.mjs (a price such as 5p is not a word to translate); nothing that is served changed. Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-4f0f401.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his word on it.
+
+### Round 338, v0.2.60 at 06def42c (send-260-join, on 54e8b7df and 4f0f4016) (30 Dec, 11:20 UTC, about 6 minutes)
+
+In place of 54e8b7df (round 336), now on v0.2.59's final 4f0f4016. Served since 54e8b7df: one line on Prices, the link to the page for one person now says "For one person too", with its Portuguese. The rest is tests (lang.mjs, test_home.mjs, test_cases.mjs). Read by hand.
+
+Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-06def42.json, signed and verified.
+
+Answer: **yes, release this head** after cl-2's walk.
