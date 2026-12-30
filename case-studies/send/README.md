@@ -4601,3 +4601,16 @@ Six commits since the v0.2.67 head. What I read by hand:
 Scan of the range from ec34c634: pass. There were 20 new non-INFO hits, all false positives: 16 in the two copies of frame-put.mjs, 2 in the fixed SVG of draw.mjs, and 2 replaceAll in a test. Baseline e59c2798. Attestation SGit-AI__Website__Send-send-268-join-range-ec34c63-b6188b4.json, signed and verified (711 open, 690 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.68.
+
+### Round 364, v0.2.69 at 78a6ba3f (send-269-join, on 9193b7b8) (30 Dec, 20:06 UTC, about 20 minutes)
+
+Since the v0.2.68 head, three joins. Each feature is behind a switch that is off. What I read by hand, and checked as byte for byte what I had read on its branch:
+- Messages to one of our agents (#963, way B): envelope.mjs, page.mjs, reachable.mjs, button.mjs and tools/feedback.mjs are as at send-963-messages 790c3d45a. That includes v2 records with "for whom" signed inside, the picture checked where it is read, and a fixed list of fields to hand on. REACHABLE = [], so no page shows the button.
+- A persona kept in step with Google Drive (#866 step 2): drive-step.mjs, in-step.mjs, login-drive.js, drive-identity.mjs and drive-merge.mjs are as at send-269-step 7ac197db. It is a trial that is off for everybody, and the words say who can change contacts.
+- Ask Send with a model (0007): model.mjs, tools.mjs and sitekit.py. The frame is on 14 pages, never on Keys or Settings. 19 more reading pages get the ready answers with never: true for the model.
+- send.mjs (cl-2): --keys FOLDER opens the two sgit keys in memory. The signing key goes into a non-extractable CryptoKey, and "persona card" uses only the public keys. Passphrase files are refused when others can read them.
+- The frozen frame v0.2.68 and www/frame/v0.2.69: frame-put.mjs is the reviewed 7068279a….
+
+Scan of the range from 9193b7b8: pass. There were 19 new non-INFO hits, all false positives: 16 in the frame-put copies, 2 for drive-identity.mjs (keys sorted at every level before JSON.stringify, and its built copy), and 1 in a test. Baseline 75586397. Attestation SGit-AI__Website__Send-send-269-join-range-9193b7b-78a6ba3.json, signed and verified (725 open, 709 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.69.
