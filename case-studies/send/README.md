@@ -4238,3 +4238,11 @@ The small repair of the two faults that cl-2.send.conductor found in v0.2.57 (#8
 Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-repair-range-0368634-4cb9ad3.json, signed and verified. The two-page candidate (rounds 326 and 327) becomes v0.2.59 later.
 
 Answer: **yes, release this head**, when Dinis gives his.
+
+### Round 329, v0.2.58 at aeb6871d (send-258-repair, on 4cb9ad32) (30 Dec, 08:00 UTC, about 6 minutes)
+
+In place of 4cb9ad32 (round 328): one commit, cl-2.send.conductor's patch, read by hand. unlock.js, in a persona, looks up the fingerprint that a message or a file is for among the keys of the store from before (opened without creating it); if it is there, the page says "This is for your key from before. It is in this browser, outside of your persona" and how to reach it, instead of saying the key is not here. Nothing is tried with that key, and the lookup tells only the person at this browser what this browser holds. letter-read.js no longer shows "You have no key in this browser" above "You have another key here". A test, two Portuguese sentences, and the version note widened to messages and files. The nit of round 328 (whole records read only to count or compare) still stands, for step B.
+
+Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-repair-range-0368634-aeb6871.json, signed and verified.
+
+Answer: **yes, release this head**, when Dinis gives his.
