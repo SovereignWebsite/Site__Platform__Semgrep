@@ -4384,3 +4384,11 @@ In place of 1d80dabb (round 344). Dinis said yes to v0.2.61 at 13:03:48Z (relaye
 Scan of the range from fee9f77a: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-fee9f77-c92fdad.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 347, v0.2.62 at 47640443 (send-262-join, on 81138e8c and c92fdad6) (30 Dec, 13:26 UTC, about 20 minutes)
+
+In place of 81138e8c (round 345): the same one commit as v0.2.61's c92fdad6 (round 346), tests/test_device.mjs and the two rows of words in versions.json and features.json. No script or style changed since 81138e8c. Read by hand.
+
+Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-4764044.json, signed and verified.
+
+Answer: **yes, release this head** after v0.2.61. Then the Video Recorder v0.2.2 (files.json a7b7b3f7…) may be published.
