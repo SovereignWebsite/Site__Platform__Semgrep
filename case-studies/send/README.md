@@ -4400,3 +4400,11 @@ In place of 47640443 (round 347). v0.2.61 went live at 13:27Z (relayed). One com
 Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-8cb4dce.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 349, v0.2.62 at 0bf19e21 (send-262-join, on 8cb4dce4) (30 Dec, 13:46 UTC, about 8 minutes)
+
+In place of 8cb4dce4 (round 348): one rule of login.css names its two colours as custom properties (#to-where.in-drive), for the gate's count of colours. No script changed. Read by hand.
+
+Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-0bf19e2.json, signed and verified.
+
+Answer: **yes, release this head**.
