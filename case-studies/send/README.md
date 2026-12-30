@@ -4360,3 +4360,11 @@ In place of cf63f78b (round 341): v0.2.60's be56c92c (round 342) merged, and wor
 Scan of the range from be56c92c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-be56c92-fee9f77.json, signed and verified.
 
 Answer: **yes, release this head** after v0.2.60 and the walk.
+
+### Round 344, v0.2.61 at 1d80dabb (send-261-join, on fee9f77a) (30 Dec, 12:56 UTC, about 8 minutes)
+
+In place of fee9f77a (round 343). v0.2.60 went live at 12:28Z (relayed). One commit, read by hand: dev-ops' 0069, after "Remove everything" the key store answers nothing instead of throwing an error that nobody waits for (the page is over then); cl-2's patch from the walk on phones (#944): the number to compare is read after the card is made, so it is the one the other person sees, and the key's own number when a message goes; a persona ready in memory takes "You" rather than an unseen made-up name; Keys asks for a name before a card that says "You" goes out; the release time of v0.2.60. Nothing new is stored or sent.
+
+Scan of the range from fee9f77a: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-fee9f77-1d80dab.json, signed and verified.
+
+Answer: **yes, release this head**.
