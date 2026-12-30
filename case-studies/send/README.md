@@ -4326,3 +4326,13 @@ In place of 06def42c (round 338). v0.2.59 went live at 11:31Z (relayed). Since 0
 Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-ef2d449.json, signed and verified.
 
 Answer: **yes, release this head** after cl-2's walk.
+
+### Round 340, v0.2.61 at eb3b1114 (send-261-join, on ef2d4490) (30 Dec, 11:58 UTC, about 25 minutes)
+
+One join on v0.2.60, checked file by file against what I had read. Byte for byte: the #844 files (words.mjs, with-files.js, zip.js, zip-look.js, open-file.js, file-look.js) are send-dev-844c 224e2ad0a, whose code since 0303e7f00 is only merges of v0.2.59 and v0.2.60 plus one commit, 026c21334, read here: /send/ loads the badge code only when something was done (the line is there and empty from the start). The #937 files (google-*.js/.mjs, accounts.mjs, login.js, login-drive.js, drive-check.js, device.js) are send-260-drive b5348464c. button.mjs, page.mjs, admin.js, timeline.js and sitekit.py carry design's 976479f6 (noreferrer on the window, the plain link and the side panel) and dev-ops' patch 0067, read at 11:26: Messages on eight Admin pages, the message into the frame refused when out of form, and the full SHA-256 of decisions.json in what is signed.
+
+One gap: the join carries 0067 in its first form. The second form (Site__Agent__Conductor 7c5edd6, sha256 213a286d…, read at 11:43) adds what I asked for: device.js names send.sgit.ai.answered and the other Messages and timeline entries, and /admin/drive-check/ loses its frame-src, so Messages opens in a second window there, away from a page that holds a Google token. Neither is new exposure (drive-check has had the drawer since round 277), but both were asked for and are ready.
+
+Scan of the range from ef2d4490: 8 new hits (no-replaceall, no-stringify-keys, and unsafe-dynamic-method on FORMS[name] in admin.js, where name is one of the page's own fixed file names), false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-261-join-range-ef2d449-eb3b111.json, signed and verified.
+
+Answer: **yes, with 0067's second form joined in place of the first**; send the new head and I check only that difference.

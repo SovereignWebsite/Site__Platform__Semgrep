@@ -5924,6 +5924,78 @@
    "reason": "a style rule for old browsers: replaceAll in a Node test that turns fixed page paths into names; never on the site (read 30 Dec, S-09, round 333, v0.2.59 counter and thanks page)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3df0a4a2b9a574bd",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_feedback_page.mjs:151",
+   "verdict": "false positive",
+   "reason": "a style rule on key order in JSON.stringify, in a Node test that builds its own made-up data; never on the site (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "0c8aa37f2459da80",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_feedback_page.mjs:158",
+   "verdict": "false positive",
+   "reason": "a style rule on key order in JSON.stringify, in a Node test that builds its own made-up data; never on the site (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "c831c9f104f61236",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/app/admin.js:53",
+   "verdict": "false positive",
+   "reason": "FORMS[name] in admin.js: name is one of the fixed file names the page itself asks for (decisions, status and so on), never input; FORMS is a frozen table of checks of our own (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "40bdd22ad1ebbf95",
+   "rule": "no-replaceall",
+   "where": "website/assets/app/login-drive.js:97",
+   "verdict": "false positive",
+   "reason": "a style rule for old browsers: replaceAll on a fixed pattern in our own code; no security meaning (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "80a5e09f5c364efb",
+   "rule": "no-replaceall",
+   "where": "website/assets/feedback/page.mjs:58",
+   "verdict": "false positive",
+   "reason": "a style rule for old browsers: replaceAll on a fixed pattern in our own code; no security meaning (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "3a4f5c40bf144a3f",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/<build>/assets/app/admin.js:37",
+   "verdict": "false positive",
+   "reason": "FORMS[name] in admin.js: name is one of the fixed file names the page itself asks for (decisions, status and so on), never input; FORMS is a frozen table of checks of our own (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "775b50eca6e35a40",
+   "rule": "no-replaceall",
+   "where": "www/r/<build>/assets/app/login-drive.js:84",
+   "verdict": "false positive",
+   "reason": "a style rule for old browsers: replaceAll on a fixed pattern in our own code; no security meaning (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "69a4f88a24405df1",
+   "rule": "no-replaceall",
+   "where": "www/r/<build>/assets/feedback/page.mjs:50",
+   "verdict": "false positive",
+   "reason": "a style rule for old browsers: replaceAll on a fixed pattern in our own code; no security meaning (read 30 Dec, S-09, round 340, v0.2.61)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
