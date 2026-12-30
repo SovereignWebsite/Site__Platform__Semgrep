@@ -4432,3 +4432,11 @@ In place of f8e77740 (round 351): the release time of v0.2.62, and the link on /
 Scan of the range from c7498cc5: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-263-join-range-c7498cc-dd9bcd4.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 353, v0.2.64 at a71ca184 (send-264-join, on dd9bcd48) (30 Dec, 14:40 UTC, about 15 minutes)
+
+One join, read by hand. cl-2's #954: with-words.js offers a line with a file that was chosen first, only when one person is chosen; with words, the file goes as the zip of words.mjs (words first, the reserved name), without words nothing changes; nothing is kept. open.js notes forPerson only when the picture with the key was sealed for a person (inspect of the sealed key), and open-file.js then lets the zip view look for words, as it already did for a file sealed for a person; the words still show under the signed or "Not signed" banner. The text "Can the file do harm on this page?" on /open/ is my words of 14:16, shortened, and true against file-look.js and the page's policy, with one word to change: Markdown shows the real host (site name) beside each link, and the full address only when the words look like another address, so "the real address beside each link" should say "the real site name beside each link". website/frames/v0.2.63/ is a frozen copy whose frame-put.mjs is byte for byte ca66921c, with its manifest. Portuguese copies in sitekit.py are build only.
+
+Scan of the range from dd9bcd48: 15 new hits, all in the frozen and published copies of frame-put.mjs and one test, false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-264-join-range-dd9bcd4-a71ca18.json, signed and verified.
+
+Answer: **yes, release this head**, with the one word in the /open/ text changed when it can be (not a hold).

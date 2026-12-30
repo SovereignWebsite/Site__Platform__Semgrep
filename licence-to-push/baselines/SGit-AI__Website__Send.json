@@ -6248,6 +6248,141 @@
    "reason": "frame-put.mjs runs at the build of another site of ours (and is published as a file to copy, under www/frame/): every text from send-frame.json goes through esc(), kind and langs are checked against fixed tables, the version against vX.Y.Z, and the pattern names are the fixed marks head, bar and foot; nothing a visitor gives reaches it (read 30 Dec, S-09, round 351, v0.2.63)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b3eb749e5d903a0e",
+   "rule": "html-in-template-string",
+   "where": "tests/test_twins_pt.mjs:20",
+   "verdict": "false positive",
+   "reason": "a Node test that builds its own made-up page text; never on the site (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "49d7010893015191",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "f0ac12c153300edb",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "7135028399b68bc6",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "bdca547a6534b33b",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "29f5f45f28e97263",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "009c49e94ff0011e",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/frames/v0.2.63/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "763392d3e623be97",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.63/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b94ba1e2bde8bf6d",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "4772a9a357090457",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "30bda911c9953a2c",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b5137ab2a2fdd914",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "da35385007772d91",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "b94ce1781d87c04a",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.64/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
+  },
+  {
+   "fingerprint": "d20cf183234bca6f",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.64/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "a published or frozen copy of frame-put.mjs, byte for byte the reviewed build-time script (escaped values, fixed tables, fixed mark names); it runs at the build of another site of ours, not in a visitor's browser (read 30 Dec, S-09, round 353, v0.2.64)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-30"
   }
  ]
 }
