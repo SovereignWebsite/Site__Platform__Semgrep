@@ -4296,3 +4296,11 @@ In place of d41f7132 (round 334): one commit, read by hand. sitekit.py marks the
 Scan of the range from aeb6871d: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-259-counter-join-range-aeb6871-081537a.json, signed and verified.
 
 Answer: **yes, release this head**, when Dinis gives his word on it. The PAY line, when it comes, still wants its look.
+
+### Round 336, v0.2.60 at 54e8b7df (send-260-join, on 081537ae) (30 Dec, 11:05 UTC, about 15 minutes)
+
+One join on v0.2.59, checked file by file against what I had read. Every changed script matches a reviewed head byte for byte: first-persona.mjs, identity-store.mjs, login.js and swap.js are send-259-answer 84f9fdc51 (contacts kept by the page move in with the first key, copied and read back first; a persona never gets a made-up name: typed, else shown, else "You"; /login/ keeps only a boolean of before); the other app and tool files are 7b04e764 (round 331: step B with the moveKeysIn repair, the tools' persona, the two pages, sg-obs 1.6.4); persona-menu.mjs is design's ddc52239c, read here by hand: one's own name in the menu is now a link to one's own area (a fixed address) instead of a button. send.js, sitekit.py, check.py and pages.mjs are the v0.2.59 changes (rounds 333 to 335) merged with 7b04e764, plus the conductor's: Free* and its rule on the quote page, and the invitation page in QUIET; check.py now holds the thanks page to its shape (no counting, no connect-src or frame-src, no-referrer, credit-back.js the first script).
+
+Scan of the range from 081537ae: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-081537a-54e8b7d.json, signed and verified.
+
+Answer: **yes, release this head** after cl-2's walk, as Dinis set it ("Yes, release it then", relayed by the conductor).
