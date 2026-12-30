@@ -4230,3 +4230,11 @@ In place of be02dc7d (round 326): one commit, read by hand. One entry in website
 Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-join-range-0368634-7265c3e.json, signed and verified.
 
 Answer: **yes for this head**, when Dinis gives his. The suggestion of round 326 for the quote page stands.
+
+### Round 328, v0.2.58 at 4cb9ad32 (send-258-repair, on 0368634c) (30 Dec, 05:26 UTC, about 8 minutes)
+
+The small repair of the two faults that cl-2.send.conductor found in v0.2.57 (#843). It is send-257-fix a0f9f1ff, read by hand at 05:20, plus the version row, the live time of v0.2.57 and the kept build; nothing else (diffed against a0f9f1ff). With a key of its own from before, the site does as v0.2.56 did: no persona offered, no Welcome back, no line "still has keys from before"; each check fails closed, and the old store is opened without creating it. In a persona, a refused letter says "You have another key here, from before" with a fixed link to the persona's page; no key is tried silently. The version note says what happened and that nothing was lost, which matches the code. A nit, not a hold: the check reads whole key records only to count them.
+
+Scan of the range from 0368634c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-258-repair-range-0368634-4cb9ad3.json, signed and verified. The two-page candidate (rounds 326 and 327) becomes v0.2.59 later.
+
+Answer: **yes, release this head**, when Dinis gives his.
