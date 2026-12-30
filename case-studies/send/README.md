@@ -4318,3 +4318,11 @@ In place of 54e8b7df (round 336), now on v0.2.59's final 4f0f4016. Served since 
 Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-06def42.json, signed and verified.
 
 Answer: **yes, release this head** after cl-2's walk.
+
+### Round 339, v0.2.60 at ef2d4490 (send-260-join, on 06def42c) (30 Dec, 11:40 UTC, about 7 minutes)
+
+In place of 06def42c (round 338). v0.2.59 went live at 11:31Z (relayed). Since 06def42c: words and links only, read by hand: Prices moves the link to the page for one person below the first screen ("Send a file to one person using their public key: that is free* in the same way"); How it works gains a link to /secret/share/ and clearer words for the Drive link; the release time of v0.2.59 and the kept build; the Portuguese. No script changed.
+
+Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-ef2d449.json, signed and verified.
+
+Answer: **yes, release this head** after cl-2's walk.
