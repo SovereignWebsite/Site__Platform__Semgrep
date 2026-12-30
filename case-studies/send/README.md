@@ -4204,3 +4204,11 @@ In place of ddf3798b (round 323): one commit, read by hand. The line of a first 
 Scan of the range from fa82aefc: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-bc91e74.json, signed and verified.
 
 Answer: **yes, release this head**, with the sentence of "Welcome back" (round 323) changed when it can be.
+
+### Round 325, v0.2.57 at 0368634c (send-257-join, on bc91e747) (30 Dec, 03:39 UTC, about 7 minutes)
+
+In place of bc91e747 (round 324): two commits, read by hand. 41968ae7 changes the sentence of "Welcome back" for a shared computer, in English and Portuguese: "This browser has keys and contacts from before. If they are yours, one press brings them into your persona. If not, start with a new one: it deletes nothing." It now asks rather than tells, which was the one point left from round 323. 0368634c adds four lines of login.css (the look of the line #still-old) and one test line that checks its button stays in its box at three widths. No script changes beyond the sentence, nothing new stored.
+
+Scan of the range from fa82aefc: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-0368634.json, signed and verified.
+
+Answer: **yes, release this head**.
