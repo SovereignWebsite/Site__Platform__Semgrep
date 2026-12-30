@@ -4392,3 +4392,11 @@ In place of 81138e8c (round 345): the same one commit as v0.2.61's c92fdad6 (rou
 Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-4764044.json, signed and verified.
 
 Answer: **yes, release this head** after v0.2.61. Then the Video Recorder v0.2.2 (files.json a7b7b3f7…) may be published.
+
+### Round 348, v0.2.62 at 8cb4dce4 (send-262-join, on 47640443) (30 Dec, 13:37 UTC, about 8 minutes)
+
+In place of 47640443 (round 347). v0.2.61 went live at 13:27Z (relayed). One commit, read by hand: two patches of cg-1.send.design in cards.mjs for the invitation, the words of the card put in NFC before they are counted (#929), and a note by textContent beside the line to send, saying to paste the picture first (#887); tests, one Portuguese sentence, the release time of v0.2.61. Nothing new is stored or sent.
+
+Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-8cb4dce.json, signed and verified.
+
+Answer: **yes, release this head**.
