@@ -4185,3 +4185,14 @@ In place of 5c8a7d13 (round 321): two commits, read by hand. After Save, Contact
 Scan of the range from 3305eaf7: pass, no new non-INFO hit. 670 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-256-join-range-3305eaf-fa82aef.json, signed and verified.
 
 Answer: **yes, release this head.**
+
+### Round 323, v0.2.57 at ddf3798b (send-257-join, on fa82aefc) (30 Dec, 03:23 UTC, about 8 minutes)
+
+One commit on fa82aefc (round 322). Checked by applying send-dev-843 1f5c83d0 and send-257-repairs 3190fa35 in a scratch worktree: what is left is the version row and one features row. Both were read by hand.
+- A persona from the first visit (#843): nothing is stored before a press. The persona is made in the page's memory and shown; the key is kept at the first act (keep, a send, a swap or a letter) under a Web Lock, with a check again inside it. nav.js loads first-persona.mjs only with no persona, not under webdriver, after load and idle, and mayOffer refuses robots, frames, closed pages and any browser that already holds something of Send. "Welcome back" brings keys and contacts from before into a persona on one press; contacts that the persona already has are kept, and a key of its own from before is never brought in. "A key of your own is ready for you here" is true: it exists in this page, and the line says that it is kept only when it is first used.
+- send-257-repairs: the answer to a key is taken on Write to each other, by drop, paste or choice, and read in this browser. A secret from a contact can be answered, with "Write back to <name> (not compared)" until the number was compared.
+- One sentence is asked to change for a shared computer: "Welcome back" should ask whether the keys and contacts are the person's own, and not say that they are.
+
+Scan of the range from fa82aefc: pass, no new non-INFO hit. 688 open, 529 triaged, 0 errors. Attestation SGit-AI__Website__Send-send-257-join-range-fa82aef-ddf3798.json, signed and verified.
+
+Answer: **yes, release this head**, with the sentence of "Welcome back" changed when it can be.
