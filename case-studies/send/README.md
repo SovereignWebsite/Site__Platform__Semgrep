@@ -4408,3 +4408,11 @@ In place of 8cb4dce4 (round 348): one rule of login.css names its two colours as
 Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-0bf19e2.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 350, v0.2.62 at c7498cc5 (send-262-join, on 0bf19e21) (30 Dec, 13:54 UTC, about 7 minutes)
+
+In place of 0bf19e21 (round 349). Dinis said yes to v0.2.62 (relayed). Since 0bf19e21: one line in tests/browser.mjs; the built site is unchanged. Read by hand.
+
+Scan of the range from c92fdad6: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-262-join-range-c92fdad-c7498cc.json, signed and verified.
+
+Answer: **yes, release this head**.
