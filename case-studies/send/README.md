@@ -4352,3 +4352,11 @@ In place of ef2d4490 (round 339): cl-2.send.conductor's patch, read by hand. A f
 Scan of the range from 4f0f4016: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-260-join-range-4f0f401-be56c92.json, signed and verified.
 
 Answer: **yes, release this head** when its run is green.
+
+### Round 343, v0.2.61 at fee9f77a (send-261-join, on cf63f78b and be56c92c) (30 Dec, 12:20 UTC, about 8 minutes)
+
+In place of cf63f78b (round 341): v0.2.60's be56c92c (round 342) merged, and words.mjs judges the signs of an emoji one sign at a time (the last code point before, the first after; a skin tone stepped over), instead of a pattern over the text, because two Chromium versions disagreed on a joiner after a tone. The rule is the same as asked: one U+FE0F or U+FE0E after a pictograph, a joiner between two pictographs; any other selector, every U+E0100 to U+E01EF and every tag stays shown. Read by hand; the rest are tests.
+
+Scan of the range from be56c92c: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-be56c92-fee9f77.json, signed and verified.
+
+Answer: **yes, release this head** after v0.2.60 and the walk.
