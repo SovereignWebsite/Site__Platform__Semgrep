@@ -4376,3 +4376,11 @@ One join on v0.2.61, checked against what I had read. take.js is byte for byte s
 Scan of the range from 1d80dabb: 4 new hits (tests/test_take.mjs, and the URL host that own.mjs writes into the settings page of a copy), false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-262-join-range-1d80dab-81138e8.json, signed and verified.
 
 Answer: **yes, release this head** after v0.2.61. Then the Video Recorder v0.2.2 (files.json a7b7b3f7…) may be published.
+
+### Round 346, v0.2.61 at c92fdad6 (send-261-join, on 1d80dabb) (30 Dec, 13:23 UTC, about 12 minutes)
+
+In place of 1d80dabb (round 344). Dinis said yes to v0.2.61 at 13:03:48Z (relayed). Since 1d80dabb: tests/test_device.mjs (the test now asks the key store itself), and two rows of words in versions.json and features.json, which now say that the new picture is there for files through Google Drive or with an access key, not yet for a file inside the picture. No script or style changed. Read by hand.
+
+Scan of the range from fee9f77a: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-fee9f77-c92fdad.json, signed and verified.
+
+Answer: **yes, release this head**.
