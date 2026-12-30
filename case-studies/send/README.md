@@ -4336,3 +4336,11 @@ One gap: the join carries 0067 in its first form. The second form (Site__Agent__
 Scan of the range from ef2d4490: 8 new hits (no-replaceall, no-stringify-keys, and unsafe-dynamic-method on FORMS[name] in admin.js, where name is one of the page's own fixed file names), false positives, in the baseline. Rescan: pass. Attestation SGit-AI__Website__Send-send-261-join-range-ef2d449-eb3b111.json, signed and verified.
 
 Answer: **yes, with 0067's second form joined in place of the first**; send the new head and I check only that difference.
+
+### Round 341, v0.2.61 at cf63f78b (send-261-join, on d46334bf and eb3b1114) (30 Dec, 12:06 UTC, about 15 minutes)
+
+In place of eb3b1114 (round 340). d46334bf adds #935: says-inside.mjs, says-picture.js, hand-over.js, send-look.js and engine.mjs are byte for byte send-design-says-inside 981eb507a, read at 11:45 (what is encrypted unchanged; the outside prints kind, the persona's name as Dinis chose, the day, size and length; never the file name, the Google account, an address or a fingerprint). cf63f78b is 0067's second form, as asked in round 340: device.js names send.sgit.ai.answered and the other Messages and timeline entries, and /admin/drive-check/ has no frame-src, so Messages opens in a second window there; test_policy.mjs says so.
+
+Scan of the range from ef2d4490: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-261-join-range-ef2d449-cf63f78.json, signed and verified.
+
+Answer: **yes, release this head** after v0.2.60 and cl-2's walk.
