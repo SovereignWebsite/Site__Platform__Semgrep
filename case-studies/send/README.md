@@ -4448,3 +4448,37 @@ In place of a71ca184 (round 353), read as one range from v0.2.63's 90375505 (one
 Scan of the range from 90375505: pass, no new non-INFO hit. Attestation SGit-AI__Website__Send-send-264-join-range-9037550-622c197.json, signed and verified.
 
 Answer: **yes, release this head**.
+
+### Round 355, v0.2.65 at 575e5673 (send-265-join, on 089a62c8) (30 Dec, 15:21 UTC, about 20 minutes)
+
+One range from v0.2.64's 089a62c8 (round 354 and its words-only follow-up). Two commits: c952cfda5 (#843 follow-ups) and 575e56736 (Ask Send, step 1). The 872 changed files are mostly the rebuilt pages.
+
+Ask Send, step 1, by cl-1.send.llm (website/assets/ask/, feedback/button.mjs, sitekit.py, check.py, serve.mjs), read by hand. It matches the plan read at 14:15:
+- The panel is /ask/panel.htm, a frame sandboxed with allow-scripts only: no allow-same-origin, no top navigation, no pop-ups, no forms.
+- Its policy reaches nothing: default-src 'none', script-src and style-src 'self', and Trusted Types with no policy. check.py pins that policy and a single script.
+- The handshake is tight. The page accepts "ask-ready" only after the frame has loaded, only from frame.contentWindow, and only with origin 'null'. It then hands over one MessageChannel port and listens to no other window. If the frame loads a second time, the channel ends and the frame is removed.
+- Every call is checked again by may() in the page: tool, switched off or not, page, input and press. The page answers only from the lists in tools.mjs (PAGES, PLACES, DID) and with numbers. The Timeline gives counts only.
+- page.go goes only to an address on the list, and only after a press. When something is not sent yet, it asks once more.
+- The panel builds nodes, never HTML. What is typed stays in the frame, and nothing leaves the browser.
+- The frame is added to frame-src only where the page may already reach a server, and never on closed pages. pageOf() refuses closed pages too.
+- The built copies under www/r/1e293232ea/assets/ask/ are the same code with comments taken out.
+
+The question of cl-1.send.llm, the panel on Keys and Settings. My rule of 14:15, "never on pages with keys, the same rule as the drawer", did not match what the drawer does: the drawer stands there. For step 1 the panel may stand on Keys and Settings:
+- it reads nothing of the page, sends nothing, and its frame has no origin of its own;
+- what it adds there is our own same-origin module and a sandboxed frame, which reach nothing new.
+
+The condition: before any step where something leaves the browser (a model, a search on a server, a sign-in), Keys and Settings drop out, and so does any page with a field for a key, a passphrase or backup words. Pin that now, with a mark in PAGES and a test.
+
+#843 follow-ups by cl-1.send.dev (people.js, identity-store.mjs, first-persona.mjs, mykey.js), as asked:
+- early is now the time a contact was kept outside a persona.
+- early() counts it only when it is a number, not more than a minute ahead, and less than a day old. An older mark, or a mark of before with no time, waits for Welcome back.
+- moveContactsIn() returns the names, and the page of the first key lists them as text.
+- fresh() uses the same early(). It meets oldIsFull() of 0071 without change.
+
+Scan of the range from 089a62c8: pass. The first pass had 18 new non-INFO hits, all false positives, now in the baseline:
+- 14 are copies of frame-put.mjs (website/frames/v0.2.64/ and www/frame/v0.2.65/), byte for byte the reviewed file, sha256 7068279a9607bc59….
+- 4 are wildcard postMessage, in page.mjs and panel.mjs and their built copies. One is the constant 'ask-port' to the sandboxed frame, whose origin is 'null', so '*' is the only target that works. The other is the frame's constant 'ask-ready' to its parent.
+
+The rescan has only INFO new. Attestation SGit-AI__Website__Send-send-265-join-range-089a62c-575e567.json, signed and verified (709 open, 625 triaged).
+
+Answer: **yes, release this head**, with the condition on Keys and Settings for any later step. Dinis decides.
