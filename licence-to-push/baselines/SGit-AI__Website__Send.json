@@ -8669,6 +8669,141 @@
    "reason": "the token is taken out of the address by history.replaceState on line 10, before this line (a known miss of the rule); the scope check now lets drive.file alone or drive.appdata alone through (the hidden folder of /drive/, AD5 read at send-276-drive 5931ca96), every wider answer is still forgotten (read 31 Dec, S-09, round 374, v0.2.76)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "acc5129cd978b02c",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_sent.mjs:131",
+   "verdict": "false positive",
+   "reason": "a test: new RegExp from the fixed file names fern.txt and reed.txt of the test itself, over the text of the test page; nothing from a visitor (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "5bf91d4d720a9a3a",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2f97b10544d16881",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2ba2eecb4de76c45",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "0891f67571339f6a",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "6291c9bf4730e99d",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "537f5bd700edd752",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/frames/v0.2.76/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "1356ee36036bf3ff",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.76/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "560aaec21072cf56",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "e65bb332158ea1c6",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "cb06ec9d2f370092",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "dee1c981e450a2d2",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "7d77900a6844a809",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "69e2f82d3e551087",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.77/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "9daa20c499729c03",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.77/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.77: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 376, v0.2.77)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }

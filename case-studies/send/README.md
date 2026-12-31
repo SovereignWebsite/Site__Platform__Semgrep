@@ -4743,3 +4743,11 @@ Two commits after round 374: cl-1.send.drive's send-276-nokey-4 (729aaad2) as it
 Scan of the range from fd0dcb27: fail, for coverage only, as in round 374 (tests/test_lane.mjs, unchanged). 0 new findings (891 open, 891 triaged). Baseline f3443446. Attestation SGit-AI__Website__Send-send-276-join-range-fd0dcb2-d5b7696.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (d5b7696b), in place of fd0dcb27, with Dinis's yes to v0.2.76, once the full test run is green.
+
+### Round 376, v0.2.77 at 44371283 (send-277-join, on the live v0.2.76 2f809ff7) (31 Dec, 16:16 UTC, about 15 minutes)
+
+A small release, 10 commits on the live v0.2.76 (2f809ff7, the tree of round 375's d5b7696b). Each part was read by hand before, at its hash: cl-1.send.drive's send-277-key-in 8ca35129 and send-277-key-in-2 5ffe031b (drive-identity.mjs and drive-merge.mjs are exactly those of 5ffe031b: "In step" only when the key is in Drive's file too, and less of a key never goes over the whole one there); cl-1.send.dev-ops 0090 second form (cc4c1374, the deploy check paced on 429, with six files of each build asked past every cache) and 0089 (0c6edb7b, file.chosen counted once per page, alone and with no value, on Dinis's yes); cl-1.send.qa's test 0012; the frame of v0.2.76; the notes. I compared open_tabs.py, files-count.js and send.js with the patches line by line. There are no hand merges.
+
+Scan of the range from 2f809ff7: fail, for coverage only (tests/test_lane.mjs, unchanged). The first scan had 17 new WARNING hits, 15 fingerprints, all false positives, now in the baseline: the frame copies (frame-put.mjs is byte for byte the v0.2.74 copy, in website/frames/v0.2.76/ and www/frame/v0.2.77/) and a RegExp in tests/test_sent.mjs built from the test's own file names. Rescan: 0 new non-INFO findings (893 open, 908 triaged). Baseline 80bc657b. Attestation SGit-AI__Website__Send-send-277-join-range-2f809ff-4437128.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (44371283), with Dinis's yes to v0.2.77, once the full test run is green.
