@@ -21,7 +21,7 @@ The signature stays valid for exactly the bytes that it covers. It does not rene
 
 ## How a reading is withdrawn
 
-A reading is withdrawn by listing it in [withdrawn.json](withdrawn.json) in this folder. Each entry gives the `of_sha256` of the skill version, the day, and one line on why. A withdrawn reading no longer counts, even though its signature still verifies.
+A reading is withdrawn in two ways at once: its signed file is taken out of this folder at dev, so a check that fetches it from here stops; and it is listed in [withdrawn.json](withdrawn.json) in this folder. Each entry gives the `of_sha256` of the skill version, the day, and one line on why. A withdrawn reading no longer counts, even though its signature still verifies.
 
 A check that wants to be sure does three things:
 1. verify the signature with the key above;
