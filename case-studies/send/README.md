@@ -4767,3 +4767,11 @@ Three commits after round 377: cl-1.send.feedback's 0014 in its third form (e595
 Scan of the range from 3ef2ba84: fail, for coverage only (tests/test_lane.mjs, unchanged). Two new WARNING hits, both false positives, now in the baseline: readGift() in answers.mjs (and its built copy) builds a RegExp from the id of a vault fixed in READERS, never from the picture. Rescan: 0 new non-INFO findings (898 open, 928 triaged). Baseline 792484e4. Attestation SGit-AI__Website__Send-send-278-join-range-3ef2ba8-5107d1d.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (5107d1d5), in place of 3ef2ba84, with Dinis's yes to v0.2.78, once the full test run is green.
+
+### Round 379, v0.2.78 at f4d20cdf (send-278-join, on round 378's 5107d1d5) (31 Dec, 17:51 UTC, about 10 minutes)
+
+Three commits after round 378, for two red parts of the full run: cl-1.send.design's e8743adf (home-examples.js imports the key box 300 ms after the load, so it is not part of what the page asks for at first; and test_speed.mjs), one test sentence in test_google.mjs (the words of #1069), and the build. No request, storage or policy changes.
+
+Scan of the range from 5107d1d5: fail, for coverage only (tests/test_lane.mjs, unchanged). 0 new findings (898 open, 928 triaged). Baseline 792484e4. Attestation SGit-AI__Website__Send-send-278-join-range-5107d1d-f4d20cd.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (f4d20cdf), in place of 5107d1d5, with Dinis's yes to v0.2.78, once run 53010643404 is green.
