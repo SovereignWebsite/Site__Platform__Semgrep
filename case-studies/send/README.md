@@ -4644,3 +4644,18 @@ The first scan stopped at its time limit without output, so I ran it again with 
 Scan of the range from 7dde569e: pass. There were 16 new non-INFO hits, all in the two frame-put copies. Baseline 891e8c71. Attestation SGit-AI__Website__Send-send-271-join-range-7dde569-83cbad4.json, signed and verified (727 open, 741 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.71.
+
+### Round 367, v0.2.72 at 88f238c8 (send-272-join, on 83cbad46) (31 Dec, 07:23 UTC, about 25 minutes)
+
+Small. No code of the site that handles keys, files or the network changed:
+- links for files with an end on two pages (tools/groups/pages.mjs, groups.json);
+- Portuguese words and two CSS rules for the example cards;
+- words on Tools;
+- two preview pictures for the UUID tool, made by a build tool (tools/uuid-card.mjs, preview.mjs);
+- tests;
+- the frozen frame v0.2.71, and www/frame/v0.2.72: frame-put.mjs is the reviewed 7068279a…, and menu.js is unchanged.
+A small point for pages.mjs: f.see goes into an href without esc(). It is our own data, but esc() would cost nothing.
+
+Scan of the range from 83cbad46: pass. There were 19 new non-INFO hits, all false positives: 16 in the frame-put copies, and 3 in tools/groups/pages.mjs, a build tool that writes from our own data with esc(). Baseline ad2a84c9. Attestation SGit-AI__Website__Send-send-272-join-range-83cbad4-88f238c.json, signed and verified (727 open, 758 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.72.
