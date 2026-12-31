@@ -8129,6 +8129,384 @@
    "reason": "a test of Messages: Object.assign puts made-up fields of the test itself into the history of a made-up persona in the test browser; nothing from a visitor or the network (read 31 Dec, S-09, round 370, v0.2.74)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "0a92e5b084547b2e",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_activity.mjs:49",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "dcbda7a6c730be31",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_answers_back.mjs:140",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "ef715c16e073726f",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "tests/test_briefing_page.mjs:145",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "63a91214b48e34dc",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_issues.mjs:59",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "6254134b07938f10",
+   "rule": "unsafe-dynamic-method",
+   "where": "tests/test_picture_tool.mjs:22",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "f0bcd9f9cf3e0116",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_pictures_tool.mjs:71",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2b0796fef5ca62cc",
+   "rule": "no-replaceall",
+   "where": "tests/test_to.mjs:52",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "514d6bf8b082821a",
+   "rule": "html-in-template-string",
+   "where": "tests/test_to.mjs:56",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "7a3d74baae80cc58",
+   "rule": "no-stringify-keys",
+   "where": "tests/test_to.mjs:107",
+   "verdict": "false positive",
+   "reason": "a test: made-up values of the test itself in the test browser or in Node; nothing from a visitor or the network (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "23ccaf2b2f390abd",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "website/assets/briefing/in-frame.mjs:18",
+   "verdict": "false positive",
+   "reason": "postMessage to the briefing frame, sandboxed without allow-same-origin, so its origin is opaque and '*' is the only target; the reply is taken only from e.source === the frame and e.origin === 'null' (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "dbaa5db82fa5fd8e",
+   "rule": "no-replaceall",
+   "where": "website/assets/briefing/reply.mjs:11",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "f9c75d5ca5b5f890",
+   "rule": "no-replaceall",
+   "where": "website/assets/briefing/reply.mjs:13",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "21a1f6444fa623b3",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/feedback/lane.mjs:113",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "95675886bf91ce26",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/feedback/lane.mjs:122",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "a84de53070429bfb",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/feedback/page.mjs:304",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "005a7f0414a9e00d",
+   "rule": "unsafe-dynamic-method",
+   "where": "website/assets/feedback/page.mjs:310",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "91bb9c9753840009",
+   "rule": "javascript-confirm",
+   "where": "website/assets/nav.js:30",
+   "verdict": "false positive",
+   "reason": "nav.js asks before a language link drops a draft (#1053): a deliberate question to the person (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "0e1a6ab1eea6b388",
+   "rule": "no-stringify-keys",
+   "where": "website/assets/secret/says.mjs:177",
+   "verdict": "false positive",
+   "reason": "Object.keys or JSON.stringify for an exact comparison or a fixed encoding of our own fields; no key order is relied on for a signature (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "d367e105d7b7be5f",
+   "rule": "no-replaceall",
+   "where": "website/assets/tools/stars.mjs:13",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "838fb2ce0b933f73",
+   "rule": "detect-redos",
+   "where": "website/assets/vendor/see-inside/v0.2.0/markdown.mjs:20",
+   "verdict": "false positive",
+   "reason": "the vendored see-inside viewer v0.2.0, byte for byte Site__Tool__Images: anchored patterns with bounded counts ({0,12}, {1,9}) on one line of a Markdown file the person chose (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "bba5c03cf3ea1506",
+   "rule": "no-replaceall",
+   "where": "website/assets/vendor/see-inside/v0.2.0/markdown.mjs:21",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "956c3a671980750c",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "4c0efba8fc8d9813",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "aa20f2a033764c82",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "4efc08a1cab615d0",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "5f8f4d14f871a693",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "41beb12368bed054",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.75/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "afda95ee428f0c37",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.75/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frozen copy of frame-put.mjs for v0.2.75, the same code as the frame copies baselined in round 369: esc() on every value, names and versions from the frame's own config (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "6c36395e32337f97",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "www/r/6e3f8ed622/assets/ask/panel.mjs:106",
+   "verdict": "false positive",
+   "reason": "the Ask panel's 'ask-ready' signal to its parent: a fixed word with no data; the port that carries data is handed over only after the parent's own check (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "31c52e0cd1048504",
+   "rule": "wildcard-postmessage-configuration",
+   "where": "www/r/6e3f8ed622/assets/briefing/in-frame.mjs:13",
+   "verdict": "false positive",
+   "reason": "postMessage to the briefing frame, sandboxed without allow-same-origin, so its origin is opaque and '*' is the only target; the reply is taken only from e.source === the frame and e.origin === 'null' (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2e32f970b24274c7",
+   "rule": "no-replaceall",
+   "where": "www/r/6e3f8ed622/assets/briefing/reply.mjs:5",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "f3256aacfb09cbdb",
+   "rule": "no-replaceall",
+   "where": "www/r/6e3f8ed622/assets/briefing/reply.mjs:6",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "b3c82e31105071bc",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/6e3f8ed622/assets/feedback/lane.mjs:89",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "9a35af49d4d65d2c",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/6e3f8ed622/assets/feedback/lane.mjs:98",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "b8269d579cce1d04",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/6e3f8ed622/assets/feedback/page.mjs:251",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "8137e5692a89267d",
+   "rule": "unsafe-dynamic-method",
+   "where": "www/r/6e3f8ed622/assets/feedback/page.mjs:257",
+   "verdict": "false positive",
+   "reason": "a lookup in a fixed table of our own (NOTES, STANDS, STATE), guarded by Object.hasOwn before the call (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2fe473bea1b14106",
+   "rule": "javascript-confirm",
+   "where": "www/r/6e3f8ed622/assets/nav.js:26",
+   "verdict": "false positive",
+   "reason": "nav.js asks before a language link drops a draft (#1053): a deliberate question to the person (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "17c1ef79aa652fb0",
+   "rule": "no-stringify-keys",
+   "where": "www/r/6e3f8ed622/assets/obs/sg-obs.js:75",
+   "verdict": "false positive",
+   "reason": "Object.keys or JSON.stringify for an exact comparison or a fixed encoding of our own fields; no key order is relied on for a signature (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "71507176f26073ad",
+   "rule": "no-stringify-keys",
+   "where": "www/r/6e3f8ed622/assets/secret/says.mjs:128",
+   "verdict": "false positive",
+   "reason": "Object.keys or JSON.stringify for an exact comparison or a fixed encoding of our own fields; no key order is relied on for a signature (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "fd3ba3a3e36d1a1a",
+   "rule": "no-replaceall",
+   "where": "www/r/6e3f8ed622/assets/tools/stars.mjs:6",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "70afb0e9036c3ff4",
+   "rule": "detect-redos",
+   "where": "www/r/6e3f8ed622/assets/vendor/see-inside/v0.2.0/markdown.mjs:20",
+   "verdict": "false positive",
+   "reason": "the vendored see-inside viewer v0.2.0, byte for byte Site__Tool__Images: anchored patterns with bounded counts ({0,12}, {1,9}) on one line of a Markdown file the person chose (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "d0b3485ad649f046",
+   "rule": "no-replaceall",
+   "where": "www/r/6e3f8ed622/assets/vendor/see-inside/v0.2.0/markdown.mjs:21",
+   "verdict": "false positive",
+   "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }
