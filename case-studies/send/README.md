@@ -4759,3 +4759,11 @@ Answer: **yes, release this head** (44371283), with Dinis's yes to v0.2.77, once
 Scan of the range from 9b567953: fail, for coverage only (tests/test_lane.mjs, unchanged). The first scan had 20 new WARNING hits, 17 fingerprints, all false positives, now in the baseline: the frame copies (frame-put.mjs is byte for byte the v0.2.74 copy, in website/frames/v0.2.77/ and www/frame/v0.2.78/), two tests (test_lives_drive.mjs, test_take.mjs) and the local test server tools/serve.mjs. Rescan: 0 new non-INFO findings (898 open, 926 triaged). Baseline d3a1bbb0. Attestation SGit-AI__Website__Send-send-278-join-range-9b56795-3ef2ba8.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (3ef2ba84), with Dinis's yes to v0.2.78, once the full test run is green.
+
+### Round 378, v0.2.78 at 5107d1d5 (send-278-join, on round 377's 3ef2ba84) (31 Dec, 17:40 UTC, about 15 minutes)
+
+Three commits after round 377: cl-1.send.feedback's 0014 in its third form (e595b682, read at 17:06Z: two ways to its reader side by side, each answers vault read with its own signer, the old signer counted only when its whole SHA-256 is the one in READERS, both reading keys sealed in send.sgit.ai.feedback-ways), a sentence in the notes, and the build. page.mjs, setup.mjs, answers.mjs, check.py, sitekit.py and page-kinds.json differ from 3ef2ba84 exactly as the patch says.
+
+Scan of the range from 3ef2ba84: fail, for coverage only (tests/test_lane.mjs, unchanged). Two new WARNING hits, both false positives, now in the baseline: readGift() in answers.mjs (and its built copy) builds a RegExp from the id of a vault fixed in READERS, never from the picture. Rescan: 0 new non-INFO findings (898 open, 928 triaged). Baseline 792484e4. Attestation SGit-AI__Website__Send-send-278-join-range-3ef2ba8-5107d1d.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (5107d1d5), in place of 3ef2ba84, with Dinis's yes to v0.2.78, once the full test run is green.

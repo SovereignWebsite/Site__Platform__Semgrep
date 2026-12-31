@@ -8957,6 +8957,24 @@
    "reason": "the frame of v0.2.78: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 377, v0.2.78)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "c7ca62fc062bbc53",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/assets/feedback/answers.mjs:101",
+   "verdict": "false positive",
+   "reason": "readGift() builds the RegExp from the id of a vault of answers in READERS (lowercase letters and digits, fixed in the page), never from the picture or a visitor; the picture's text is only tested against it (read 31 Dec, S-09, round 378, v0.2.78)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "d45edfcbb46f57a1",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/r/5c8b4900b7/assets/feedback/answers.mjs:82",
+   "verdict": "false positive",
+   "reason": "readGift() builds the RegExp from the id of a vault of answers in READERS (lowercase letters and digits, fixed in the page), never from the picture or a visitor; the picture's text is only tested against it (read 31 Dec, S-09, round 378, v0.2.78)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }
