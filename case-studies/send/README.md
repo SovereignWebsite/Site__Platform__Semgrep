@@ -4629,3 +4629,18 @@ Conditions for the next card, not for this head: the check compares each card on
 Scan of the range from 314613bc: pass. There were 18 new non-INFO hits, all false positives: 16 in the frame-put copies, and 2 for SAYS[signature] in send.mjs and its built copy, where signature is one of send.mjs's own fixed states. Baseline 73a57ecd. Attestation SGit-AI__Website__Send-send-270-join-range-314613b-1a8a9c6.json, signed and verified (728 open, 725 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.70.
+
+### Round 366, v0.2.71 at 83cbad46 (send-271-join, on 7dde569e) (31 Dec, 03:15 UTC, about 40 minutes with a scan run twice)
+
+What I read by hand:
+- Agent cards: send-270-cards ea834cc2. ourAgent() needs the card whole, the signer's id, encSpki byte for byte equal to the list's key, and the whole SHA-256 of the signing key's SPKI equal to the list's. Open says "Send checked this key against the one the agent published." people-cards.mjs --published compares both keys of a card with the agent's own key file in site/keys/, and refuses a key file that is not active. The repository is not pinned yet, so no second card goes in.
+- 0009: docs.page gives a model only the parts of a long page that fit the question. about is at most 300 characters.
+- #1008: beside the warning on /keys/, my words and a link to "Take it with you", by a note inside the browser that holds no secret.
+- #1009: a line under "not compared yet" says that this is normal, and the name field starts empty.
+- #1015: whoever writes to an agent of ours without Messages reads that nobody delivers it.
+- The frozen frame v0.2.70, and www/frame/v0.2.71: frame-put.mjs is the reviewed 7068279a….
+The first scan stopped at its time limit without output, so I ran it again with a longer one.
+
+Scan of the range from 7dde569e: pass. There were 16 new non-INFO hits, all in the two frame-put copies. Baseline 891e8c71. Attestation SGit-AI__Website__Send-send-271-join-range-7dde569-83cbad4.json, signed and verified (727 open, 741 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.71.
