@@ -4703,3 +4703,11 @@ The small round on top of round 369, on the joined head.
 Scan of the range from a73992f0: pass. One new hit, insecure-object-assign in a test of Messages, is a false positive and is in the baseline. Baseline 9849f5c7. Attestation SGit-AI__Website__Send-send-274-join-range-a73992f-f3b8d69.json, signed and verified (733 open, 807 triaged, 0 new).
 
 Answer: **yes, release this head** (f3b8d69e), as Dinis has said yes to v0.2.74 once the review and the test run are green.
+
+### Round 371, v0.2.74 at a4182f61 (send-274-join, on f3b8d69e) (31 Dec, 12:58 UTC, about 10 minutes)
+
+One commit on round 370's head: it deletes website/frames/v0.2.74/ (8 files: bar and foot includes, frame-put.mjs, frame.css, manifest.json and menu.js), because the frame had been frozen before its own release, and tools/own.mjs, which builds a copy for another address, stopped on it (run 52965830034). Nothing is added or changed; the built www/frame/v0.2.74/ is untouched, and send.conductor's two builds, before and after, are the same byte for byte.
+
+Scan of the range from f3b8d69e: pass, 0 new (733 open, 799 triaged; deleting the frozen copy removes the findings of that copy). Attestation SGit-AI__Website__Send-send-274-join-range-f3b8d69-a4182f6.json, signed and verified.
+
+Answer: **yes, release this head** (a4182f61), with Dinis's yes, once the test run is green.
