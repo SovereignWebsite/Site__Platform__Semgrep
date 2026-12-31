@@ -4735,3 +4735,11 @@ The whole of v0.2.76: 57 commits joined by send.conductor. Every part was read b
 Scan of the range from 92e59fc3: **fail, for coverage only**, as in rounds 372 and 373 (tests/test_lane.mjs is still unparsed; it did not change). The first scan (to be4bfb88) had 19 new WARNING and ERROR hits, 17 fingerprints, all false positives, now in the baseline: the frame of v0.2.76 (frame-put.mjs is byte for byte the v0.2.74 copy, under a new folder name, in website/frames/v0.2.75/ and www/frame/v0.2.76/), google-return.js (the token is taken out of the address by replaceState before the flagged line, a known miss of the rule), and a RegExp in tests/run.mjs built from the runner's own fixed words. Rescan to fd0dcb27: 0 new non-INFO findings (891 open, 891 triaged). Baseline f3443446. Attestation SGit-AI__Website__Send-send-276-join-range-92e59fc-fd0dcb2.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (fd0dcb27), with Dinis's yes to v0.2.76, once the full test run is green.
+
+### Round 375, v0.2.76 at d5b7696b (send-276-join, on round 374's fd0dcb27) (31 Dec, 15:31 UTC, about 10 minutes)
+
+Two commits after round 374: cl-1.send.drive's send-276-nokey-4 (729aaad2) as it stands, and www/ built. The source differs from fd0dcb27 in one line of login-drive.js: compared() says that no key is lost only when each key in Drive is here, with its signing half if Drive has one and the same card if Drive has one. This closes the case of a key in Drive with a signing half and no card, which I had left for v0.2.77. Outside www/, the tree is exactly 729aaad2's.
+
+Scan of the range from fd0dcb27: fail, for coverage only, as in round 374 (tests/test_lane.mjs, unchanged). 0 new findings (891 open, 891 triaged). Baseline f3443446. Attestation SGit-AI__Website__Send-send-276-join-range-fd0dcb2-d5b7696.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (d5b7696b), in place of fd0dcb27, with Dinis's yes to v0.2.76, once the full test run is green.
