@@ -4775,3 +4775,11 @@ Three commits after round 378, for two red parts of the full run: cl-1.send.desi
 Scan of the range from 5107d1d5: fail, for coverage only (tests/test_lane.mjs, unchanged). 0 new findings (898 open, 928 triaged). Baseline 792484e4. Attestation SGit-AI__Website__Send-send-278-join-range-5107d1d-f4d20cd.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (f4d20cdf), in place of 5107d1d5, with Dinis's yes to v0.2.78, once run 53010643404 is green.
+
+### Round 380, v0.2.79 at 56218c8e (send-279-join, on v0.2.78's f4d20cdf) (31 Dec, 18:03 UTC, about 25 minutes)
+
+The last release of account A: cl-1.send.billing's on-278 0008 to 0014 (the usage list on for everybody, Dinis 17:24:33Z, event c12abd8e as the conductor names it; the first-visit line says what is kept; the two switches name each other) and cl-1.send.dev-ops' on-278 0093 to 0097 (job steps counted once per page with no value, event_cap 40, the gate check of count fields, the card steps), each read at its hash. I rebuilt the tree: f4d20cdf plus the twelve patches gives exactly 249e8002, the tree of 13e49ea2, and the billing patches carry the same lines as the ones I read. The conductor added the version, the frame of v0.2.78 (frame-put.mjs byte for byte the v0.2.74 copy), the notes and three rows of features.json.
+
+Scan of the range from f4d20cdf: fail, for coverage only (tests/test_lane.mjs, unchanged). The first scan had 20 new WARNING hits, 18 fingerprints, all false positives, now in the baseline: the frame copies, three test lines, and tools/use-cases/pages.mjs, a build tool that escapes every value. Rescan: 0 new non-INFO findings (898 open, 946 triaged). Baseline 79e1c8a5. Attestation SGit-AI__Website__Send-send-279-join-range-f4d20cd-56218c8.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (56218c8e), with Dinis's yes to v0.2.79, once run 53011167040 is green.

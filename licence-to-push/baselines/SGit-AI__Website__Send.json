@@ -8975,6 +8975,168 @@
    "reason": "readGift() builds the RegExp from the id of a vault of answers in READERS (lowercase letters and digits, fixed in the page), never from the picture or a visitor; the picture's text is only tested against it (read 31 Dec, S-09, round 378, v0.2.78)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "5909dcf67ac513b8",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/test_credit.mjs:45",
+   "verdict": "false positive",
+   "reason": "a test: fixed literals of the test itself (prices and words of the page), over the test page only; nothing from a visitor (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "add7959434d6e478",
+   "rule": "no-replaceall",
+   "where": "tests/test_usage.mjs:18",
+   "verdict": "false positive",
+   "reason": "a test: fixed literals of the test itself (prices and words of the page), over the test page only; nothing from a visitor (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "62aae142ad663f2d",
+   "rule": "no-replaceall",
+   "where": "tests/test_usage.mjs:30",
+   "verdict": "false positive",
+   "reason": "a test: fixed literals of the test itself (prices and words of the page), over the test page only; nothing from a visitor (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "8c500cec11fced94",
+   "rule": "html-in-template-string",
+   "where": "tools/use-cases/pages.mjs:130",
+   "verdict": "false positive",
+   "reason": "a build tool: writes the use-case pages from the repository's own use-cases.json, with esc() on each name and text; never runs in a page (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "d5670e3e6caa6028",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "a57a7ce9f72b5242",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "65772653b9f5db2e",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "c62d918a9a1b1d77",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "872edd978246f3c9",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "0ce4b3b61bd85bfc",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/frames/v0.2.78/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "b49f119f951c226d",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.78/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "ef7283cc2f7ad93e",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "5db6dff9546f5a60",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "71fefeb3d2554c0a",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "653ad9760530fce5",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "16da7201754a9ac0",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "4b0819300618f61b",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.79/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "99f13f6444f07fd9",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.79/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.79: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (read and baselined there); only the folder name is new (read 31 Dec, S-09, round 380, v0.2.79)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }
