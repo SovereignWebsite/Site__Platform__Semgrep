@@ -8507,6 +8507,15 @@
    "reason": "replaceAll with a fixed string literal (newline, tab, pipe or a fixed pattern): no pattern is built from input (read 31 Dec, S-09, round 372, v0.2.75)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "62c7e41b5082daf9",
+   "rule": "unsafe-dynamic-method",
+   "where": "tests/test_places.mjs:54",
+   "verdict": "false positive",
+   "reason": "a test: the bridge of test_places.mjs calls window.place[what] with method names from the test itself (dev-ops 0087), in the test browser; nothing from a visitor or the network (read 31 Dec, S-09, round 373, v0.2.75)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }
