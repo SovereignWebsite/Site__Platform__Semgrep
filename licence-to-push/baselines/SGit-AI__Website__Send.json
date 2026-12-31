@@ -8516,6 +8516,159 @@
    "reason": "a test: the bridge of test_places.mjs calls window.place[what] with method names from the test itself (dev-ops 0087), in the test browser; nothing from a visitor or the network (read 31 Dec, S-09, round 373, v0.2.75)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "de62c4f719a350dc",
+   "rule": "detect-non-literal-regexp",
+   "where": "tests/run.mjs:122",
+   "verdict": "false positive",
+   "reason": "the test runner: new RegExp is built from the fixed words 'pass' and 'fail' of the runner itself, over the TAP output of its own test parts; nothing from a visitor (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "6d28c8a760288230",
+   "rule": "google-redirect-token-left-in-url",
+   "where": "website/assets/app/google-return.js:19",
+   "verdict": "false positive",
+   "reason": "the token is taken out of the address by history.replaceState on line 10, before this line (a known miss of the rule); the scope check now lets drive.file alone or drive.appdata alone through (the hidden folder of /drive/, AD5 read at send-276-drive 5931ca96), every wider answer is still forgotten (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "22946b40701327c3",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "db206ddfde349c3d",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "d89c539ffff545ad",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "b3b454153e4c5e89",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "fa45a165a3a78702",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "6b431d90842506d6",
+   "rule": "detect-non-literal-regexp",
+   "where": "website/frames/v0.2.75/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "301005de93e31a94",
+   "rule": "html-in-template-string",
+   "where": "website/frames/v0.2.75/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "16c16a50b2ee802f",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:59",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "b504d86fc27cc2c0",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:60",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "c068f81db6b1f9a5",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:67",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "f764e366a71ac845",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:71",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "a805b54d3713bc32",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:73",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "2c797a69e6381d76",
+   "rule": "detect-non-literal-regexp",
+   "where": "www/frame/v0.2.76/frame-put.mjs:89",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "cf7d15fcfd8e3997",
+   "rule": "html-in-template-string",
+   "where": "www/frame/v0.2.76/frame-put.mjs:110",
+   "verdict": "false positive",
+   "reason": "the frame of v0.2.76: frame-put.mjs is byte for byte frames/v0.2.74/frame-put.mjs (already read and baselined there); only the folder name is new, so the fingerprint is new (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "0bdafc73123e36cc",
+   "rule": "google-redirect-token-left-in-url",
+   "where": "www/r/f8776f9ff4/assets/app/google-return.js:13",
+   "verdict": "false positive",
+   "reason": "the token is taken out of the address by history.replaceState on line 10, before this line (a known miss of the rule); the scope check now lets drive.file alone or drive.appdata alone through (the hidden folder of /drive/, AD5 read at send-276-drive 5931ca96), every wider answer is still forgotten (read 31 Dec, S-09, round 374, v0.2.76)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }
