@@ -4728,7 +4728,7 @@ Scan of the range from 8b672556: fail, for coverage only, as in round 372 (tests
 
 Answer: **yes, release this head** (92e59fc3), with Dinis's yes, once run 52977376188 is green.
 
-### Round 374, v0.2.76 at fd0dcb27 (send-276-join, on v0.2.75's 92e59fc3) (31 Dec, 15:25 UTC, about 20 minutes with the merge points)
+### Round 374, v0.2.76 at fd0dcb27 (send-276-join, on v0.2.75's 92e59fc3) (31 Dec, 15:23 UTC, about 20 minutes with the merge points)
 
 The whole of v0.2.76: 57 commits joined by send.conductor. Every part was read by hand before the join, each with a yes by message at its hash (the list is in my now.md for 31 Dec): /drive/ (send-276-drive, AD5 met: connect-src is Google's API host and the counting box, no frames), send.feedback 0006 to 0012 with the lane-agent program, send-276-check, send-276-patches, send-276-contacts, send-design-276b, send.persona 0004 to 0007, 0010 and 0011 (0008 and 0009 taken back), send-276-nokey with qa 0018 taken once, dev-ops 0087 and 0088, and send.llm 0019. I read the two places send.conductor merged by hand: overwrite() in drive-identity.mjs refuses a persona with no key (ENOKEYS), and keepIt() saves the whole key once. The choice in login-drive.js is cl-1.send.drive's send-276-nokey-3 (4ea01b61): the page says that no key is lost only when each key in Drive is here with the same card; fd0dcb27 has exactly that tree. Its later form, send-276-nokey-4 (729aaad2), also asks for the signing half when Drive has one and no card; that is advice for v0.2.77, not a stop, since the press still asks first and Drive keeps the earlier revision. google-return.js now also lets through drive.appdata alone (the hidden folder of /drive/); every wider answer is still forgotten without the token, as before.
 
