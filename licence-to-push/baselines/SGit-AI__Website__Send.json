@@ -8120,6 +8120,15 @@
    "reason": "words(): page is a key of PAGES that may() checked before, and replaceAll('/', '-') only builds the name of our own module /ask/text/<lang>/<name>.mjs; no visitor text, and the runtime is a modern browser; www/r is the built copy (read 31 Dec, S-09, round 369, v0.2.74)",
    "reviewer": "cl-1.security.semgrep@dinis",
    "date": "2026-12-31"
+  },
+  {
+   "fingerprint": "147397eb7cf1ba67",
+   "rule": "insecure-object-assign",
+   "where": "tests/test_feedback_page.mjs:168",
+   "verdict": "false positive",
+   "reason": "a test of Messages: Object.assign puts made-up fields of the test itself into the history of a made-up persona in the test browser; nothing from a visitor or the network (read 31 Dec, S-09, round 370, v0.2.74)",
+   "reviewer": "cl-1.security.semgrep@dinis",
+   "date": "2026-12-31"
   }
  ]
 }

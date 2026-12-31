@@ -4689,3 +4689,17 @@ Scan of the range from c71979c9: pass. There were 33 new hits, all false positiv
 Still to come on top, before the release: the Messages panel (send-274-panel-2, with the repairs for the old list that cl-1.send.conductor and cl-1.send.qa found) and Ask Send's words (0015). Each comes as a small round on this one.
 
 Answer: **yes, release this head** with the panel on top once I have read its last form, once Dinis says yes to v0.2.74.
+
+### Round 370, v0.2.74 at f3b8d69e (send-274-join, on a73992f0) (31 Dec, 12:49 UTC, about 15 minutes)
+
+The small round on top of round 369, on the joined head.
+- f68dea5a is send.llm's 0015, which already had my yes: words only. "Nothing leaves your browser" is said of the ready answers alone, and under the model button stands where the question goes.
+- f3b8d69e is the Messages panel, send-274-panel-2 at bce64eaa without tools/versions.py and tools/release.json, plus send.conductor's sentence in versions.json. Its code in feedback/page.mjs, app/send.js and app/to-messages.js is line for line what I read in 32fa17b4, 63f8ca42 and bce64eaa.
+  - The history has its own name. The old name is joined by message id, never trusted alone, and removed only after a save.
+  - A history that no key opens stays closed in one of two slots aside, and the old name stays where it is when no slot is free. Joined slots go only after the new list is written.
+  - The draft of either list is kept, and for the same message the one that got further wins.
+  - The picture for Messages is the one Save gives (pictureNow), signed first only when the person's tick says so.
+
+Scan of the range from a73992f0: pass. One new hit, insecure-object-assign in a test of Messages, is a false positive and is in the baseline. Baseline 9849f5c7. Attestation SGit-AI__Website__Send-send-274-join-range-a73992f-f3b8d69.json, signed and verified (733 open, 807 triaged, 0 new).
+
+Answer: **yes, release this head** (f3b8d69e), as Dinis has said yes to v0.2.74 once the review and the test run are green.
