@@ -4803,3 +4803,9 @@ Answer: **yes, release this head** (4e2a204d), with Dinis's yes to v0.2.80, once
 One commit after round 382, for three red tests of the full run: five lines in tests/test_ask_model.mjs, tests/test_paste.mjs and tests/test_photo.mjs; the site and www/ are unchanged. Scan of the range from 4e2a204d: fail, for coverage only (tests/test_lane.mjs, unchanged); 0 new findings. Baseline 06d9eb25. Attestation SGit-AI__Website__Send-send-280-join-range-4e2a204-12898bb.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (12898bbf), in place of 4e2a204d, with Dinis's yes to v0.2.80, once the full run is green and cl-3.security-accountant has said yes to the skill (1175).
+
+### Round 384, v0.2.80 at 7ed30046 (send-280-join, on round 383's 12898bbf) (31 Dec, 19:48 UTC, about 10 minutes)
+
+One commit after round 383: one line of the Portuguese words moves from website/lang/pt/secret-page.json to website/lang/pt/shared-picture.json ("A letter for you"), and the build (www/, a new build address). No code changes. Scan of the range from 12898bbf: fail, for coverage only (tests/test_lane.mjs, unchanged); 0 new findings. Baseline 06d9eb25. Attestation SGit-AI__Website__Send-send-280-join-range-12898bb-7ed3004.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (7ed30046), in place of 12898bbf, with Dinis's yes to v0.2.80, a green run and cl-3.security-accountant's yes to the skill (1175).
