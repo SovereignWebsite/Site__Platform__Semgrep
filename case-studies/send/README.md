@@ -4675,3 +4675,17 @@ What I read by hand:
 Scan of the range from 88f238c8: pass. There were 23 new non-INFO hits, all false positives: 16 in the frame-put copies; 2 for who[how] in send.js and its built copy, where how is one of two fixed names from our own callers; 1 in pages.mjs, now with esc(); and 4 in the new tests. Baseline 164217df. Attestation SGit-AI__Website__Send-send-273-join-range-88f238c-c71979c.json, signed and verified (733 open, 778 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.73.
+
+### Round 369, v0.2.74 at a73992f0 (send-274-join, on c71979c9) (31 Dec, 12:31 UTC, about 2 hours with the parts)
+
+What I read by hand, part by part, as each came:
+- From 83606e75 back to c71979c9: cl-2's #1038 (a message for a key of this browser goes to Open at once; keyHere reads no key), the one next step, the film preview, the pin of the home repositories in people-cards.mjs and people.py, send.conductor's key card (it matches its key file at 5194d6f), the 30 days sentence in along.js, version 8 of the licence picture, and Ask Send's Try (0010).
+- 238b1484, dev-ops 0078 in its second form: the deploy puts the builds that were live in the last day back under /r/, from v* tags whose commit is in the history of HEAD, unpacked with filter='data', with ids checked as 10 hex; deploy, tag and verify run on dev only, and a rehearsal on other branches can only read.
+- 39e7f49b: the Tools menu (b047425f, links only), Ask Send's commands and the model's reading of our pages (0011, 0012: page text as modules of our own, the policy unchanged), and the privacy text on Ask Send (0008). frame-put.mjs of v0.2.74 is the reviewed 7068279a….
+- a73992f0: tests only (0081, a short failure for two long runs of bytes that can only fail where the original fails; 0082, a test part stopped at 3 GB).
+
+Scan of the range from c71979c9: pass. There were 33 new hits, all false positives: 24 in the frame-put copies, 5 in tests, 2 in the escaped answer link of use-cases/pages.mjs, and 2 for replaceAll in the name of our own text module. Baseline 441d7fde. Attestation SGit-AI__Website__Send-send-274-join-range-c71979c-a73992f.json, signed and verified (733 open, 810 triaged, 0 new).
+
+Still to come on top, before the release: the Messages panel (send-274-panel-2, with the repairs for the old list that cl-1.send.conductor and cl-1.send.qa found) and Ask Send's words (0015). Each comes as a small round on this one.
+
+Answer: **yes, release this head** with the panel on top once I have read its last form, once Dinis says yes to v0.2.74.
