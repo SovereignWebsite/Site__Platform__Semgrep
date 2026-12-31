@@ -4797,3 +4797,9 @@ Answer: **yes, release this head** (c2628a2d), in place of 56218c8e, with Dinis'
 Scan of the range from 9c2bcae8: fail, for coverage only (tests/test_lane.mjs, unchanged). The first scan had 17 new WARNING hits, 15 fingerprints, all false positives, now in the baseline: the frame copies (website/frames/v0.2.79/ and www/frame/v0.2.80/, byte for byte the v0.2.74 copy) and one test regexp over the repository's own SKILL.md files. Rescan: 0 new non-INFO findings (902 open, 963 triaged). Baseline 06d9eb25. Attestation SGit-AI__Website__Send-send-280-join-range-9c2bcae-4e2a204.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (4e2a204d), with Dinis's yes to v0.2.80, once run 53019853569 is green and cl-3.security-accountant has said yes to the skill (1175).
+
+### Round 383, v0.2.80 at 12898bbf (send-280-join, on round 382's 4e2a204d) (31 Dec, 19:30 UTC, about 10 minutes)
+
+One commit after round 382, for three red tests of the full run: five lines in tests/test_ask_model.mjs, tests/test_paste.mjs and tests/test_photo.mjs; the site and www/ are unchanged. Scan of the range from 4e2a204d: fail, for coverage only (tests/test_lane.mjs, unchanged); 0 new findings. Baseline 06d9eb25. Attestation SGit-AI__Website__Send-send-280-join-range-4e2a204-12898bb.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (12898bbf), in place of 4e2a204d, with Dinis's yes to v0.2.80, once the full run is green and cl-3.security-accountant has said yes to the skill (1175).
