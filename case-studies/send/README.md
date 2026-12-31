@@ -4659,3 +4659,19 @@ A small point for pages.mjs: f.see goes into an href without esc(). It is our ow
 Scan of the range from 83cbad46: pass. There were 19 new non-INFO hits, all false positives: 16 in the frame-put copies, and 3 in tools/groups/pages.mjs, a build tool that writes from our own data with esc(). Baseline ad2a84c9. Attestation SGit-AI__Website__Send-send-272-join-range-83cbad4-88f238c.json, signed and verified (727 open, 758 triaged).
 
 Answer: **yes, release this head**, once Dinis says yes to v0.2.72.
+
+### Round 368, v0.2.73 at c71979c9 (send-273-join, on 88f238c8) (31 Dec, 09:01 UTC, about 30 minutes)
+
+What I read by hand:
+- cl-2's #1033, "two personas in one browser" (open-other.js, new; open.js, unlock.js, identity-store.mjs holdsKey, pass-on.mjs as used). When what came is for another persona of this browser, Open names it and offers "Go on as <name>".
+  - holdsKey() only counts the keys with that fingerprint in the other persona's store. No private part comes into the page.
+  - The tab changes first, by use() and a reload, so nothing is opened with the key of another persona.
+  - The message crosses the reload as the note of pass-on.mjs: still encrypted, in this tab, read once, gone after a minute.
+  - A persona of one tab opens a new tab instead, with noopener.
+  - A picture made to a persona's public fingerprint can make Open offer the change. That stays inside the person's own browser, so it is low.
+- Smaller: focus and scrolling in login.js, words and a preview for the Boardroom, tests with the date some days ahead (later.cjs, run.mjs --later), and esc() around f.see in tools/groups/pages.mjs, my point of round 367.
+- The frozen frame v0.2.72, and www/frame/v0.2.73: frame-put.mjs is the reviewed 7068279a….
+
+Scan of the range from 88f238c8: pass. There were 23 new non-INFO hits, all false positives: 16 in the frame-put copies; 2 for who[how] in send.js and its built copy, where how is one of two fixed names from our own callers; 1 in pages.mjs, now with esc(); and 4 in the new tests. Baseline 164217df. Attestation SGit-AI__Website__Send-send-273-join-range-88f238c-c71979c.json, signed and verified (733 open, 778 triaged).
+
+Answer: **yes, release this head**, once Dinis says yes to v0.2.73.
