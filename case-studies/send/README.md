@@ -4783,3 +4783,9 @@ The last release of account A: cl-1.send.billing's on-278 0008 to 0014 (the usag
 Scan of the range from f4d20cdf: fail, for coverage only (tests/test_lane.mjs, unchanged). The first scan had 20 new WARNING hits, 18 fingerprints, all false positives, now in the baseline: the frame copies, three test lines, and tools/use-cases/pages.mjs, a build tool that escapes every value. Rescan: 0 new non-INFO findings (898 open, 946 triaged). Baseline 79e1c8a5. Attestation SGit-AI__Website__Send-send-279-join-range-f4d20cd-56218c8.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
 
 Answer: **yes, release this head** (56218c8e), with Dinis's yes to v0.2.79, once run 53011167040 is green.
+
+### Round 381, v0.2.79 at c2628a2d (send-279-join, on round 380's 56218c8e) (31 Dec, 18:09 UTC, about 10 minutes)
+
+One commit after round 380: one line of tests/test_secret.mjs that looks for today's words (cl-1.send.billing 0015, 7c2a7d4c); no other file, no new build. Scan of the range from 56218c8e: fail, for coverage only (tests/test_lane.mjs, unchanged); 0 new findings. Baseline 79e1c8a5. Attestation SGit-AI__Website__Send-send-279-join-range-56218c8-c2628a2.json, signed; verify checks the signature and the tree, then stops at the coverage verdict.
+
+Answer: **yes, release this head** (c2628a2d), in place of 56218c8e, with Dinis's yes to v0.2.79, once run 53012834022 is green.
